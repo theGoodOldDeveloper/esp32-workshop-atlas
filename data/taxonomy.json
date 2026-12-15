@@ -1,0 +1,894 @@
+{
+ "$comment": "Language-independent facet keys with localized labels. Filters store only the keys. Add a key here before using it in a record; the validator rejects unknown keys.",
+ "categories": {
+  "temp-humidity": {
+   "en": "Temperature and humidity",
+   "hu": "Hőmérséklet és páratartalom",
+   "original": {
+    "en": "Temperature and humidity",
+    "hu": "Hőmérséklet és páratartalom"
+   }
+  },
+  "garden-water": {
+   "en": "Garden, water and mechanics",
+   "hu": "Kert, víz és mechanika",
+   "original": {
+    "en": "Garden, water and mechanics",
+    "hu": "Kert, víz és mechanika"
+   }
+  },
+  "light-sound-controls": {
+   "en": "Light, sound and controls",
+   "hu": "Fény, hang és kezelőszervek",
+   "original": {
+    "en": "Light, sound and controls",
+    "hu": "Fény, hang és kezelőszervek"
+   }
+  },
+  "measurement-bus": {
+   "en": "Measurement and bus expansion",
+   "hu": "Mérés és buszbővítés",
+   "original": {
+    "en": "Measurement and bus expansion",
+    "hu": "Mérés és buszbővítés"
+   }
+  },
+  "presence-distance": {
+   "en": "Presence, distance and opening",
+   "hu": "Jelenlét, távolság és nyitás",
+   "original": {
+    "en": "Presence, distance and opening detection",
+    "hu": "Jelenlét, távolság és nyitás"
+   }
+  },
+  "air-quality": {
+   "en": "Air quality and ventilation",
+   "hu": "Levegőminőség és szellőzés",
+   "original": {
+    "en": "Air quality and ventilation",
+    "hu": "Levegőminőség és szellőzés"
+   }
+  },
+  "display-audio-other": {
+   "en": "Displays, audio and other modules",
+   "hu": "Kijelző, hang és további modulok",
+   "original": {
+    "en": "Displays, audio and other modules",
+    "hu": "Kijelző, hang és további modulok"
+   }
+  }
+ },
+ "buses": {
+  "i2c": {
+   "en": "I²C",
+   "hu": "I²C",
+   "original": [
+    "I²C"
+   ]
+  },
+  "spi": {
+   "en": "SPI",
+   "hu": "SPI",
+   "original": [
+    "SPI"
+   ]
+  },
+  "uart": {
+   "en": "UART",
+   "hu": "UART",
+   "original": [
+    "UART"
+   ]
+  },
+  "onewire": {
+   "en": "1-Wire",
+   "hu": "1-Wire",
+   "original": [
+    "1-Wire"
+   ]
+  },
+  "dht": {
+   "en": "DHT single-wire",
+   "hu": "DHT egyvezetékes",
+   "original": [
+    "DHT"
+   ]
+  },
+  "adc": {
+   "en": "Analog (ADC)",
+   "hu": "Analóg (ADC)",
+   "original": [
+    "ADC"
+   ]
+  },
+  "gpio": {
+   "en": "Digital GPIO",
+   "hu": "Digitális GPIO",
+   "original": [
+    "GPIO"
+   ]
+  },
+  "pulse": {
+   "en": "Pulse / frequency",
+   "hu": "Impulzus / frekvencia",
+   "original": [
+    "Pulse",
+    "Impulzus"
+   ]
+  },
+  "serial-2wire": {
+   "en": "Clock + data (HX711 style)",
+   "hu": "Óra + adat (HX711-típusú)",
+   "original": [
+    "Serial",
+    "Soros"
+   ]
+  },
+  "i2s": {
+   "en": "I²S audio",
+   "hu": "I²S hang",
+   "original": [
+    "I²S"
+   ]
+  },
+  "rmt": {
+   "en": "RMT (LED data)",
+   "hu": "RMT (LED-adat)",
+   "original": [
+    "RMT"
+   ]
+  },
+  "pwm": {
+   "en": "PWM",
+   "hu": "PWM",
+   "original": [
+    "PWM"
+   ]
+  },
+  "output": {
+   "en": "Switched output",
+   "hu": "Kapcsolt kimenet",
+   "original": [
+    "Output",
+    "Kimenet"
+   ]
+  },
+  "rs485": {
+   "en": "RS-485",
+   "hu": "RS-485",
+   "original": []
+  }
+ },
+ "quantities": {
+  "temperature": {
+   "en": "Temperature",
+   "hu": "Hőmérséklet"
+  },
+  "humidity": {
+   "en": "Relative humidity",
+   "hu": "Relatív páratartalom"
+  },
+  "pressure": {
+   "en": "Air pressure",
+   "hu": "Légnyomás"
+  },
+  "co2": {
+   "en": "CO₂ (measured directly)",
+   "hu": "CO₂ (közvetlen mérés)"
+  },
+  "eco2": {
+   "en": "eCO₂ (estimated)",
+   "hu": "eCO₂ (becsült)"
+  },
+  "voc-index": {
+   "en": "VOC index / TVOC",
+   "hu": "VOC-index / TVOC"
+  },
+  "nox-index": {
+   "en": "NOx index",
+   "hu": "NOx-index"
+  },
+  "gas-resistance": {
+   "en": "Gas sensor resistance",
+   "hu": "Gázérzékelő ellenállás"
+  },
+  "particulates": {
+   "en": "Particulate matter (PM)",
+   "hu": "Szálló por (PM)"
+  },
+  "combustible-gas": {
+   "en": "Combustible gas / alcohol (indicative)",
+   "hu": "Éghető gáz / alkohol (tájékoztató)"
+  },
+  "illuminance": {
+   "en": "Illuminance (lux)",
+   "hu": "Megvilágítás (lux)"
+  },
+  "light-level": {
+   "en": "Relative light level",
+   "hu": "Relatív fényszint"
+  },
+  "uv": {
+   "en": "UV",
+   "hu": "UV"
+  },
+  "color": {
+   "en": "Colour (RGB)",
+   "hu": "Szín (RGB)"
+  },
+  "flame": {
+   "en": "Flame / IR source",
+   "hu": "Láng / IR-forrás"
+  },
+  "sound-event": {
+   "en": "Sound threshold event",
+   "hu": "Hangküszöb-esemény"
+  },
+  "audio-in": {
+   "en": "Audio input (microphone)",
+   "hu": "Hangbemenet (mikrofon)"
+  },
+  "audio-out": {
+   "en": "Audio output",
+   "hu": "Hangkimenet"
+  },
+  "touch": {
+   "en": "Touch",
+   "hu": "Érintés"
+  },
+  "rotation-input": {
+   "en": "Rotary input",
+   "hu": "Forgatható kezelőszerv"
+  },
+  "gesture": {
+   "en": "Gesture",
+   "hu": "Gesztus"
+  },
+  "ir-receive": {
+   "en": "IR remote receive",
+   "hu": "IR távirányító vétel"
+  },
+  "ir-transmit": {
+   "en": "IR remote transmit",
+   "hu": "IR távirányító adás"
+  },
+  "motion": {
+   "en": "Motion",
+   "hu": "Mozgás"
+  },
+  "presence-static": {
+   "en": "Stationary presence",
+   "hu": "Mozdulatlan jelenlét"
+  },
+  "target-tracking": {
+   "en": "Target position tracking",
+   "hu": "Célpont helykövetése"
+  },
+  "distance": {
+   "en": "Distance",
+   "hu": "Távolság"
+  },
+  "proximity": {
+   "en": "Proximity / obstacle",
+   "hu": "Közelség / akadály"
+  },
+  "contact": {
+   "en": "Open / closed contact",
+   "hu": "Nyitott / zárt érintkező"
+  },
+  "tilt": {
+   "en": "Tilt threshold",
+   "hu": "Dőlésküszöb"
+  },
+  "magnetic-field": {
+   "en": "Magnetic field",
+   "hu": "Mágneses tér"
+  },
+  "angle": {
+   "en": "Absolute angle",
+   "hu": "Abszolút szög"
+  },
+  "vibration": {
+   "en": "Vibration event",
+   "hu": "Rezgésesemény"
+  },
+  "acceleration": {
+   "en": "Acceleration",
+   "hu": "Gyorsulás"
+  },
+  "angular-rate": {
+   "en": "Angular rate",
+   "hu": "Szögsebesség"
+  },
+  "weight": {
+   "en": "Weight / force",
+   "hu": "Tömeg / erő"
+  },
+  "current": {
+   "en": "DC current",
+   "hu": "Egyenáram"
+  },
+  "voltage": {
+   "en": "Voltage",
+   "hu": "Feszültség"
+  },
+  "power": {
+   "en": "Power",
+   "hu": "Teljesítmény"
+  },
+  "energy": {
+   "en": "Energy / charge",
+   "hu": "Energia / töltés"
+  },
+  "battery-level": {
+   "en": "Battery state of charge",
+   "hu": "Akku töltöttség"
+  },
+  "analog-input": {
+   "en": "Analog inputs (ADC)",
+   "hu": "Analóg bemenetek (ADC)"
+  },
+  "digital-io": {
+   "en": "Extra digital I/O",
+   "hu": "Kiegészítő digitális I/O"
+  },
+  "pwm-out": {
+   "en": "PWM outputs",
+   "hu": "PWM-kimenetek"
+  },
+  "time": {
+   "en": "Real-time clock",
+   "hu": "Valós idejű óra"
+  },
+  "soil-moisture": {
+   "en": "Soil moisture (relative)",
+   "hu": "Talajnedvesség (relatív)"
+  },
+  "water-presence": {
+   "en": "Water presence / leak",
+   "hu": "Víz jelenléte / szivárgás"
+  },
+  "water-level": {
+   "en": "Liquid level",
+   "hu": "Folyadékszint"
+  },
+  "water-flow": {
+   "en": "Water flow",
+   "hu": "Vízátfolyás"
+  },
+  "rainfall": {
+   "en": "Rainfall",
+   "hu": "Csapadék"
+  },
+  "location": {
+   "en": "Position (GNSS)",
+   "hu": "Helyzet (GNSS)"
+  },
+  "fingerprint": {
+   "en": "Fingerprint",
+   "hu": "Ujjlenyomat"
+  },
+  "rfid": {
+   "en": "RFID / NFC tag",
+   "hu": "RFID / NFC címke"
+  },
+  "led-light": {
+   "en": "LED lighting",
+   "hu": "LED-világítás"
+  },
+  "position-output": {
+   "en": "Servo position",
+   "hu": "Szervópozíció"
+  },
+  "switching": {
+   "en": "Load switching",
+   "hu": "Terhelés kapcsolása"
+  },
+  "display": {
+   "en": "Display",
+   "hu": "Kijelző"
+  },
+  "pulse-waveform": {
+   "en": "Optical pulse waveform",
+   "hu": "Optikai pulzushullám"
+  },
+  "object-temperature": {
+   "en": "Contactless (IR) temperature",
+   "hu": "Érintés nélküli (IR) hőmérséklet"
+  },
+  "rpm": {
+   "en": "Rotation count / RPM",
+   "hu": "Fordulatszám / impulzusszám"
+  }
+ },
+ "roles": {
+  "sensor": {
+   "en": "Sensor",
+   "hu": "Érzékelő"
+  },
+  "actuator": {
+   "en": "Actuator / output",
+   "hu": "Beavatkozó / kimenet"
+  },
+  "display": {
+   "en": "Display",
+   "hu": "Kijelző"
+  },
+  "control": {
+   "en": "User control",
+   "hu": "Kezelőszerv"
+  },
+  "bus-expander": {
+   "en": "Bus / I/O expansion",
+   "hu": "Busz- / I/O-bővítés"
+  },
+  "adc": {
+   "en": "Converter (ADC)",
+   "hu": "Átalakító (ADC)"
+  },
+  "power-monitor": {
+   "en": "Power monitoring",
+   "hu": "Teljesítménymérés"
+  },
+  "clock": {
+   "en": "Clock",
+   "hu": "Óra"
+  },
+  "audio": {
+   "en": "Audio",
+   "hu": "Hang"
+  },
+  "interface": {
+   "en": "Interface / transceiver",
+   "hu": "Interfész / adó-vevő"
+  },
+  "identification": {
+   "en": "Identification / access",
+   "hu": "Azonosítás / beléptetés"
+  },
+  "positioning": {
+   "en": "Positioning",
+   "hu": "Helymeghatározás"
+  }
+ },
+ "kinds": {
+  "sensor-ic": {
+   "en": "Sensor IC",
+   "hu": "Érzékelő IC"
+  },
+  "carrier": {
+   "en": "Carrier / breakout board",
+   "hu": "Hordozópanel"
+  },
+  "module": {
+   "en": "Self-contained module",
+   "hu": "Önálló modul"
+  },
+  "component": {
+   "en": "Discrete component",
+   "hu": "Diszkrét alkatrész"
+  },
+  "device": {
+   "en": "Finished device",
+   "hu": "Kész eszköz"
+  },
+  "accessory": {
+   "en": "Accessory",
+   "hu": "Tartozék"
+  }
+ },
+ "rooms": {
+  "living": {
+   "en": "Living room",
+   "hu": "Nappali"
+  },
+  "bedroom": {
+   "en": "Bedroom",
+   "hu": "Hálószoba"
+  },
+  "bathroom": {
+   "en": "Bathroom",
+   "hu": "Fürdőszoba"
+  },
+  "kitchen": {
+   "en": "Kitchen",
+   "hu": "Konyha"
+  },
+  "office": {
+   "en": "Home office",
+   "hu": "Dolgozószoba"
+  },
+  "workshop": {
+   "en": "Workshop",
+   "hu": "Műhely"
+  },
+  "utility": {
+   "en": "Boiler / utility room",
+   "hu": "Kazánház / gépészet"
+  },
+  "garage": {
+   "en": "Garage / gate",
+   "hu": "Garázs / kapu"
+  },
+  "garden": {
+   "en": "Garden",
+   "hu": "Kert"
+  },
+  "outdoor": {
+   "en": "Outdoors",
+   "hu": "Kültér"
+  },
+  "entrance": {
+   "en": "Entrance / hallway",
+   "hu": "Bejárat / előtér"
+  },
+  "cellar": {
+   "en": "Cellar / storage",
+   "hu": "Pince / tároló"
+  }
+ },
+ "tasks": {
+  "climate": {
+   "en": "Room climate",
+   "hu": "Szobaklíma"
+  },
+  "filament": {
+   "en": "Filament storage",
+   "hu": "Filamenttárolás"
+  },
+  "ventilation": {
+   "en": "Ventilation control",
+   "hu": "Szellőzésvezérlés"
+  },
+  "presence-lighting": {
+   "en": "Presence lighting",
+   "hu": "Jelenlétfüggő világítás"
+  },
+  "security": {
+   "en": "Security / access",
+   "hu": "Biztonság / beléptetés"
+  },
+  "leak": {
+   "en": "Water leak alert",
+   "hu": "Vízszivárgás-jelzés"
+  },
+  "irrigation": {
+   "en": "Plants / irrigation",
+   "hu": "Növények / öntözés"
+  },
+  "energy": {
+   "en": "Energy monitoring (DC)",
+   "hu": "Energiafigyelés (DC)"
+  },
+  "weather": {
+   "en": "Weather station",
+   "hu": "Meteorológiai állomás"
+  },
+  "frost": {
+   "en": "Frost warning",
+   "hu": "Fagyjelzés"
+  },
+  "tank-level": {
+   "en": "Tank level",
+   "hu": "Tartályszint"
+  },
+  "local-display": {
+   "en": "Local display",
+   "hu": "Helyi kijelzés"
+  },
+  "voice-audio": {
+   "en": "Voice / audio",
+   "hu": "Hang / hangvezérlés"
+  },
+  "door-window": {
+   "en": "Doors, windows, gates",
+   "hu": "Ajtó, ablak, kapu"
+  },
+  "printer": {
+   "en": "3D printer monitoring",
+   "hu": "3D-nyomtató figyelése"
+  },
+  "weighing": {
+   "en": "Weighing",
+   "hu": "Mérlegelés"
+  },
+  "heating": {
+   "en": "Heating / pipes",
+   "hu": "Fűtés / csövek"
+  },
+  "remote-control": {
+   "en": "IR remote control",
+   "hu": "IR-távvezérlés"
+  },
+  "lighting": {
+   "en": "Lighting effects",
+   "hu": "Világítás / effektek"
+  },
+  "battery-node": {
+   "en": "Battery-powered node",
+   "hu": "Akkumulátoros végpont"
+  },
+  "motion-mechanics": {
+   "en": "Motion / mechanics",
+   "hu": "Mozgás / mechanika"
+  },
+  "learning": {
+   "en": "Learning / education",
+   "hu": "Tanulás / oktatás"
+  },
+  "ble-proxy": {
+   "en": "Bluetooth proxy",
+   "hu": "Bluetooth-proxy"
+  }
+ },
+ "technologies": {
+  "capacitive-rh": {
+   "en": "Capacitive humidity",
+   "hu": "Kapacitív páramérés"
+  },
+  "bandgap": {
+   "en": "Silicon band-gap",
+   "hu": "Szilícium sávrés"
+  },
+  "piezoresistive": {
+   "en": "Piezoresistive MEMS",
+   "hu": "Piezorezisztív MEMS"
+  },
+  "capacitive-pressure": {
+   "en": "Capacitive pressure MEMS",
+   "hu": "Kapacitív nyomás-MEMS"
+  },
+  "ntc": {
+   "en": "NTC thermistor",
+   "hu": "NTC termisztor"
+  },
+  "thermocouple": {
+   "en": "Thermocouple",
+   "hu": "Hőelem"
+  },
+  "rtd": {
+   "en": "RTD (Pt100/Pt1000)",
+   "hu": "Ellenálláshőmérő (Pt100/Pt1000)"
+  },
+  "thermopile": {
+   "en": "Thermopile (IR)",
+   "hu": "Termooszlop (IR)"
+  },
+  "ndir": {
+   "en": "NDIR",
+   "hu": "NDIR"
+  },
+  "photoacoustic": {
+   "en": "Photoacoustic NDIR",
+   "hu": "Fotoakusztikus NDIR"
+  },
+  "mox": {
+   "en": "Metal-oxide (MOX)",
+   "hu": "Fém-oxid (MOX)"
+  },
+  "optical-scattering": {
+   "en": "Laser scattering",
+   "hu": "Lézerszórás"
+  },
+  "pir": {
+   "en": "Passive infrared",
+   "hu": "Passzív infravörös"
+  },
+  "radar-24ghz": {
+   "en": "24 GHz radar",
+   "hu": "24 GHz-es radar"
+  },
+  "optical-tof": {
+   "en": "Optical time-of-flight",
+   "hu": "Optikai repülési idő"
+  },
+  "ultrasonic": {
+   "en": "Ultrasonic",
+   "hu": "Ultrahang"
+  },
+  "reed": {
+   "en": "Reed contact",
+   "hu": "Reed érintkező"
+  },
+  "hall": {
+   "en": "Hall effect",
+   "hu": "Hall-effektus"
+  },
+  "capacitive": {
+   "en": "Capacitive",
+   "hu": "Kapacitív"
+  },
+  "resistive": {
+   "en": "Resistive / conductive",
+   "hu": "Rezisztív / vezetéses"
+  },
+  "photodiode": {
+   "en": "Photodiode",
+   "hu": "Fotodióda"
+  },
+  "photoresistor": {
+   "en": "Photoresistor",
+   "hu": "Fotoellenállás"
+  },
+  "optical-reflective": {
+   "en": "Reflective optical",
+   "hu": "Reflexiós optikai"
+  },
+  "mechanical": {
+   "en": "Mechanical contact",
+   "hu": "Mechanikus érintkező"
+  },
+  "mems-imu": {
+   "en": "MEMS inertial",
+   "hu": "MEMS inerciális"
+  },
+  "magnetoresistive": {
+   "en": "Magnetic sensor",
+   "hu": "Mágneses érzékelő"
+  },
+  "strain-gauge": {
+   "en": "Strain-gauge bridge",
+   "hu": "Nyúlásmérő híd"
+  },
+  "shunt": {
+   "en": "Shunt measurement",
+   "hu": "Söntös mérés"
+  },
+  "delta-sigma": {
+   "en": "Delta-sigma ADC",
+   "hu": "Delta-szigma ADC"
+  },
+  "sar-adc": {
+   "en": "SAR ADC",
+   "hu": "SAR ADC"
+  },
+  "tcxo": {
+   "en": "Temperature-compensated crystal",
+   "hu": "Hőkompenzált kvarc"
+  },
+  "electret": {
+   "en": "Electret microphone",
+   "hu": "Elektret mikrofon"
+  },
+  "mems-mic": {
+   "en": "MEMS microphone",
+   "hu": "MEMS mikrofon"
+  },
+  "class-d": {
+   "en": "Class-D amplifier",
+   "hu": "D-osztályú erősítő"
+  },
+  "rfid-13": {
+   "en": "13.56 MHz RFID/NFC",
+   "hu": "13,56 MHz-es RFID/NFC"
+  },
+  "gnss": {
+   "en": "GNSS",
+   "hu": "GNSS"
+  },
+  "capacitive-fingerprint": {
+   "en": "Capacitive fingerprint",
+   "hu": "Kapacitív ujjlenyomat"
+  },
+  "led-addressable": {
+   "en": "Addressable LED",
+   "hu": "Címezhető LED"
+  },
+  "oled": {
+   "en": "OLED",
+   "hu": "OLED"
+  },
+  "tft": {
+   "en": "TFT LCD",
+   "hu": "TFT LCD"
+  },
+  "epaper": {
+   "en": "E-paper",
+   "hu": "E-papír"
+  },
+  "led-7seg": {
+   "en": "LED 7-segment",
+   "hu": "LED 7-szegmenses"
+  },
+  "servo": {
+   "en": "Hobby servo",
+   "hu": "Modellszervó"
+  },
+  "mosfet": {
+   "en": "MOSFET switch",
+   "hu": "MOSFET-kapcsoló"
+  },
+  "relay": {
+   "en": "Electromechanical relay",
+   "hu": "Elektromechanikus relé"
+  },
+  "transceiver": {
+   "en": "Line transceiver",
+   "hu": "Vonali adó-vevő"
+  },
+  "infrared-led": {
+   "en": "Infrared LED",
+   "hu": "Infravörös LED"
+  },
+  "fuel-gauge": {
+   "en": "Fuel gauge (ModelGauge)",
+   "hu": "Töltöttségmérő (ModelGauge)"
+  },
+  "pwm-driver": {
+   "en": "PWM driver IC",
+   "hu": "PWM-meghajtó IC"
+  },
+  "io-expander": {
+   "en": "I/O expander",
+   "hu": "I/O-bővítő"
+  },
+  "i2c-mux": {
+   "en": "I²C multiplexer",
+   "hu": "I²C-multiplexer"
+  },
+  "turbine": {
+   "en": "Turbine + Hall",
+   "hu": "Turbina + Hall"
+  },
+  "audio-player": {
+   "en": "MP3 player IC",
+   "hu": "MP3-lejátszó IC"
+  }
+ },
+ "esphomeSupport": {
+  "official": {
+   "en": "Official ESPHome component",
+   "hu": "Hivatalos ESPHome-komponens"
+  },
+  "generic": {
+   "en": "Generic ESPHome platform (GPIO/ADC/pulse)",
+   "hu": "Általános ESPHome-platform (GPIO/ADC/impulzus)"
+  },
+  "deprecated": {
+   "en": "Official but deprecated component",
+   "hu": "Hivatalos, de elavult komponens"
+  },
+  "none": {
+   "en": "No ESPHome support",
+   "hu": "Nincs ESPHome-támogatás"
+  }
+ },
+ "certainty": {
+  "verified": {
+   "en": "Verified against primary source",
+   "hu": "Elsődleges forrással ellenőrizve"
+  },
+  "publication": {
+   "en": "As published in the atlas",
+   "hu": "A kiadvány szerint"
+  },
+  "needs-check": {
+   "en": "Needs checking",
+   "hu": "Ellenőrzés szükséges"
+  }
+ },
+ "difficulty": {
+  "1": {
+   "en": "Beginner",
+   "hu": "Kezdő"
+  },
+  "2": {
+   "en": "Intermediate",
+   "hu": "Haladó"
+  },
+  "3": {
+   "en": "Advanced",
+   "hu": "Tapasztalt"
+  }
+ },
+ "origin": {
+  "publication": {
+   "en": "From the atlas PDF",
+   "hu": "Az atlasz PDF-ből"
+  },
+  "research": {
+   "en": "Research extension",
+   "hu": "Kutatási bővítés"
+  }
+ }
+}

@@ -1,0 +1,48 @@
+substitutions:
+  name: filament-box
+  friendly_name: Filament box
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+
+esp32:
+  variant: esp32
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  encryption:
+    key: !secret api_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+  scan: true
+  frequency: 50kHz
+
+sensor:
+  - platform: sht4x
+    address: 0x44
+    temperature:
+      name: "Box temperature"
+    humidity:
+      name: "Box humidity"
+      id: box_rh
+    update_interval: 60s
+  - platform: bh1750
+    address: 0x23
+    name: "Box light"
+    update_interval: 10s
+  - platform: uptime
+    name: "Uptime"

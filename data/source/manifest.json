@@ -1,0 +1,71 @@
+{
+ "note": "Hashes of the untouched original publication files used by this extraction.",
+ "files": {
+  "hu_json": {
+   "name": "ESP32-modulok.json",
+   "bytes": 76864,
+   "sha256": "a613b5090c9827767384879d2535934a15bac3a04a18a2ada01d6a311560d291"
+  },
+  "en_json": {
+   "name": "ESP32-modules-EN.json",
+   "bytes": 74969,
+   "sha256": "1cac354989ee03984f95dab1363bac1ff89d12117c023c40b07fc0483388ee31"
+  },
+  "hu_md": {
+   "name": "ESP32-HA.md",
+   "bytes": 7785086,
+   "sha256": "01873a9327a02980f0c2634ec69b4f90a13b91e40ae62b963056dabd256e8418"
+  },
+  "hu_pdf": {
+   "name": "ESP32-HA.pdf",
+   "bytes": 3557071,
+   "sha256": "df3c5691750c124d7eb21dd6487b68b0b0a28e14da209d6d3c1368ca76ba5e85"
+  },
+  "en_pdf": {
+   "name": "ESP32-HA-EN.pdf",
+   "bytes": 3542124,
+   "sha256": "586a9df06955106e3d587d968f1e984551d29657dd9b4d32fee1cef7fa3a2d3d"
+  }
+ },
+ "extraction": {
+  "hu_pages": 67,
+  "en_pages": 67,
+  "en_text_blocks_verified_in_pdf": 417,
+  "en_text_blocks_not_found": 5,
+  "hu_text_blocks_verified_in_pdf": 417,
+  "hu_text_blocks_not_found": 1,
+  "figures": 77,
+  "snips_en": 77,
+  "md_json_records": 70
+ },
+ "not_found_samples": {
+  "en": [
+   {
+    "page": 2,
+    "text": "CONTENTS"
+   },
+   {
+    "page": 67,
+    "text": "Reading the diagrams"
+   },
+   {
+    "page": 67,
+    "text": "The header layouts on pages 6–9 vary by board. Module diagrams use the WROOM-32E on page 6. The 5V label denotes a power"
+   },
+   {
+    "page": 67,
+    "text": "Navigation"
+   },
+   {
+    "page": 67,
+    "text": "Click a row or use the PDF bookmarks. The footer links back here and to the index. Blue ESPHome links open the detailed "
+   }
+  ],
+  "hu": [
+   {
+    "page": 2,
+    "text": "A 6–9. oldal panelenként különbözik. A modulok vezetékezése az ESP32-DevKitC V4 WROOM-32E-re vonatkozik. Az 5V tápsín, a"
+   }
+  ]
+ }
+}

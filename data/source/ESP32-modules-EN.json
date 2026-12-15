@@ -1,0 +1,2367 @@
+[
+  {
+    "id": "M001",
+    "name": "SHT40",
+    "category": "Temperature and humidity",
+    "bus": "I²C",
+    "address": "0x44",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "Digital temperature and relative humidity (RH). The standard SHT40 defaults to 0x44. The SHT45 offers higher accuracy in the same family.",
+    "application": "Track how long a filament box takes to dry out again after closing the lid. Add a second probe for comparison.",
+    "caution": "Keep the board in a vented compartment away from the radio. Readings are biased while the internal heater runs.",
+    "source": "https://esphome.io/components/sensor/sht4x/",
+    "page": 17
+  },
+  {
+    "id": "M002",
+    "name": "SHT31-D",
+    "category": "Temperature and humidity",
+    "bus": "I²C",
+    "address": "0x44",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "Temperature and RH. Pull ADDR high for 0x45 so two identical modules can share one bus.",
+    "application": "Compare the bathroom and hallway. Run the fan based on the difference in absolute humidity.",
+    "caution": "Fit a membrane to protect against splashes. Change the address if an SHT40 already uses the default address.",
+    "source": "https://esphome.io/components/sensor/sht3xd/",
+    "page": 17
+  },
+  {
+    "id": "M003",
+    "name": "AHT20",
+    "category": "Temperature and humidity",
+    "bus": "I²C",
+    "address": "0x38",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "Low-cost combined sensor with a fixed address. Its platform name refers to the earlier AHT10.",
+    "application": "For a room-by-room climate map, compare all units in the same spot first and record their offsets.",
+    "caution": "Select the correct variant. An AHT20 + BMP280 board contains two separate sensors.",
+    "source": "https://esphome.io/components/sensor/aht10/",
+    "page": 18
+  },
+  {
+    "id": "M004",
+    "name": "DHT11 / DHT22",
+    "category": "Temperature and humidity",
+    "bus": "DHT",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO27",
+        "module_pin": "DATA",
+        "condition": "4.7 kΩ pull-up to 3V3"
+      }
+    ],
+    "description": "Uses a dedicated timed data line. The DHT22 is also called AM2302. The blue DHT11 has coarser resolution.",
+    "application": "Monitor workshop conditions with an existing starter kit. Compare the size of the steps in the graph with an SHT40.",
+    "caution": "Use only versions rated for 3.3 V. Facing the grille of a bare four-pin package, the order from the left is VCC, DATA, NC, GND. Module pinouts vary.",
+    "source": "https://esphome.io/components/sensor/dht/",
+    "page": 18
+  },
+  {
+    "id": "M005",
+    "name": "BME280",
+    "category": "Temperature and humidity",
+    "bus": "I²C",
+    "address": "0x76",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "Temperature, air pressure and RH. SDO low selects 0x76 and high selects 0x77. Hold CSB high for I²C.",
+    "application": "Calculate the three-hour pressure change at a garden station. Compare readings corrected to the same elevation.",
+    "caution": "If humidity is missing, check the chip ID. The BMP280 looks very similar.",
+    "source": "https://esphome.io/components/sensor/bme280/",
+    "page": 19
+  },
+  {
+    "id": "M006",
+    "name": "BMP280",
+    "category": "Temperature and humidity",
+    "bus": "I²C",
+    "address": "0x77",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "Pressure and temperature. Possible addresses are 0x76 and 0x77. Hold CSB high for I²C.",
+    "application": "Compare pressure trends in the cellar and attic. Place both boards side by side before deployment.",
+    "caution": "An airtight case traps the air being measured. Provide a protected pressure equalization vent.",
+    "source": "https://esphome.io/components/sensor/bmp280/",
+    "page": 19
+  },
+  {
+    "id": "M007",
+    "name": "DS18B20",
+    "category": "Temperature and humidity",
+    "bus": "1-Wire",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VDD",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO27",
+        "module_pin": "DQ",
+        "condition": "4.7 kΩ pull-up to 3V3"
+      }
+    ],
+    "description": "Digital probe with 9–12 bit resolution and a unique 64-bit ROM ID. Several probes can share one DQ line.",
+    "application": "Mount probes identically on supply and return pipes and insulate them from the room. Label them by address.",
+    "caution": "Facing the flat TO-92 side with leads down, the order is GND, DQ, VDD from the left. Cable colors vary. Check power if readings stay at 85 °C.",
+    "source": "https://esphome.io/components/sensor/dallas_temp/",
+    "page": 20
+  },
+  {
+    "id": "M008",
+    "name": "10 kΩ NTC thermistor",
+    "category": "Temperature and humidity",
+    "bus": "ADC",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "R1",
+        "condition": "10 kΩ"
+      },
+      {
+        "board_pin": "GPIO34",
+        "module_pin": "junction",
+        "condition": "R1 low end + NTC high end"
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "NTC",
+        "condition": "low end"
+      }
+    ],
+    "description": "Nominal resistance usually refers to 25 °C. Use the beta value from the specific thermistor's data sheet.",
+    "application": "Attach it to an enclosure wall to track heating. Chain ADC, resistance and ntc components. The NTC is DOWNSTREAM in this diagram.",
+    "caution": "Check two points in the working range. Use B3950 only for a part with that rating.",
+    "source": "https://esphome.io/components/sensor/ntc/",
+    "page": 20
+  },
+  {
+    "id": "M009",
+    "name": "LM35",
+    "category": "Temperature and humidity",
+    "bus": "ADC",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "5V",
+        "module_pin": "+Vs",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO34",
+        "module_pin": "Vout",
+        "condition": ""
+      }
+    ],
+    "description": "Analog output of 10 mV/°C. At 25 °C expect about 0.25 V. The simple circuit covers positive temperatures.",
+    "application": "Check a spare part with a multimeter too. Multiply the reading in volts by 100 for °C.",
+    "caution": "Keep the 5 V supply off the input. Verify the exact package pinout. ESP ADC error can be significant at low voltages.",
+    "source": "https://esphome.io/components/sensor/adc/",
+    "page": 21
+  },
+  {
+    "id": "M010",
+    "name": "MAX6675",
+    "category": "Temperature and humidity",
+    "bus": "SPI",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO18",
+        "module_pin": "SCK",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO19",
+        "module_pin": "SO",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO27",
+        "module_pin": "CS",
+        "condition": ""
+      }
+    ],
+    "description": "Type K thermocouple converter with cold-junction compensation, 0.25 °C steps and read-only SPI.",
+    "application": "Track dryer air temperature independently. Observe the probe's own temperature limit.",
+    "caution": "Respect K+ and K− polarity. Keep the board outside the heated compartment and use an insulated probe tip.",
+    "source": "https://esphome.io/components/sensor/max6675/",
+    "page": 21
+  },
+  {
+    "id": "M011",
+    "name": "MAX31865",
+    "category": "Temperature and humidity",
+    "bus": "SPI",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO18",
+        "module_pin": "SCK",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO19",
+        "module_pin": "SDO",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO23",
+        "module_pin": "SDI",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO27",
+        "module_pin": "CS",
+        "condition": ""
+      }
+    ],
+    "description": "RTD interface for Pt100 or Pt1000 probes. Supports two-, three- and four-wire connections.",
+    "application": "For repeatable pipe readings, configure the nominal RTD value and the board's reference resistance correctly.",
+    "caution": "Set solder bridges for the wire count. Pair F and RTD terminals according to your module diagram.",
+    "source": "https://esphome.io/components/sensor/max31865/",
+    "page": 22
+  },
+  {
+    "id": "M012",
+    "name": "BME680",
+    "category": "Temperature and humidity",
+    "bus": "I²C",
+    "address": "0x77",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "Temperature, RH, pressure and heated gas sensor resistance. Alternate address 0x76.",
+    "application": "After cooking or cleaning, track how long it takes to return to the usual baseline.",
+    "caution": "Resistance alone cannot give a direct CO2 concentration. Heater profile and humidity affect the signal.",
+    "source": "https://esphome.io/components/sensor/bme680/",
+    "page": 22
+  },
+  {
+    "id": "M013",
+    "name": "SCD40 / SCD41",
+    "category": "Air quality and ventilation",
+    "bus": "I²C",
+    "address": "0x62",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "Photoacoustic CO2 measurement plus RH and temperature. SCD41 single-shot mode suits nodes that wake infrequently.",
+    "application": "Trigger a bedroom ventilation reminder from a five-minute average. Use a separate reset threshold to prevent rapid switching.",
+    "caution": "Automatic baseline correction needs regular exposure to fresh air. Size the supply for peak current.",
+    "source": "https://esphome.io/components/sensor/scd4x/",
+    "page": 23
+  },
+  {
+    "id": "M014",
+    "name": "MH-Z19B",
+    "category": "Air quality and ventilation",
+    "bus": "UART",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "5V",
+        "module_pin": "Vin",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO16",
+        "module_pin": "TX",
+        "condition": "9600"
+      },
+      {
+        "board_pin": "GPIO17",
+        "module_pin": "RX",
+        "condition": ""
+      }
+    ],
+    "description": "NDIR CO2 module, 9600 bit/s. Check the label for the measurement range of your version.",
+    "application": "Track living room CO2. Exclude warm-up readings from control decisions.",
+    "caution": "Never calibrate in a closed room by assuming 400 ppm. Automatic correction may mislead in a cellar.",
+    "source": "https://esphome.io/components/sensor/mhz19/",
+    "page": 23
+  },
+  {
+    "id": "M015",
+    "name": "SGP40 / SGP41",
+    "category": "Air quality and ventilation",
+    "bus": "I²C",
+    "address": "0x59",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "Relative VOC index. The SGP41 also provides a NOx index. Both versions share the same address.",
+    "application": "Track the effects of cooking and cleaning products. Supply external humidity and temperature readings for compensation.",
+    "caution": "The algorithm learns the local background. Run continuously and allow time to settle after a cold start.",
+    "source": "https://esphome.io/components/sensor/sgp4x/",
+    "page": 24
+  },
+  {
+    "id": "M016",
+    "name": "PMS5003",
+    "category": "Air quality and ventilation",
+    "bus": "UART",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "5V",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO16",
+        "module_pin": "TX",
+        "condition": "9600"
+      }
+    ],
+    "description": "Fan-assisted optical particle counter. Estimates PM1, PM2.5 and PM10 at 9600 bit/s, 8N1.",
+    "application": "Record a workshop baseline, then measure the decline in the same location after switching on the air purifier.",
+    "caution": "Keep both air openings clear. Humidity can bias results. This sensor cannot adequately assess ultrafine particles or gases.",
+    "source": "https://esphome.io/components/sensor/pmsx003/",
+    "page": 24
+  },
+  {
+    "id": "M017",
+    "name": "SPS30",
+    "category": "Air quality and ventilation",
+    "bus": "I²C",
+    "address": "0x69",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "5V",
+        "module_pin": "VDD",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND+SEL",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "Optical dust sensor with I²C or UART. I²C address 0x69. Ground SEL before powering up for I²C.",
+    "application": "Compare filter performance at the same fan speed over equal periods.",
+    "caution": "Use 3.3 V pull-ups on SDA and SCL with the 5 V supply. Prevent exhaust air from flowing straight back into the inlet.",
+    "source": "https://esphome.io/components/sensor/sps30/",
+    "page": 25
+  },
+  {
+    "id": "M018",
+    "name": "MQ-2 / MQ-3",
+    "category": "Air quality and ventilation",
+    "bus": "ADC",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "5V",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO34",
+        "module_pin": "AO",
+        "condition": "10k series + 15k to GND"
+      }
+    ],
+    "description": "Heated semiconductor sensors with cross-sensitivity. MQ-2 responds to several combustible gases and MQ-3 to alcohol vapor.",
+    "application": "For demonstration only, log the warm-up curve in clean air. The analog value is relative.",
+    "caution": "High power draw and hot surfaces are possible. Leave DO disconnected. Unsuitable for life-safety alarms or measuring alcohol levels.",
+    "source": "https://esphome.io/components/sensor/adc/",
+    "page": 25
+  },
+  {
+    "id": "M019",
+    "name": "HC-SR501 PIR",
+    "category": "Presence, distance and opening detection",
+    "bus": "GPIO",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "5V",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO27",
+        "module_pin": "OUT",
+        "condition": "3.3 V"
+      }
+    ],
+    "description": "Passive infrared motion detector with a Fresnel lens, adjustable delay and retrigger mode.",
+    "application": "Aim across a hallway. Let it stabilize for the first minute, then test in both directions.",
+    "caution": "Connect directly only after verifying 3.3 V OUT. It may miss a stationary person. Avoid radiators and direct sunlight.",
+    "source": "https://esphome.io/components/binary_sensor/gpio/",
+    "page": 26
+  },
+  {
+    "id": "M020",
+    "name": "LD2410B / LD2410C",
+    "category": "Presence, distance and opening detection",
+    "bus": "UART",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "5V",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO16",
+        "module_pin": "TX",
+        "condition": "256000"
+      },
+      {
+        "board_pin": "GPIO17",
+        "module_pin": "RX",
+        "condition": ""
+      }
+    ],
+    "description": "24 GHz radar detects moving and stationary occupants. Default UART is 256000 bit/s, 8N1. B and C boards differ in shape.",
+    "application": "Adjust sensitivity for each range gate while seated at your desk. Repeat with an empty chair and a running fan.",
+    "caution": "It may detect through thin walls. Read the connector order on your exact model. OUT is optional.",
+    "source": "https://esphome.io/components/sensor/ld2410/",
+    "page": 26
+  },
+  {
+    "id": "M021",
+    "name": "LD2450",
+    "category": "Presence, distance and opening detection",
+    "bus": "UART",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "5V",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO16",
+        "module_pin": "TX",
+        "condition": "256000"
+      },
+      {
+        "board_pin": "GPIO17",
+        "module_pin": "RX",
+        "condition": ""
+      }
+    ],
+    "description": "24 GHz tracking of up to three targets with X and Y coordinates. Default UART is 256000 bit/s.",
+    "application": "Define separate desk and doorway zones. Walk along the boundaries and log the coordinates.",
+    "caution": "Orientation and mounting angle determine the coordinates. Check firmware version and tracking of stationary targets.",
+    "source": "https://esphome.io/components/sensor/ld2450/",
+    "page": 27
+  },
+  {
+    "id": "M022",
+    "name": "Reed switch",
+    "category": "Presence, distance and opening detection",
+    "bus": "GPIO",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "GND",
+        "module_pin": "B",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO27",
+        "module_pin": "A",
+        "condition": "internal pull-up"
+      }
+    ],
+    "description": "Magnetically operated dry contact with two nonpolarized wires. Available as NO or NC.",
+    "application": "Sense fully open and fully closed gate positions separately. Flag both signals active at once as a fault.",
+    "caution": "Measure the resting state. Use a protected input interface for long outdoor runs. Keep clear of motor controller outputs.",
+    "source": "https://esphome.io/components/binary_sensor/gpio/",
+    "page": 27
+  },
+  {
+    "id": "M023",
+    "name": "HC-SR04",
+    "category": "Presence, distance and opening detection",
+    "bus": "Pulse",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "5V",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO25",
+        "module_pin": "TRIG",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO26",
+        "module_pin": "ECHO",
+        "condition": "10k series + 15k to GND"
+      }
+    ],
+    "description": "Ultrasonic time-of-flight measurement with separate TRIG and ECHO lines. Common versions use 5 V.",
+    "application": "Mount at the top of a tank and record empty and full distances. Accept only echoes stable over several samples.",
+    "caution": "A 5 V ECHO needs a divider. Use a version that accepts 3.3 V triggers. Condensation and sloping surfaces can weaken echoes.",
+    "source": "https://esphome.io/components/sensor/ultrasonic/",
+    "page": 28
+  },
+  {
+    "id": "M024",
+    "name": "VL53L0X",
+    "category": "Presence, distance and opening detection",
+    "bus": "I²C",
+    "address": "0x29",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "Optical time-of-flight ranging. Starts at 0x29. Multiple sensors need independent XSHUT control.",
+    "application": "Measure distance to a mailbox lid. Test empty and full conditions using envelopes with different finishes.",
+    "caution": "Use a level-shifted 3.3 V-compatible board. Cover reflections and bright sunlight may reduce range.",
+    "source": "https://esphome.io/components/sensor/vl53l0x/",
+    "page": 28
+  },
+  {
+    "id": "M025",
+    "name": "IR obstacle sensor",
+    "category": "Presence, distance and opening detection",
+    "bus": "GPIO",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO27",
+        "module_pin": "DO",
+        "condition": ""
+      }
+    ],
+    "description": "Infrared emitter and receiver with a comparator, often with an adjustable threshold. Many boards are active low.",
+    "application": "Detect a spool or object at a fixed short distance. Test black and glossy materials separately.",
+    "caution": "Reflected intensity depends on color. Never use as a safety light curtain.",
+    "source": "https://esphome.io/components/binary_sensor/gpio/",
+    "page": 29
+  },
+  {
+    "id": "M026",
+    "name": "TCRT5000 line sensor",
+    "category": "Presence, distance and opening detection",
+    "bus": "GPIO",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO27",
+        "module_pin": "DO",
+        "condition": ""
+      }
+    ],
+    "description": "Short-range reflective optocoupler. The diagram shows a comparator board. The bare part needs separate resistors.",
+    "application": "Count a contrasting mark on a rotating disc. Start by turning it exactly ten revolutions by hand.",
+    "caution": "Fix the gap and shield against side light. For RPM use pulse_meter and the number of pulses per revolution.",
+    "source": "https://esphome.io/components/binary_sensor/gpio/",
+    "page": 29
+  },
+  {
+    "id": "M027",
+    "name": "Digital Hall sensor",
+    "category": "Presence, distance and opening detection",
+    "bus": "GPIO",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO27",
+        "module_pin": "DO",
+        "condition": ""
+      }
+    ],
+    "description": "Magnetic switch. This example uses a 3.3 V digital board with its own pull-up.",
+    "application": "At the drawer end stop, try reversing the magnet. Measure the distances where the switch turns on and off.",
+    "caution": "Latching versions may need the opposite pole to reset. Check the common A3144's supply requirements in its data sheet.",
+    "source": "https://esphome.io/components/binary_sensor/gpio/",
+    "page": 30
+  },
+  {
+    "id": "M028",
+    "name": "Tilt switch",
+    "category": "Presence, distance and opening detection",
+    "bus": "GPIO",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "GND",
+        "module_pin": "B",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO27",
+        "module_pin": "A",
+        "condition": "internal pull-up"
+      }
+    ],
+    "description": "Mercury-free, two-terminal ball contact. Indicates a tilt threshold crossing without measuring the angle.",
+    "application": "Mount on the mailbox lid and log openings. Filter repeated switching in software.",
+    "caution": "Set the angle in its installed position. Vibration and contact bounce can cause false events.",
+    "source": "https://esphome.io/components/binary_sensor/gpio/",
+    "page": 30
+  },
+  {
+    "id": "M029",
+    "name": "BH1750",
+    "category": "Light, sound and controls",
+    "bus": "I²C",
+    "address": "0x23",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "Digital illuminance in lux. ADDR high selects 0x5C.",
+    "application": "For shutter control, average readings over ten minutes and set separate thresholds for each direction.",
+    "caution": "Set thresholds on site with the final cover fitted. Light from a controlled lamp can create feedback.",
+    "source": "https://esphome.io/components/sensor/bh1750/",
+    "page": 31
+  },
+  {
+    "id": "M030",
+    "name": "VEML7700",
+    "category": "Light, sound and controls",
+    "bus": "I²C",
+    "address": "0x10",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "Digital light sensor with adjustable gain and integration time. Fixed address.",
+    "application": "For shading control, check for saturation at noon and dusk. Compare units facing the same direction.",
+    "caution": "Longer integration increases sensitivity and slows response. Measure diffuser losses in the final housing.",
+    "source": "https://esphome.io/components/sensor/veml7700/",
+    "page": 31
+  },
+  {
+    "id": "M031",
+    "name": "LDR photoresistor",
+    "category": "Light, sound and controls",
+    "bus": "ADC",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "LDR",
+        "condition": "high end"
+      },
+      {
+        "board_pin": "GPIO34",
+        "module_pin": "junction",
+        "condition": "LDR low end + R1 high end"
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "R1",
+        "condition": "low end 10 kΩ"
+      }
+    ],
+    "description": "Passive light-dependent resistor. With the LDR on the high side as shown, voltage rises with light.",
+    "application": "Monitor cabinet lighting. Record a minute each with the door closed and open.",
+    "caution": "The output is nonlinear and does not directly measure lux. AO/DO comparator boards may already contain a divider.",
+    "source": "https://esphome.io/components/sensor/adc/",
+    "page": 32
+  },
+  {
+    "id": "M032",
+    "name": "LTR390",
+    "category": "Light, sound and controls",
+    "bus": "I²C",
+    "address": "0x53",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "Separate visible light and UV channels. Gain and resolution affect scaling.",
+    "application": "Compare relative shading on opposite sides of an awning with both sensors facing the same way.",
+    "caution": "Window glass and many printed plastics absorb UV. Do not use for personal UV dose measurements.",
+    "source": "https://esphome.io/components/sensor/ltr390/",
+    "page": 32
+  },
+  {
+    "id": "M033",
+    "name": "TCS34725",
+    "category": "Light, sound and controls",
+    "bus": "I²C",
+    "address": "0x29",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "Red, green, blue and clear channels. The board may include a white illumination LED.",
+    "application": "Read an appliance status light through an opaque 3D-printed collar. Record the off state separately.",
+    "caution": "Disable the onboard LED when measuring a light source. The VL53L0X shares its address. The pictured TCS3200 uses frequency output.",
+    "source": "https://esphome.io/components/sensor/tcs34725/",
+    "page": 33
+  },
+  {
+    "id": "M034",
+    "name": "IR flame sensor",
+    "category": "Light, sound and controls",
+    "bus": "GPIO",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO27",
+        "module_pin": "DO",
+        "condition": ""
+      }
+    ],
+    "description": "Broadband infrared photodiode with a threshold switch. DO reports only whether the threshold has been crossed.",
+    "application": "Use an IR remote for an educational optics test. Explore how ambient light affects the output.",
+    "caution": "Sunlight can trigger it. Use a certified detector for fire alarms.",
+    "source": "https://esphome.io/components/binary_sensor/gpio/",
+    "page": 33
+  },
+  {
+    "id": "M035",
+    "name": "Microphone threshold module",
+    "category": "Light, sound and controls",
+    "bus": "GPIO",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO27",
+        "module_pin": "DO",
+        "condition": ""
+      }
+    ],
+    "description": "Electret microphone and comparator, such as a suitable KY-038 variant. Provides a one-bit event signal.",
+    "application": "Log sound pulses near a doorbell. Merge several short pulses into one event.",
+    "caution": "The trimmer sets the threshold. This module cannot provide calibrated dB readings or support speech recognition by itself.",
+    "source": "https://esphome.io/components/binary_sensor/gpio/",
+    "page": 34
+  },
+  {
+    "id": "M036",
+    "name": "TTP223",
+    "category": "Light, sound and controls",
+    "bus": "GPIO",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO27",
+        "module_pin": "OUT",
+        "condition": ""
+      }
+    ],
+    "description": "Single-channel capacitive touch button. Solder bridges select output polarity and switching mode.",
+    "application": "Switch scenes through a thin printed faceplate. Leave the pad untouched during startup to establish a baseline.",
+    "caution": "Test at the final wall thickness. Water films and conductive filament fillers may cause false triggers.",
+    "source": "https://esphome.io/components/binary_sensor/gpio/",
+    "page": 34
+  },
+  {
+    "id": "M037",
+    "name": "MPR121",
+    "category": "Light, sound and controls",
+    "bus": "I²C",
+    "address": "0x5A",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "12 capacitive channels, typically addressed at 0x5A–0x5D. E0–E11 connect to electrodes.",
+    "application": "Make three touch zones from copper foil. Keep the leads short and nearly equal in length.",
+    "caution": "Connect the electrodes as well as the bus. Set the release threshold below the touch threshold.",
+    "source": "https://esphome.io/components/binary_sensor/mpr121/",
+    "page": 35
+  },
+  {
+    "id": "M038",
+    "name": "EC11 rotary encoder",
+    "category": "Light, sound and controls",
+    "bus": "GPIO",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "GND",
+        "module_pin": "C",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO25",
+        "module_pin": "A",
+        "condition": "pull-up"
+      },
+      {
+        "board_pin": "GPIO26",
+        "module_pin": "B",
+        "condition": "pull-up"
+      }
+    ],
+    "description": "Two contacts with a phase offset and often a separate push button. The diagram covers a passive encoder.",
+    "application": "Step through brightness or volume levels. Adjust resolution to match the count per detent.",
+    "caution": "Enable pull-ups on both inputs. Swap A and B if rotation reads backward. The button needs a separate GPIO.",
+    "source": "https://esphome.io/components/sensor/rotary_encoder/",
+    "page": 35
+  },
+  {
+    "id": "M039",
+    "name": "TSOP38238",
+    "category": "Light, sound and controls",
+    "bus": "GPIO",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO27",
+        "module_pin": "OUT",
+        "condition": ""
+      }
+    ],
+    "description": "38 kHz demodulating infrared receiver. Its output follows the pulse envelope.",
+    "application": "Read one remote button three times. Trigger an HA scene when the same protocol and code recur.",
+    "caution": "Check the receiver pinout. Fit the supply filter specified in the data sheet close to the package.",
+    "source": "https://esphome.io/components/remote_receiver/",
+    "page": 36
+  },
+  {
+    "id": "M040",
+    "name": "IR transmitter",
+    "category": "Light, sound and controls",
+    "bus": "Output",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "5V",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO25",
+        "module_pin": "IN",
+        "condition": "3.3 V signal"
+      }
+    ],
+    "description": "An LED near 940 nm with a driver for modulated signals. The diagram assumes a current-limited module with a 3.3 V input.",
+    "application": "Learn one command for an older fan first. Verify reception by observing the actual change of state.",
+    "caution": "Toggle commands can lose synchronization. Never drive a high-current LED directly from a GPIO.",
+    "source": "https://esphome.io/components/remote_transmitter/",
+    "page": 36
+  },
+  {
+    "id": "M041",
+    "name": "Capacitive soil probe",
+    "category": "Garden, water and mechanics",
+    "bus": "ADC",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO34",
+        "module_pin": "AO",
+        "condition": "0–3.3 V"
+      }
+    ],
+    "description": "Insulated electrodes and an analog oscillator. Output ranges vary among common v1.2 boards.",
+    "application": "Measure the same soil dry and again after watering and draining. Use those points to define a relative scale.",
+    "caution": "Use a version that works at 3.3 V. Keep electronics above the soil. DC corrodes exposed metal fork probes.",
+    "source": "https://esphome.io/components/sensor/adc/",
+    "page": 37
+  },
+  {
+    "id": "M042",
+    "name": "Rain plate / water level strip",
+    "category": "Garden, water and mechanics",
+    "bus": "ADC",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO34",
+        "module_pin": "AO",
+        "condition": "0–3.3 V"
+      }
+    ],
+    "description": "Water bridges conductive tracks. The diagram shows a 3.3 V module with analog output.",
+    "application": "Detect moisture on a windowsill. Delay reset during drying and check the baseline after cleaning.",
+    "caution": "Salinity affects readings. Switch on power only for measurements. The signal cannot quantify rainfall.",
+    "source": "https://esphome.io/components/sensor/adc/",
+    "page": 37
+  },
+  {
+    "id": "M043",
+    "name": "Float switch",
+    "category": "Garden, water and mechanics",
+    "bus": "GPIO",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "GND",
+        "module_pin": "B",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO27",
+        "module_pin": "A",
+        "condition": "internal pull-up"
+      }
+    ],
+    "description": "Reed switch and magnetic float. This two-wire dry contact detects a single level threshold.",
+    "application": "Use two floats to indicate low and high levels in a tank. Request a check if the combination is physically impossible.",
+    "caution": "Measure which position closes the contact. Provide independent hardware protection for the pump.",
+    "source": "https://esphome.io/components/binary_sensor/gpio/",
+    "page": 38
+  },
+  {
+    "id": "M044",
+    "name": "Tipping bucket rain gauge",
+    "category": "Garden, water and mechanics",
+    "bus": "GPIO",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "GND",
+        "module_pin": "B",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO27",
+        "module_pin": "A",
+        "condition": "internal pull-up"
+      }
+    ],
+    "description": "Each tip produces one contact pulse. Millimeters per tip depend on the gauge.",
+    "application": "Multiply the total count by the manufacturer's mm per pulse. Use HA Utility Meter for daily totals.",
+    "caution": "Check the count by tipping slowly by hand. Outdoor wiring requires a surge-protected input.",
+    "source": "https://esphome.io/components/sensor/pulse_meter/",
+    "page": 38
+  },
+  {
+    "id": "M045",
+    "name": "SW-420",
+    "category": "Garden, water and mechanics",
+    "bus": "GPIO",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO27",
+        "module_pin": "DO",
+        "condition": ""
+      }
+    ],
+    "description": "Spring vibration sensor with a comparator and adjustable threshold. Detects events without measuring amplitude.",
+    "application": "For a washing machine, combine the time since the last vibration with evidence of a sustained run beforehand.",
+    "caution": "Nearby machines can shake the case. Test in an empty room and while closing a door.",
+    "source": "https://esphome.io/components/binary_sensor/gpio/",
+    "page": 39
+  },
+  {
+    "id": "M046",
+    "name": "MPU6050 / GY-521",
+    "category": "Garden, water and mechanics",
+    "bus": "I²C",
+    "address": "0x68",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "Three-axis acceleration and three-axis angular velocity. GY-521 is the carrier. AD0 high selects 0x69.",
+    "application": "Estimate a stationary box lid's angle from gravity. Mark board axes on your CAD model.",
+    "caution": "Integrated gyro readings drift. Check the module regulator. A DS3231 may share the 0x68 address.",
+    "source": "https://esphome.io/components/sensor/mpu6050/",
+    "page": 39
+  },
+  {
+    "id": "M047",
+    "name": "QMC5883L",
+    "category": "Garden, water and mechanics",
+    "bus": "I²C",
+    "address": "0x0D",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "Three-axis magnetic field sensor. The similarly named HMC5883L typically uses 0x1E and a different driver.",
+    "application": "Track changes in a rotating frame's direction. Turn it through a full circle and record each axis minimum and maximum.",
+    "caution": "Steel screws, speakers and power wires can distort readings. A GY-271 marking alone does not identify the chip.",
+    "source": "https://esphome.io/components/sensor/qmc5883l/",
+    "page": 40
+  },
+  {
+    "id": "M048",
+    "name": "HX711",
+    "category": "Garden, water and mechanics",
+    "bus": "Serial",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO25",
+        "module_pin": "DT",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO26",
+        "module_pin": "SCK",
+        "condition": ""
+      }
+    ],
+    "description": "Nominal 24-bit bridge ADC with separate data and clock lines. Channel A typically uses gain 128.",
+    "application": "For a filament scale, record an empty reading and a known mass. Subtract the empty spool mass to obtain filament weight.",
+    "caution": "E+ and E− provide excitation. A+ and A− carry the bridge signal. Follow the load cell data sheet over wire colors. Side loads introduce errors.",
+    "source": "https://esphome.io/components/sensor/hx711/",
+    "page": 40
+  },
+  {
+    "id": "M049",
+    "name": "INA219",
+    "category": "Measurement and bus expansion",
+    "bus": "I²C",
+    "address": "0x40",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "DC shunt sensor for current, voltage and power. R100 typically denotes 0.1 ohm.",
+    "application": "On a 5 V bench, connect supply positive to VIN+ and VIN− to load positive. Share the negative return.",
+    "caution": "Wire the shunt in series. A parallel connection can cause a short circuit. Both shunt and board ratings limit current.",
+    "source": "https://esphome.io/components/sensor/ina219/",
+    "page": 41
+  },
+  {
+    "id": "M050",
+    "name": "INA226",
+    "category": "Measurement and bus expansion",
+    "bus": "I²C",
+    "address": "0x40",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "16-bit DC bus and shunt measurements with configurable averaging. Enter the actual shunt resistance.",
+    "application": "Measure a low-voltage fan's current through the shunt between IN+ and IN−. Check the VBUS connection.",
+    "caution": "The address may conflict with an INA219. Averaging hides brief current peaks. Use a faster instrument for those.",
+    "source": "https://esphome.io/components/sensor/ina226/",
+    "page": 41
+  },
+  {
+    "id": "M051",
+    "name": "ADS1115",
+    "category": "Measurement and bus expansion",
+    "bus": "I²C",
+    "address": "0x48",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "16-bit delta-sigma ADC with four single-ended inputs or two independent differential pairs. ADDR selects 0x48–0x4B.",
+    "application": "Connect two soil probes to A0 and A1 with common ground. Calibrate them individually.",
+    "caution": "The programmed range does not increase input voltage tolerance. With a 3.3 V supply, stay between the supply rails.",
+    "source": "https://esphome.io/components/sensor/ads1115/",
+    "page": 42
+  },
+  {
+    "id": "M052",
+    "name": "MCP23017",
+    "category": "Measurement and bus expansion",
+    "bus": "I²C",
+    "address": "0x20",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "16 digital I/O lines on two ports. A0–A2 select 0x20–0x27. Hold RESET high and set each address line to a defined level.",
+    "application": "Connect eight buttons between GPA0–7 and GND, then enable input pull-ups.",
+    "caution": "Bus speed limits event tracking. Check the GPx7 input restriction for your silicon revision.",
+    "source": "https://esphome.io/components/mcp230xx/",
+    "page": 42
+  },
+  {
+    "id": "M053",
+    "name": "PCF8574",
+    "category": "Measurement and bus expansion",
+    "bus": "I²C",
+    "address": "0x20",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "Eight quasi-bidirectional lines. Standard version 0x20–0x27, A version 0x38–0x3F.",
+    "application": "For a button panel, write P0–P7 high to use as inputs and connect buttons to ground. Run the board at 3.3 V.",
+    "caution": "The high state has weak drive. Relay coils require a separate driver. LCD backpacks often have 5 V pull-ups.",
+    "source": "https://esphome.io/components/pcf8574/",
+    "page": 43
+  },
+  {
+    "id": "M054",
+    "name": "TCA9548A",
+    "category": "Measurement and bus expansion",
+    "bus": "I²C",
+    "address": "0x70",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "Eight-channel I²C switch at 0x70–0x77. Put modules with identical addresses on separate channels.",
+    "application": "For two SHT40s, use SD0/SC0 for the first and SD1/SC1 for the second. Assign distinct ESPHome bus IDs.",
+    "caution": "Check pull-ups on each branch. Never connect two devices with the same address to the common bus simultaneously.",
+    "source": "https://esphome.io/components/tca9548a/",
+    "page": 43
+  },
+  {
+    "id": "M055",
+    "name": "DS3231",
+    "category": "Measurement and bus expansion",
+    "bus": "I²C",
+    "address": "0x68",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "Temperature-compensated real-time clock with battery backup. An optional EEPROM appears at a separate address.",
+    "application": "Have an offline display read the RTC at startup. Update the RTC after receiving valid time from HA.",
+    "caution": "Never fit a non-rechargeable CR2032 to a board with an active charging circuit. Choose the board and battery together.",
+    "source": "https://esphome.io/components/time/ds3231/",
+    "page": 44
+  },
+  {
+    "id": "M056",
+    "name": "RS-485 / MAX3485",
+    "category": "Measurement and bus expansion",
+    "bus": "UART",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO16",
+        "module_pin": "RO",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO17",
+        "module_pin": "DI",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO25",
+        "module_pin": "DE+/RE",
+        "condition": ""
+      }
+    ],
+    "description": "3.3 V half-duplex transceiver. The relevant UART controls the joined DE and /RE direction pins.",
+    "application": "On an isolated low-voltage Modbus bench, read one known register. Match address, parity and byte order.",
+    "caution": "Use twisted pair for A/B. Terminate only at the two bus ends with the specified impedance. Different ground potentials require galvanic isolation.",
+    "source": "https://esphome.io/components/modbus_controller/",
+    "page": 44
+  },
+  {
+    "id": "M057",
+    "name": "SSD1306 OLED",
+    "category": "Displays, audio and other modules",
+    "bus": "I²C",
+    "address": "0x3C",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "Common resolutions are 128×64 and 128×32. Four-pin I²C versions often use 0x3C or 0x3D.",
+    "application": "Show RH in large digits on a filament box and the age of the last reading below. Display dashes on error.",
+    "caution": "The SH1106 uses a different controller. For static images, lower brightness or turn the display off between readings.",
+    "source": "https://esphome.io/components/display/ssd1306/",
+    "page": 45
+  },
+  {
+    "id": "M058",
+    "name": "ST7789 TFT",
+    "category": "Displays, audio and other modules",
+    "bus": "SPI",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO18",
+        "module_pin": "SCK",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO23",
+        "module_pin": "MOSI",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO27",
+        "module_pin": "CS",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO26",
+        "module_pin": "DC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO25",
+        "module_pin": "RST",
+        "condition": ""
+      }
+    ],
+    "description": "Color SPI display, for example 240×240 pixels. The diagram covers a 3.3 V version with CS.",
+    "application": "For a desktop HA status display, use four colored corners to check rotation and offsets first.",
+    "caution": "The backlight may need a separate driver. The parallel T-Display S3 uses different wiring.",
+    "source": "https://esphome.io/components/display/mipi_spi/",
+    "page": 45
+  },
+  {
+    "id": "M059",
+    "name": "Waveshare e-Paper",
+    "category": "Displays, audio and other modules",
+    "bus": "SPI",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO18",
+        "module_pin": "CLK",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO23",
+        "module_pin": "DIN",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO27",
+        "module_pin": "CS",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO26",
+        "module_pin": "DC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO25",
+        "module_pin": "RST",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO33",
+        "module_pin": "BUSY",
+        "condition": ""
+      }
+    ],
+    "description": "SPI with a separate BUSY input. Size, controller and revision together identify the exact model.",
+    "application": "Update a room summary infrequently. Include a timestamp because the last image may remain visible without power.",
+    "caution": "Use a 3.3 V version with an interface board. Wait for the full refresh cycle to finish before sleeping.",
+    "source": "https://esphome.io/components/display/waveshare_epaper/",
+    "page": 46
+  },
+  {
+    "id": "M060",
+    "name": "MFRC522 / RC522",
+    "category": "Displays, audio and other modules",
+    "bus": "SPI",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO18",
+        "module_pin": "SCK",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO23",
+        "module_pin": "MOSI",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO19",
+        "module_pin": "MISO",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO27",
+        "module_pin": "SDA/CS",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO26",
+        "module_pin": "RST",
+        "condition": ""
+      }
+    ],
+    "description": "13.56 MHz RFID reader in SPI mode. On many modules SDA serves as CS here.",
+    "application": "Use a known card to select a workshop profile or start a playlist. Wait for card removal before another read.",
+    "caution": "UIDs can be copied. Do not rely on a UID alone for access control. Metal behind the coil can sharply reduce range.",
+    "source": "https://esphome.io/components/binary_sensor/rc522/",
+    "page": 46
+  },
+  {
+    "id": "M061",
+    "name": "INMP441",
+    "category": "Displays, audio and other modules",
+    "bus": "I²S",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VDD",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND+L/R",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO26",
+        "module_pin": "SCK",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO25",
+        "module_pin": "WS",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO33",
+        "module_pin": "SD",
+        "condition": ""
+      }
+    ],
+    "description": "Digital I²S microphone. SCK carries the bit clock, WS selects the channel and SD carries data. Ground L/R for the left channel.",
+    "application": "For a local voice endpoint, test intelligibility in silence and again during audio playback.",
+    "caution": "Keep the bottom sound port clear. The microphone alone provides no echo cancellation. Consider an S3 with PSRAM for a full audio setup.",
+    "source": "https://esphome.io/components/microphone/i2s_audio/",
+    "page": 47
+  },
+  {
+    "id": "M062",
+    "name": "MAX98357A",
+    "category": "Displays, audio and other modules",
+    "bus": "I²S",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "5V",
+        "module_pin": "VIN",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO26",
+        "module_pin": "BCLK",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO25",
+        "module_pin": "LRC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "DIN",
+        "condition": ""
+      }
+    ],
+    "description": "I²S mono amplifier with 3.3 V input logic. Size its supply separately. The diagram assumes an enabled module.",
+    "application": "Try short local feedback tones at low volume first. Connect the speaker between SPK+ and SPK−.",
+    "caution": "Never ground either speaker output. Plan amplifier supply current and microphone acoustic isolation separately.",
+    "source": "https://esphome.io/components/speaker/i2s_audio/",
+    "page": 47
+  },
+  {
+    "id": "M063",
+    "name": "WS2812B",
+    "category": "Displays, audio and other modules",
+    "bus": "RMT",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "5V",
+        "module_pin": "+5V",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO25",
+        "module_pin": "DIN",
+        "condition": "AHCT125 then 330 Ω"
+      }
+    ],
+    "description": "Addressable RGB chain. Drive DIN on the first LED. The arrow shows the data direction.",
+    "application": "Set the color order with one LED, then expand the chain at limited brightness.",
+    "caution": "Use a 5 V 74AHCT125 with /OE grounded and 100 nF local decoupling. Use a separately fused supply. Keep LED current off the DevKit.",
+    "source": "https://esphome.io/components/light/esp32_rmt_led_strip/",
+    "page": 48
+  },
+  {
+    "id": "M064",
+    "name": "SG90 servo",
+    "category": "Displays, audio and other modules",
+    "bus": "PWM",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "5V",
+        "module_pin": "V+",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO25",
+        "module_pin": "signal",
+        "condition": "50 Hz"
+      }
+    ],
+    "description": "Small position servo, often controlled at 50 Hz. Pulse width sets position.",
+    "application": "Move a light pointer over a printed scale. Start unloaded at the center and calibrate over a narrow range.",
+    "caution": "Use separate 5 V power and common GND. Verify 3.3 V signal compatibility. Mechanical end stops can cause overcurrent.",
+    "source": "https://esphome.io/components/servo/",
+    "page": 48
+  },
+  {
+    "id": "M065",
+    "name": "MOSFET driver",
+    "category": "Displays, audio and other modules",
+    "bus": "Output",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "5V",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO25",
+        "module_pin": "IN",
+        "condition": "3.3 V signal"
+      }
+    ],
+    "description": "Logic-level low-side DC switch module controlled by 3.3 V. Vary PWM duty cycle to adjust output.",
+    "application": "Connect a single-color 5 V LED strip's negative lead to OUT− and its positive lead to the fused supply positive.",
+    "caution": "Gate threshold alone is insufficient. Check on-resistance at 3.3 V, thermal load and the off state at startup.",
+    "source": "https://esphome.io/components/output/ledc/",
+    "page": 49
+  },
+  {
+    "id": "M066",
+    "name": "Relay module",
+    "category": "Displays, audio and other modules",
+    "bus": "Output",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "5V",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO25",
+        "module_pin": "IN",
+        "condition": "3.3 V signal"
+      }
+    ],
+    "description": "5 V driver board with verified 3.3 V IN and isolated dry contacts labeled COM, NO and NC.",
+    "application": "For testing, wire COM and NO in series with the switch of a separate battery-powered LED lamp. Check restart behavior.",
+    "caution": "Low-voltage testing only. Invert logic for active LOW. Set a safe hardware state before firmware starts.",
+    "source": "https://esphome.io/components/switch/gpio/",
+    "page": 49
+  },
+  {
+    "id": "M067",
+    "name": "NEO-6M GPS",
+    "category": "Displays, audio and other modules",
+    "bus": "UART",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO16",
+        "module_pin": "TX",
+        "condition": "9600"
+      }
+    ],
+    "description": "Positioning receiver that sends NMEA sentences, often at 9600 bit/s. The diagram assumes a 3.3 V development board.",
+    "application": "Report coordinates and time from a mobile station. Include satellite count and fix age with the position.",
+    "caution": "Face the ceramic antenna toward the sky. Indoors, UART traffic may continue without a valid fix.",
+    "source": "https://esphome.io/components/gps/",
+    "page": 50
+  },
+  {
+    "id": "M068",
+    "name": "R503 fingerprint reader",
+    "category": "Displays, audio and other modules",
+    "bus": "UART",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO16",
+        "module_pin": "TX",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO17",
+        "module_pin": "RX",
+        "condition": ""
+      }
+    ],
+    "description": "Serial reader with locally stored templates. A common speed is 57600 bit/s. The diagram covers a 3.3 V R503.",
+    "application": "Send only a local ID to select your own desktop profile. Test template deletion too.",
+    "caution": "LED and touch sensor leads vary. Verify the connector diagram. Use an additional access control factor.",
+    "source": "https://esphome.io/components/fingerprint_grow/",
+    "page": 50
+  },
+  {
+    "id": "M069",
+    "name": "TCS3200",
+    "category": "Displays, audio and other modules",
+    "bus": "Pulse",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC+S0",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "S1+S2+S3",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "/OE",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO27",
+        "module_pin": "OUT",
+        "condition": ""
+      }
+    ],
+    "description": "Color-filtered photodiodes with frequency output. S0 high and S1 low typically select 20% scaling.",
+    "application": "For red, set S2 and S3 low. Keep lighting and distance constant. Divide pulse_meter readings in pulses per minute by 60 for Hz.",
+    "caution": "Use only 3.3 V outputs. For full color, sequence S2/S3 and sample each setting separately. Use a hardware counter at high frequencies.",
+    "source": "https://esphome.io/components/sensor/pulse_meter/",
+    "page": 51
+  },
+  {
+    "id": "M070",
+    "name": "Analog pulse sensor",
+    "category": "Displays, audio and other modules",
+    "bus": "ADC",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO34",
+        "module_pin": "AO",
+        "condition": "0–3.3 V"
+      }
+    ],
+    "description": "Reflective optical sensor with amplified analog output. The pictured MAX30102 is a digital I²C optical module, typically at 0x57.",
+    "application": "In an educational experiment, observe interference from hand movements and ambient light. Send only aggregated test data to HA.",
+    "caution": "Default ADC sampling is too slow for waveforms. The diagram applies only to the analog version. Do not draw medical conclusions.",
+    "source": "https://esphome.io/components/sensor/adc/",
+    "page": 51
+  }
+]

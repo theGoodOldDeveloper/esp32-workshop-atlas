@@ -1,0 +1,182 @@
+{
+  "$comment": "End-to-end Home Assistant projects on the reference board (ESP32-DevKitC V4 WROOM-32E). yaml: file in data/projects/yaml (validated with scripts/validate_esphome.py). Wiring is given for the reference board only; the planner re-checks it for any other board and does not generate YAML there. All circuits are low-voltage; mains switching is out of scope.",
+  "projects": [
+    {
+      "id": "P01", "task": "filament", "yaml": "P01-filament-box.yaml", "difficulty": 1, "pages": [54, 60],
+      "title": { "en": "Filament dry box humidity", "hu": "Filamentdoboz páratartalma" },
+      "goal": { "en": "Know when the desiccant in a filament box is spent: humidity trend, lid-open clue from light, and a notification when RH stays high.", "hu": "Tudd, mikor merült ki a nedvszívó a filamentdobozban: páratrend, fedélnyitás jelzése fényből, és értesítés, ha a pára tartósan magas." },
+      "modules": [{ "id": "M001", "qty": 1 }, { "id": "M029", "qty": 1, "optional": true }],
+      "bom": [
+        { "en": "ESP32-DevKitC V4 (WROOM-32E) and USB power supply", "hu": "ESP32-DevKitC V4 (WROOM-32E) és USB-táp" },
+        { "en": "4-wire cable to the box (≤ 1 m), cable gland or grommet", "hu": "4 eres kábel a dobozhoz (≤ 1 m), kábelátvezető vagy gumigyűrű" },
+        { "en": "Optional: HX711 or NAU7802 with a load cell under the spool", "hu": "Opcionális: HX711 vagy NAU7802 mérőcellával a tekercs alatt" }
+      ],
+      "wiring": [["M001", "VCC", "3V3"], ["M001", "GND", "GND"], ["M001", "SDA", "GPIO21"], ["M001", "SCL", "GPIO22"], ["M029", "VCC", "3V3"], ["M029", "GND", "GND"], ["M029", "SDA", "GPIO21"], ["M029", "SCL", "GPIO22"]],
+      "entities": ["sensor.filament_box_box_temperature", "sensor.filament_box_box_humidity", "sensor.filament_box_box_light", "sensor.filament_box_uptime"],
+      "ha": {
+        "steps": { "en": ["Flash the YAML and adopt the device under Settings → Devices & services → ESPHome.", "Paste the automation below into a new automation (YAML mode) and replace the entity ID with yours.", "Optionally add a helper that resets the alert only below 30 %RH to avoid repeats."], "hu": ["Töltsd fel a YAML-t, és vedd fel az eszközt: Beállítások → Eszközök és szolgáltatások → ESPHome.", "Illeszd be az alábbi automatizálást egy új automatizálásba (YAML-nézet), és cseréld az entitásazonosítót a sajátodra.", "Ismételt riasztás ellen tehetsz mellé segédet, amely csak 30 %RH alatt nullázódik."] },
+        "automation": "alias: High filament box humidity\ntriggers:\n  - trigger: numeric_state\n    entity_id: sensor.filament_box_box_humidity\n    above: 35\n    for: \"00:20:00\"\nactions:\n  - action: persistent_notification.create\n    data:\n      notification_id: filament_box\n      title: \"Check the filament box\"\n      message: \"Humidity has stayed above 35% for 20 minutes.\"\nmode: single\n"
+      },
+      "checks": { "en": ["Log shows 0x44 (and 0x23) in the I²C scan.", "Breathe near the sensor: RH rises within a minute and falls back.", "Cover and light the BH1750: lux changes accordingly.", "Restart twice: entities come back without 'unavailable'."], "hu": ["A naplóban az I²C-keresés 0x44-et (és 0x23-at) mutat.", "Lehelj a szenzor közelébe: a pára egy percen belül nő, majd visszaesik.", "Takard le, majd világítsd meg a BH1750-et: a lux ennek megfelelően változik.", "Indítsd újra kétszer: az entitások 'nem elérhető' nélkül visszajönnek."] },
+      "faults": [
+        { "s": { "en": "No device at 0x44", "hu": "Nincs eszköz a 0x44-en" }, "f": { "en": "Check SDA/SCL order and common GND; some SHT40-BD1B boards answer at 0x45.", "hu": "Ellenőrizd az SDA/SCL sorrendet és a közös GND-t; egyes SHT40-BD1B panelek a 0x45-ön válaszolnak." } },
+        { "s": { "en": "RH reads several % too low", "hu": "A pára néhány %-kal kevesebbet mutat" }, "f": { "en": "The sensor is heated by the ESP32 or a lamp; move it into the airflow of the box, away from the board.", "hu": "Az ESP32 vagy egy lámpa melegíti; tedd a doboz légterébe, a paneltől távol." } }
+      ],
+      "placement": { "en": "Sensor inside the box at spool height, not touching desiccant. ESP32 outside the box.", "hu": "A szenzor a dobozban, tekercsmagasságban, ne érjen a nedvszívóhoz. Az ESP32 a dobozon kívül." },
+      "enclosure": { "en": "Pass the cable through a sealed grommet; any leak lets humid air in and defeats the measurement.", "hu": "A kábelt tömített átvezetőn vezesd át; minden rés párás levegőt enged be, és elrontja a mérést." }
+    },
+    {
+      "id": "P02", "task": "presence-lighting", "yaml": "P02-desk-presence.yaml", "difficulty": 2, "pages": [26, 57],
+      "title": { "en": "Desk presence lighting that stays on while you sit", "hu": "Asztali jelenlét-világítás, amely ülve sem kapcsol le" },
+      "goal": { "en": "Turn the desk light on fast with motion and keep it on while you sit still, using an LD2410 radar for static presence and a lux sensor so it stays off in daylight.", "hu": "Mozgásra gyorsan kapcsoljon fel az asztali lámpa, és maradjon égve, amíg mozdulatlanul ülsz: az LD2410 radar a statikus jelenlétet, a fénymérő a nappali fényt figyeli." },
+      "modules": [{ "id": "M020", "qty": 1 }, { "id": "M029", "qty": 1 }, { "id": "M019", "qty": 1, "optional": true }],
+      "bom": [
+        { "en": "ESP32-DevKitC V4 and a 5 V supply rated for board + radar (≥ 1 A)", "hu": "ESP32-DevKitC V4 és a panelt és radart is bíró 5 V-os táp (≥ 1 A)" },
+        { "en": "Existing smart lamp or switch already in Home Assistant", "hu": "Home Assistantban már meglévő okoslámpa vagy kapcsoló" }
+      ],
+      "wiring": [["M020", "VCC", "5V"], ["M020", "GND", "GND"], ["M020", "TX", "GPIO16"], ["M020", "RX", "GPIO17"], ["M029", "VCC", "3V3"], ["M029", "GND", "GND"], ["M029", "SDA", "GPIO21"], ["M029", "SCL", "GPIO22"], ["M019", "VCC", "5V"], ["M019", "GND", "GND"], ["M019", "OUT", "GPIO35"]],
+      "entities": ["binary_sensor.desk_presence_presence", "binary_sensor.desk_presence_moving_target", "binary_sensor.desk_presence_stationary_target", "binary_sensor.desk_presence_pir_motion", "sensor.desk_presence_desk_illuminance"],
+      "ha": {
+        "steps": { "en": ["Adopt the device in the ESPHome integration.", "Watch 'Stationary target' while you sit still for five minutes; tune gates in the LD2410 app or config if it drops.", "Create the automation below; replace light.desk_lamp with your lamp."], "hu": ["Vedd fel az eszközt az ESPHome-integrációban.", "Figyeld az 'Álló cél' entitást, miközben öt percig mozdulatlanul ülsz; ha kiesik, hangold a kapukat az LD2410 alkalmazásban vagy a konfigurációban.", "Hozd létre az alábbi automatizálást; a light.desk_lamp helyére a saját lámpád kerüljön."] },
+        "automation": "alias: Desk light follows presence\ntriggers:\n  - trigger: state\n    entity_id: binary_sensor.desk_presence_pir_motion\n    to: \"on\"\n    id: arrive\n  - trigger: state\n    entity_id: binary_sensor.desk_presence_moving_target\n    to: \"on\"\n    id: arrive\n  - trigger: state\n    entity_id: binary_sensor.desk_presence_presence\n    to: \"off\"\n    for: \"00:02:00\"\n    id: leave\nactions:\n  - choose:\n      - conditions:\n          - condition: trigger\n            id: arrive\n          - condition: numeric_state\n            entity_id: sensor.desk_presence_desk_illuminance\n            below: 150\n        sequence:\n          - action: light.turn_on\n            target:\n              entity_id: light.desk_lamp\n      - conditions:\n          - condition: trigger\n            id: leave\n        sequence:\n          - action: light.turn_off\n            target:\n              entity_id: light.desk_lamp\nmode: restart\n"
+      },
+      "checks": { "en": ["Empty room with a fan running: Presence stays off.", "Walk in: Moving target and PIR go on within a second.", "Sit still and type for five minutes: Stationary target stays on.", "Leave: the light goes off two minutes later."], "hu": ["Üres szoba, járó ventilátor: a Jelenlét kikapcsolva marad.", "Belépéskor a Mozgó cél és a PIR egy másodpercen belül bekapcsol.", "Ülj és gépelj öt percig: az Álló cél bekapcsolva marad.", "Távozás után két perccel lekapcsol a lámpa."] },
+      "faults": [
+        { "s": { "en": "Presence never turns off", "hu": "A jelenlét sosem kapcsol ki" }, "f": { "en": "The radar sees a fan, curtain or the next room: lower the far gates' sensitivity or reduce the maximum gate.", "hu": "A radar ventilátort, függönyt vagy a szomszéd szobát látja: csökkentsd a távoli kapuk érzékenységét vagy a legnagyobb kaput." } },
+        { "s": { "en": "No data from the radar", "hu": "Nem jön adat a radartól" }, "f": { "en": "Cross TX/RX, confirm 256000 baud, and check that the radar module's UART level is 3.3 V on your exact model.", "hu": "Cseréld a TX/RX-et, ellenőrizd a 256000 baudot, és hogy a te modelleden a radar UART-szintje 3,3 V." } }
+      ],
+      "placement": { "en": "Radar at desk height or above, facing the chair, not facing a window, fan or the corridor. Lux sensor where it sees room light but not the lamp directly.", "hu": "A radar asztalmagasságban vagy fölötte, a szék felé nézzen, ne ablak, ventilátor vagy folyosó felé. A fénymérő a szoba fényét lássa, ne közvetlenül a lámpát." },
+      "enclosure": { "en": "Plastic only in front of the radar antenna, no metal or conductive filament. Leave the PIR lens uncovered.", "hu": "A radarantenna előtt csak műanyag legyen, se fém, se vezető filament. A PIR lencséjét hagyd szabadon." }
+    },
+    {
+      "id": "P03", "task": "ventilation", "yaml": "P03-co2-ventilation.yaml", "difficulty": 1, "pages": [23],
+      "title": { "en": "CO₂-based ventilation reminder", "hu": "CO₂-alapú szellőztetés" },
+      "goal": { "en": "Measure real CO₂ with an SCD41 and start a fan (an existing smart plug) or send a reminder above 1000 ppm, with hysteresis.", "hu": "Valódi CO₂-mérés SCD41-gyel; 1000 ppm felett ventilátor (meglévő okosaljzat) vagy emlékeztető, hiszterézissel." },
+      "modules": [{ "id": "M013", "qty": 1 }],
+      "bom": [
+        { "en": "ESP32-DevKitC V4 and USB supply able to cover the SCD4x measurement peaks", "hu": "ESP32-DevKitC V4 és az SCD4x mérési csúcsait is bíró USB-táp" },
+        { "en": "Smart plug for the fan (already rated for the fan; no mains wiring here)", "hu": "Okosaljzat a ventilátorhoz (a ventilátorhoz méretezve; itt nincs hálózati bekötés)" }
+      ],
+      "wiring": [["M013", "VCC", "3V3"], ["M013", "GND", "GND"], ["M013", "SDA", "GPIO21"], ["M013", "SCL", "GPIO22"]],
+      "entities": ["sensor.co2_ventilation_co2", "sensor.co2_ventilation_temperature", "sensor.co2_ventilation_humidity"],
+      "ha": {
+        "steps": { "en": ["Adopt the device; wait 24 h with daily airing so the self-calibration can settle.", "Create the automation; replace switch.bedroom_fan with your plug."], "hu": ["Vedd fel az eszközt; várj 24 órát napi szellőztetéssel, hogy az önkalibráció beálljon.", "Hozd létre az automatizálást; a switch.bedroom_fan helyére a saját aljzatod kerüljön."] },
+        "automation": "alias: Ventilate on CO2\ntriggers:\n  - trigger: numeric_state\n    entity_id: sensor.co2_ventilation_co2\n    above: 1000\n    for: \"00:05:00\"\n    id: high\n  - trigger: numeric_state\n    entity_id: sensor.co2_ventilation_co2\n    below: 800\n    for: \"00:05:00\"\n    id: ok\nactions:\n  - choose:\n      - conditions:\n          - condition: trigger\n            id: high\n        sequence:\n          - action: switch.turn_on\n            target:\n              entity_id: switch.bedroom_fan\n      - conditions:\n          - condition: trigger\n            id: ok\n        sequence:\n          - action: switch.turn_off\n            target:\n              entity_id: switch.bedroom_fan\nmode: single\n"
+      },
+      "checks": { "en": ["Outdoors or by an open window CO₂ reads about 400–450 ppm.", "Breathe gently towards it: CO₂ rises clearly within a minute.", "Closed bedroom overnight: values climb; airing brings them down."], "hu": ["Kint vagy nyitott ablaknál kb. 400–450 ppm.", "Finoman lehelj felé: a CO₂ egy percen belül jól láthatóan nő.", "Éjjel zárt hálószobában az érték emelkedik; szellőztetéskor csökken."] },
+      "faults": [
+        { "s": { "en": "Readings slowly drift high or low over weeks", "hu": "Hetek alatt lassan elcsúszik" }, "f": { "en": "Automatic self-calibration needs fresh air regularly; in a never-aired room turn it off and use a forced recalibration outdoors.", "hu": "Az önkalibrációhoz rendszeresen friss levegő kell; sosem szellőztetett szobában kapcsold ki, és kalibrálj kint kényszerített kalibrációval." } },
+        { "s": { "en": "Temperature reads too high", "hu": "Túl magas hőmérséklet" }, "f": { "en": "Self-heating of the board: keep the sensor away from the ESP32 or set temperature_offset.", "hu": "A panel önmelegedése: tartsd távol az ESP32-től, vagy állíts temperature_offset értéket." } }
+      ],
+      "placement": { "en": "Breathing height (1–1.5 m), away from windows, doors and directly exhaled air.", "hu": "Légzésmagasság (1–1,5 m), ablaktól, ajtótól és közvetlen kilégzéstől távol." },
+      "enclosure": { "en": "Ventilated case with the sensor in its own compartment; do not seal it.", "hu": "Szellőző doboz, a szenzor külön rekeszben; ne zárd légmentesen." }
+    },
+    {
+      "id": "P04", "task": "frost", "yaml": "P04-frost-watch.yaml", "difficulty": 1, "pages": [20, 55],
+      "title": { "en": "Frost warning for garden, greenhouse or pipes", "hu": "Fagyriasztás kertbe, fóliasátorba vagy csövekre" },
+      "goal": { "en": "A waterproof DS18B20 probe at the coldest spot warns below +2 °C, and Home Assistant also warns when the readings stop.", "hu": "A leghidegebb pontra tett vízálló DS18B20 szonda +2 °C alatt riaszt, és a Home Assistant akkor is szól, ha elmaradnak az adatok." },
+      "modules": [{ "id": "M007", "qty": 1 }],
+      "bom": [
+        { "en": "Waterproof DS18B20 probe with cable", "hu": "Vízálló, kábeles DS18B20 szonda" },
+        { "en": "4.7 kΩ resistor (DQ to 3V3)", "hu": "4,7 kΩ ellenállás (DQ és 3V3 közé)" },
+        { "en": "Weatherproof box for the ESP32, cable gland, permanent 5 V supply", "hu": "Időjárásálló doboz az ESP32-nek, kábeltömszelence, állandó 5 V-os táp" }
+      ],
+      "wiring": [["M007", "VDD", "3V3"], ["M007", "GND", "GND"], ["M007", "DQ", "GPIO27"]],
+      "entities": ["sensor.frost_watch_outdoor_temperature", "sensor.frost_watch_wi_fi_rssi"],
+      "ha": {
+        "steps": { "en": ["Adopt the device.", "Create the frost automation and the stale-data automation below; set your notify target."], "hu": ["Vedd fel az eszközt.", "Hozd létre az alábbi fagy- és adathiány-automatizálást; állítsd be az értesítési célt."] },
+        "automation": "alias: Frost warning\ntriggers:\n  - trigger: numeric_state\n    entity_id: sensor.frost_watch_outdoor_temperature\n    below: 2\n    id: frost\n  - trigger: state\n    entity_id: sensor.frost_watch_outdoor_temperature\n    to: unavailable\n    for: \"00:15:00\"\n    id: stale\nactions:\n  - action: persistent_notification.create\n    data:\n      notification_id: frost_watch\n      title: \"Frost watch\"\n      message: >-\n        {{ 'Temperature below +2 °C' if trigger.id == 'frost' else 'No data from the frost sensor for 15 minutes' }}\nmode: single\n"
+      },
+      "checks": { "en": ["Probe in ice water reads close to 0 °C.", "Unplug the probe: the value becomes unknown, not 85 °C or −127 °C.", "Power off the ESP32: the stale-data alert fires after 15 minutes."], "hu": ["Jeges vízben a szonda közel 0 °C-ot mutat.", "Húzd ki a szondát: az érték ismeretlen lesz, nem 85 °C vagy −127 °C.", "Kapcsold le az ESP32-t: 15 perc után jön az adathiány-riasztás."] },
+      "faults": [
+        { "s": { "en": "Reads 85 °C", "hu": "85 °C-ot mutat" }, "f": { "en": "Power-on default value: check VDD and the pull-up; increase the update interval if using parasitic power.", "hu": "Bekapcsolási alapérték: ellenőrizd a VDD-t és a felhúzást; parazita táp esetén növeld a frissítési időt." } }
+      ],
+      "placement": { "en": "Probe 10–50 cm above ground on the shaded side, or taped to the pipe under its insulation.", "hu": "A szonda 10–50 cm-rel a talaj fölött, árnyékos oldalon, vagy a csőre rögzítve a szigetelés alatt." },
+      "enclosure": { "en": "Connectors pointing down with a drip loop; a printed box alone is not waterproof.", "hu": "A csatlakozók lefelé, csepegtető hurokkal; egy nyomtatott doboz önmagában nem vízálló." }
+    },
+    {
+      "id": "P05", "task": "leak", "yaml": "P05-leak-alarm.yaml", "difficulty": 2, "pages": [37, 38],
+      "title": { "en": "Water leak alarm under the washing machine", "hu": "Vízszivárgás-riasztó a mosógép alatt" },
+      "goal": { "en": "A water strip on the floor, powered only while sampling, plus a float switch in the drip tray raise a moisture alarm in Home Assistant.", "hu": "A padlón lévő, csak mintavételkor táplált vízérzékelő csík és a csepptálcában lévő úszókapcsoló nedvességriasztást ad a Home Assistantban." },
+      "modules": [{ "id": "M042", "qty": 1 }, { "id": "M043", "qty": 1, "optional": true }],
+      "bom": [
+        { "en": "Rain plate / water strip module with analog output", "hu": "Esőlap / vízszintcsík modul analóg kimenettel" },
+        { "en": "Float switch for the drip tray (optional)", "hu": "Úszókapcsoló a csepptálcába (opcionális)" }
+      ],
+      "wiring": [["M042", "VCC", "GPIO25"], ["M042", "GND", "GND"], ["M042", "AO", "GPIO34"], ["M043", "A", "GPIO27"], ["M043", "B", "GND"]],
+      "wiringNote": { "en": "Deviation from the module card: VCC comes from GPIO25 so the strip is powered only while sampling (the card's caution). Do this only if the module draws a few mA (measure it); otherwise switch its VCC with a transistor.", "hu": "Eltérés a modulkártyától: a VCC a GPIO25-ről jön, így a csík csak mintavételkor kap tápot (a kártya figyelmeztetése szerint). Csak akkor, ha a modul néhány mA-t vesz fel (mérd meg); különben tranzisztorral kapcsold a VCC-t." },
+      "entities": ["binary_sensor.leak_alarm_water_detected", "binary_sensor.leak_alarm_float_switch", "sensor.leak_alarm_leak_probe_voltage"],
+      "ha": {
+        "steps": { "en": ["Adopt the device; read the dry and wet probe voltage and set wet_threshold between them.", "Create the alarm automation; use a notification that reaches your phone."], "hu": ["Vedd fel az eszközt; olvasd le a száraz és a nedves feszültséget, és a wet_threshold értéket állítsd közéjük.", "Hozd létre a riasztást; olyan értesítést válassz, amely eléri a telefonod."] },
+        "automation": "alias: Water leak\ntriggers:\n  - trigger: state\n    entity_id:\n      - binary_sensor.leak_alarm_water_detected\n      - binary_sensor.leak_alarm_float_switch\n    to: \"on\"\nactions:\n  - action: persistent_notification.create\n    data:\n      notification_id: leak\n      title: \"Water leak\"\n      message: \"Water detected near the washing machine.\"\nmode: single\n"
+      },
+      "checks": { "en": ["Dry strip: voltage stays on one side of the threshold; a wet finger moves it across.", "Check the direction on your module: on many boards AO falls when wet.", "Lift the float: the float switch entity turns on."], "hu": ["Száraz csíknál a feszültség a küszöb egyik oldalán marad; nedves ujjal átbillen.", "Ellenőrizd az irányt a moduleodon: sok panelen az AO nedvesen csökken.", "Emeld meg az úszót: az úszókapcsoló entitás bekapcsol."] },
+      "faults": [
+        { "s": { "en": "Strip corrodes after weeks", "hu": "A csík hetek után korrodál" }, "f": { "en": "It is powered continuously: check that GPIO25 is off between samples.", "hu": "Folyamatosan tápot kap: ellenőrizd, hogy a GPIO25 a minták között ki van-e kapcsolva." } }
+      ],
+      "placement": { "en": "Strip flat on the floor at the lowest point; ESP32 high on the wall.", "hu": "A csík laposan a padló legmélyebb pontján; az ESP32 magasan a falon." },
+      "enclosure": { "en": "Electronics above any possible water level; never in the drip tray.", "hu": "Az elektronika minden lehetséges vízszint fölött; soha ne a csepptálcában." },
+      "safety": { "en": "Signals only. A shut-off valve must be a rated device installed by a qualified person.", "hu": "Csak jelez. Az elzárószelep minősített eszköz legyen, szakember szerelje." }
+    },
+    {
+      "id": "P06", "task": "irrigation", "yaml": "P06-soil-moisture.yaml", "difficulty": 1, "pages": [37, 58],
+      "title": { "en": "Soil moisture with two-point calibration", "hu": "Talajnedvesség kétpontos kalibrálással" },
+      "goal": { "en": "A capacitive probe reports a relative moisture percentage calibrated in your own soil, and Home Assistant reminds you to water.", "hu": "A kapacitív szonda a saját talajodban kalibrált relatív nedvességet ad, a Home Assistant pedig szól, ha öntözni kell." },
+      "modules": [{ "id": "M041", "qty": 1 }],
+      "bom": [
+        { "en": "Capacitive soil probe that works at 3.3 V", "hu": "3,3 V-on működő kapacitív talajszonda" },
+        { "en": "Weatherproof box for the electronics", "hu": "Időjárásálló doboz az elektronikának" }
+      ],
+      "wiring": [["M041", "VCC", "3V3"], ["M041", "GND", "GND"], ["M041", "AO", "GPIO34"]],
+      "entities": ["sensor.soil_moisture_relative_soil_moisture", "sensor.soil_moisture_probe_voltage"],
+      "ha": {
+        "steps": { "en": ["Flash once, read the probe voltage in dry soil and right after watering.", "Put the two values into dry_v and wet_v and flash again.", "Create the reminder automation."], "hu": ["Első feltöltés után olvasd le a feszültséget száraz talajban és közvetlenül öntözés után.", "A két értéket írd a dry_v és wet_v helyére, és töltsd fel újra.", "Hozd létre az emlékeztetőt."] },
+        "automation": "alias: Water the plants\ntriggers:\n  - trigger: numeric_state\n    entity_id: sensor.soil_moisture_relative_soil_moisture\n    below: 30\n    for: \"01:00:00\"\nactions:\n  - action: persistent_notification.create\n    data:\n      notification_id: soil\n      title: \"Water the plants\"\n      message: \"Soil moisture has been below 30% for an hour.\"\nmode: single\n"
+      },
+      "checks": { "en": ["Halfway between the two calibration voltages the reading is about 50 %.", "Keep the raw voltage entity: a broken cable can look like a plausible percentage after clamping."], "hu": ["A két kalibrációs feszültség felénél kb. 50 % jelenik meg.", "Tartsd meg a nyers feszültséget is: szakadt kábel a vágás után hihető százaléknak tűnhet."] },
+      "faults": [
+        { "s": { "en": "Value jumps when Wi-Fi is busy", "hu": "Ugrál az érték Wi-Fi-forgalomkor" }, "f": { "en": "Use an ADC1 pin (GPIO32–39) and add a median filter.", "hu": "ADC1-lábat használj (GPIO32–39), és tegyél rá medián szűrőt." } }
+      ],
+      "placement": { "en": "Same depth and position as during calibration; electronics above the soil.", "hu": "Ugyanolyan mélység és hely, mint kalibráláskor; az elektronika a talaj fölött." },
+      "enclosure": { "en": "Seal the probe's top edge and electronics with conformal coating or heat-shrink.", "hu": "A szonda felső szélét és elektronikáját védőlakkal vagy zsugorcsővel zárd le." }
+    },
+    {
+      "id": "P07", "task": "local-display", "yaml": "P07-climate-display.yaml", "difficulty": 2, "pages": [17, 45],
+      "title": { "en": "Local climate display (SHT40 + SSD1306)", "hu": "Helyi klímakijelző (SHT40 + SSD1306)" },
+      "goal": { "en": "Show temperature and humidity on a small OLED next to the sensor, so the values are visible even when Home Assistant is offline.", "hu": "A hőmérséklet és a pára egy kis OLED-en a szenzor mellett, így Home Assistant nélkül is látható." },
+      "modules": [{ "id": "M001", "qty": 1 }, { "id": "M057", "qty": 1 }],
+      "bom": [{ "en": "Short 4-wire leads; both modules share the I²C bus", "hu": "Rövid 4 eres vezetékek; a két modul közös I²C-buszon" }],
+      "wiring": [["M001", "VCC", "3V3"], ["M001", "GND", "GND"], ["M001", "SDA", "GPIO21"], ["M001", "SCL", "GPIO22"], ["M057", "VCC", "3V3"], ["M057", "GND", "GND"], ["M057", "SDA", "GPIO21"], ["M057", "SCL", "GPIO22"]],
+      "entities": ["sensor.climate_display_temperature", "sensor.climate_display_humidity"],
+      "ha": {
+        "steps": { "en": ["Flash the YAML (the font is downloaded at compile time).", "Adopt the device; the display works without Home Assistant."], "hu": ["Töltsd fel a YAML-t (a betűkészletet fordításkor tölti le).", "Vedd fel az eszközt; a kijelző Home Assistant nélkül is működik."] },
+        "automation": ""
+      },
+      "checks": { "en": ["I²C scan shows 0x44 and 0x3C.", "Display updates every 5 s; values match the HA entities."], "hu": ["Az I²C-keresés 0x44-et és 0x3C-t mutat.", "A kijelző 5 mp-enként frissül; az értékek egyeznek a HA-entitásokkal."] },
+      "faults": [
+        { "s": { "en": "Display stays black but answers at 0x3C", "hu": "A kijelző fekete, de a 0x3C-n válaszol" }, "f": { "en": "It may be an SH1106: change the model to 'SH1106 128x64'.", "hu": "Lehet SH1106: a modelt állítsd 'SH1106 128x64'-re." } }
+      ],
+      "placement": { "en": "Sensor below or beside the display, not above it: the OLED and ESP32 warm the air.", "hu": "A szenzor a kijelző alatt vagy mellett legyen, ne fölötte: az OLED és az ESP32 melegíti a levegőt." },
+      "enclosure": { "en": "Separate the sensor compartment with a wall and vents.", "hu": "A szenzorrekeszt fallal és szellőzőnyílásokkal válaszd le." }
+    },
+    {
+      "id": "P08", "task": "ble-proxy", "yaml": "P08-ble-proxy.yaml", "difficulty": 1, "pages": [12, 59],
+      "title": { "en": "Bluetooth proxy for a distant room", "hu": "Bluetooth-proxy távoli szobába" },
+      "goal": { "en": "Extend Home Assistant's Bluetooth range to BLE thermometers and plant sensors in another room with a bare ESP32.", "hu": "A Home Assistant Bluetooth-hatótávja egy csupasz ESP32-vel kiterjed a másik szoba BLE-hőmérőire és növényszenzoraira." },
+      "modules": [],
+      "bom": [{ "en": "ESP32-DevKitC V4 (or an Ethernet ESP32) and a permanent USB supply", "hu": "ESP32-DevKitC V4 (vagy Ethernetes ESP32) és állandó USB-táp" }],
+      "wiring": [],
+      "entities": ["sensor.ble_proxy_proxy_wi_fi_rssi", "sensor.ble_proxy_proxy_uptime"],
+      "ha": {
+        "steps": { "en": ["Flash over USB the first time (the partition layout changes).", "Adopt the device; it appears as a remote adapter in the Bluetooth integration.", "Bring a supported BLE sensor near it and check it is received."], "hu": ["Először USB-n töltsd fel (változik a partícióelrendezés).", "Vedd fel az eszközt; a Bluetooth-integrációban távoli adapterként jelenik meg.", "Vigyél a közelébe egy támogatott BLE-szenzort, és ellenőrizd, hogy veszi-e."] },
+        "automation": ""
+      },
+      "checks": { "en": ["Wi-Fi RSSI better than about −75 dBm.", "Uptime keeps growing over a day (no restarts)."], "hu": ["A Wi-Fi RSSI kb. −75 dBm-nél jobb.", "Az üzemidő egy nap alatt folyamatosan nő (nincs újraindulás)."] },
+      "faults": [
+        { "s": { "en": "Frequent restarts", "hu": "Gyakori újraindulás" }, "f": { "en": "Weak Wi-Fi or too many active connections: move closer to the access point or use an Ethernet board.", "hu": "Gyenge Wi-Fi vagy túl sok aktív kapcsolat: vidd közelebb a hozzáférési ponthoz, vagy használj Ethernetes panelt." } }
+      ],
+      "placement": { "en": "Central in the target room, away from metal and the router's blind spots.", "hu": "A célszoba közepén, fémtől és a router holtterétől távol." },
+      "enclosure": { "en": "Keep the PCB antenna near the edge of a plastic case.", "hu": "A NYÁK-antenna egy műanyag doboz széléhez közel legyen." }
+    }
+  ]
+}

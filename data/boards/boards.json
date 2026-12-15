@@ -1,0 +1,230 @@
+{
+  "$comment": "Chip families (publication page 5) and concrete boards. A board with a 'pinout' key has a verified pin model in pinouts.json and can be used in the wiring planner; every other board shows 'needs check' and never gets generated wiring. origin: publication (page given) or research (no PDF page). st: ver = fetched and checked 2026-12-15, pub = as stated in the atlas, ds = typical value not re-checked.",
+  "families": [
+    { "id": "esp8266", "name": "ESP8266", "cpu": "1 × L106", "mhz": 160, "radios": ["wifi4"], "use": { "en": "Legacy NodeMCU, separate platform", "hu": "Régi NodeMCU, külön platform" }, "esphome": "esp8266", "page": 5 },
+    { "id": "esp32", "name": "ESP32", "cpu": "1–2 × LX6", "mhz": 240, "radios": ["wifi4", "bt-classic", "ble"], "use": { "en": "General workshop board", "hu": "Általános műhelypanel" }, "esphome": "esp32", "page": 5 },
+    { "id": "esp32-s2", "name": "ESP32-S2", "cpu": "1 × LX7", "mhz": 240, "radios": ["wifi4"], "use": { "en": "Native USB, Wi-Fi peripherals; no Bluetooth", "hu": "Natív USB, Wi-Fi-perifériák; nincs Bluetooth" }, "esphome": "esp32", "page": 5 },
+    { "id": "esp32-s3", "name": "ESP32-S3", "cpu": "2 × LX7", "mhz": 240, "radios": ["wifi4", "ble"], "use": { "en": "Audio, display, camera", "hu": "Hang, kijelző, kamera" }, "esphome": "esp32", "page": 5 },
+    { "id": "esp32-c2", "name": "ESP32-C2", "cpu": "1 × RISC-V", "mhz": 120, "radios": ["wifi4", "ble"], "use": { "en": "Basic endpoint, few pins", "hu": "Egyszerű végpont, kevés láb" }, "esphome": "esp32", "page": 5 },
+    { "id": "esp32-c3", "name": "ESP32-C3", "cpu": "1 × RISC-V", "mhz": 160, "radios": ["wifi4", "ble"], "use": { "en": "Compact sensor", "hu": "Kompakt szenzor" }, "esphome": "esp32", "page": 5 },
+    { "id": "esp32-c5", "name": "ESP32-C5", "cpu": "RISC-V", "mhz": 240, "radios": ["wifi6", "wifi-5ghz", "ble", "802154"], "use": { "en": "Also supports 5 GHz", "hu": "5 GHz-et is tud" }, "esphome": "esp32", "page": 5 },
+    { "id": "esp32-c6", "name": "ESP32-C6", "cpu": "RISC-V", "mhz": 160, "radios": ["wifi6", "ble", "802154"], "use": { "en": "ZHA or IP experiments", "hu": "ZHA- vagy IP-kísérletek" }, "esphome": "esp32", "page": 5 },
+    { "id": "esp32-c61", "name": "ESP32-C61", "cpu": "RISC-V", "mhz": 160, "radios": ["wifi6", "ble"], "use": { "en": "Wi-Fi endpoint", "hu": "Wi-Fi-végpont" }, "esphome": "esp32", "page": 5 },
+    { "id": "esp32-h2", "name": "ESP32-H2", "cpu": "RISC-V", "mhz": 96, "radios": ["ble", "802154"], "use": { "en": "Zigbee or Thread; no Wi-Fi", "hu": "Zigbee vagy Thread; nincs Wi-Fi" }, "esphome": "esp32", "page": 5 },
+    { "id": "esp32-p4", "name": "ESP32-P4", "cpu": "2 × RISC-V HP", "mhz": 400, "radios": [], "use": { "en": "HMI, external networking; no onboard radio", "hu": "HMI, külső hálózat; nincs beépített rádió" }, "esphome": "esp32", "page": 5 }
+  ],
+  "radios": {
+    "wifi4": { "en": "Wi-Fi 4 (2.4 GHz)", "hu": "Wi-Fi 4 (2,4 GHz)" },
+    "wifi6": { "en": "Wi-Fi 6", "hu": "Wi-Fi 6" },
+    "wifi-5ghz": { "en": "5 GHz Wi-Fi", "hu": "5 GHz-es Wi-Fi" },
+    "bt-classic": { "en": "Bluetooth Classic", "hu": "Klasszikus Bluetooth" },
+    "ble": { "en": "Bluetooth LE", "hu": "Bluetooth LE" },
+    "802154": { "en": "IEEE 802.15.4 (Zigbee / Thread)", "hu": "IEEE 802.15.4 (Zigbee / Thread)" },
+    "ethernet": { "en": "Ethernet", "hu": "Ethernet" }
+  },
+  "boards": [
+    {
+      "id": "esp32-devkitc-v4", "name": "ESP32-DevKitC V4 (WROOM-32E)", "family": "esp32", "origin": "publication", "page": 6, "reference": true,
+      "form": "devkit", "pinout": "esp32-devkitc-v4", "pins": 38, "usb": "usb-uart", "flash": "4 MB (module dependent)", "psram": false,
+      "esphome": { "board": "esp32dev", "variant": "esp32", "st": "ver" },
+      "text": {
+        "summary": { "en": "The reference board of the atlas: 38 pins, two I²C buses, plenty of ADC1 inputs and Bluetooth Classic + BLE.", "hu": "Az atlasz referencia-panelje: 38 láb, két I²C-busz, sok ADC1-bemenet, klasszikus Bluetooth és BLE." },
+        "example": { "en": "SDA 21, SCL 22. UART RX 16, TX 17. ADC1 input 34. SPI clock 18, MOSI 23, MISO 19, CS 27.", "hu": "SDA 21, SCL 22. UART RX 16, TX 17. ADC1-bemenet 34. SPI órajel 18, MOSI 23, MISO 19, CS 27." },
+        "limits": { "en": "GPIO34–39 are input-only without internal pull-ups. D0–D3, CMD and CLK (GPIO6–11) connect to flash. Pins 0, 2, 5, 12 and 15 affect startup. Use ADC1 while Wi-Fi is on. The 30-pin DOIT board has a different layout.", "hu": "A GPIO34–39 csak bemenet, belső felhúzó nélkül. A D0–D3, CMD és CLK (GPIO6–11) a flash-hez kötött. A 0, 2, 5, 12 és 15 befolyásolja az indulást. Wi-Fi mellett ADC1-et használj. A 30 lábas DOIT panel elrendezése eltér." }
+      },
+      "src": [{ "u": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html", "t": "Espressif – ESP32-DevKitC V4 user guide", "st": "ver", "d": "2026-12-15", "f": ["pin table"] }]
+    },
+    {
+      "id": "esp32-c3-devkitm-1", "name": "ESP32-C3-DevKitM-1", "family": "esp32-c3", "origin": "publication", "page": 7, "reference": true,
+      "form": "devkit", "pinout": "esp32-c3-devkitm-1", "pins": 30, "usb": "usb-uart", "flash": "4 MB", "psram": false,
+      "esphome": { "board": "esp32-c3-devkitm-1", "variant": "esp32c3", "st": "ver" },
+      "text": {
+        "summary": { "en": "Compact RISC-V Wi-Fi/BLE board with a USB-to-UART bridge. One I²C bus; good for single-sensor nodes and BLE proxies.", "hu": "Kompakt RISC-V Wi-Fi/BLE panel USB-UART híddal. Egy I²C-busz; egyszenzoros csomópontra és BLE-proxynak jó." },
+        "example": { "en": "Try SDA 6, SCL 7 and GPIO3 for a switch. Set these explicitly in YAML.", "hu": "Próbáld az SDA 6, SCL 7 lábat, kapcsolónak a GPIO3-at. A YAML-ban mindig add meg őket." },
+        "limits": { "en": "GPIO2, 8 and 9 are strapping pins. The RGB LED uses GPIO8. Native USB Serial/JTAG occupies 18 and 19. Pins 20 and 21 may conflict with the console. The C3 SuperMini and XIAO have different pinouts.", "hu": "A GPIO2, 8 és 9 strapping láb. Az RGB LED a GPIO8-on van. A natív USB Serial/JTAG a 18-at és 19-et foglalja. A 20 és 21 ütközhet a konzollal. A C3 SuperMini és a XIAO lábkiosztása más." }
+      },
+      "src": [{ "u": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c3/esp32-c3-devkitm-1/user_guide.html", "t": "Espressif – ESP32-C3-DevKitM-1 user guide", "st": "ver", "d": "2026-12-15", "f": ["pin table", "strapping"] }]
+    },
+    {
+      "id": "esp32-s3-devkitc-1-v1.1", "name": "ESP32-S3-DevKitC-1 v1.1", "family": "esp32-s3", "origin": "publication", "page": 8, "reference": true,
+      "form": "devkit", "pinout": "esp32-s3-devkitc-1-v1.1", "pins": 44, "usb": "usb-uart+native", "flash": "8–16 MB (module dependent)", "psram": "module dependent",
+      "esphome": { "board": "esp32-s3-devkitc-1", "variant": "esp32s3", "st": "ver" },
+      "text": {
+        "summary": { "en": "Dual-core S3 with two USB ports (bridge and native). A PSRAM model works well for audio, displays and voice.", "hu": "Kétmagos S3 két USB-porttal (híd és natív). PSRAM-os modellel jó hanghoz, kijelzőhöz, hangvezérléshez." },
+        "example": { "en": "Try SDA 8 and SCL 9 for I²C. Use RX 17 and TX 18 for a separate UART. Native USB uses pins 19 and 20.", "hu": "I²C-hez próbáld az SDA 8, SCL 9 lábat. Külön UART-hoz RX 17 és TX 18. A natív USB a 19-es és 20-as lábat használja." },
+        "limits": { "en": "Octal memory may occupy 35–37. The RGB LED uses 38 on v1.1 and 48 on earlier versions. Strapping pins are 0, 3, 45 and 46.", "hu": "Az oktális memória foglalhatja a 35–37-et. Az RGB LED v1.1-en a 38-on, korábbi változaton a 48-on van. Strapping lábak: 0, 3, 45, 46." }
+      },
+      "src": [{ "u": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html", "t": "Espressif – ESP32-S3-DevKitC-1 v1.1 user guide", "st": "ver", "d": "2026-12-15", "f": ["pin table", "RGB LED", "PSRAM"] }]
+    },
+    {
+      "id": "esp32-c6-devkitc-1-v1.2", "name": "ESP32-C6-DevKitC-1 v1.2", "family": "esp32-c6", "origin": "publication", "page": 9, "reference": true,
+      "form": "devkit", "pinout": "esp32-c6-devkitc-1-v1.2", "pins": 32, "usb": "usb-uart+native", "flash": "8 MB", "psram": false,
+      "esphome": { "board": "esp32-c6-devkitc-1", "variant": "esp32c6", "st": "ver" },
+      "text": {
+        "summary": { "en": "Wi-Fi 6 (2.4 GHz only), BLE and 802.15.4 on one board: the starting point for Zigbee end devices and Thread experiments.", "hu": "Wi-Fi 6 (csak 2,4 GHz), BLE és 802.15.4 egy panelen: kiindulópont Zigbee-végponthoz és Thread-kísérletekhez." },
+        "example": { "en": "Try SDA 6 and SCL 7 for I²C. Native USB uses 12 and 13. Console TX 16 and RX 17 occupy the pair used for the peripheral UART in classic ESP32 examples.", "hu": "I²C-hez próbáld az SDA 6, SCL 7 lábat. A natív USB a 12-t és 13-at használja. A konzol TX 16 / RX 17 éppen azt a párt foglalja, amelyet a klasszikus ESP32-példák perifériás UART-nak használnak." },
+        "limits": { "en": "Pins 4, 5, 8, 9 and 15 are sampled at startup. The onboard RGB LED uses GPIO8. Keep external circuits from pulling BOOT (GPIO9) low during startup. Leave NC positions open.", "hu": "A 4, 5, 8, 9 és 15 lábat induláskor mintavételezi. A beépített RGB LED a GPIO8-on van. Indításkor külső áramkör ne húzza le a BOOT-ot (GPIO9). Az NC pozíciókat hagyd szabadon." }
+      },
+      "src": [{ "u": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c6/esp32-c6-devkitc-1/user_guide.html", "t": "Espressif – ESP32-C6-DevKitC-1 user guide", "st": "ver", "d": "2026-12-15", "f": ["pin table", "strapping"] }]
+    },
+    {
+      "id": "esp32-h2-devkitm-1", "name": "ESP32-H2-DevKitM-1", "family": "esp32-h2", "origin": "research", "reference": false,
+      "form": "devkit", "pinout": "esp32-h2-devkitm-1", "pins": 30, "usb": "usb-uart+native", "flash": "4 MB", "psram": false,
+      "esphome": { "board": "esp32-h2-devkitm-1", "variant": "esp32h2", "st": "ds" },
+      "text": {
+        "summary": { "en": "Thread / Zigbee development board with BLE but no Wi-Fi. In Home Assistant it joins through ZHA or Zigbee2MQTT (≥ 2.8.0), not the ESPHome API.", "hu": "Thread/Zigbee fejlesztőpanel BLE-vel, Wi-Fi nélkül. Home Assistantba ZHA-n vagy Zigbee2MQTT-n (≥ 2.8.0) keresztül csatlakozik, nem ESPHome API-n." },
+        "example": { "en": "RGB LED on GPIO8, BOOT on GPIO9, native USB on 26/27. Pick I²C pins in the YAML.", "hu": "RGB LED a GPIO8-on, BOOT a GPIO9-en, natív USB a 26/27-en. Az I²C-lábakat a YAML-ban válaszd." },
+        "limits": { "en": "No Wi-Fi: no OTA over Wi-Fi, no native API. GPIO13/14 are the 32 kHz crystal pins when fitted.", "hu": "Nincs Wi-Fi: nincs Wi-Fi-s OTA, nincs natív API. A GPIO13/14 a 32 kHz-es kristályé, ha be van ültetve." }
+      },
+      "src": [{ "u": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32h2/esp32-h2-devkitm-1/user_guide.html", "t": "Espressif – ESP32-H2-DevKitM-1 user guide", "st": "ver", "d": "2026-12-15", "f": ["pin table", "radios"] }, { "u": "https://esphome.io/components/zigbee/", "t": "ESPHome – Zigbee", "st": "ver", "d": "2026-12-15", "f": ["supported chips", "Z2M version"] }]
+    },
+    {
+      "id": "nodemcu-esp8266", "name": "NodeMCU ESP8266 / Wemos D1 mini", "family": "esp8266", "origin": "publication", "page": 11,
+      "form": "compact", "usb": "usb-uart", "psram": false,
+      "esphome": { "board": "nodemcuv2 / d1_mini", "variant": "esp8266", "st": "ds" },
+      "text": {
+        "summary": { "en": "Useful for existing Wi-Fi sensors that do not need Bluetooth. Typical mapping is D1 = GPIO5 and D2 = GPIO4.", "hu": "Meglévő, Bluetooth nélküli Wi-Fi-szenzorokhoz hasznos. Tipikus megfeleltetés: D1 = GPIO5, D2 = GPIO4." },
+        "limits": { "en": "The A0 input divider varies by board. Select the esp8266 platform in ESPHome. No BLE proxy.", "hu": "Az A0 bemenet osztója panelenként más. ESPHome-ban az esp8266 platformot válaszd. BLE-proxynak nem jó." }
+      },
+      "src": []
+    },
+    {
+      "id": "esp32-s2-mini", "name": "ESP32-S2 mini", "family": "esp32-s2", "origin": "publication", "page": 11,
+      "form": "compact", "usb": "native",
+      "esphome": { "board": "lolin_s2_mini", "variant": "esp32s2", "st": "ds" },
+      "text": {
+        "summary": { "en": "One LX7 core, USB OTG and no Bluetooth. Useful for custom USB peripherals or network controls.", "hu": "Egy LX7 mag, USB OTG, Bluetooth nélkül. Egyedi USB-perifériához vagy hálózati vezérlőhöz hasznos." },
+        "limits": { "en": "Reserve GPIO19/20 for native USB. Choose another chip for a BLE proxy.", "hu": "A GPIO19/20-at hagyd a natív USB-nek. BLE-proxyhoz más lapka kell." }
+      },
+      "src": []
+    },
+    {
+      "id": "esp32-c3-supermini", "name": "ESP32-C3 SuperMini", "family": "esp32-c3", "origin": "publication", "page": 11,
+      "form": "compact", "usb": "native",
+      "esphome": { "board": "esp32-c3-devkitm-1", "variant": "esp32c3", "st": "ds" },
+      "text": {
+        "summary": { "en": "A small board, usually with USB-C. The built-in LED often uses GPIO8 and BOOT uses GPIO9.", "hu": "Kis panel, többnyire USB-C-vel. A beépített LED gyakran a GPIO8-on, a BOOT a GPIO9-en van." },
+        "limits": { "en": "Antenna matching, regulator and LED polarity vary across clones. First test on USB power with no peripherals attached.", "hu": "Az antennaillesztés, a stabilizátor és a LED polaritása klónonként eltér. Először USB-tápról, periféria nélkül próbáld ki." }
+      },
+      "src": []
+    },
+    {
+      "id": "xiao-esp32c3", "name": "Seeed XIAO ESP32C3", "family": "esp32-c3", "origin": "publication", "page": 11,
+      "form": "compact", "usb": "native",
+      "esphome": { "board": "seeed_xiao_esp32c3", "variant": "esp32c3", "st": "ds" },
+      "keyPins": [["D0", 2], ["D1", 3], ["D2", 4], ["D3", 5], ["D4/SDA", 6], ["D5/SCL", 7], ["D6/TX", 21], ["D7/RX", 20], ["D8/SCK", 8], ["D9/MISO", 9], ["D10/MOSI", 10]],
+      "text": {
+        "summary": { "en": "Thumb-sized C3 with an external antenna connector. D0–D3 map to GPIO2–5, D4/SDA = 6, D5/SCL = 7.", "hu": "Hüvelykujjnyi C3 külső antennacsatlakozóval. D0–D3 = GPIO2–5, D4/SDA = 6, D5/SCL = 7." },
+        "limits": { "en": "D8/D9 are GPIO8/9 (strapping). Check the external antenna and BOOT function.", "hu": "A D8/D9 a GPIO8/9 (strapping). Ellenőrizd a külső antennát és a BOOT funkciót." }
+      },
+      "src": [{ "u": "https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/", "t": "Seeed – XIAO ESP32C3", "st": "pub", "d": "2026-12-15", "f": ["pin map"] }]
+    },
+    {
+      "id": "lilygo-t-display-s3", "name": "LILYGO T-Display-S3 (LCD)", "family": "esp32-s3", "origin": "publication", "page": 11,
+      "form": "display", "usb": "native", "flash": "16 MB", "psram": "8 MB",
+      "esphome": { "board": "lilygo-t-display-s3", "variant": "esp32s3", "st": "ds" },
+      "text": {
+        "summary": { "en": "1.9-inch 170×320 LCD on an S3 with 16 MB flash and 8 MB PSRAM: a ready local display.", "hu": "1,9 hüvelykes 170×320-as LCD S3-mal, 16 MB flash, 8 MB PSRAM: kész helyi kijelző." },
+        "limits": { "en": "LCD enable 15, backlight 38, data 39–42 and 45–48, control 5–9. Touch and AMOLED versions require separate configurations.", "hu": "LCD engedélyezés 15, háttérfény 38, adat 39–42 és 45–48, vezérlés 5–9. Az érintős és AMOLED változat külön konfigurációt kér." }
+      },
+      "src": [{ "u": "https://github.com/Xinyuan-LilyGO/T-Display-S3", "t": "LILYGO – T-Display-S3 hardware", "st": "pub", "d": "2026-12-15", "f": ["pins"] }]
+    },
+    {
+      "id": "esp32-cam", "name": "AI-Thinker ESP32-CAM (OV2640)", "family": "esp32", "origin": "publication", "page": 12,
+      "form": "camera", "usb": "none (baseboard)", "psram": "4 MB",
+      "esphome": { "board": "esp32cam", "variant": "esp32", "st": "ds" },
+      "text": {
+        "summary": { "en": "Ribbon-connected camera, microSD and PSRAM. You may need a separate USB baseboard.", "hu": "Szalagkábeles kamera, microSD és PSRAM. Külön USB-alappanel kellhet." },
+        "example": { "en": "XCLK 0, SDA 26, SCL 27. D0–D7 = 5, 18, 19, 21, 36, 39, 34, 35. VSYNC 25, HREF 23, PCLK 22, PWDN 32.", "hu": "XCLK 0, SDA 26, SCL 27. D0–D7 = 5, 18, 19, 21, 36, 39, 34, 35. VSYNC 25, HREF 23, PCLK 22, PWDN 32." },
+        "limits": { "en": "GPIO4 may conflict with both the flash LED and SD card. Enable PSRAM. Use 3.3 V UART logic on the programmer and a stable supply.", "hu": "A GPIO4 ütközhet a vaku-LED-del és az SD-kártyával is. Kapcsold be a PSRAM-ot. A programozón 3,3 V-os UART-szint és stabil táp kell." }
+      },
+      "src": [{ "u": "https://esphome.io/components/esp32_camera/", "t": "ESPHome – ESP32 camera", "st": "pub", "d": "2026-12-15", "f": ["pins"] }]
+    },
+    {
+      "id": "olimex-esp32-poe-iso", "name": "Olimex ESP32-POE-ISO / ESP32-POE", "family": "esp32", "origin": "publication", "page": 12,
+      "form": "ethernet", "usb": "usb-uart", "radios": ["ethernet"],
+      "esphome": { "board": "esp32-poe-iso", "variant": "esp32", "st": "ds" },
+      "text": {
+        "summary": { "en": "Wired Ethernet with Power over Ethernet. The ISO version provides galvanic isolation.", "hu": "Vezetékes Ethernet PoE-táppal. Az ISO változat galvanikus leválasztást ad." },
+        "limits": { "en": "Connecting USB and powered Ethernet simultaneously can damage the standard POE model. RMII occupies several pins.", "hu": "Ha a sima POE modellre egyszerre kötsz USB-t és tápos Ethernetet, tönkremehet. Az RMII több lábat foglal." }
+      },
+      "src": [{ "u": "https://www.olimex.com/Products/IoT/ESP32/ESP32-POE-ISO/resources/ESP32-POE-user-manual.pdf", "t": "Olimex – ESP32-POE user manual", "st": "pub", "d": "2026-12-15", "f": ["power"] }]
+    },
+    {
+      "id": "m5stack-atom-echo", "name": "M5Stack ATOM Echo", "family": "esp32", "origin": "research",
+      "form": "audio", "usb": "usb-uart", "flash": "4 MB", "psram": false,
+      "esphome": { "board": "m5stack-atom", "variant": "esp32", "st": "ds" },
+      "keyPins": [["NS4168 DATA", 22], ["NS4168 BCLK", 19], ["NS4168 LRCK / mic CLK", 33], ["SPM1423 mic DATA", 23], ["SK6812 LED", 27], ["Button", 39], ["Grove", 26], ["Grove", 32]],
+      "text": {
+        "summary": { "en": "24 × 24 mm ESP32-PICO-D4 cube with a PDM microphone, an I²S amplifier and speaker: the smallest Assist voice satellite.", "hu": "24 × 24 mm-es ESP32-PICO-D4 kocka PDM-mikrofonnal, I²S-erősítővel és hangszóróval: a legkisebb Assist hangsegéd-végpont." },
+        "limits": { "en": "G19/22/23/33 are reserved for audio; G33 is shared by the mic clock and the amplifier LRCK. Only Grove G26/G32 are free.", "hu": "A G19/22/23/33 az audióé; a G33-at a mikrofon órajele és az erősítő LRCK-ja közösen használja. Csak a Grove G26/G32 szabad." }
+      },
+      "src": [{ "u": "https://docs.m5stack.com/en/atom/atomecho", "t": "M5Stack – ATOM Echo", "st": "ver", "d": "2026-12-15", "f": ["pins", "chip", "size"] }]
+    },
+    {
+      "id": "esp32-s3-box-3", "name": "ESP32-S3-BOX-3", "family": "esp32-s3", "origin": "research",
+      "form": "audio", "usb": "native", "flash": "16 MB", "psram": "16 MB octal",
+      "esphome": { "board": "esp32s3box", "variant": "esp32s3", "st": "ds" },
+      "text": {
+        "summary": { "en": "Finished voice and touch-display device: 2.4\" 320×240 touchscreen, two microphones, speaker, 6-axis IMU. The DOCK adds two Pmod ports and 16 GPIO.", "hu": "Kész hang- és érintőkijelzős eszköz: 2,4\"-es 320×240-es érintőképernyő, két mikrofon, hangszóró, 6 tengelyes IMU. A DOCK két Pmod-portot és 16 GPIO-t ad." },
+        "limits": { "en": "The hardware overview does not list GPIO numbers in text; use the official ESPHome voice firmware or the schematic before adding sensors.", "hu": "A hardverleírás szövegesen nem adja meg a GPIO-számokat; szenzor hozzáadása előtt a hivatalos ESPHome hangfirmware-t vagy a kapcsolási rajzot használd." }
+      },
+      "src": [{ "u": "https://github.com/espressif/esp-box/blob/master/docs/hardware_overview/esp32_s3_box_3/hardware_overview_for_box_3.md", "t": "Espressif – ESP32-S3-BOX-3 hardware overview", "st": "ver", "d": "2026-12-15", "f": ["memory", "display", "audio", "dock"] }]
+    },
+    {
+      "id": "esp32-2432s028r", "name": "ESP32-2432S028R (\"Cheap Yellow Display\")", "family": "esp32", "origin": "research",
+      "form": "display", "usb": "usb-uart", "psram": false,
+      "esphome": { "board": "esp32dev", "variant": "esp32", "st": "ds" },
+      "keyPins": [["TFT DC", 2], ["TFT MISO", 12], ["TFT MOSI", 13], ["TFT SCK", 14], ["TFT CS", 15], ["Backlight", 21], ["Touch CLK", 25], ["Touch MOSI", 32], ["Touch CS", 33], ["Touch IRQ", 36], ["Touch MISO", 39], ["LDR", 34], ["Speaker", 26], ["RGB (active low)", 4], ["RGB", 16], ["RGB", 17], ["CN1", 22], ["CN1", 27]],
+      "text": {
+        "summary": { "en": "Low-cost ESP32 with a 2.8\" 320×240 ILI9341 touchscreen, SD slot and LDR: a cheap wall dashboard.", "hu": "Olcsó ESP32 2,8\"-es 320×240-es ILI9341 érintőkijelzővel, SD-foglalattal és fényérzékelővel: olcsó fali kezelőpanel." },
+        "limits": { "en": "Touch (XPT2046) is on its own SPI pins, separate from the display. Only CN1 (22, 27) and a few pads are free. Community documentation, not the manufacturer's; several hardware revisions exist.", "hu": "Az érintés (XPT2046) külön SPI-lábakon van, nem a kijelzővel közösen. Csak a CN1 (22, 27) és néhány forrasztási pont szabad. Közösségi, nem gyártói dokumentáció; több hardverváltozat létezik." }
+      },
+      "src": [{ "u": "https://github.com/witnessmenow/ESP32-Cheap-Yellow-Display/blob/main/PINS.md", "t": "ESP32 Cheap Yellow Display – PINS.md (community)", "st": "ver", "d": "2026-12-15", "f": ["pins"] }]
+    },
+    {
+      "id": "xiao-esp32c6", "name": "Seeed XIAO ESP32C6", "family": "esp32-c6", "origin": "research",
+      "form": "compact", "usb": "native", "flash": "4 MB", "psram": false,
+      "esphome": { "board": "esp32-c6-devkitc-1", "variant": "esp32c6", "st": "ds" },
+      "keyPins": [["RF switch enable (LOW)", 3], ["Antenna select (LOW = internal)", 14], ["D4/SDA", 22], ["D5/SCL", 23], ["D6/TX", 16], ["D7/RX", 17], ["User LED", 15]],
+      "text": {
+        "summary": { "en": "21 × 17.8 mm C6 with Wi-Fi 6, BLE 5.3, 802.15.4 and a Li-ion charger: a battery Zigbee or Wi-Fi node.", "hu": "21 × 17,8 mm-es C6 Wi-Fi 6-tal, BLE 5.3-mal, 802.15.4-gyel és Li-ion töltővel: akkus Zigbee- vagy Wi-Fi-csomópont." },
+        "limits": { "en": "Drive GPIO3 LOW to enable the RF switch; GPIO14 picks the internal or external antenna. On battery power the 5V pin is not powered.", "hu": "A GPIO3-at LOW-ra kell húzni az RF-kapcsolóhoz; a GPIO14 választ belső és külső antenna közt. Akkus üzemben az 5V lábon nincs feszültség." }
+      },
+      "src": [{ "u": "https://wiki.seeedstudio.com/xiao_esp32c6_getting_started/", "t": "Seeed – XIAO ESP32C6 getting started", "st": "ver", "d": "2026-12-15", "f": ["RF switch", "pins", "battery"] }]
+    },
+    {
+      "id": "firebeetle2-esp32c6", "name": "DFRobot FireBeetle 2 ESP32-C6 (DFR1075)", "family": "esp32-c6", "origin": "research",
+      "form": "compact", "usb": "native", "flash": "4 MB", "psram": false,
+      "esphome": { "board": "esp32-c6-devkitc-1", "variant": "esp32c6", "st": "ds" },
+      "keyPins": [["LED", 15], ["BOOT", 9], ["Battery voltage", 0]],
+      "text": {
+        "summary": { "en": "C6 board with a CN3165 solar/Li-ion charger (max 0.5 A) and battery-voltage sense on IO0: an outdoor battery node.", "hu": "C6-os panel CN3165 napelemes/Li-ion töltővel (max. 0,5 A) és akkufeszültség-méréssel az IO0-n: kültéri akkus csomópont." },
+        "limits": { "en": "IO0 is used for battery sensing. Charge current is limited to 0.5 A.", "hu": "Az IO0 az akkufeszültség mérésére foglalt. A töltőáram legfeljebb 0,5 A." }
+      },
+      "src": [{ "u": "https://wiki.dfrobot.com/SKU_DFR1075_FireBeetle_2_Board_ESP32_C6", "t": "DFRobot – FireBeetle 2 ESP32-C6", "st": "ver", "d": "2026-12-15", "f": ["charger", "pins", "size"] }]
+    },
+    {
+      "id": "xiao-esp32s3-sense", "name": "Seeed XIAO ESP32S3 / Sense", "family": "esp32-s3", "origin": "research",
+      "form": "camera", "usb": "native", "flash": "8 MB", "psram": "8 MB",
+      "esphome": { "board": "seeed_xiao_esp32s3", "variant": "esp32s3", "st": "ds" },
+      "keyPins": [["Cam XCLK", 10], ["Cam SIOD", 40], ["Cam SIOC", 39], ["Cam VSYNC", 38], ["Cam HREF", 47], ["Cam PCLK", 13], ["PDM mic CLK", 42], ["PDM mic DATA", 41], ["SD CS", 21]],
+      "text": {
+        "summary": { "en": "Tiny S3 with 8 MB PSRAM; the Sense add-on brings an OV5640 camera, PDM microphone and SD card.", "hu": "Apró S3 8 MB PSRAM-mal; a Sense-bővítő OV5640 kamerát, PDM-mikrofont és SD-kártyát ad." },
+        "limits": { "en": "The camera uses Y2–Y9 on 15, 17, 18, 16, 14, 12, 11, 48 — these are not free when the Sense board is fitted. On battery the 5V pin is not powered.", "hu": "A kamera Y2–Y9 vonalai: 15, 17, 18, 16, 14, 12, 11, 48 — Sense-bővítővel ezek nem szabadok. Akkus üzemben az 5V lábon nincs feszültség." }
+      },
+      "src": [{ "u": "https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/", "t": "Seeed – XIAO ESP32S3 getting started", "st": "ver", "d": "2026-12-15", "f": ["camera pins", "mic", "memory"] }]
+    },
+    {
+      "id": "wt32-eth01", "name": "WT32-ETH01", "family": "esp32", "origin": "research",
+      "form": "ethernet", "usb": "none", "radios": ["ethernet"],
+      "esphome": { "board": "esp32dev", "variant": "esp32", "st": "unknown" },
+      "status": "needs-check",
+      "text": {
+        "summary": { "en": "Low-cost ESP32 with a LAN8720 Ethernet PHY, popular for wired sensors and BLE proxies.", "hu": "Olcsó ESP32 LAN8720 Ethernet-PHY-vel, vezetékes szenzorokhoz és BLE-proxyhoz népszerű." },
+        "limits": { "en": "Not verified: the ESPHome device page returned 404 on 2026-12-15. Check the vendor datasheet for PHY address, clock pin and power pin before use.", "hu": "Nincs ellenőrizve: az ESPHome eszközoldala 2026-12-15-én 404-et adott. Használat előtt a gyártói adatlapból ellenőrizd a PHY-címet, az órajel- és a táplábat." }
+      },
+      "src": []
+    }
+  ]
+}

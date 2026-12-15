@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #0a1c2c;
+  --color-navy-900: #0f2a40;
+  --color-navy-800: #163a55;
+  --color-navy-700: #1d4b6a;
+  --color-teal-600: #1f6f82;
+  --color-teal-500: #2b8a9e;
+  --color-teal-100: #dcefF2;
+  --color-teal-50: #eef8fa;
+  --color-gold-500: #e3a635;
+  --color-gold-400: #f0bc54;
+  --color-gold-100: #fbefd2;
+  --color-ok-600: #1e7a46;
+  --color-ok-50: #e9f6ee;
+  --color-warn-700: #8a5300;
+  --color-warn-50: #fff5e0;
+  --color-err-700: #a3271f;
+  --color-err-50: #fdecea;
+  --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+}
+
+@layer base {
+:root {
+  color-scheme: light;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased;
+}
+
+a {
+  @apply text-teal-600 underline-offset-2 hover:underline;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-gold-500);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+input[type="search"], input[type="text"], select, textarea {
+  @apply rounded-lg border border-slate-300 bg-white px-3 py-2 text-base text-slate-900 shadow-sm focus:border-teal-500;
+}
+
+}
+
+@layer components {
+.skip-link {
+  @apply sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:text-navy-900 focus:shadow;
+}
+
+.card {
+  @apply rounded-xl border border-slate-200 bg-white shadow-sm;
+}
+
+.btn {
+  @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-800 no-underline shadow-sm transition hover:border-teal-500 hover:bg-teal-50 hover:no-underline disabled:cursor-not-allowed disabled:opacity-50;
+}
+.btn-primary {
+  @apply border-teal-600 bg-teal-600 text-white hover:bg-teal-500 hover:text-white;
+}
+.btn-gold {
+  @apply border-gold-500 bg-gold-500 text-navy-950 hover:bg-gold-400;
+}
+
+.badge {
+  @apply inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium whitespace-nowrap;
+}
+.badge-ok { @apply border-ok-600/30 bg-ok-50 text-ok-600; }
+.badge-warn { @apply border-warn-700/30 bg-warn-50 text-warn-700; }
+.badge-err { @apply border-err-700/30 bg-err-50 text-err-700; }
+.badge-info { @apply border-teal-600/30 bg-teal-50 text-teal-600; }
+.badge-muted { @apply border-slate-300 bg-slate-100 text-slate-600; }
+.badge-research { @apply border-gold-500/50 bg-gold-100 text-warn-700; }
+
+.prose-atlas p { @apply my-2 leading-relaxed; }
+.prose-atlas h2 { @apply mt-8 mb-3 text-xl font-semibold text-navy-900; }
+.prose-atlas h3 { @apply mt-5 mb-2 text-lg font-semibold text-navy-900; }
+
+.tbl {
+  @apply w-full border-collapse text-sm;
+}
+.tbl th {
+  @apply border-b border-slate-300 bg-slate-100 px-2 py-1.5 text-left font-semibold text-slate-700;
+}
+.tbl td {
+  @apply border-b border-slate-200 px-2 py-1.5 align-top;
+}
+
+pre.code {
+  @apply overflow-x-auto rounded-lg bg-navy-950 p-3 text-[13px] leading-relaxed text-slate-100;
+  tab-size: 2;
+}
+
+.chip {
+  @apply inline-flex min-h-8 items-center gap-1 rounded-full border border-teal-600/40 bg-teal-50 px-2.5 py-1 text-sm text-navy-900;
+}
+
+}
+
+@media print {
+  header, footer, nav, .no-print { display: none !important; }
+  body { background: white; }
+}

@@ -1,0 +1,219 @@
+{
+  "M049": {
+    "k": "carrier", "chip": "INA219", "al": ["current sensor", "árammérő", "R100 shunt"],
+    "q": ["current", "voltage", "power"], "roles": ["power-monitor", "sensor"], "rooms": ["workshop", "garage"], "tasks": ["energy", "battery-node"], "tech": ["shunt"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "addr": [{ "v": "0x40", "c": { "en": "A0/A1 open (default)", "hu": "A0/A1 nyitva (alap)" } }, { "v": "0x41", "c": { "en": "A0 bridged", "hu": "A0 áthidalva" } }, { "v": "0x44", "c": { "en": "A1 bridged", "hu": "A1 áthidalva" } }, { "v": "0x45", "c": { "en": "A0 + A1 bridged", "hu": "A0 + A1 áthidalva" } }],
+    "p": [{ "k": "max-bus-voltage", "v": 26, "st": "ds" }, { "k": "shunt", "v": 0.1, "st": "pub" }, { "k": "max-current-load", "v": 3.2, "st": "ds", "c": { "en": "with 0.1 Ω shunt", "hu": "0,1 Ω-os sönttel" } }],
+    "es": { "p": ["ina219"], "s": "official" }, "diff": 2,
+    "other": { "en": "Above 26 V or for energy counting choose the INA226 or INA228.", "hu": "26 V felett vagy energiaszámláláshoz az INA226 vagy az INA228 kell." },
+    "needs": { "en": "I²C; the shunt in series with the load (high side).", "hu": "I²C; a sönt sorosan a terheléssel (felső oldal)." },
+    "rel": [{ "t": "address-conflict", "id": "M050" }, { "t": "address-conflict", "id": "R021" }, { "t": "successor", "id": "R019" }, { "t": "alternative", "id": "R018" }]
+  },
+  "M050": {
+    "k": "carrier", "chip": "INA226", "al": ["current sensor", "árammérő", "power monitor"],
+    "q": ["current", "voltage", "power"], "roles": ["power-monitor", "sensor"], "rooms": ["workshop", "garage"], "tasks": ["energy", "battery-node"], "tech": ["shunt"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "addr": [{ "v": "0x40", "c": { "en": "A0/A1 to GND (default)", "hu": "A0/A1 GND-re (alap)" } }, { "v": "0x41–0x4F", "c": { "en": "16 combinations via A0/A1", "hu": "16 kombináció az A0/A1 lábbal" } }],
+    "p": [{ "k": "max-bus-voltage", "v": 36, "st": "ds" }, { "k": "adc-bits", "v": 16, "st": "pub" }],
+    "es": { "p": ["ina226"], "s": "official" }, "diff": 2,
+    "other": { "en": "The INA228 counts energy and charge on chip and measures up to 85 V.", "hu": "Az INA228 a lapkán számolja az energiát és töltést, 85 V-ig mér." },
+    "needs": { "en": "I²C; enter the real shunt value and max current.", "hu": "I²C; add meg a valódi söntértéket és a max. áramot." },
+    "rel": [{ "t": "address-conflict", "id": "M049" }, { "t": "successor", "id": "R019" }]
+  },
+  "M051": {
+    "k": "carrier", "chip": "ADS1115", "al": ["16-bit ADC", "ADS1015", "analog expander"],
+    "q": ["analog-input", "voltage"], "roles": ["adc"], "rooms": ["workshop", "garden"], "tasks": ["irrigation", "energy"], "tech": ["delta-sigma"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "addr": [{ "v": "0x48", "c": { "en": "ADDR to GND", "hu": "ADDR GND-re" } }, { "v": "0x49", "c": { "en": "ADDR to VDD", "hu": "ADDR VDD-re" } }, { "v": "0x4A", "c": { "en": "ADDR to SDA", "hu": "ADDR SDA-ra" } }, { "v": "0x4B", "c": { "en": "ADDR to SCL", "hu": "ADDR SCL-re" } }],
+    "p": [{ "k": "adc-bits", "v": 16, "st": "pub" }, { "k": "channels", "v": 4, "st": "pub" }, { "k": "sample-rate", "v": [8, 860], "st": "ds" }],
+    "es": { "p": ["ads1115"], "s": "official" }, "diff": 2,
+    "other": { "en": "For 8 faster channels the MCP3008 (SPI); for load cells the HX711 or NAU7802.", "hu": "8 gyorsabb csatornához MCP3008 (SPI), mérlegcellához HX711 vagy NAU7802." },
+    "needs": { "en": "I²C; inputs must stay within GND…VDD.", "hu": "I²C; a bemenetek maradjanak GND és VDD között." },
+    "rel": [{ "t": "address-conflict", "id": "R010" }, { "t": "alternative", "id": "R022" }]
+  },
+  "M052": {
+    "k": "carrier", "chip": "MCP23017", "al": ["I/O expander", "GPIO expander", "port expander"],
+    "q": ["digital-io"], "roles": ["bus-expander"], "rooms": ["workshop"], "tasks": ["security", "door-window"], "tech": ["io-expander"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "addr": [{ "v": "0x20", "c": { "en": "A0–A2 low", "hu": "A0–A2 alacsony" } }, { "v": "0x21–0x27", "c": { "en": "A0–A2 combinations", "hu": "A0–A2 kombinációk" } }],
+    "p": [{ "k": "io-count", "v": 16, "st": "pub" }],
+    "es": { "p": ["mcp23017"], "s": "official" }, "diff": 2,
+    "other": { "en": "For eight simple inputs the PCF8574 is cheaper; for PWM outputs use the PCA9685.", "hu": "Nyolc egyszerű bemenethez a PCF8574 olcsóbb; PWM-kimenetekhez PCA9685." },
+    "needs": { "en": "I²C, RESET to VCC, defined A0–A2 levels.", "hu": "I²C, RESET VCC-re, definiált A0–A2 szintek." },
+    "rel": [{ "t": "address-conflict", "id": "M053" }, { "t": "alternative", "id": "M053" }]
+  },
+  "M053": {
+    "k": "carrier", "chip": "PCF8574", "al": ["PCF8574A", "LCD backpack", "I/O expander"],
+    "q": ["digital-io"], "roles": ["bus-expander"], "rooms": ["workshop"], "tasks": ["local-display"], "tech": ["io-expander"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3", "logicNote": { "en": "LCD backpacks powered from 5 V often pull SDA/SCL to 5 V: remove or re-route those pull-ups.", "hu": "Az 5 V-ról táplált LCD-hátlapok gyakran 5 V-ra húzzák az SDA/SCL-t: ezeket a felhúzókat távolítsd el vagy kösd át." },
+    "addr": [{ "v": "0x20–0x27", "c": { "en": "PCF8574", "hu": "PCF8574" } }, { "v": "0x38–0x3F", "c": { "en": "PCF8574A", "hu": "PCF8574A" } }],
+    "p": [{ "k": "io-count", "v": 8, "st": "pub" }],
+    "es": { "p": ["pcf8574"], "s": "official" }, "diff": 1,
+    "other": { "en": "When outputs must source current, use the MCP23017 or a driver.", "hu": "Ha a kimenetnek áramot kell adnia, MCP23017 vagy meghajtó kell." },
+    "needs": { "en": "I²C; drivers for relay coils.", "hu": "I²C; relétekercshez meghajtó." },
+    "rel": [{ "t": "address-conflict", "id": "M052" }]
+  },
+  "M054": {
+    "k": "carrier", "chip": "TCA9548A", "al": ["I2C multiplexer", "I²C-multiplexer", "PCA9548A"],
+    "q": [], "roles": ["bus-expander"], "rooms": ["workshop"], "tasks": ["climate"], "tech": ["i2c-mux"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "addr": [{ "v": "0x70", "c": { "en": "A0–A2 low", "hu": "A0–A2 alacsony" } }, { "v": "0x71–0x77", "c": { "en": "A0–A2 combinations", "hu": "A0–A2 kombinációk" } }],
+    "p": [{ "k": "channels", "v": 8, "st": "pub" }],
+    "es": { "p": ["tca9548a"], "s": "official" }, "diff": 2,
+    "other": { "en": "If only two buses are needed, the ESP32’s second hardware I²C bus is simpler.", "hu": "Ha csak két busz kell, az ESP32 második hardveres I²C-busza egyszerűbb." },
+    "needs": { "en": "I²C; pull-ups on every branch.", "hu": "I²C; minden ágon felhúzás." },
+    "resolves": "i2c-address-conflict",
+    "rel": [{ "t": "address-conflict", "id": "R008", "n": { "en": "SHTC3 is fixed at 0x70", "hu": "Az SHTC3 fixen 0x70" } }]
+  },
+  "M055": {
+    "k": "carrier", "chip": "DS3231", "al": ["RTC", "ZS-042", "real time clock", "valós idejű óra", "AT24C32"],
+    "q": ["time", "temperature"], "roles": ["clock"], "rooms": ["workshop"], "tasks": ["local-display"], "tech": ["tcxo"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "addr": [{ "v": "0x68", "c": { "en": "RTC, fixed", "hu": "RTC, fix" } }, { "v": "0x57", "c": { "en": "AT24C32 EEPROM on ZS-042 boards", "hu": "AT24C32 EEPROM a ZS-042 panelen" } }],
+    "p": [{ "k": "rtc-accuracy", "v": 2, "st": "ds", "c": { "en": "0–40 °C", "hu": "0–40 °C" } }],
+    "es": { "p": ["ds1307"], "s": "official", "n": { "en": "ESPHome drives the DS3231 through the ds1307 time platform; check the page linked in sources.", "hu": "Az ESPHome a DS3231-et a ds1307 időplatformmal kezeli; nézd meg a forrásban hivatkozott oldalt." } },
+    "diff": 2,
+    "other": { "en": "With Wi-Fi and HA the SNTP/HA time source is usually enough; add an RTC only for offline clocks.", "hu": "Wi-Fi és HA mellett általában elég az SNTP/HA időforrás; RTC csak offline órához kell." },
+    "needs": { "en": "I²C and a battery matched to the board’s charging circuit.", "hu": "I²C és a panel töltőáramköréhez illő elem." },
+    "rel": [{ "t": "address-conflict", "id": "M046" }, { "t": "address-conflict", "id": "M070", "n": { "en": "MAX30102 also answers at 0x57", "hu": "A MAX30102 is 0x57-en válaszol" } }],
+    "openq": { "en": "Confirm the ESPHome platform name for DS3231 (the atlas links time/ds3231/).", "hu": "Ellenőrizendő a DS3231 ESPHome-platformneve (az atlasz a time/ds3231/ oldalra mutat)." }
+  },
+  "M056": {
+    "k": "carrier", "chip": "MAX3485", "al": ["RS-485", "RS485", "MAX485", "Modbus RTU", "SP3485"],
+    "q": [], "roles": ["interface"], "rooms": ["utility", "garage"], "tasks": ["energy", "heating"], "tech": ["transceiver"],
+    "sup": [3.3, 3.3, "pub"], "logic": "3.3",
+    "es": { "p": ["uart", "modbus", "modbus_controller"], "s": "official" }, "diff": 3,
+    "other": { "en": "The MAX485 is a 5 V part; on the ESP32 use a 3.3 V transceiver such as the MAX3485.", "hu": "A MAX485 5 V-os; ESP32-höz 3,3 V-os adó-vevő, például MAX3485 kell." },
+    "needs": { "en": "UART, a direction pin (flow_control_pin), twisted pair, termination at the bus ends.", "hu": "UART, irányváltó láb (flow_control_pin), sodrott érpár, lezárás a busz végein." }
+  },
+  "M057": {
+    "k": "module", "chip": "SSD1306", "al": ["OLED 0.96", "OLED 128x64", "SH1106", "0,96\" OLED"],
+    "q": ["display"], "roles": ["display"], "rooms": ["living", "workshop"], "tasks": ["local-display"], "tech": ["oled"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "addr": [{ "v": "0x3C", "c": { "en": "most 4-pin boards", "hu": "a legtöbb 4 tüskés panel" } }, { "v": "0x3D", "c": { "en": "address jumper moved", "hu": "átforrasztott címjumper" } }],
+    "p": [{ "k": "resolution-display", "v": "128×64 / 128×32", "st": "pub" }],
+    "es": { "p": ["ssd1306_i2c"], "s": "official" }, "diff": 1,
+    "other": { "en": "For readable status in daylight or always-on dashboards an e-paper display ages better.", "hu": "Nappali fényben olvasható vagy mindig bekapcsolt kijelzéshez az e-papír jobban bírja." },
+    "needs": { "en": "I²C, a font file in the YAML.", "hu": "I²C, betűkészletfájl a YAML-ban." },
+    "rel": [{ "t": "alternative", "id": "M059" }, { "t": "alternative", "id": "R029" }]
+  },
+  "M058": {
+    "k": "module", "chip": "ST7789", "al": ["TFT 240x240", "IPS", "ST7789V"],
+    "q": ["display"], "roles": ["display"], "rooms": ["living", "workshop"], "tasks": ["local-display"], "tech": ["tft"],
+    "sup": [3.3, 3.3, "pub"], "logic": "3.3",
+    "es": { "p": ["mipi_spi"], "s": "official", "ver": true },
+    "diff": 2,
+    "other": { "en": "If you want a touch UI, a ready-made board such as the ESP32-2432S028R saves the wiring.", "hu": "Érintős felülethez egy kész panel, pl. ESP32-2432S028R megspórolja a vezetékezést." },
+    "needs": { "en": "SPI (SCK, MOSI), CS, DC, RST and a backlight output.", "hu": "SPI (SCK, MOSI), CS, DC, RST és háttérfény-kimenet." },
+    "rel": [{ "t": "alternative", "id": "R031" }]
+  },
+  "M059": {
+    "k": "module", "chip": "Waveshare e-Paper", "al": ["e-ink", "epaper", "e-papír", "Waveshare 2.9", "SSD1680"],
+    "q": ["display"], "roles": ["display"], "rooms": ["living", "entrance"], "tasks": ["local-display", "battery-node"], "tech": ["epaper"],
+    "sup": [3.3, 3.3, "pub"], "logic": "3.3",
+    "es": { "p": ["waveshare_epaper"], "s": "official" }, "diff": 2,
+    "other": { "en": "For fast changing values an OLED or TFT refreshes instantly.", "hu": "Gyorsan változó értékekhez az OLED vagy a TFT azonnal frissül." },
+    "needs": { "en": "SPI plus CS, DC, RST, BUSY; the exact model name for the YAML.", "hu": "SPI és CS, DC, RST, BUSY; a pontos típusnév a YAML-hoz." }
+  },
+  "M060": {
+    "k": "module", "chip": "MFRC522", "al": ["RC522", "RFID-RC522", "13.56 MHz", "Mifare"],
+    "q": ["rfid"], "roles": ["identification"], "rooms": ["entrance", "garage"], "tasks": ["security"], "tech": ["rfid-13"],
+    "sup": [3.3, 3.3, "ds"], "logic": "3.3",
+    "p": [{ "k": "tag-freq", "v": 13.56, "st": "pub" }],
+    "es": { "p": ["rc522_spi", "rc522_i2c"], "s": "official" }, "diff": 2,
+    "other": { "en": "The PN532 also reads NFC phones and NTAG tags and supports NDEF.", "hu": "A PN532 NFC-telefont és NTAG-címkét is olvas, és kezeli az NDEF-et." },
+    "needs": { "en": "SPI, CS and RST; 3.3 V supply only.", "hu": "SPI, CS és RST; csak 3,3 V-os táp." },
+    "rel": [{ "t": "alternative", "id": "R027" }]
+  },
+  "M061": {
+    "k": "module", "chip": "INMP441", "al": ["I2S microphone", "I²S mikrofon", "MEMS mic"],
+    "q": ["audio-in"], "roles": ["audio", "sensor"], "rooms": ["living", "kitchen", "office"], "tasks": ["voice-audio"], "tech": ["mems-mic"],
+    "sup": [1.8, 3.3, "ds"], "logic": "3.3",
+    "es": { "p": ["i2s_audio", "microphone.i2s_audio"], "s": "official" }, "diff": 3,
+    "other": { "en": "For a full voice satellite a finished board such as the ATOM Echo or ESP32-S3-BOX-3 removes the audio wiring.", "hu": "Teljes hangműholdhoz egy kész panel, pl. ATOM Echo vagy ESP32-S3-BOX-3 kiváltja a hangvezetékezést." },
+    "needs": { "en": "Three I²S pins, L/R to GND, an ESP32-S3 with PSRAM for voice assistant.", "hu": "Három I²S láb, L/R GND-re, hangasszisztenshez PSRAM-os ESP32-S3." },
+    "rel": [{ "t": "complements", "id": "M062" }]
+  },
+  "M062": {
+    "k": "module", "chip": "MAX98357A", "al": ["I2S amplifier", "I²S erősítő", "class D"],
+    "q": ["audio-out"], "roles": ["audio", "actuator"], "rooms": ["living", "kitchen"], "tasks": ["voice-audio"], "tech": ["class-d"],
+    "sup": [2.5, 5.5, "ds"], "logic": "3.3",
+    "p": [{ "k": "audio-power", "v": 3.2, "st": "ds", "c": { "en": "4 Ω at 5 V", "hu": "4 Ω, 5 V" } }],
+    "es": { "p": ["i2s_audio", "speaker.i2s_audio"], "s": "official" }, "diff": 2,
+    "other": { "en": "For simple MP3 prompts without I²S, the DFPlayer Mini plays files from microSD.", "hu": "I²S nélküli egyszerű MP3-hangjelzéshez a DFPlayer Mini microSD-ről játszik." },
+    "needs": { "en": "5 V for loudness, three I²S pins, a 4–8 Ω speaker.", "hu": "Hangerőhöz 5 V, három I²S láb, 4–8 Ω-os hangszóró." },
+    "rel": [{ "t": "complements", "id": "M061" }, { "t": "alternative", "id": "R028" }]
+  },
+  "M063": {
+    "k": "component", "chip": "WS2812B", "al": ["NeoPixel", "addressable LED", "címezhető LED", "LED strip", "SK6812"],
+    "q": ["led-light"], "roles": ["actuator"], "rooms": ["living", "bedroom", "workshop"], "tasks": ["lighting"], "tech": ["led-addressable"],
+    "sup": [5, 5, "pub"], "logic": "5", "logicNote": { "en": "Data in expects ~0.7×VDD: shift 3.3 V up with a 74AHCT125.", "hu": "Az adatbemenet kb. 0,7×VDD-t vár: a 3,3 V-ot 74AHCT125-tel emeld meg." },
+    "p": [{ "k": "current-peak", "v": 60, "st": "ds", "c": { "en": "per LED, full white", "hu": "LED-enként, teljes fehér" } }],
+    "es": { "p": ["esp32_rmt_led_strip"], "s": "official" }, "diff": 2,
+    "other": { "en": "For a single status colour the on-board RGB LED of an S3/C3/C6 DevKit is enough.", "hu": "Egyetlen állapotszínhez elég egy S3/C3/C6 DevKit saját RGB LED-je." },
+    "needs": { "en": "A separately fused 5 V supply, level shifter, 330 Ω series resistor, large capacitor at the strip input.", "hu": "Külön biztosított 5 V-os táp, szintillesztő, 330 Ω-os soros ellenállás, nagy kondenzátor a szalag bemeneténél." }
+  },
+  "M064": {
+    "k": "component", "chip": "SG90", "al": ["servo", "szervó", "micro servo", "MG90S"],
+    "q": ["position-output"], "roles": ["actuator"], "rooms": ["workshop"], "tasks": ["motion-mechanics"], "tech": ["servo"],
+    "sup": [4.8, 6, "ds"], "logic": "3.3", "logicNote": { "en": "Most SG90s accept 3.3 V signal; verify on your unit.", "hu": "A legtöbb SG90 elfogadja a 3,3 V-os jelet; a saját példányon ellenőrizd." },
+    "p": [{ "k": "current-peak", "v": 650, "st": "ds", "c": { "en": "stall", "hu": "elakadáskor" } }],
+    "es": { "p": ["servo", "ledc"], "s": "official" }, "diff": 2,
+    "other": { "en": "For many servos use a PCA9685 board with its own supply.", "hu": "Sok szervóhoz külön táppal ellátott PCA9685 panel kell." },
+    "needs": { "en": "Separate 5 V supply with common GND, a LEDC PWM pin.", "hu": "Külön 5 V-os táp közös GND-vel, LEDC PWM-láb." },
+    "rel": [{ "t": "complements", "id": "R021" }]
+  },
+  "M065": {
+    "k": "module", "chip": "MOSFET driver", "al": ["IRLZ44N", "AO3400", "LED dimmer", "low-side switch"],
+    "q": ["switching", "led-light"], "roles": ["actuator"], "rooms": ["workshop", "living"], "tasks": ["lighting", "ventilation"], "tech": ["mosfet"],
+    "sup": [5, 24, "ds"], "logic": "3.3",
+    "es": { "p": ["ledc", "output.gpio"], "s": "generic" }, "diff": 2,
+    "other": { "en": "For AC or isolated switching use a relay module; for many PWM channels the PCA9685.", "hu": "Váltóáramhoz vagy leválasztott kapcsoláshoz relémodul, sok PWM-csatornához PCA9685." },
+    "needs": { "en": "A logic-level MOSFET specified at V_GS = 2.5–3.3 V, a gate pull-down, a flyback diode for inductive loads.", "hu": "V_GS = 2,5–3,3 V-ra specifikált logikai szintű MOSFET, gate-lehúzó, induktív terhelésnél szabadonfutó dióda." }
+  },
+  "M066": {
+    "k": "module", "chip": "Relay module", "al": ["relé", "relay", "SRD-05VDC", "optocoupler relay"],
+    "q": ["switching"], "roles": ["actuator"], "rooms": ["workshop", "garage", "garden"], "tasks": ["irrigation", "door-window"], "tech": ["relay"],
+    "sup": [5, 5, "pub"], "logic": "3.3",
+    "es": { "p": ["switch.gpio"], "s": "generic" }, "diff": 2,
+    "other": { "en": "For mains loads use a certified, finished smart relay installed by a qualified person; this atlas covers low voltage only.", "hu": "Hálózati terheléshez tanúsított, kész okosrelé kell, szakember szerelje; ez az atlasz csak kisfeszültséggel foglalkozik." },
+    "needs": { "en": "5 V coil supply, a module confirmed to switch from 3.3 V, restore_mode set to a safe state.", "hu": "5 V-os tekercstáp, 3,3 V-ról igazoltan kapcsoló modul, biztonságos restore_mode." }
+  },
+  "M067": {
+    "k": "module", "chip": "NEO-6M", "al": ["GPS", "GY-NEO6MV2", "u-blox", "GNSS"],
+    "q": ["location", "time"], "roles": ["positioning"], "rooms": ["outdoor", "garage"], "tasks": ["learning"], "tech": ["gnss"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "p": [{ "k": "baud", "v": 9600, "st": "pub" }],
+    "es": { "p": ["gps"], "s": "official" }, "diff": 2,
+    "other": { "en": "For time only, use SNTP; GPS needs a sky view.", "hu": "Csak időhöz elég az SNTP; a GPS-nek égboltra kell látnia." },
+    "needs": { "en": "UART RX, antenna facing the sky.", "hu": "UART RX, égre néző antenna." }
+  },
+  "M068": {
+    "k": "module", "chip": "R503", "al": ["fingerprint", "ujjlenyomat", "GROW", "R307", "R503"],
+    "q": ["fingerprint"], "roles": ["identification"], "rooms": ["entrance", "garage"], "tasks": ["security"], "tech": ["capacitive-fingerprint"],
+    "sup": [3.3, 3.3, "pub"], "logic": "3.3",
+    "p": [{ "k": "baud", "v": 57600, "st": "pub" }],
+    "es": { "p": ["fingerprint_grow"], "s": "official" }, "diff": 3,
+    "other": { "en": "Use it as one factor next to a lock’s own mechanism; for doors prefer certified locks with HA integration.", "hu": "Egy tényezőként használd a zár saját mechanizmusa mellett; ajtóhoz inkább tanúsított, HA-integrált zár." },
+    "needs": { "en": "UART, the wake/touch line, a verified connector diagram.", "hu": "UART, ébresztő/érintés vonal, ellenőrzött csatlakozórajz." }
+  },
+  "M069": {
+    "k": "module", "chip": "TCS3200", "al": ["TCS230", "colour sensor", "színérzékelő"],
+    "q": ["color"], "roles": ["sensor"], "rooms": ["workshop"], "tasks": ["learning"], "tech": ["photodiode"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "es": { "p": ["pulse_meter", "pulse_counter"], "s": "generic" }, "diff": 3,
+    "other": { "en": "The TCS34725 on I²C is much easier in ESPHome.", "hu": "Az I²C-s TCS34725 ESPHome-ban sokkal egyszerűbb." },
+    "needs": { "en": "Up to 5 GPIOs and frequency counting.", "hu": "Akár 5 GPIO és frekvenciaszámlálás." },
+    "rel": [{ "t": "alternative", "id": "M033" }]
+  },
+  "M070": {
+    "k": "module", "chip": "Analog pulse sensor", "al": ["Pulse Sensor", "pulzusmérő", "heart rate", "MAX30102"],
+    "q": ["pulse-waveform"], "roles": ["sensor"], "rooms": ["workshop"], "tasks": ["learning"], "tech": ["optical-reflective"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "es": { "p": ["adc"], "s": "generic", "n": { "en": "The MAX30102 has no official ESPHome component.", "hu": "A MAX30102-höz nincs hivatalos ESPHome-komponens." } }, "diff": 3,
+    "other": { "en": "Not for health decisions; use certified medical devices.", "hu": "Egészségügyi döntéshez nem alkalmas; használj tanúsított orvosi eszközt." },
+    "needs": { "en": "ADC1 pin and fast sampling, which ESPHome’s ADC sensor does not provide by default.", "hu": "ADC1-es láb és gyors mintavétel, amit az ESPHome ADC-szenzora alapból nem ad." },
+    "rel": [{ "t": "address-conflict", "id": "M055", "n": { "en": "MAX30102 at 0x57 vs AT24C32 EEPROM", "hu": "MAX30102 0x57-en az AT24C32 EEPROM-mal" } }]
+  }
+}

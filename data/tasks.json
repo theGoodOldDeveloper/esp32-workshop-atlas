@@ -1,0 +1,144 @@
+{
+  "$comment": "Task-first search and the Tasks page. keywords: normalised phrases (EN and HU); a task is recognised when at least 'min' keyword phrases match (default 2), or one 'strong' phrase. need: a module qualifies if it has at least one of these quantities. prefer: score per quantity (higher = ranked earlier). penalty: quantities that alone do not solve the task. Ranking never hides electrical warnings.",
+  "tasks": [
+    {
+      "id": "presence-lighting", "project": "P02",
+      "title": { "en": "Lights that stay on while you sit still", "hu": "Lámpa, amely ülve sem kapcsol le" },
+      "strong": ["lights turn off while i sit", "light turns off while sitting", "lekapcsol a lampa", "nem eszleli hogy ulok", "seated presence", "ulo jelenlet"],
+      "keywords": ["light", "lights", "lamp", "turn off", "turns off", "switches off", "sit", "sitting", "seated", "desk", "still", "reading", "office", "presence", "lampa", "lekapcsol", "kikapcsol", "ulok", "ulve", "ul", "iroasztal", "asztal", "olvasok", "mozdulatlan", "dolgozo", "jelenlet", "vilagitas"],
+      "need": ["presence-static", "motion", "target-tracking", "illuminance"],
+      "prefer": { "presence-static": 10, "target-tracking": 5, "motion": 2, "illuminance": 1 },
+      "penalty": ["motion"],
+      "why": { "en": "A PIR only sees movement: when you sit still at a desk it times out and the light goes off. A 24 GHz mmWave radar also detects breathing-level micro-movement (static presence), so it keeps the light on. Use the PIR or the radar's moving target for a fast switch-on and static presence for keeping it on.", "hu": "A PIR csak mozgást lát: ha mozdulatlanul ülsz az asztalnál, lejár az ideje és lekapcsol a lámpa. A 24 GHz-es mmWave radar a légzés szintű mikromozgást is érzékeli (statikus jelenlét), így égve tartja a lámpát. Gyors bekapcsoláshoz a PIR-t vagy a radar mozgó célját, bent tartáshoz a statikus jelenlétet használd." },
+      "limits": { "en": "Radar sees through thin walls and plastic and reacts to fans and curtains: tune gate sensitivity and placement. A radar alone does not know daylight – add a lux sensor if lamps should stay off in bright rooms.", "hu": "A radar átlát vékony falon és műanyagon, és reagál ventilátorra, függönyre: hangold a kapuérzékenységet és az elhelyezést. A radar nem tudja, világos van-e – ha nappal ne kapcsoljon, tegyél mellé fénymérőt." }
+    },
+    {
+      "id": "filament", "project": "P01",
+      "title": { "en": "Filament dry box humidity", "hu": "Filamentdoboz páratartalma" },
+      "strong": ["filament box", "dry box", "filamentdoboz", "szaritodoboz", "filament humidity", "filament para"],
+      "keywords": ["filament", "dry", "drybox", "nedves", "nedvesseg", "spool", "printer", "3d", "humidity", "desiccant", "silica", "filament", "szaraz", "szaritas", "tekercs", "nyomtato", "para", "paratartalom", "szilikagel", "nedvszivo"],
+      "need": ["humidity"],
+      "prefer": { "humidity": 8, "weight": 3, "temperature": 1 },
+      "why": { "en": "Dry boxes run at low humidity, where cheap sensors drift most. A sealed I²C humidity sensor such as the SHT40 or SHT45 gives the most reliable trend; a load cell under the spool tracks remaining filament.", "hu": "A szárítódoboz alacsony páratartalmon üzemel, ahol az olcsó szenzorok a leginkább elcsúsznak. Egy zárt I²C-s páraszenzor, például SHT40 vagy SHT45, adja a legmegbízhatóbb trendet; a tekercs alatti mérőcella a maradék filamentet követi." },
+      "limits": { "en": "Below about 20 %RH absolute accuracy is rarely specified: rely on the trend and compare with a second sensor. Keep the ESP32 outside the box so its heat does not bias the reading.", "hu": "Kb. 20 %RH alatt az abszolút pontosságot ritkán adják meg: a trendre hagyatkozz, és vesd össze egy második szenzorral. Az ESP32 a dobozon kívül legyen, hogy a hője ne torzítson." }
+    },
+    {
+      "id": "ventilation", "project": "P03",
+      "title": { "en": "Ventilate on real CO₂", "hu": "Szellőztetés valódi CO₂ alapján" },
+      "strong": ["co2 ventilation", "ventilate on co2", "co2 szellozes", "szelloztetes co2", "stuffy room", "fulledt levego"],
+      "keywords": ["co2", "ventilation", "ventilate", "fan", "stuffy", "fresh air", "air quality", "bedroom", "window", "szelloztetes", "szellozes", "ventilator", "fulledt", "friss levego", "levegominoseg", "halo", "ablak"],
+      "need": ["co2", "eco2", "voc-index", "particulates"],
+      "prefer": { "co2": 10, "voc-index": 3, "particulates": 2, "eco2": 1 },
+      "penalty": ["eco2"],
+      "why": { "en": "Only an NDIR or photoacoustic sensor (SCD4x, SCD30, SenseAir S8, MH-Z19B) measures CO₂ directly. eCO₂ from MOX gas sensors is an estimate from VOCs and can stay low in a crowded room.", "hu": "Csak NDIR vagy fotoakusztikus szenzor (SCD4x, SCD30, SenseAir S8, MH-Z19B) mér közvetlenül CO₂-t. A MOX gázszenzorok eCO₂-értéke VOC-okból becsült, zsúfolt szobában is alacsony maradhat." },
+      "limits": { "en": "Automatic baseline calibration assumes the room reaches outdoor air (≈ 420 ppm) regularly. Fans and windows themselves are switched by a separate, properly rated device.", "hu": "Az automatikus alapvonal-kalibráció feltételezi, hogy a szoba rendszeresen kiszellőzik (≈ 420 ppm). A ventilátort és az ablakot külön, megfelelő terhelhetőségű eszköz kapcsolja." }
+    },
+    {
+      "id": "frost", "project": "P04",
+      "title": { "en": "Frost warning", "hu": "Fagyriasztás" },
+      "strong": ["frost warning", "frost alert", "fagyriasztas", "fagyveszely", "pipe freezing", "elfagy a cso"],
+      "keywords": ["frost", "freeze", "freezing", "below zero", "greenhouse", "pipe", "garden", "outdoor", "cold", "fagy", "fagyas", "nulla fok", "fagypont", "uveghaz", "foliasator", "cso", "kert", "kulter", "hideg"],
+      "need": ["temperature"],
+      "prefer": { "temperature": 6, "humidity": 1 },
+      "boost": ["M007", "R010"],
+      "why": { "en": "A waterproof DS18B20 probe on a 1-Wire cable reaches the cold spot while the ESP32 stays in a dry box. A TMP117 is the most accurate choice around 0 °C.", "hu": "A vízálló DS18B20 szonda 1-Wire kábelen eléri a hideg pontot, míg az ESP32 száraz dobozban marad. 0 °C körül a TMP117 a legpontosabb." },
+      "limits": { "en": "Measure at the coldest spot (ground level, north side), not inside the enclosure. A warning is only as reliable as the Wi-Fi and power: add a stale-data alert in Home Assistant.", "hu": "A leghidegebb ponton mérj (talajszint, északi oldal), ne a dobozban. A riasztás annyira megbízható, mint a Wi-Fi és a táp: Home Assistantban jelezd az elavult adatot is." }
+    },
+    {
+      "id": "leak", "project": "P05",
+      "title": { "en": "Water leak alarm", "hu": "Vízszivárgás-riasztó" },
+      "strong": ["water leak", "leak sensor", "vizszivargas", "beazas", "csotores", "washing machine leak", "mosogep szivarog"],
+      "keywords": ["leak", "water", "flood", "floor", "washing machine", "dishwasher", "boiler", "basement", "pipe", "szivargas", "viz", "elazas", "padlo", "mosogep", "mosogatogep", "bojler", "pince", "cso"],
+      "need": ["water-presence", "water-level", "water-flow"],
+      "prefer": { "water-presence": 8, "water-level": 4, "water-flow": 3 },
+      "why": { "en": "A probe or strip on the floor detects water early; a float switch reacts to standing water; a flow meter on the supply can flag continuous flow.", "hu": "A padlóra tett szonda vagy csík korán jelzi a vizet; az úszókapcsoló az álló vízre reagál; a betápra tett átfolyásmérő a folyamatos folyást jelezheti." },
+      "limits": { "en": "Power the probe only when sampling to slow electrolysis. Any automatic water shut-off valve must be a rated device installed by a qualified person; the ESP32 only signals.", "hu": "A szondát csak mintavételkor táplál, így lassabb az elektrolízis. Az automatikus vízelzáró szelep minősített eszköz legyen, szakember szerelje; az ESP32 csak jelez." }
+    },
+    {
+      "id": "irrigation", "project": "P06",
+      "title": { "en": "Soil moisture and watering", "hu": "Talajnedvesség és öntözés" },
+      "strong": ["soil moisture", "talajnedvesseg", "when to water", "mikor ontozzek"],
+      "keywords": ["soil", "plant", "plants", "water", "watering", "garden", "pot", "irrigation", "dry", "talaj", "noveny", "novenyek", "ontozes", "ontozni", "kert", "cserep", "szaraz", "virag"],
+      "need": ["soil-moisture", "rainfall", "water-flow", "analog-input"],
+      "prefer": { "soil-moisture": 8, "rainfall": 3, "water-flow": 2, "analog-input": 1 },
+      "why": { "en": "A capacitive probe does not corrode like the bare-fork type. Calibrate dry and wet readings in the pot and convert to %; use ADC1 pins while Wi-Fi is on.", "hu": "A kapacitív szonda nem korrodálódik, mint a csupasz villás típus. A cserépben kalibráld a száraz és a nedves értéket, és számold %-ra; Wi-Fi mellett ADC1-lábat használj." },
+      "limits": { "en": "Readings depend on soil type and probe depth: compare probes only after calibration. Valves and pumps run from a separate supply through a relay or MOSFET.", "hu": "Az érték a talajtól és a szonda mélységétől függ: csak kalibrálás után hasonlíts. A szelep és a szivattyú külön tápról, relén vagy MOSFET-en át megy." }
+    },
+    {
+      "id": "local-display", "project": "P07",
+      "title": { "en": "Local display next to the sensor", "hu": "Helyi kijelző a szenzor mellett" },
+      "strong": ["local display", "helyi kijelzo", "show on screen", "mutassa kijelzon"],
+      "keywords": ["display", "screen", "show", "oled", "e-paper", "dashboard", "wall", "kijelzo", "kepernyo", "mutassa", "megjelenit", "fali", "panel"],
+      "need": ["display"],
+      "prefer": { "display": 6, "touch": 1, "rotation-input": 1 },
+      "why": { "en": "An I²C OLED is the simplest; e-paper keeps the image without power for battery nodes; SPI TFTs allow colour graphs. The device keeps showing values even when Home Assistant is offline.", "hu": "Az I²C-s OLED a legegyszerűbb; az e-papír táp nélkül is megtartja a képet akkus csomóponthoz; az SPI-s TFT színes grafikonra jó. Az eszköz akkor is mutat értéket, ha a Home Assistant nem elérhető." },
+      "limits": { "en": "OLEDs burn in with static content: dim or rotate the page. Displays need fonts and RAM; prefer an S3 with PSRAM for large colour screens.", "hu": "Az OLED állóképnél beég: halványíts vagy váltogasd az oldalt. A kijelző betűkészletet és RAM-ot igényel; nagy színes kijelzőhöz PSRAM-os S3 ajánlott." }
+    },
+    {
+      "id": "ble-proxy", "project": "P08",
+      "title": { "en": "Bluetooth proxy for Home Assistant", "hu": "Bluetooth-proxy Home Assistanthoz" },
+      "strong": ["bluetooth proxy", "ble proxy", "bluetooth-proxy", "ble-proxy"],
+      "keywords": ["bluetooth", "ble", "proxy", "range", "thermometer", "xiaomi", "switchbot", "hatotav", "bluetooth", "homero", "tavoli szoba"],
+      "need": [],
+      "prefer": {},
+      "boards": ["esp32-devkitc-v4", "esp32-c3-devkitm-1", "esp32-s3-devkitc-1-v1.1", "olimex-esp32-poe-iso", "m5stack-atom-echo"],
+      "why": { "en": "A board with BLE that is always powered can forward Bluetooth advertisements to Home Assistant from a distant room. No sensor is needed; Ethernet boards free the radio for Bluetooth.", "hu": "Egy folyamatosan táplált, BLE-képes panel távoli szobából továbbítja a Bluetooth-hirdetéseket a Home Assistantnak. Szenzor nem kell; az Ethernetes panel a rádiót a Bluetooth-nak hagyja." },
+      "limits": { "en": "ESP32-S2 and ESP8266 have no BLE. Active GATT connections use memory; check free heap before adding voice or camera roles.", "hu": "Az ESP32-S2-nek és az ESP8266-nak nincs BLE-je. Az aktív GATT-kapcsolat memóriát fogyaszt; hang- vagy kameraszerep előtt nézd meg a szabad memóriát." }
+    },
+    {
+      "id": "climate", "title": { "en": "Room temperature and humidity", "hu": "Szoba hőmérséklete és páratartalma" },
+      "strong": ["room climate", "szobaklima"],
+      "keywords": ["room", "temperature", "humidity", "bedroom", "living room", "mould", "mold", "szoba", "homerseklet", "paratartalom", "haloszoba", "nappali", "penesz"],
+      "need": ["temperature", "humidity"],
+      "prefer": { "humidity": 4, "temperature": 3, "co2": 1 },
+      "why": { "en": "Digital I²C sensors (SHT4x, BME280, AHT20) are accurate enough for comfort and mould-risk automations and share one bus.", "hu": "A digitális I²C-szenzorok (SHT4x, BME280, AHT20) komfort- és penészveszély-automatizáláshoz elég pontosak, és egy buszon osztoznak." },
+      "limits": { "en": "Mount away from the ESP32, sun and radiators.", "hu": "Szereld távol az ESP32-től, a naptól és a radiátortól." }
+    },
+    {
+      "id": "door-window", "title": { "en": "Door and window state", "hu": "Ajtó- és ablakállapot" },
+      "strong": ["door open", "window open", "nyitva maradt", "ajto nyitva", "ablak nyitva"],
+      "keywords": ["door", "window", "open", "closed", "mailbox", "garage", "ajto", "ablak", "nyitva", "zarva", "postalada", "garazs"],
+      "need": ["contact", "magnetic-field", "distance", "tilt"],
+      "prefer": { "contact": 8, "magnetic-field": 3, "distance": 2, "tilt": 1 },
+      "why": { "en": "A reed contact with the internal pull-up is the simplest and most reliable door sensor.", "hu": "A belső felhúzással használt reed kontaktus a legegyszerűbb és legmegbízhatóbb ajtóérzékelő." },
+      "limits": { "en": "Debounce the input; long cables need protection.", "hu": "Pergésmentesítsd a bemenetet; hosszú kábelhez védelem kell." }
+    },
+    {
+      "id": "energy", "title": { "en": "Low-voltage current and power", "hu": "Törpefeszültségű áram és teljesítmény" },
+      "strong": ["power monitor", "current monitor", "arammeres", "teljesitmenymeres"],
+      "keywords": ["current", "power", "watt", "solar", "battery", "consumption", "aram", "teljesitmeny", "napelem", "akku", "fogyasztas"],
+      "need": ["current", "power", "voltage"],
+      "prefer": { "power": 4, "current": 4, "voltage": 2, "energy": 2 },
+      "why": { "en": "INA-series shunt monitors measure DC current and bus voltage on low-voltage circuits such as solar or battery systems.", "hu": "Az INA sorozatú söntmonitorok törpefeszültségű körök (napelem, akku) egyenáramát és buszfeszültségét mérik." },
+      "limits": { "en": "Low-voltage DC only. Mains energy metering needs certified, isolated devices – not covered here.", "hu": "Csak törpefeszültségű DC. Hálózati fogyasztásméréshez minősített, leválasztott eszköz kell – ez nem tárgya az atlasznak." }
+    },
+    {
+      "id": "tank-level", "title": { "en": "Tank or cistern level", "hu": "Tartály- vagy ciszternaszint" },
+      "strong": ["tank level", "cistern level", "tartalyszint", "ciszterna szint"],
+      "keywords": ["tank", "cistern", "level", "rain barrel", "well", "tartaly", "ciszterna", "szint", "esovizgyujto", "kut"],
+      "need": ["distance", "water-level"],
+      "prefer": { "water-level": 4, "distance": 4 },
+      "boost": ["R015"],
+      "why": { "en": "A sealed ultrasonic sensor (A02YYUW) measures from above without touching the water; a float switch gives a reliable high or low alarm.", "hu": "A zárt ultrahangos szenzor (A02YYUW) felülről, a víz érintése nélkül mér; az úszókapcsoló megbízható alsó vagy felső riasztást ad." },
+      "limits": { "en": "Condensation and narrow tanks cause echoes; keep the sensor clear of walls.", "hu": "A kondenzvíz és a szűk tartály visszhangot okoz; a szenzor ne legyen a fal mellett." }
+    },
+    {
+      "id": "weighing", "title": { "en": "Weighing", "hu": "Mérlegelés" },
+      "strong": ["load cell", "merocella"],
+      "keywords": ["weight", "scale", "weigh", "kg", "gram", "suly", "merleg", "merni", "gramm"],
+      "need": ["weight"],
+      "prefer": { "weight": 5 },
+      "why": { "en": "A load cell with a 24-bit ADC (HX711 or NAU7802) measures weight; calibrate with a known mass.", "hu": "A mérőcella 24 bites ADC-vel (HX711 vagy NAU7802) mér súlyt; ismert tömeggel kalibráld." },
+      "limits": { "en": "Temperature drift and mechanical creep need periodic tare.", "hu": "A hődrift és a mechanikai kúszás miatt időnként tárázni kell." }
+    },
+    {
+      "id": "voice-audio", "title": { "en": "Voice assistant and audio", "hu": "Hangasszisztens és hang" },
+      "strong": ["voice assistant", "hangasszisztens", "assist satellite"],
+      "keywords": ["voice", "speaker", "microphone", "assist", "wake word", "audio", "hang", "hangszoro", "mikrofon", "ebreszto szo"],
+      "need": ["audio-in", "audio-out"],
+      "prefer": { "audio-in": 4, "audio-out": 4 },
+      "why": { "en": "An I²S microphone and amplifier on an ESP32-S3 with PSRAM, or a finished device such as the ATOM Echo or S3-BOX-3.", "hu": "I²S-mikrofon és erősítő PSRAM-os ESP32-S3-on, vagy kész eszköz, például ATOM Echo vagy S3-BOX-3." },
+      "limits": { "en": "Keep I²S lines short and separate from I²C.", "hu": "Az I²S-vonalak legyenek rövidek, és külön az I²C-től." }
+    }
+  ]
+}

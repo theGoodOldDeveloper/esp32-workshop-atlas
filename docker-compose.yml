@@ -1,0 +1,42 @@
+# Docker Compose for the VPS. Nginx Proxy Manager (NPM) terminates HTTPS and forwards to this container.
+# 1. cp .env.example .env  and set SITE_URL (and optionally PORT / NPM_NETWORK)
+# 2. docker compose up -d --build
+# 3. In NPM: Proxy Host → Forward Hostname "esp32-atlas", Forward Port 3000 (same Docker network),
+#    or the host IP and ${PORT} when NPM is not on the shared network.
+services:
+  esp32-atlas:
+    build:
+      context: .
+      args:
+        SITE_URL: ${SITE_URL:-http://localhost:3000}
+        MAILERLITE_FORM_URL: ${MAILERLITE_FORM_URL:-https://preview.mailerlite.io/forms/1669220/206930130626413906/share}
+    image: esp32-atlas:latest
+    container_name: esp32-atlas
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      SITE_URL: ${SITE_URL:-http://localhost:3000}
+      PORT: 3000
+    # bound to localhost only; NPM reaches the container over the shared network
+    ports:
+      - "127.0.0.1:${PORT:-3000}:3000"
+    networks:
+      - proxy
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
+
+networks:
+  proxy:
+    name: ${NPM_NETWORK:-npm_default}
+    external: true

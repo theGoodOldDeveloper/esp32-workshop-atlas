@@ -1,0 +1,2367 @@
+[
+  {
+    "id": "M001",
+    "name": "SHT40",
+    "category": "Hőmérséklet és páratartalom",
+    "bus": "I²C",
+    "address": "0x44",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "Digitális hőmérséklet és relatív pára. A szokásos SHT40 alapcíme 0x44, az SHT45 ugyanennek a családnak pontosabb tagja.",
+    "application": "Filamentdobozban a fedél lezárása után kövesd a visszaszáradás idejét. Tegyél mellé egy másik szondát összehasonlításhoz.",
+    "caution": "A panelt a rádiótól távol, réselt rekeszben tartsd. A belső fűtés alatt a minta torzít.",
+    "source": "https://esphome.io/components/sensor/sht4x/",
+    "page": 17
+  },
+  {
+    "id": "M002",
+    "name": "SHT31-D",
+    "category": "Hőmérséklet és páratartalom",
+    "bus": "I²C",
+    "address": "0x44",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "Hőmérséklet és RH, ADDR magas szinten 0x45. Így két azonos modul is elfér egy buszon.",
+    "application": "Fürdő és előtér összevetése. A ventilátort a két abszolút páratartalom különbsége alapján járasd.",
+    "caution": "A fröccsenő víztől membránnal védd. Az azonos című SHT40 mellett állítsd át a címet.",
+    "source": "https://esphome.io/components/sensor/sht3xd/",
+    "page": 17
+  },
+  {
+    "id": "M003",
+    "name": "AHT20",
+    "category": "Hőmérséklet és páratartalom",
+    "bus": "I²C",
+    "address": "0x38",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "Olcsó kombinált érzékelő, rögzített cím. A platform neve a korábbi AHT10 típusra utal.",
+    "application": "Szobánkénti klímatérképhez azonos helyen mérd össze a példányokat, majd dokumentáld az eltérést.",
+    "caution": "Állítsd be a megfelelő változatot. A kombinált AHT20 + BMP280 panel két külön érzékelőt tartalmaz.",
+    "source": "https://esphome.io/components/sensor/aht10/",
+    "page": 18
+  },
+  {
+    "id": "M004",
+    "name": "DHT11 / DHT22",
+    "category": "Hőmérséklet és páratartalom",
+    "bus": "DHT",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO27",
+        "module_pin": "DATA",
+        "condition": "4k7 felhúzás 3V3-ra"
+      }
+    ],
+    "description": "Saját időzített adatvonal, a DHT22 másik neve AM2302. A kék DHT11 durvább felbontású.",
+    "application": "Már meglévő kezdőkészletből műhelyklíma. Hasonlítsd össze az ugrások méretét az SHT40 görbéjével.",
+    "caution": "Csak 3,3 V-on specifikált kivitelhez. A csupasz négylábú tok rács felől balról VCC, DATA, NC, GND. A modul sorrendje eltérhet.",
+    "source": "https://esphome.io/components/sensor/dht/",
+    "page": 18
+  },
+  {
+    "id": "M005",
+    "name": "BME280",
+    "category": "Hőmérséklet és páratartalom",
+    "bus": "I²C",
+    "address": "0x76",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "Hőmérséklet, légnyomás és RH. SDO alacsony szinten 0x76, magasan 0x77. I²C módban CSB magas.",
+    "application": "Kerti állomáson számolj háromórás nyomásváltozást. A helyi mérést azonos magasságra korrigált adatokkal vesd össze.",
+    "caution": "Ha nincs páraadat, ellenőrizd a chipazonosítót. A BMP280 külsőre nagyon hasonló.",
+    "source": "https://esphome.io/components/sensor/bme280/",
+    "page": 19
+  },
+  {
+    "id": "M006",
+    "name": "BMP280",
+    "category": "Hőmérséklet és páratartalom",
+    "bus": "I²C",
+    "address": "0x77",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "Nyomás és hőmérséklet, két lehetséges cím 0x76 és 0x77. I²C-hez CSB magas.",
+    "application": "Pince és padlás nyomástrendjének összevetése. Mérés előtt tedd egymás mellé a két panelt.",
+    "caution": "Légmentesen zárt tokban a belső légteret méri. Hagyj védett nyomáskiegyenlítő nyílást.",
+    "source": "https://esphome.io/components/sensor/bmp280/",
+    "page": 19
+  },
+  {
+    "id": "M007",
+    "name": "DS18B20",
+    "category": "Hőmérséklet és páratartalom",
+    "bus": "1-Wire",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VDD",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO27",
+        "module_pin": "DQ",
+        "condition": "4k7 felhúzás 3V3-ra"
+      }
+    ],
+    "description": "Digitális szonda, 9–12 bites felbontás, egyedi 64 bites ROM-azonosító. Több példány közös DQ vezetéken működik.",
+    "application": "Előremenő és visszatérő csövet mérj azonos rögzítéssel, külső hőszigeteléssel. Cím szerint nevezd el a szondákat.",
+    "caution": "TO-92 lapos oldal felől, lábak lefelé balról GND, DQ, VDD. A kábel színe gyártófüggő. Tartós 85 °C-nál ellenőrizd a tápot.",
+    "source": "https://esphome.io/components/sensor/dallas_temp/",
+    "page": 20
+  },
+  {
+    "id": "M008",
+    "name": "NTC 10 kΩ",
+    "category": "Hőmérséklet és páratartalom",
+    "bus": "ADC",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "R1",
+        "condition": "10 kΩ"
+      },
+      {
+        "board_pin": "GPIO34",
+        "module_pin": "csomópont",
+        "condition": "R1 alsó vége + NTC felső"
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "NTC",
+        "condition": "alsó"
+      }
+    ],
+    "description": "A névleges érték általában 25 °C-ra vonatkozik. A B értéket a konkrét termisztor adatlapjáról vedd.",
+    "application": "Doboz falára ragasztva figyeld a felmelegedést. A lánc ADC, resistance, majd ntc. Az ábrán DOWNSTREAM az NTC.",
+    "caution": "Két ponton ellenőrizd a jellemző tartományban. A B3950 csak az így jelölt típushoz jó.",
+    "source": "https://esphome.io/components/sensor/ntc/",
+    "page": 20
+  },
+  {
+    "id": "M009",
+    "name": "LM35",
+    "category": "Hőmérséklet és páratartalom",
+    "bus": "ADC",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "5V",
+        "module_pin": "+Vs",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO34",
+        "module_pin": "Vout",
+        "condition": ""
+      }
+    ],
+    "description": "Analóg, 10 mV/°C. 25 °C körül 0,25 V a jel, az egyszerű kapcsolás pozitív hőmérsékletre való.",
+    "application": "Régi alkatrész kipróbálásához mérj multiméterrel is. A voltban kapott eredményt szorozd százzal.",
+    "caution": "Az 5 V táp nem kerülhet a bemenetre. A pontos tokrajzot ellenőrizd, alacsony feszültségnél az ESP ADC hibája nagy lehet.",
+    "source": "https://esphome.io/components/sensor/adc/",
+    "page": 21
+  },
+  {
+    "id": "M010",
+    "name": "MAX6675",
+    "category": "Hőmérséklet és páratartalom",
+    "bus": "SPI",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO18",
+        "module_pin": "SCK",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO19",
+        "module_pin": "SO",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO27",
+        "module_pin": "CS",
+        "condition": ""
+      }
+    ],
+    "description": "K típusú hőelem átalakító hidegpont-kompenzációval, 0,25 °C lépéssel, csak olvasási SPI.",
+    "application": "Szárítódoboz levegőjének független trendje. A szonda megengedett hőmérséklete külön korlát.",
+    "caution": "A K+ és K− polaritás számít. A panel maradjon a meleg téren kívül, szigetelt mérőcsúccsal dolgozz.",
+    "source": "https://esphome.io/components/sensor/max6675/",
+    "page": 21
+  },
+  {
+    "id": "M011",
+    "name": "MAX31865",
+    "category": "Hőmérséklet és páratartalom",
+    "bus": "SPI",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO18",
+        "module_pin": "SCK",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO19",
+        "module_pin": "SDO",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO23",
+        "module_pin": "SDI",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO27",
+        "module_pin": "CS",
+        "condition": ""
+      }
+    ],
+    "description": "Ellenállás-hőmérő illesztő Pt100 vagy Pt1000 szondához. Két-, három- és négyvezetékes kapcsolás lehetséges.",
+    "application": "Pontosan ismételhető csőméréshez illeszd az RTD névleges értékét és a panel referencia-ellenállását.",
+    "caution": "A forraszhidakat a vezetékszámra állítsd. A szonda F és RTD kapcsait a konkrét modul rajza szerint párosítsd.",
+    "source": "https://esphome.io/components/sensor/max31865/",
+    "page": 22
+  },
+  {
+    "id": "M012",
+    "name": "BME680",
+    "category": "Hőmérséklet és páratartalom",
+    "bus": "I²C",
+    "address": "0x77",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "Hőmérséklet, RH, nyomás és fűtött gázérzékelő ellenállása. Másik cím 0x76.",
+    "application": "Főzés vagy takarítás után figyeld, mikor tér vissza az érték a megszokott alapvonalhoz.",
+    "caution": "Az ellenállásból közvetlen CO2-koncentráció nem számolható. A fűtési profil és a pára befolyásolja a jelet.",
+    "source": "https://esphome.io/components/sensor/bme680/",
+    "page": 22
+  },
+  {
+    "id": "M013",
+    "name": "SCD40 / SCD41",
+    "category": "Levegőminőség és szellőzés",
+    "bus": "I²C",
+    "address": "0x62",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "Fotoakusztikus CO2-mérés, RH és hőmérséklet. Az SCD41 egyszeri mérési módja ritkán ébredő csomóponthoz is érdekes.",
+    "application": "Hálószobában ötperces átlagra indíts szellőzési jelzést. Külön visszaállási küszöbbel kerüld a kapcsolgatást.",
+    "caution": "Az automatikus alapvonal-korrekcióhoz rendszeres friss levegő kell. Az áramcsúcsokra méretezd a tápot.",
+    "source": "https://esphome.io/components/sensor/scd4x/",
+    "page": 23
+  },
+  {
+    "id": "M014",
+    "name": "MH-Z19B",
+    "category": "Levegőminőség és szellőzés",
+    "bus": "UART",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "5V",
+        "module_pin": "Vin",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO16",
+        "module_pin": "TX",
+        "condition": "9600"
+      },
+      {
+        "board_pin": "GPIO17",
+        "module_pin": "RX",
+        "condition": ""
+      }
+    ],
+    "description": "NDIR CO2-modul, 9600 bit/s. A típustól függő mérési tartományt ellenőrizd a címkén.",
+    "application": "Nappali CO2-trend. A bemelegedési időben kapott adatot hagyd ki a szabályozásból.",
+    "caution": "Ne kalibrálj zárt szobában becsült 400 ppm-re. Az automatikus korrekció pincében félrevezethet.",
+    "source": "https://esphome.io/components/sensor/mhz19/",
+    "page": 23
+  },
+  {
+    "id": "M015",
+    "name": "SGP40 / SGP41",
+    "category": "Levegőminőség és szellőzés",
+    "bus": "I²C",
+    "address": "0x59",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "Relatív VOC-index, az SGP41 NOx-indexet is ad. A két változat azonos című.",
+    "application": "Főzés és tisztítószer hatása. Adj meg külső párát és hőmérsékletet a kompenzációhoz.",
+    "caution": "A tanuló algoritmus a helyi háttérhez igazodik. Tartsd folyamatos üzemben, hidegindítás után várj.",
+    "source": "https://esphome.io/components/sensor/sgp4x/",
+    "page": 24
+  },
+  {
+    "id": "M016",
+    "name": "PMS5003",
+    "category": "Levegőminőség és szellőzés",
+    "bus": "UART",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "5V",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO16",
+        "module_pin": "TX",
+        "condition": "9600"
+      }
+    ],
+    "description": "Ventilátoros optikai részecskeszámláló. PM1, PM2,5 és PM10 becslés, 9600 bit/s, 8N1.",
+    "application": "Műhelyben mérj alapállapotot, majd azonos helyen a légtisztító bekapcsolása után lecsengést.",
+    "caution": "Hagyd szabadon mindkét légnyílást. A pára torzíthat. Ultrafineméretű részecskék és gázok megítélésére kevés.",
+    "source": "https://esphome.io/components/sensor/pmsx003/",
+    "page": 24
+  },
+  {
+    "id": "M017",
+    "name": "SPS30",
+    "category": "Levegőminőség és szellőzés",
+    "bus": "I²C",
+    "address": "0x69",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "5V",
+        "module_pin": "VDD",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND+SEL",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "Optikai porérzékelő I²C vagy UART kapcsolattal. I²C címe 0x69. SEL a bekapcsolás előtt kerüljön földre.",
+    "application": "A szűrő hatását azonos ventilátorfokozat és azonos mérési idő mellett értékeld.",
+    "caution": "Az 5 V táp mellett az SDA és SCL felhúzása 3,3 V legyen. A légáram útját ne zárd rövidre a házban.",
+    "source": "https://esphome.io/components/sensor/sps30/",
+    "page": 25
+  },
+  {
+    "id": "M018",
+    "name": "MQ-2 / MQ-3",
+    "category": "Levegőminőség és szellőzés",
+    "bus": "ADC",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "5V",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO34",
+        "module_pin": "AO",
+        "condition": "10k soros + 15k GND-re"
+      }
+    ],
+    "description": "Fűtött, keresztérzékeny félvezető. Az MQ-2 több éghető gázra, az MQ-3 alkoholgőzre is reagál.",
+    "application": "Kizárólag demonstrációra naplózd a bemelegedési görbét tiszta levegőn. Az analóg érték relatív.",
+    "caution": "Tápigényes és forró lehet. A DO kimenetet hagyd szabadon. Életvédelmi riasztásra vagy alkoholszint mérésére alkalmatlan.",
+    "source": "https://esphome.io/components/sensor/adc/",
+    "page": 25
+  },
+  {
+    "id": "M019",
+    "name": "HC-SR501 PIR",
+    "category": "Jelenlét, távolság és nyitás",
+    "bus": "GPIO",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "5V",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO27",
+        "module_pin": "OUT",
+        "condition": "3.3 V"
+      }
+    ],
+    "description": "Passzív infravörös mozgásérzékelő, Fresnel-lencse, állítható késleltetés és újraindítási mód.",
+    "application": "Folyosón keresztirányú mozgásra fordítsd. Az első percben hagyd stabilizálódni, utána teszteld mindkét irányból.",
+    "caution": "Csak ellenőrzött 3,3 V OUT esetén közvetlen. A mozdulatlan embert elveszítheti. Kerüld a radiátort és a napsütést.",
+    "source": "https://esphome.io/components/binary_sensor/gpio/",
+    "page": 26
+  },
+  {
+    "id": "M020",
+    "name": "LD2410B / LD2410C",
+    "category": "Jelenlét, távolság és nyitás",
+    "bus": "UART",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "5V",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO16",
+        "module_pin": "TX",
+        "condition": "256000"
+      },
+      {
+        "board_pin": "GPIO17",
+        "module_pin": "RX",
+        "condition": ""
+      }
+    ],
+    "description": "24 GHz-es radar mozgó és nyugalmi jelenléttel. Gyári UART 256000 bit/s, 8N1. A B és C panel alakja eltér.",
+    "application": "Dolgozószobában ülve állítsd be a kapunkénti érzékenységet. Próbáld ki üres székkel, járó ventilátorral is.",
+    "caution": "Vékony fal mögé is érzékelhet. A csatlakozó sorrendjét a konkrét modellen olvasd le. Az OUT opcionális.",
+    "source": "https://esphome.io/components/sensor/ld2410/",
+    "page": 26
+  },
+  {
+    "id": "M021",
+    "name": "LD2450",
+    "category": "Jelenlét, távolság és nyitás",
+    "bus": "UART",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "5V",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO16",
+        "module_pin": "TX",
+        "condition": "256000"
+      },
+      {
+        "board_pin": "GPIO17",
+        "module_pin": "RX",
+        "condition": ""
+      }
+    ],
+    "description": "24 GHz-es többcélú követés, legfeljebb három cél X és Y helyzete. Gyári UART 256000 bit/s.",
+    "application": "Különítsd el az íróasztal és az ajtó zónáját. Sétálj végig a határokon, és naplózd a koordinátákat.",
+    "caution": "Az irány és a szerelési szög meghatározza a koordinátákat. Ellenőrizd a firmware-verziót és az álló célok követését.",
+    "source": "https://esphome.io/components/sensor/ld2450/",
+    "page": 27
+  },
+  {
+    "id": "M022",
+    "name": "Reed kontaktus",
+    "category": "Jelenlét, távolság és nyitás",
+    "bus": "GPIO",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "GND",
+        "module_pin": "B",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO27",
+        "module_pin": "A",
+        "condition": "belső felhúzás"
+      }
+    ],
+    "description": "Mágnessel működtetett száraz érintkező, két vezeték, polaritás nélkül. NO vagy NC kivitel.",
+    "application": "Kapunál külön zárt és nyitott véghelyzetet mérj. A két jel egyidejű aktív állapota legyen hibajel.",
+    "caution": "Mérd ki a nyugalmi állapotot. Hosszú kültéri szakaszhoz válassz védett bemeneti illesztőt. A motorvezérlő kimenetére ne kösd.",
+    "source": "https://esphome.io/components/binary_sensor/gpio/",
+    "page": 27
+  },
+  {
+    "id": "M023",
+    "name": "HC-SR04",
+    "category": "Jelenlét, távolság és nyitás",
+    "bus": "Impulzus",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "5V",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO25",
+        "module_pin": "TRIG",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO26",
+        "module_pin": "ECHO",
+        "condition": "10k soros + 15k GND-re"
+      }
+    ],
+    "description": "Ultrahangos futásidőmérés külön TRIG és ECHO vonallal. A gyakori kivitel 5 V-os.",
+    "application": "Tartály tetején üres és tele távolságot rögzíts. Fogadj csak több mintán át stabil visszhangot.",
+    "caution": "Az ECHO osztó kötelező 5 V jelnél. Csak 3,3 V triggert elfogadó típushoz. Pára és ferde felület elnyelheti a visszhangot.",
+    "source": "https://esphome.io/components/sensor/ultrasonic/",
+    "page": 28
+  },
+  {
+    "id": "M024",
+    "name": "VL53L0X",
+    "category": "Jelenlét, távolság és nyitás",
+    "bus": "I²C",
+    "address": "0x29",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "Optikai ToF távolságmérés, indításkor 0x29. Több érzékelőhöz külön XSHUT vezérlés szükséges.",
+    "application": "Postaládában a fedél távolságát mérd. Az üres és telt állapotot különböző felületű borítékokkal próbáld.",
+    "caution": "3,3 V-kompatibilis illesztett panelt használj. A fedőablak visszaverődése és az erős napfény csökkenti a hatótávot.",
+    "source": "https://esphome.io/components/sensor/vl53l0x/",
+    "page": 28
+  },
+  {
+    "id": "M025",
+    "name": "IR akadályérzékelő",
+    "category": "Jelenlét, távolság és nyitás",
+    "bus": "GPIO",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO27",
+        "module_pin": "DO",
+        "condition": ""
+      }
+    ],
+    "description": "Infravörös adó és vevő, komparátorral, gyakran állítható küszöbbel. Sok panelen aktív alacsony jel.",
+    "application": "Tekercs vagy tárgy jelenlétét figyeld rövid, rögzített távolságból. A fekete és fényes anyagot külön teszteld.",
+    "caution": "A visszavert fény függ a színtől. Biztonsági fénysorompóként nem használható.",
+    "source": "https://esphome.io/components/binary_sensor/gpio/",
+    "page": 29
+  },
+  {
+    "id": "M026",
+    "name": "TCRT5000 vonalkövető",
+    "category": "Jelenlét, távolság és nyitás",
+    "bus": "GPIO",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO27",
+        "module_pin": "DO",
+        "condition": ""
+      }
+    ],
+    "description": "Közeli reflexiós optocsatoló. Az ábra komparátoros modulra vonatkozik. A nyers alkatrész külön ellenállásokat igényel.",
+    "application": "Forgó korong kontrasztos jelölésén számolj impulzusokat. Először kézzel fordíts pontosan tízet.",
+    "caution": "Rögzítsd a légrést és árnyékold oldalról. Fordulatszámhoz pulse_meter és az egy fordulatra jutó jelek száma kell.",
+    "source": "https://esphome.io/components/binary_sensor/gpio/",
+    "page": 29
+  },
+  {
+    "id": "M027",
+    "name": "Digitális Hall-modul",
+    "category": "Jelenlét, távolság és nyitás",
+    "bus": "GPIO",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO27",
+        "module_pin": "DO",
+        "condition": ""
+      }
+    ],
+    "description": "Mágneses kapcsoló. A kiválasztott változat 3,3 V-os digitális panel, saját felhúzással.",
+    "application": "Fiók véghelyzeténél próbáld megfordítani a mágnest, majd mérd meg a be- és kikapcsolási távolságot.",
+    "caution": "A reteszelő kivitel ellentétes pólust is igényelhet. A gyakori A3144 tápigénye eltérhet, ellenőrizd az adatlapját.",
+    "source": "https://esphome.io/components/binary_sensor/gpio/",
+    "page": 30
+  },
+  {
+    "id": "M028",
+    "name": "Billenőkapcsoló",
+    "category": "Jelenlét, távolság és nyitás",
+    "bus": "GPIO",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "GND",
+        "module_pin": "B",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO27",
+        "module_pin": "A",
+        "condition": "belső felhúzás"
+      }
+    ],
+    "description": "Golyós, higanymentes kétpólusú kontaktus. Dőléshatár átlépését jelzi, szögértéket nem ad.",
+    "application": "Postaláda fedelére rögzítve a felnyitás eseményét naplózd. Szoftveresen szűrd a többszörös kapcsolást.",
+    "caution": "Az érzékelő szögét felszerelt helyzetben állítsd be. Rázkódás és pattogás hamis eseményeket okozhat.",
+    "source": "https://esphome.io/components/binary_sensor/gpio/",
+    "page": 30
+  },
+  {
+    "id": "M029",
+    "name": "BH1750",
+    "category": "Fény, hang és kezelőszervek",
+    "bus": "I²C",
+    "address": "0x23",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "Digitális megvilágítás luxban, ADDR magas szinten 0x5C.",
+    "application": "Redőny vezérléséhez vegyél tízperces átlagot, és külön küszöböt írj elő a két irányra.",
+    "caution": "Helyben állítsd be a küszöböket a végleges fedéllel. A lámpa saját fénye visszacsatolást okozhat.",
+    "source": "https://esphome.io/components/sensor/bh1750/",
+    "page": 31
+  },
+  {
+    "id": "M030",
+    "name": "VEML7700",
+    "category": "Fény, hang és kezelőszervek",
+    "bus": "I²C",
+    "address": "0x10",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "Digitális fényérzékelő állítható erősítéssel és integrációs idővel. Címe rögzített.",
+    "application": "Árnyékolásnál déli napsütésben és alkonyatkor is ellenőrizd a telítést. Azonos irányba néző eszközöket hasonlíts.",
+    "caution": "A hosszabb integráció érzékenyebb, de lassabb. A diffúzor fényveszteségét a végső házzal mérd.",
+    "source": "https://esphome.io/components/sensor/veml7700/",
+    "page": 31
+  },
+  {
+    "id": "M031",
+    "name": "LDR fotóellenállás",
+    "category": "Fény, hang és kezelőszervek",
+    "bus": "ADC",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "LDR",
+        "condition": "felső"
+      },
+      {
+        "board_pin": "GPIO34",
+        "module_pin": "csomópont",
+        "condition": "LDR alsó + R1 felső"
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "R1",
+        "condition": "alsó 10 kΩ"
+      }
+    ],
+    "description": "Passzív fényfüggő ellenállás. Az ábra szerinti felső LDR esetén a feszültség a fénnyel nő.",
+    "application": "Szekrényvilágítás visszajelzése. Zárt és nyitott ajtónál külön rögzíts egy percnyi mintát.",
+    "caution": "A jel nem lineáris luxérték. A komparátoros AO/DO panel már tartalmazhat osztót.",
+    "source": "https://esphome.io/components/sensor/adc/",
+    "page": 32
+  },
+  {
+    "id": "M032",
+    "name": "LTR390",
+    "category": "Fény, hang és kezelőszervek",
+    "bus": "I²C",
+    "address": "0x53",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "Külön láthatófény- és UV-csatorna. Az erősítés és a felbontás befolyásolja a skálát.",
+    "application": "Napellenző két oldalán vizsgáld az árnyékolás relatív hatását azonos tájolással.",
+    "caution": "Az ablaküveg és sok nyomtatott műanyag elnyeli az UV-t. Egyéni UV-dózis megállapítására ne használd.",
+    "source": "https://esphome.io/components/sensor/ltr390/",
+    "page": 32
+  },
+  {
+    "id": "M033",
+    "name": "TCS34725",
+    "category": "Fény, hang és kezelőszervek",
+    "bus": "I²C",
+    "address": "0x29",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "Vörös, zöld, kék és szűretlen fénycsatorna. A panel fehér megvilágító LED-et is tartalmazhat.",
+    "application": "Készülék állapotjelzőjéről olvasd le a színt fényzáró, nyomtatott gallérral. Külön tanítsd a kikapcsolt állapotot.",
+    "caution": "Saját LED-jét kapcsold ki fényforrás mérésénél. A VL53L0X címe ütközik. A képen szereplő TCS3200 frekvenciakimenetű.",
+    "source": "https://esphome.io/components/sensor/tcs34725/",
+    "page": 33
+  },
+  {
+    "id": "M034",
+    "name": "IR lángérzékelő",
+    "category": "Fény, hang és kezelőszervek",
+    "bus": "GPIO",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO27",
+        "module_pin": "DO",
+        "condition": ""
+      }
+    ],
+    "description": "Széles infravörös tartományú fotodióda küszöbkapcsolóval. A DO csak a határ átlépését közli.",
+    "application": "Oktatási optikai próbához használj infravörös távirányítót. Vizsgáld a környezeti fény hatását.",
+    "caution": "A napsütés is kiválthatja. Tűzjelzéshez tanúsított érzékelőt használj.",
+    "source": "https://esphome.io/components/binary_sensor/gpio/",
+    "page": 33
+  },
+  {
+    "id": "M035",
+    "name": "Mikrofonos küszöbmodul",
+    "category": "Fény, hang és kezelőszervek",
+    "bus": "GPIO",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO27",
+        "module_pin": "DO",
+        "condition": ""
+      }
+    ],
+    "description": "Elektret mikrofon és komparátor, például KY-038 megfelelő változata. Egybites eseményjel.",
+    "application": "Csengő közelében naplózd a hangimpulzusokat. A több rövid impulzust egy eseménnyé vond össze.",
+    "caution": "A trimmer a küszöböt állítja. A modul nem mér hiteles dB értéket és beszédfelismeréshez kevés.",
+    "source": "https://esphome.io/components/binary_sensor/gpio/",
+    "page": 34
+  },
+  {
+    "id": "M036",
+    "name": "TTP223",
+    "category": "Fény, hang és kezelőszervek",
+    "bus": "GPIO",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO27",
+        "module_pin": "OUT",
+        "condition": ""
+      }
+    ],
+    "description": "Egycsatornás kapacitív érintőgomb. Forraszhíddal többféle aktivitás és kapcsolási mód választható.",
+    "application": "Vékony, nyomtatott előlap mögött jelenetváltó. Indításkor ne érintsd a felületet, hogy beálljon a referencia.",
+    "caution": "A végleges falvastagsággal teszteld. A vízfilm és a vezető töltetű filament hamis kapcsolást okozhat.",
+    "source": "https://esphome.io/components/binary_sensor/gpio/",
+    "page": 34
+  },
+  {
+    "id": "M037",
+    "name": "MPR121",
+    "category": "Fény, hang és kezelőszervek",
+    "bus": "I²C",
+    "address": "0x5A",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "12 kapacitív csatorna, jellemző címtartomány 0x5A–0x5D. Az E0–E11 pontok elektródák.",
+    "application": "Rézfóliából készíts három érintőzónát. A vezetékek legyenek rövidek és közel azonos hosszúak.",
+    "caution": "A busz mellett az elektródákat is csatlakoztasd. A kioldási küszöb legyen kisebb az érintésinél.",
+    "source": "https://esphome.io/components/binary_sensor/mpr121/",
+    "page": 35
+  },
+  {
+    "id": "M038",
+    "name": "EC11 forgójeladó",
+    "category": "Fény, hang és kezelőszervek",
+    "bus": "GPIO",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "GND",
+        "module_pin": "C",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO25",
+        "module_pin": "A",
+        "condition": "felhúzás"
+      },
+      {
+        "board_pin": "GPIO26",
+        "module_pin": "B",
+        "condition": "felhúzás"
+      }
+    ],
+    "description": "Két fáziseltolt kontaktus és gyakran külön nyomógomb. Az ábra passzív jeladóra érvényes.",
+    "application": "Fényerő vagy hangerő léptetése. Egy kattanásra jutó számlálást a felbontás beállításával igazítsd.",
+    "caution": "Engedélyezd mindkét bemenet felhúzását. Fordított iránynál cseréld fel A és B jelét. A gomb külön GPIO-t kér.",
+    "source": "https://esphome.io/components/sensor/rotary_encoder/",
+    "page": 35
+  },
+  {
+    "id": "M039",
+    "name": "TSOP38238",
+    "category": "Fény, hang és kezelőszervek",
+    "bus": "GPIO",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO27",
+        "module_pin": "OUT",
+        "condition": ""
+      }
+    ],
+    "description": "38 kHz-es demoduláló infravörös vevő. A kimenet az impulzusburkolót adja.",
+    "application": "A távirányító egy gombját háromszor olvasd be. Ismétlődő protokoll és kód alapján indíts HA-jelenetet.",
+    "caution": "A vevő lábsorrendjét ellenőrizd. Tápjára közvetlenül a tok mellé tegyél az adatlap szerinti szűrést.",
+    "source": "https://esphome.io/components/remote_receiver/",
+    "page": 36
+  },
+  {
+    "id": "M040",
+    "name": "Infravörös adó",
+    "category": "Fény, hang és kezelőszervek",
+    "bus": "Kimenet",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "5V",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO25",
+        "module_pin": "IN",
+        "condition": "3.3 V jel"
+      }
+    ],
+    "description": "940 nm körüli LED meghajtóval, modulált adatjelhez. A rajz kész 3,3 V bemenetű, áramkorlátozott modulra szól.",
+    "application": "Régi ventilátor vezérléséhez előbb taníts be egy parancsot. A vételt tényleges állapotváltozással ellenőrizd.",
+    "caution": "A váltóparancs elveszítheti a szinkront. Nagyáramú LED-et közvetlen GPIO-ról ne hajts.",
+    "source": "https://esphome.io/components/remote_transmitter/",
+    "page": 36
+  },
+  {
+    "id": "M041",
+    "name": "Kapacitív talajszonda",
+    "category": "Kert, víz és mechanika",
+    "bus": "ADC",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO34",
+        "module_pin": "AO",
+        "condition": "0–3.3 V"
+      }
+    ],
+    "description": "Szigetelt elektródapár és analóg oszcillátor. A gyakori v1.2 panelek kimeneti tartománya eltérhet.",
+    "application": "Ugyanabban a földben mérj száraz és öntözés után lecsöpögött állapotot. Ebből készíts kétpontos relatív skálát.",
+    "caution": "Csak 3,3 V-ról működő változathoz. Az elektronika maradjon a föld felett. A villás fémszondát az egyenáram korrodálja.",
+    "source": "https://esphome.io/components/sensor/adc/",
+    "page": 37
+  },
+  {
+    "id": "M042",
+    "name": "Esőlap / vízszintcsík",
+    "category": "Kert, víz és mechanika",
+    "bus": "ADC",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO34",
+        "module_pin": "AO",
+        "condition": "0–3.3 V"
+      }
+    ],
+    "description": "Víz által összekötött vezetősávok. Az ábra 3,3 V-os, analóg kimenetű modulra vonatkozik.",
+    "application": "Ablakpárkányon nedvesedést jelezzen. Száradáskor késleltesd a visszaállást, és figyeld a tisztítás utáni alapjelet.",
+    "caution": "A sótartalom befolyásolja. Tartós táp helyett kapcsolt mérőtápot használj. A jelből csapadékmennyiség nem adódik.",
+    "source": "https://esphome.io/components/sensor/adc/",
+    "page": 37
+  },
+  {
+    "id": "M043",
+    "name": "Úszókapcsoló",
+    "category": "Kert, víz és mechanika",
+    "bus": "GPIO",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "GND",
+        "module_pin": "B",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO27",
+        "module_pin": "A",
+        "condition": "belső felhúzás"
+      }
+    ],
+    "description": "Reed és mágneses úszó, kétvezetékes potenciálmentes változat. Egyetlen határszintet jelez.",
+    "application": "Tartálynál két úszóval képezz alsó és felső állapotot. A fizikailag lehetetlen kombinációra kérj ellenőrzést.",
+    "caution": "Előbb mérd ki, melyik helyzetben zár. Szivattyúvédelmet külön, önálló hardver biztosítson.",
+    "source": "https://esphome.io/components/binary_sensor/gpio/",
+    "page": 38
+  },
+  {
+    "id": "M044",
+    "name": "Billenőkanalas esőmérő",
+    "category": "Kert, víz és mechanika",
+    "bus": "GPIO",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "GND",
+        "module_pin": "B",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO27",
+        "module_pin": "A",
+        "condition": "belső felhúzás"
+      }
+    ],
+    "description": "Minden billenés egy érintkezőimpulzus. Az egy billenésre jutó mm érték típusfüggő.",
+    "application": "A total számlálót szorozd a gyári mm/impulzus értékkel. Napi összeget HA Utility Meterrel képezz.",
+    "caution": "Lassú kézi próbával ellenőrizd a darabszámot. Kültéri vonalhoz túlfeszültség-védett bemenet szükséges.",
+    "source": "https://esphome.io/components/sensor/pulse_meter/",
+    "page": 38
+  },
+  {
+    "id": "M045",
+    "name": "SW-420",
+    "category": "Kert, víz és mechanika",
+    "bus": "GPIO",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO27",
+        "module_pin": "DO",
+        "condition": ""
+      }
+    ],
+    "description": "Rugós rezgésérzékelő komparátorral, állítható küszöb. Eseményt mér, amplitúdót nem.",
+    "application": "Mosógépen az utolsó rezgés óta eltelt időt és a korábbi tartós működést együtt figyeld.",
+    "caution": "A szomszédos gép is rázza a burkolatot. Teszteld üres helyiségben és csukódó ajtó mellett.",
+    "source": "https://esphome.io/components/binary_sensor/gpio/",
+    "page": 39
+  },
+  {
+    "id": "M046",
+    "name": "MPU6050 / GY-521",
+    "category": "Kert, víz és mechanika",
+    "bus": "I²C",
+    "address": "0x68",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "Háromtengelyű gyorsulás és háromtengelyű szögsebesség. GY-521 a hordozópanel, AD0 magas állásban 0x69.",
+    "application": "Láda fedelének szögét nyugalomban a gravitáció irányából becsüld. Jelöld a panel tengelyeit a CAD-modellen.",
+    "caution": "A giroszkóp integrálása sodródik. Ellenőrizd a modul stabilizátorát. A DS3231 ugyanazt a 0x68 címet használhatja.",
+    "source": "https://esphome.io/components/sensor/mpu6050/",
+    "page": 39
+  },
+  {
+    "id": "M047",
+    "name": "QMC5883L",
+    "category": "Kert, víz és mechanika",
+    "bus": "I²C",
+    "address": "0x0D",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "Háromtengelyű mágneses térmérés. A hasonló nevű HMC5883L tipikus címe 0x1E, más driverrel.",
+    "application": "Forgatható keret irányváltozását vizsgáld. Körbeforgatva mérd fel a tengelyek minimumát és maximumát.",
+    "caution": "Acélcsavar, hangszóró és áramvezeték torzíthat. A GY-271 felirat önmagában nem határozza meg a chipet.",
+    "source": "https://esphome.io/components/sensor/qmc5883l/",
+    "page": 40
+  },
+  {
+    "id": "M048",
+    "name": "HX711",
+    "category": "Kert, víz és mechanika",
+    "bus": "Soros",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO25",
+        "module_pin": "DT",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO26",
+        "module_pin": "SCK",
+        "condition": ""
+      }
+    ],
+    "description": "24 bites névleges hídmérő ADC külön adat- és órajellel. A csatorna tipikus erősítése 128.",
+    "application": "Filamentmérleghez rögzíts üres és ismert tömegű pontot. A nettó tömegből vond le az üres orsót is.",
+    "caution": "E+ és E− a gerjesztés, A+ és A− a híd jele. Színek helyett a cella adatlapját kövesd. Oldalirányú húzás mérési hibát okoz.",
+    "source": "https://esphome.io/components/sensor/hx711/",
+    "page": 40
+  },
+  {
+    "id": "M049",
+    "name": "INA219",
+    "category": "Mérés és buszbővítés",
+    "bus": "I²C",
+    "address": "0x40",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "DC söntös áram-, feszültség- és teljesítménymérés. Tipikus R100 jelölés 0,1 ohm.",
+    "application": "5 V-os próbapadon a forrás pozitív ága VIN+ pontra, VIN− a fogyasztó pozitív pontjára, közös negatívval.",
+    "caution": "A sönt soros elem. Párhuzamosan kötve zárlatot okozhat. Az áramkorlátot a sönt és a panel terhelhetősége adja.",
+    "source": "https://esphome.io/components/sensor/ina219/",
+    "page": 41
+  },
+  {
+    "id": "M050",
+    "name": "INA226",
+    "category": "Mérés és buszbővítés",
+    "bus": "I²C",
+    "address": "0x40",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "16 bites DC busz- és söntmérés, konfigurálható átlagolással. A tényleges söntértéket add meg.",
+    "application": "A modul IN+ és IN− közé iktatott söntjén mérd egy kisfeszültségű ventilátor áramát. Ellenőrizd a VBUS bekötését.",
+    "caution": "Az INA219-cel ütközhet. Rövid áramcsúcsokat az átlagolás elfed, ezekhez gyorsabb műszer kell.",
+    "source": "https://esphome.io/components/sensor/ina226/",
+    "page": 41
+  },
+  {
+    "id": "M051",
+    "name": "ADS1115",
+    "category": "Mérés és buszbővítés",
+    "bus": "I²C",
+    "address": "0x48",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "16 bites delta-szigma ADC, négy egyvégű vagy két független differenciális pár. ADDR szerint 0x48–0x4B.",
+    "application": "Két talajszondát köss A0 és A1 pontra közös földdel. Külön-külön kalibráld őket.",
+    "caution": "A programozott méréshatár nem növeli a bemenet feszültségtűrését. 3,3 V táppal maradj a tápsínek között.",
+    "source": "https://esphome.io/components/sensor/ads1115/",
+    "page": 42
+  },
+  {
+    "id": "M052",
+    "name": "MCP23017",
+    "category": "Mérés és buszbővítés",
+    "bus": "I²C",
+    "address": "0x20",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "16 digitális I/O két porton, A0–A2 szerint 0x20–0x27. RESET legyen magas, címvezetékek fix szinten.",
+    "application": "Nyolc nyomógombot köss GPA0–7 és GND közé, majd engedélyezd a bemeneti felhúzásokat.",
+    "caution": "A busz sebessége korlátozza az eseménykövetést. A konkrét szilíciumrevízió GPx7 bemeneti korlátozását ellenőrizd.",
+    "source": "https://esphome.io/components/mcp230xx/",
+    "page": 42
+  },
+  {
+    "id": "M053",
+    "name": "PCF8574",
+    "category": "Mérés és buszbővítés",
+    "bus": "I²C",
+    "address": "0x20",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "Nyolc kvázi kétirányú vonal. Alapváltozat 0x20–0x27, A változat 0x38–0x3F.",
+    "application": "Gombpanelhez P0–P7 bemeneti állapotban magasra írva, gombok a föld felé. A panelt 3,3 V-ról járasd.",
+    "caution": "A magas szint gyengén hajtott. Relétekercshez külön meghajtó kell. LCD hátlapokon gyakori az 5 V felhúzás.",
+    "source": "https://esphome.io/components/pcf8574/",
+    "page": 43
+  },
+  {
+    "id": "M054",
+    "name": "TCA9548A",
+    "category": "Mérés és buszbővítés",
+    "bus": "I²C",
+    "address": "0x70",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "Nyolccsatornás I²C kapcsoló, cím 0x70–0x77. Azonos című modulok külön csatornára kerülhetnek.",
+    "application": "Két SHT40 esetén SD0/SC0 az első, SD1/SC1 a második. ESPHome-ban külön buszazonosítót adj nekik.",
+    "caution": "A leágazásokon ellenőrizd a felhúzókat. Két azonos című eszközt egyszerre ne kapcsolj közös ágra.",
+    "source": "https://esphome.io/components/tca9548a/",
+    "page": 43
+  },
+  {
+    "id": "M055",
+    "name": "DS3231",
+    "category": "Mérés és buszbővítés",
+    "bus": "I²C",
+    "address": "0x68",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "Hőkompenzált valós idejű óra tartalék elemhez. Az esetleges EEPROM külön címen látszik.",
+    "application": "Hálózat nélkül induló kijelző olvasson RTC-t, majd hiteles HA-időszinkron után írja vissza az órát.",
+    "caution": "Töltőáramkörös panelbe ne tegyél nem tölthető CR2032-t. Az elemet és a modult együtt válaszd ki.",
+    "source": "https://esphome.io/components/time/ds3231/",
+    "page": 44
+  },
+  {
+    "id": "M056",
+    "name": "RS-485 / MAX3485",
+    "category": "Mérés és buszbővítés",
+    "bus": "UART",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO16",
+        "module_pin": "RO",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO17",
+        "module_pin": "DI",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO25",
+        "module_pin": "DE+/RE",
+        "condition": ""
+      }
+    ],
+    "description": "3,3 V-os fél-duplex adóvevő. Az összekötött DE és /RE irányjelet a megfelelő UART vezérli.",
+    "application": "Leválasztott kisfeszültségű Modbus próbapadon egy ismert regisztert olvass. Egyezzen a cím, paritás és bájtok sorrendje.",
+    "caution": "A/B sodrott érpár, lezárás csak a busz két végén az előírt impedanciával. Eltérő földpotenciálnál galvanikus leválasztás kell.",
+    "source": "https://esphome.io/components/modbus_controller/",
+    "page": 44
+  },
+  {
+    "id": "M057",
+    "name": "SSD1306 OLED",
+    "category": "Kijelző, hang és további modulok",
+    "bus": "I²C",
+    "address": "0x3C",
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO21",
+        "module_pin": "SDA",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "SCL",
+        "condition": ""
+      }
+    ],
+    "description": "Gyakori a 128×64 és 128×32 képpont. A négylábú I²C kivitel címe sokszor 0x3C vagy 0x3D.",
+    "application": "Filamentdobozon nagy számjegyekkel RH, alul az utolsó mérés kora. Hiba esetén szám helyett vonalakat mutass.",
+    "caution": "Az SH1106 más vezérlő. Tartós állóképhez csökkentsd a fényerőt vagy kapcsold le a kijelzőt.",
+    "source": "https://esphome.io/components/display/ssd1306/",
+    "page": 45
+  },
+  {
+    "id": "M058",
+    "name": "ST7789 TFT",
+    "category": "Kijelző, hang és további modulok",
+    "bus": "SPI",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO18",
+        "module_pin": "SCK",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO23",
+        "module_pin": "MOSI",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO27",
+        "module_pin": "CS",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO26",
+        "module_pin": "DC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO25",
+        "module_pin": "RST",
+        "condition": ""
+      }
+    ],
+    "description": "Színes SPI kijelző, például 240×240 képpont. A rajz CS lábas, 3,3 V-os változathoz való.",
+    "application": "Asztali HA-státuszpanelhez először négy színes sarokkal ellenőrizd a forgatást és az eltolást.",
+    "caution": "A háttérvilágítás külön meghajtást kérhet. A párhuzamos T-Display S3 eltérő bekötést használ.",
+    "source": "https://esphome.io/components/display/mipi_spi/",
+    "page": 45
+  },
+  {
+    "id": "M059",
+    "name": "Waveshare e-Paper",
+    "category": "Kijelző, hang és további modulok",
+    "bus": "SPI",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO18",
+        "module_pin": "CLK",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO23",
+        "module_pin": "DIN",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO27",
+        "module_pin": "CS",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO26",
+        "module_pin": "DC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO25",
+        "module_pin": "RST",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO33",
+        "module_pin": "BUSY",
+        "condition": ""
+      }
+    ],
+    "description": "SPI, külön BUSY bemenet. A pontos méret, vezérlő és revízió együtt határozza meg a modellt.",
+    "application": "Szobai összefoglalóhoz ritkán frissíts. Írd ki az időpontot is, mert az utolsó kép áramtalanítva is ott maradhat.",
+    "caution": "Csak illesztőpaneles 3,3 V változathoz. A teljes frissítési ciklust várd meg alvás előtt.",
+    "source": "https://esphome.io/components/display/waveshare_epaper/",
+    "page": 46
+  },
+  {
+    "id": "M060",
+    "name": "MFRC522 / RC522",
+    "category": "Kijelző, hang és további modulok",
+    "bus": "SPI",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO18",
+        "module_pin": "SCK",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO23",
+        "module_pin": "MOSI",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO19",
+        "module_pin": "MISO",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO27",
+        "module_pin": "SDA/CS",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO26",
+        "module_pin": "RST",
+        "condition": ""
+      }
+    ],
+    "description": "13,56 MHz-es RFID olvasó SPI módban. Sok modulon az SDA felirat itt CS funkciót jelent.",
+    "application": "Azonosított kártyával válassz műhelyprofilt vagy indíts lejátszási listát. Két olvasás között várj eltávolításra.",
+    "caution": "Az UID másolható, önálló beléptetéshez kevés. A tekercs mögötti fém erősen csökkentheti a hatótávot.",
+    "source": "https://esphome.io/components/binary_sensor/rc522/",
+    "page": 46
+  },
+  {
+    "id": "M061",
+    "name": "INMP441",
+    "category": "Kijelző, hang és további modulok",
+    "bus": "I²S",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VDD",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND+L/R",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO26",
+        "module_pin": "SCK",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO25",
+        "module_pin": "WS",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO33",
+        "module_pin": "SD",
+        "condition": ""
+      }
+    ],
+    "description": "Digitális I²S mikrofon. SCK a bitórajel, WS a csatornaválasztó óra, SD az adat. L/R földön bal csatorna.",
+    "application": "Helyi hangvégpont próbájához előbb csendben, majd lejátszás mellett vizsgáld az érthetőséget.",
+    "caution": "Az alsó hangnyílást hagyd szabadon. A mikrofon önmagában nem biztosít visszhangkioltást. Komplett hanghoz S3 és PSRAM ajánlott.",
+    "source": "https://esphome.io/components/microphone/i2s_audio/",
+    "page": 47
+  },
+  {
+    "id": "M062",
+    "name": "MAX98357A",
+    "category": "Kijelző, hang és további modulok",
+    "bus": "I²S",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "5V",
+        "module_pin": "VIN",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO26",
+        "module_pin": "BCLK",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO25",
+        "module_pin": "LRC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO22",
+        "module_pin": "DIN",
+        "condition": ""
+      }
+    ],
+    "description": "I²S mono erősítő. 3,3 V bemeneti logika, külön méretezett táp. A rajz engedélyezett állapotú modulhoz szól.",
+    "application": "Rövid helyi visszajelző hangokhoz először kis hangerővel próbáld. A hangszórót SPK+ és SPK− közé kösd.",
+    "caution": "Egyik hangszórókimenetet se földeld. Az erősítő tápárama és a mikrofon akusztikai leválasztása külön tervezendő.",
+    "source": "https://esphome.io/components/speaker/i2s_audio/",
+    "page": 47
+  },
+  {
+    "id": "M063",
+    "name": "WS2812B",
+    "category": "Kijelző, hang és további modulok",
+    "bus": "RMT",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "5V",
+        "module_pin": "+5V",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO25",
+        "module_pin": "DIN",
+        "condition": "AHCT125 majd 330 Ω"
+      }
+    ],
+    "description": "Címezhető RGB lánc, az első elem DIN pontját kell hajtani. A nyíl az adatfolyam iránya.",
+    "application": "Egy LED-del állítsd be a színsorrendet, majd korlátozott fényerővel bővítsd a láncot.",
+    "caution": "5 V-os 74AHCT125, /OE földön, 100 nF helyi hidegítéssel. Külön biztosított táp, a LED-áram ne a DevKiten folyjon.",
+    "source": "https://esphome.io/components/light/esp32_rmt_led_strip/",
+    "page": 48
+  },
+  {
+    "id": "M064",
+    "name": "SG90 szervó",
+    "category": "Kijelző, hang és további modulok",
+    "bus": "PWM",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "5V",
+        "module_pin": "V+",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO25",
+        "module_pin": "jel",
+        "condition": "50 Hz"
+      }
+    ],
+    "description": "Kis pozíciószervó, gyakran 50 Hz vezérléssel. A jel szélessége adja az állást.",
+    "application": "Könnyű mutatót mozgass egy nyomtatott skálán. Terhelés nélkül középhelyzetből indulj, majd szűk tartományban kalibrálj.",
+    "caution": "Külön 5 V táp közös GND-vel. Csak 3,3 V jelet fogadó kivitelhez. A mechanikai végállás túláramot okozhat.",
+    "source": "https://esphome.io/components/servo/",
+    "page": 48
+  },
+  {
+    "id": "M065",
+    "name": "MOSFET meghajtó",
+    "category": "Kijelző, hang és további modulok",
+    "bus": "Kimenet",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "5V",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO25",
+        "module_pin": "IN",
+        "condition": "3.3 V jel"
+      }
+    ],
+    "description": "Logikai szintű, 3,3 V-ról vezérelhető, alul kapcsoló DC modul. PWM kitöltéssel szabályozható.",
+    "application": "5 V-os egyszínű LED-szalag negatív ága OUT−, pozitív ága a biztosított táp pozitív pontjára kerüljön.",
+    "caution": "A kapuküszöb kevés adat. Ellenőrizd a bekapcsolási ellenállást 3,3 V-nál, a hőterhelést és a kikapcsolt indulást.",
+    "source": "https://esphome.io/components/output/ledc/",
+    "page": 49
+  },
+  {
+    "id": "M066",
+    "name": "Relémodul",
+    "category": "Kijelző, hang és további modulok",
+    "bus": "Kimenet",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "5V",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO25",
+        "module_pin": "IN",
+        "condition": "3.3 V jel"
+      }
+    ],
+    "description": "5 V-os meghajtós modul igazolt 3,3 V IN bemenettel, potenciálmentes COM, NO és NC érintkezővel.",
+    "application": "Próbához külön elemes LED-lámpa kapcsolójával sorosan használd a COM és NO pontokat. Vizsgáld az újraindítást.",
+    "caution": "Csak kisfeszültségű próba. Aktív LOW esetén fordítsd a logikát. A firmware indulása előtti állapotot hardveresen is biztosítsd.",
+    "source": "https://esphome.io/components/switch/gpio/",
+    "page": 49
+  },
+  {
+    "id": "M067",
+    "name": "NEO-6M GPS",
+    "category": "Kijelző, hang és további modulok",
+    "bus": "UART",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO16",
+        "module_pin": "TX",
+        "condition": "9600"
+      }
+    ],
+    "description": "NMEA mondatokat küldő helymeghatározó. Gyakori a 9600 bit/s. Az ábra 3,3 V-os fejlesztőpanelhez való.",
+    "application": "Mozgatható állomáson koordináta és idő. A pozíció mellé add át a műholdszámot és a mérés korát.",
+    "caution": "A kerámiaantenna nézzen az ég felé. Beltérben az UART működhet érvényes helyadat nélkül is.",
+    "source": "https://esphome.io/components/gps/",
+    "page": 50
+  },
+  {
+    "id": "M068",
+    "name": "R503 ujjlenyomat-olvasó",
+    "category": "Kijelző, hang és további modulok",
+    "bus": "UART",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO16",
+        "module_pin": "TX",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO17",
+        "module_pin": "RX",
+        "condition": ""
+      }
+    ],
+    "description": "Soros, helyben tárolt mintákkal dolgozó olvasó. Gyakori az 57600 bit/s. A rajz 3,3 V-os R503 változathoz szól.",
+    "application": "Saját asztali profil választására csak helyi azonosítót továbbíts. A törlést is próbáld ki.",
+    "caution": "A LED és érintésérzékelő segédszálai változhatnak. A csatlakozórajzot ellenőrizd. Ne legyen egyetlen hozzáférési feltétel.",
+    "source": "https://esphome.io/components/fingerprint_grow/",
+    "page": 50
+  },
+  {
+    "id": "M069",
+    "name": "TCS3200",
+    "category": "Kijelző, hang és további modulok",
+    "bus": "Impulzus",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC+S0",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "S1+S2+S3",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "/OE",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO27",
+        "module_pin": "OUT",
+        "condition": ""
+      }
+    ],
+    "description": "Színszűrős fotodiódák frekvenciakimenettel. S0 magas, S1 alacsony mellett a szokásos skálázás 20%.",
+    "application": "Piros csatorna próbájához S2 és S3 alacsony. Használj azonos fényt és távolságot. A pulse_meter percenkénti impulzust ad, Hz-hez oszd 60-nal.",
+    "caution": "Csak 3,3 V-os kimenetű kivitelhez. A teljes színméréshez S2/S3 léptetése és külön mintavétel kell. Nagy frekvencián használj hardveres számlálót.",
+    "source": "https://esphome.io/components/sensor/pulse_meter/",
+    "page": 51
+  },
+  {
+    "id": "M070",
+    "name": "Analóg pulzusmodul",
+    "category": "Kijelző, hang és további modulok",
+    "bus": "ADC",
+    "address": null,
+    "board": "ESP32-DevKitC V4 WROOM-32E",
+    "wiring": [
+      {
+        "board_pin": "3V3",
+        "module_pin": "VCC",
+        "condition": ""
+      },
+      {
+        "board_pin": "GND",
+        "module_pin": "GND",
+        "condition": ""
+      },
+      {
+        "board_pin": "GPIO34",
+        "module_pin": "AO",
+        "condition": "0–3.3 V"
+      }
+    ],
+    "description": "Reflexiós fényérzékelő erősített analóg kimenettel. A képen szereplő MAX30102 ezzel szemben I²C-s digitális optikai modul, tipikusan 0x57 címmel.",
+    "application": "Oktatási kísérletben vizsgáld a kézmozgás és a külső fény okozta zavart. Csak összesített próbajel kerüljön a HA-ba.",
+    "caution": "Az ADC alapbeállítása túl lassú hullámforma mérésére. A rajz kizárólag az analóg változatra érvényes. Egészségügyi következtetésre nem alkalmas.",
+    "source": "https://esphome.io/components/sensor/adc/",
+    "page": 51
+  }
+]

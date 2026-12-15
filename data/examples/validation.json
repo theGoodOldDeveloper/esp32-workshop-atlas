@@ -1,0 +1,105 @@
+{
+ "esphome": "2026.11.3",
+ "date": "2026-12-15",
+ "method": "esphome config (schema and pin validation; not compiled; not hardware-tested)",
+ "results": [
+  {
+   "id": "P01",
+   "kind": "project",
+   "page": null,
+   "ok": true,
+   "log": ""
+  },
+  {
+   "id": "P02",
+   "kind": "project",
+   "page": null,
+   "ok": true,
+   "log": ""
+  },
+  {
+   "id": "P03",
+   "kind": "project",
+   "page": null,
+   "ok": true,
+   "log": ""
+  },
+  {
+   "id": "P04",
+   "kind": "project",
+   "page": null,
+   "ok": true,
+   "log": ""
+  },
+  {
+   "id": "P05",
+   "kind": "project",
+   "page": null,
+   "ok": true,
+   "log": ""
+  },
+  {
+   "id": "P06",
+   "kind": "project",
+   "page": null,
+   "ok": true,
+   "log": ""
+  },
+  {
+   "id": "P07",
+   "kind": "project",
+   "page": null,
+   "ok": true,
+   "log": ""
+  },
+  {
+   "id": "P08",
+   "kind": "project",
+   "page": null,
+   "ok": true,
+   "log": ""
+  },
+  {
+   "id": "pub-p54",
+   "kind": "publication",
+   "page": 54,
+   "ok": true,
+   "log": ""
+  },
+  {
+   "id": "pub-p55",
+   "kind": "publication",
+   "page": 55,
+   "ok": true,
+   "log": ""
+  },
+  {
+   "id": "pub-p56",
+   "kind": "publication",
+   "page": 56,
+   "ok": true,
+   "log": ""
+  },
+  {
+   "id": "pub-p57",
+   "kind": "publication",
+   "page": 57,
+   "ok": true,
+   "log": ""
+  },
+  {
+   "id": "pub-p58",
+   "kind": "publication",
+   "page": 58,
+   "ok": true,
+   "log": ""
+  },
+  {
+   "id": "pub-p59",
+   "kind": "publication",
+   "page": 59,
+   "ok": true,
+   "log": ""
+  }
+ ]
+}

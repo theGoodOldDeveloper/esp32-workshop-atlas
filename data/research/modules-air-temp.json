@@ -1,0 +1,224 @@
+[
+  {
+    "id": "R001", "name": "SCD30", "names": { "en": "SCD30 NDIR CO₂ module", "hu": "SCD30 NDIR CO₂-modul" }, "cat": "air-quality", "bus": ["i2c"],
+    "k": "module", "chip": "SCD30", "al": ["Sensirion SCD30", "NDIR CO2"],
+    "addr": [{ "v": "0x61", "c": { "en": "fixed", "hu": "fix" } }],
+    "wiring": { "status": "typical", "pins": [{ "b": "3V3", "m": "VIN" }, { "b": "GND", "m": "GND" }, { "b": "GPIO21", "m": "SDA" }, { "b": "GPIO22", "m": "SCL" }], "note": { "en": "SEL left open selects I²C on common breakouts.", "hu": "A gyakori paneleken a nyitott SEL választja az I²C-t." } },
+    "text": {
+      "description": { "en": "Dual-channel NDIR CO₂ module that also reports temperature and relative humidity. Larger than the SCD4x but a long-proven, true CO₂ measurement.", "hu": "Kétcsatornás NDIR CO₂-modul, amely hőmérsékletet és relatív páratartalmat is ad. Nagyobb az SCD4x-nél, de régóta bevált, valódi CO₂-mérés." },
+      "application": { "en": "Living-room or office ventilation: start the fan or notify above 1000 ppm, with automatic self-calibration on when the room is aired daily.", "hu": "Nappali vagy dolgozó szellőztetése: 1000 ppm felett ventilátor vagy értesítés, napi szellőztetésnél bekapcsolt önkalibrációval." },
+      "caution": { "en": "Its own temperature reading is biased by self-heating; set temperature_offset. The forced recalibration action needs a known reference value first.", "hu": "Saját hőmérséklete az önmelegedés miatt torzít; állíts temperature_offset értéket. A kényszerkalibráláshoz előbb ismert referenciaérték kell." }
+    },
+    "q": ["co2", "temperature", "humidity"], "roles": ["sensor"], "rooms": ["living", "office", "bedroom"], "tasks": ["ventilation", "climate"], "tech": ["ndir"],
+    "sup": [3.3, 5.5, "ds"], "logic": "3.3",
+    "p": [{ "k": "range-co2", "v": [400, 10000], "st": "ds" }, { "k": "acc-co2", "v": "±(30 ppm + 3 %)", "st": "ds" }, { "k": "current-active", "v": 19, "st": "ds" }],
+    "es": { "p": ["scd30"], "s": "official", "ver": true }, "diff": 1,
+    "other": { "en": "The SCD40/SCD41 is a quarter of the size and cheaper; pick the SCD30 for its longer track record or wider range.", "hu": "Az SCD40/SCD41 negyed akkora és olcsóbb; az SCD30 a hosszabb múltja vagy szélesebb tartománya miatt jó." },
+    "needs": { "en": "I²C, update interval ≥ 2 s, fresh air periodically for ASC.", "hu": "I²C, legalább 2 s frissítés, az ASC-hez időnként friss levegő." },
+    "rel": [{ "t": "alternative", "id": "M013" }, { "t": "alternative", "id": "R002" }],
+    "src": [{ "u": "https://esphome.io/components/sensor/scd30/", "t": "ESPHome – SCD30", "st": "ver", "d": "2026-12-15", "f": ["address", "entities", "calibration"] }]
+  },
+  {
+    "id": "R002", "name": "SenseAir S8", "names": { "en": "SenseAir S8 NDIR CO₂ sensor", "hu": "SenseAir S8 NDIR CO₂-érzékelő" }, "cat": "air-quality", "bus": ["uart"],
+    "k": "module", "chip": "SenseAir S8", "al": ["S8 LP", "Senseair", "004-0-0053"],
+    "wiring": { "status": "needs-check", "reason": { "en": "Supply 4.5–5.25 V is confirmed by ESPHome; the UART signal level of your exact S8 revision is not verified here. Check the product specification before connecting TxD to a GPIO.", "hu": "A 4,5–5,25 V-os tápot az ESPHome igazolja; a konkrét S8-revízió UART-jelszintjét itt nem ellenőriztük. A TxD GPIO-ra kötése előtt nézd meg a termékleírást." } },
+    "text": {
+      "description": { "en": "Compact industrial NDIR CO₂ sensor on UART (Modbus) at 9600 bit/s with automatic baseline correction (default period 180 h).", "hu": "Kompakt ipari NDIR CO₂-érzékelő UART-on (Modbus), 9600 bit/s, automatikus alapvonal-korrekcióval (alapból 180 óra)." },
+      "application": { "en": "Bedroom CO₂ trend and ventilation reminders; the ABC can be disabled for rooms that never reach outdoor levels.", "hu": "Hálószobai CO₂-trend és szellőztetési emlékeztető; soha nem szellőző helyiségben az ABC kikapcsolható." },
+      "caution": { "en": "RX/TX labels on the sensor are swapped relative to ESPHome’s naming. Background calibration assumes 400 ppm fresh air.", "hu": "Az érzékelő RX/TX feliratai az ESPHome elnevezéséhez képest fel vannak cserélve. A háttérkalibráció 400 ppm-es friss levegőt feltételez." }
+    },
+    "q": ["co2"], "roles": ["sensor"], "rooms": ["bedroom", "living", "office"], "tasks": ["ventilation"], "tech": ["ndir"],
+    "sup": [4.5, 5.25, "ver"], "logic": "unknown",
+    "p": [{ "k": "baud", "v": 9600, "st": "ver" }, { "k": "range-co2", "v": [400, 2000], "st": "ds" }],
+    "es": { "p": ["senseair"], "s": "official", "ver": true }, "diff": 2,
+    "other": { "en": "An I²C SCD41 is easier to wire to an ESP32 with no level questions.", "hu": "Az I²C-s SCD41 ESP32-höz egyszerűbben, jelszintkérdés nélkül köthető." },
+    "needs": { "en": "5 V supply, UART, verified signal levels.", "hu": "5 V-os táp, UART, igazolt jelszintek." },
+    "rel": [{ "t": "alternative", "id": "M014" }, { "t": "alternative", "id": "M013" }],
+    "src": [{ "u": "https://esphome.io/components/sensor/senseair/", "t": "ESPHome – SenseAir", "st": "ver", "d": "2026-12-15", "f": ["supply", "baud", "calibration"] }]
+  },
+  {
+    "id": "R003", "name": "SEN55", "names": { "en": "Sensirion SEN55 environmental node", "hu": "Sensirion SEN55 környezeti modul" }, "cat": "air-quality", "bus": ["i2c"],
+    "k": "module", "chip": "SEN55", "al": ["SEN5x", "SEN54", "SEN50", "Sensirion"],
+    "addr": [{ "v": "0x69", "c": { "en": "fixed; SEL (pin 5) to GND", "hu": "fix; SEL (5. láb) GND-re" } }],
+    "wiring": { "status": "typical", "pins": [{ "b": "5V", "m": "VDD" }, { "b": "GND", "m": "GND+SEL", "c": { "en": "SEL to GND selects I²C", "hu": "SEL GND-re: I²C" } }, { "b": "GPIO21", "m": "SDA", "c": { "en": "pull-up to 3V3", "hu": "felhúzás 3V3-ra" } }, { "b": "GPIO22", "m": "SCL", "c": { "en": "pull-up to 3V3", "hu": "felhúzás 3V3-ra" } }] },
+    "text": {
+      "description": { "en": "All-in-one module: PM1/2.5/4/10, plus temperature, RH, VOC index and NOx index on the SEN55 (SEN54 without NOx, SEN50 PM only).", "hu": "Egyben: PM1/2,5/4/10, a SEN55-nél hőmérséklet, RH, VOC- és NOx-index is (a SEN54 NOx nélkül, a SEN50 csak PM)." },
+      "application": { "en": "Workshop or 3D-printer room air monitor that triggers extraction on particles and VOC peaks.", "hu": "Műhely- vagy 3D-nyomtató-szobai levegőfigyelő, amely por- és VOC-csúcsnál elszívást indít." },
+      "caution": { "en": "About one minute warm-up. Only I²C is implemented in ESPHome. The voc and nox keys are deprecated, use voc_index and nox_index.", "hu": "Kb. egyperces bemelegedés. ESPHome-ban csak az I²C támogatott. A voc és nox kulcs elavult, a voc_index és nox_index a helyes." }
+    },
+    "q": ["particulates", "temperature", "humidity", "voc-index", "nox-index"], "roles": ["sensor"], "rooms": ["workshop", "living", "office"], "tasks": ["ventilation", "printer", "climate"], "tech": ["optical-scattering", "mox", "capacitive-rh"],
+    "sup": [4.5, 5.5, "ds"], "logic": "3.3", "logicNote": { "en": "Pull SDA/SCL to 3V3 only.", "hu": "Az SDA/SCL-t csak 3V3-ra húzd fel." },
+    "p": [{ "k": "warmup", "v": 60, "st": "ver" }, { "k": "current-active", "v": 70, "st": "ds" }],
+    "es": { "p": ["sen5x"], "s": "official", "ver": true }, "diff": 2,
+    "var": [{ "id": "SEN50", "name": "SEN50", "q": ["particulates"] }, { "id": "SEN54", "name": "SEN54", "q": ["particulates", "temperature", "humidity", "voc-index"] }, { "id": "SEN55", "name": "SEN55", "q": ["particulates", "temperature", "humidity", "voc-index", "nox-index"] }],
+    "other": { "en": "It does not measure CO₂. Add an SCD41 for occupancy-based ventilation.", "hu": "CO₂-t nem mér. Jelenlét szerinti szellőztetéshez tegyél mellé SCD41-et." },
+    "needs": { "en": "5 V, I²C with 3.3 V pull-ups, SEL grounded, the JST GHR 6-pin cable.", "hu": "5 V, I²C 3,3 V-os felhúzással, földelt SEL, JST GHR 6 tüskés kábel." },
+    "rel": [{ "t": "address-conflict", "id": "M017" }, { "t": "alternative", "id": "M016" }],
+    "src": [{ "u": "https://esphome.io/components/sensor/sen5x/", "t": "ESPHome – SEN5x", "st": "ver", "d": "2026-12-15", "f": ["address", "SEL", "entities", "deprecation"] }]
+  },
+  {
+    "id": "R004", "name": "ENS160", "names": { "en": "ENS160 digital MOX gas sensor", "hu": "ENS160 digitális MOX-gázérzékelő" }, "cat": "air-quality", "bus": ["i2c", "spi"],
+    "k": "carrier", "chip": "ENS160", "al": ["ScioSense ENS160", "ENS160 + AHT21", "eCO2", "AQI"],
+    "addr": [{ "v": "0x52", "c": { "en": "default", "hu": "alap" } }, { "v": "0x53", "c": { "en": "ADDR high (many combo boards)", "hu": "ADDR magas (sok kombópanel)" } }],
+    "wiring": { "status": "typical", "pins": [{ "b": "3V3", "m": "VIN" }, { "b": "GND", "m": "GND" }, { "b": "GPIO21", "m": "SDA" }, { "b": "GPIO22", "m": "SCL" }] },
+    "text": {
+      "description": { "en": "Metal-oxide gas sensor with on-chip algorithms: eCO₂, TVOC and an AQI from 1 to 5. eCO₂ is an estimate derived from VOCs, not a CO₂ measurement.", "hu": "Fém-oxid gázérzékelő beépített algoritmusokkal: eCO₂, TVOC és 1–5 közötti AQI. Az eCO₂ VOC-okból becsült érték, nem CO₂-mérés." },
+      "application": { "en": "Kitchen or hobby-room odour and solvent trend; pair with an AHT21 on the same board for compensation.", "hu": "Konyhai vagy hobbiszobai szag- és oldószertrend; ugyanazon a panelen lévő AHT21-gyel kompenzálva." },
+      "caution": { "en": "The first power-up needs about one hour, later starts about three minutes. Without compensation it assumes 25 °C and 50 % RH.", "hu": "Az első indítás kb. egy óra, a későbbiek kb. három perc. Kompenzáció nélkül 25 °C-ot és 50 % RH-t feltételez." }
+    },
+    "q": ["eco2", "voc-index"], "roles": ["sensor"], "rooms": ["kitchen", "workshop", "living"], "tasks": ["ventilation"], "tech": ["mox"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "p": [{ "k": "warmup", "v": 180, "st": "ver", "c": { "en": "after the first 1 h initial start-up", "hu": "az első egyórás indulás után" } }],
+    "es": { "p": ["ens160_i2c", "ens160_spi"], "s": "official", "ver": true }, "diff": 1,
+    "other": { "en": "For a real CO₂ value use an NDIR or photoacoustic sensor (SCD41, SCD30, S8).", "hu": "Valódi CO₂-értékhez NDIR vagy fotoakusztikus érzékelő kell (SCD41, SCD30, S8)." },
+    "needs": { "en": "I²C; temperature and RH sensor IDs for the compensation block.", "hu": "I²C; hőmérséklet- és RH-szenzor azonosító a kompenzációhoz." },
+    "rel": [{ "t": "alternative", "id": "M015" }, { "t": "alternative", "id": "R005" }],
+    "src": [{ "u": "https://esphome.io/components/sensor/ens160/", "t": "ESPHome – ENS160", "st": "ver", "d": "2026-12-15", "f": ["address", "entities", "warm-up"] }]
+  },
+  {
+    "id": "R005", "name": "SGP30", "names": { "en": "SGP30 eCO₂ / TVOC sensor", "hu": "SGP30 eCO₂ / TVOC érzékelő" }, "cat": "air-quality", "bus": ["i2c"],
+    "k": "carrier", "chip": "SGP30", "al": ["SVM30", "Sensirion SGP30"],
+    "addr": [{ "v": "0x58", "c": { "en": "fixed", "hu": "fix" } }],
+    "wiring": { "status": "typical", "pins": [{ "b": "3V3", "m": "VIN" }, { "b": "GND", "m": "GND" }, { "b": "GPIO21", "m": "SDA" }, { "b": "GPIO22", "m": "SCL" }] },
+    "text": {
+      "description": { "en": "Older Sensirion MOX sensor giving eCO₂ and TVOC with baseline storage. Superseded by the SGP40/41 for new designs.", "hu": "Régebbi Sensirion MOX-érzékelő eCO₂ és TVOC értékkel, alapvonal-mentéssel. Új tervben az SGP40/41 váltja." },
+      "application": { "en": "Use an existing SGP30 board for a relative air-quality trend.", "hu": "Meglévő SGP30 panellel relatív levegőminőségi trend." },
+      "caution": { "en": "Recalibrates at each power-up; the first run takes up to 12 hours with 10 minutes of outside air advised. OTA updates clear the stored baseline.", "hu": "Minden bekapcsoláskor újrakalibrál; az első futás akár 12 óra, legalább 10 perc kültéri levegővel. Az OTA törli a mentett alapvonalat." }
+    },
+    "q": ["eco2", "voc-index"], "roles": ["sensor"], "rooms": ["living"], "tasks": ["ventilation"], "tech": ["mox"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "es": { "p": ["sgp30"], "s": "official", "ver": true }, "diff": 2,
+    "other": { "en": "For new builds choose the SGP41 (VOC + NOx index) or a real CO₂ sensor.", "hu": "Új építéshez SGP41 (VOC + NOx-index) vagy valódi CO₂-érzékelő." },
+    "needs": { "en": "I²C, continuous power, compensation sensors.", "hu": "I²C, folyamatos táp, kompenzáló szenzorok." },
+    "rel": [{ "t": "successor", "id": "M015" }],
+    "src": [{ "u": "https://esphome.io/components/sensor/sgp30/", "t": "ESPHome – SGP30", "st": "ver", "d": "2026-12-15", "f": ["address", "baseline"] }]
+  },
+  {
+    "id": "R006", "name": "PMSA003I", "names": { "en": "PMSA003I particle sensor (I²C)", "hu": "PMSA003I porszenzor (I²C)" }, "cat": "air-quality", "bus": ["i2c"],
+    "k": "module", "chip": "PMSA003I", "al": ["Plantower", "Adafruit 4632"],
+    "addr": [{ "v": "0x12", "c": { "en": "default", "hu": "alap" } }],
+    "wiring": { "status": "needs-check", "reason": { "en": "Breakout boards differ in how the 5 V fan supply and the I²C levels are handled; confirm your board’s VIN range and pull-up voltage first.", "hu": "A panelek eltérően kezelik a ventilátor 5 V-os tápját és az I²C-szinteket; előbb ellenőrizd a panel VIN-tartományát és a felhúzás feszültségét." } },
+    "text": {
+      "description": { "en": "I²C version of the Plantower laser particle counter: mass concentrations PM1.0/2.5/10 and particle counts per 0.1 L.", "hu": "A Plantower lézeres porszámláló I²C-s változata: PM1,0/2,5/10 tömegkoncentráció és részecskeszám 0,1 literenként." },
+      "application": { "en": "Compact indoor PM monitor sharing the bus with climate sensors.", "hu": "Kompakt beltéri PM-mérő, amely a buszt klímaszenzorokkal osztja." },
+      "caution": { "en": "standard_units true gives ‘standard particle’ values; set it false for atmospheric environment values.", "hu": "A standard_units: true „standard” értéket ad; légköri értékhez állítsd false-ra." }
+    },
+    "q": ["particulates"], "roles": ["sensor"], "rooms": ["living", "workshop"], "tasks": ["ventilation", "printer"], "tech": ["optical-scattering"],
+    "sup": null, "logic": "unknown",
+    "es": { "p": ["pmsa003i"], "s": "official", "ver": true }, "diff": 2,
+    "other": { "en": "The UART PMS5003 is cheaper and well documented in this atlas.", "hu": "Az UART-os PMS5003 olcsóbb, és az atlaszban jól dokumentált." },
+    "needs": { "en": "A breakout with documented 3.3 V I²C levels.", "hu": "Dokumentáltan 3,3 V-os I²C-szintű panel." },
+    "rel": [{ "t": "alternative", "id": "M016" }],
+    "src": [{ "u": "https://esphome.io/components/sensor/pmsa003i/", "t": "ESPHome – PMSA003I", "st": "ver", "d": "2026-12-15", "f": ["address", "entities"] }]
+  },
+  {
+    "id": "R007", "name": "DPS368 / DPS310", "names": { "en": "Infineon DPS368 / DPS310 barometer", "hu": "Infineon DPS368 / DPS310 légnyomásmérő" }, "cat": "temp-humidity", "bus": ["i2c"],
+    "k": "carrier", "chip": "DPS368", "al": ["DPS310", "DPS368", "XENSIV"],
+    "addr": [{ "v": "0x77", "c": { "en": "default", "hu": "alap" } }, { "v": "0x76", "c": { "en": "SDO low", "hu": "SDO alacsony" } }],
+    "wiring": { "status": "typical", "pins": [{ "b": "3V3", "m": "VIN" }, { "b": "GND", "m": "GND" }, { "b": "GPIO21", "m": "SDA" }, { "b": "GPIO22", "m": "SCL" }] },
+    "text": {
+      "description": { "en": "High-precision capacitive barometer with temperature. The DPS310 is discontinued; the DPS368 is a drop-in replacement with no configuration change.", "hu": "Nagy pontosságú kapacitív légnyomásmérő hőmérséklettel. A DPS310 megszűnt; a DPS368 konfigurációváltás nélkül cserélhető." },
+      "application": { "en": "Weather-station pressure trend and storm warning; floor-level detection in a stairwell.", "hu": "Meteorológiai légnyomástrend és viharjelzés; szintváltás érzékelése lépcsőházban." },
+      "caution": { "en": "Do not use it as a humidity sensor; it has none.", "hu": "Páramérőnek nem jó; nincs benne." }
+    },
+    "q": ["pressure", "temperature"], "roles": ["sensor"], "rooms": ["outdoor", "living"], "tasks": ["weather"], "tech": ["capacitive-pressure"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "es": { "p": ["dps310"], "s": "official", "ver": true }, "diff": 1,
+    "other": { "en": "If you also need RH, a BME280 covers all three quantities.", "hu": "Ha RH is kell, a BME280 mindhárom mennyiséget lefedi." },
+    "needs": { "en": "I²C.", "hu": "I²C." },
+    "rel": [{ "t": "alternative", "id": "M006" }, { "t": "alternative", "id": "R009" }],
+    "src": [{ "u": "https://esphome.io/components/sensor/dps310/", "t": "ESPHome – DPS310/DPS368", "st": "ver", "d": "2026-12-15", "f": ["address", "variants", "discontinued"] }]
+  },
+  {
+    "id": "R008", "name": "SHTC3", "names": { "en": "SHTC3 temperature and humidity sensor", "hu": "SHTC3 hőmérséklet- és páraszenzor" }, "cat": "temp-humidity", "bus": ["i2c"],
+    "k": "carrier", "chip": "SHTC3", "al": ["SHTC1", "SHTCx", "Sensirion"],
+    "addr": [{ "v": "0x70", "c": { "en": "fixed", "hu": "fix" } }],
+    "wiring": { "status": "typical", "pins": [{ "b": "3V3", "m": "VIN" }, { "b": "GND", "m": "GND" }, { "b": "GPIO21", "m": "SDA" }, { "b": "GPIO22", "m": "SCL" }] },
+    "text": {
+      "description": { "en": "Small, low-power Sensirion humidity and temperature sensor with a fixed address.", "hu": "Kicsi, kis fogyasztású Sensirion pára- és hőmérséklet-érzékelő fix címmel." },
+      "application": { "en": "Battery climate node where only one RH sensor sits on the bus.", "hu": "Akkumulátoros klímavégpont, ahol csak egy RH-szenzor van a buszon." },
+      "caution": { "en": "0x70 collides with the TCA9548A multiplexer’s default address.", "hu": "A 0x70 ütközik a TCA9548A multiplexer alapcímével." }
+    },
+    "q": ["temperature", "humidity"], "roles": ["sensor"], "rooms": ["bedroom", "living"], "tasks": ["climate", "battery-node"], "tech": ["capacitive-rh", "bandgap"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "p": [{ "k": "acc-rh", "v": 2, "st": "ds" }, { "k": "acc-temp", "v": 0.2, "st": "ds" }],
+    "es": { "p": ["shtcx"], "s": "official", "ver": true }, "diff": 1,
+    "other": { "en": "The SHT40 is the more common choice with an alternative address variant.", "hu": "Az SHT40 elterjedtebb, és van másik címváltozata." },
+    "needs": { "en": "I²C.", "hu": "I²C." },
+    "rel": [{ "t": "address-conflict", "id": "M054" }, { "t": "alternative", "id": "M001" }],
+    "src": [{ "u": "https://esphome.io/components/sensor/shtcx/", "t": "ESPHome – SHTCx", "st": "ver", "d": "2026-12-15", "f": ["address", "variants"] }]
+  },
+  {
+    "id": "R009", "name": "BMP390", "names": { "en": "BMP390 / BMP388 barometer", "hu": "BMP390 / BMP388 légnyomásmérő" }, "cat": "temp-humidity", "bus": ["i2c", "spi"],
+    "k": "carrier", "chip": "BMP390", "al": ["BMP388", "BMP3xx", "Bosch"],
+    "addr": [{ "v": "0x77", "c": { "en": "default", "hu": "alap" } }, { "v": "0x76", "c": { "en": "SDO low", "hu": "SDO alacsony" } }],
+    "wiring": { "status": "typical", "pins": [{ "b": "3V3", "m": "VIN" }, { "b": "GND", "m": "GND" }, { "b": "GPIO21", "m": "SDA" }, { "b": "GPIO22", "m": "SCL" }] },
+    "text": {
+      "description": { "en": "Successor of the BMP280 with lower noise; pressure and temperature, configurable oversampling and IIR filter.", "hu": "A BMP280 kisebb zajú utódja; légnyomás és hőmérséklet, állítható túlmintavétellel és IIR-szűrővel." },
+      "application": { "en": "Weather trend or altitude change detection.", "hu": "Időjárási trend vagy magasságváltozás érzékelése." },
+      "caution": { "en": "No humidity channel.", "hu": "Nincs páracsatornája." }
+    },
+    "q": ["pressure", "temperature"], "roles": ["sensor"], "rooms": ["outdoor"], "tasks": ["weather"], "tech": ["piezoresistive"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "es": { "p": ["bmp3xx_i2c", "bmp3xx_spi"], "s": "official", "ver": true }, "diff": 1,
+    "var": [{ "id": "BMP388", "name": "BMP388" }, { "id": "BMP390", "name": "BMP390" }],
+    "other": { "en": "Choose a BME280 when humidity is needed too.", "hu": "Ha pára is kell, BME280." },
+    "needs": { "en": "I²C or SPI.", "hu": "I²C vagy SPI." },
+    "rel": [{ "t": "successor-of", "id": "M006" }],
+    "src": [{ "u": "https://esphome.io/components/sensor/bmp3xx/", "t": "ESPHome – BMP3XX", "st": "ver", "d": "2026-12-15", "f": ["address", "variants"] }]
+  },
+  {
+    "id": "R010", "name": "TMP117", "names": { "en": "TMP117 precision temperature sensor", "hu": "TMP117 precíziós hőmérő" }, "cat": "temp-humidity", "bus": ["i2c"],
+    "k": "carrier", "chip": "TMP117", "al": ["TI TMP117"],
+    "addr": [{ "v": "0x48", "c": { "en": "ADD to GND", "hu": "ADD GND-re" } }, { "v": "0x49", "c": { "en": "ADD to VCC", "hu": "ADD VCC-re" } }, { "v": "0x4A", "c": { "en": "ADD to SDA", "hu": "ADD SDA-ra" } }, { "v": "0x4B", "c": { "en": "ADD to SCL", "hu": "ADD SCL-re" } }],
+    "wiring": { "status": "typical", "pins": [{ "b": "3V3", "m": "VIN" }, { "b": "GND", "m": "GND" }, { "b": "GPIO21", "m": "SDA" }, { "b": "GPIO22", "m": "SCL" }] },
+    "text": {
+      "description": { "en": "Digital temperature sensor with medical-grade accuracy, at worst ±0.1 °C between −20 and +50 °C.", "hu": "Orvosi pontosságú digitális hőmérő: −20 és +50 °C között legrosszabb esetben ±0,1 °C." },
+      "application": { "en": "Reference thermometer to calibrate other room sensors, or a fridge and freezer monitor.", "hu": "Referenciahőmérő más szobaszenzorok kalibrálásához, vagy hűtő- és fagyasztófigyelő." },
+      "caution": { "en": "0x48 is also the ADS1115 default; move one of them.", "hu": "A 0x48 az ADS1115 alapcíme is; egyiket állítsd át." }
+    },
+    "q": ["temperature"], "roles": ["sensor"], "rooms": ["kitchen", "living", "cellar"], "tasks": ["climate", "frost"], "tech": ["bandgap"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "p": [{ "k": "acc-temp", "v": 0.1, "st": "ver", "c": { "en": "−20…+50 °C", "hu": "−20…+50 °C" } }],
+    "es": { "p": ["tmp117"], "s": "official", "ver": true }, "diff": 1,
+    "other": { "en": "For a waterproof probe use a DS18B20.", "hu": "Vízálló szondához DS18B20." },
+    "needs": { "en": "I²C; keep it away from the ESP32’s heat.", "hu": "I²C; tartsd távol az ESP32 hőjétől." },
+    "rel": [{ "t": "address-conflict", "id": "M051" }, { "t": "alternative", "id": "M007" }],
+    "src": [{ "u": "https://esphome.io/components/sensor/tmp117/", "t": "ESPHome – TMP117", "st": "ver", "d": "2026-12-15", "f": ["address", "accuracy"] }]
+  },
+  {
+    "id": "R011", "name": "MLX90614", "names": { "en": "MLX90614 contactless IR thermometer", "hu": "MLX90614 érintés nélküli IR-hőmérő" }, "cat": "temp-humidity", "bus": ["i2c"],
+    "k": "carrier", "chip": "MLX90614", "al": ["GY-906", "IR thermometer", "infrared temperature"],
+    "addr": [{ "v": "0x5A", "c": { "en": "factory default (data sheet; not stated on the ESPHome page)", "hu": "gyári alapcím (adatlap; az ESPHome-oldal nem írja)" } }],
+    "wiring": { "status": "typical", "pins": [{ "b": "3V3", "m": "VIN" }, { "b": "GND", "m": "GND" }, { "b": "GPIO21", "m": "SDA" }, { "b": "GPIO22", "m": "SCL" }], "note": { "en": "Use a 3V (‘BAA’/‘BCC’) or regulated GY-906 board.", "hu": "3 V-os („BAA”/„BCC”) vagy stabilizált GY-906 panelt használj." } },
+    "text": {
+      "description": { "en": "Thermopile sensor reporting the ambient temperature and the object temperature in its field of view.", "hu": "Termooszlopos érzékelő: környezeti és a látómezőben lévő tárgy hőmérséklete." },
+      "application": { "en": "Watch a 3D-printer bed, radiator or pipe surface without touching it.", "hu": "3D-nyomtató tálcájának, radiátornak vagy csőfelületnek az érintés nélküli figyelése." },
+      "caution": { "en": "Shiny metal reflects IR; set emissivity (default 1.0) or put matte tape on the target.", "hu": "A fényes fém visszaveri az IR-t; állítsd az emissivity értéket (alap 1,0), vagy ragassz matt szalagot a célra." }
+    },
+    "q": ["object-temperature", "temperature"], "roles": ["sensor"], "rooms": ["workshop", "utility"], "tasks": ["printer", "heating"], "tech": ["thermopile"],
+    "sup": [3, 5, "ds"], "logic": "3.3",
+    "es": { "p": ["mlx90614"], "s": "official", "ver": true }, "diff": 2,
+    "other": { "en": "For a contact measurement inside a pipe or liquid a DS18B20 probe is simpler.", "hu": "Csőben vagy folyadékban érintkezéses méréshez a DS18B20 szonda egyszerűbb." },
+    "needs": { "en": "I²C, a clear view of the target, emissivity value.", "hu": "I²C, akadálytalan rálátás a célra, emissziós tényező." },
+    "rel": [{ "t": "address-conflict", "id": "M037" }],
+    "src": [{ "u": "https://esphome.io/components/sensor/mlx90614/", "t": "ESPHome – MLX90614", "st": "ver", "d": "2026-12-15", "f": ["entities", "emissivity"] }]
+  },
+  {
+    "id": "R023", "name": "MAX31855", "names": { "en": "MAX31855 thermocouple converter", "hu": "MAX31855 hőelem-átalakító" }, "cat": "temp-humidity", "bus": ["spi"],
+    "k": "carrier", "chip": "MAX31855", "al": ["MAX31855K", "K-type"],
+    "wiring": { "status": "typical", "pins": [{ "b": "3V3", "m": "VIN" }, { "b": "GND", "m": "GND" }, { "b": "GPIO18", "m": "CLK" }, { "b": "GPIO19", "m": "DO" }, { "b": "GPIO27", "m": "CS" }] },
+    "text": {
+      "description": { "en": "Type K thermocouple converter with cold-junction reading and fault detection; reads below 0 °C unlike the MAX6675.", "hu": "K típusú hőelem-átalakító hidegpont-méréssel és hibafelismeréssel; a MAX6675-tel szemben 0 °C alatt is mér." },
+      "application": { "en": "Smoker, kiln or hot-end monitoring.", "hu": "Füstölő, kemence vagy hotend figyelése." },
+      "caution": { "en": "Only for the thermocouple type printed on the chip suffix (K for MAX31855K).", "hu": "Csak a lapka utótagjában jelölt hőelemtípushoz (MAX31855K: K)." }
+    },
+    "q": ["temperature"], "roles": ["sensor"], "rooms": ["workshop", "kitchen"], "tasks": ["printer", "heating"], "tech": ["thermocouple"],
+    "sup": [3, 3.6, "ds"], "logic": "3.3",
+    "es": { "p": ["max31855"], "s": "official", "ver": true }, "diff": 2,
+    "other": { "en": "Below 125 °C a DS18B20 is easier.", "hu": "125 °C alatt a DS18B20 egyszerűbb." },
+    "needs": { "en": "SPI with MISO and a CS pin.", "hu": "SPI MISO-val és CS-láb." },
+    "rel": [{ "t": "successor-of", "id": "M010" }],
+    "src": [{ "u": "https://esphome.io/components/sensor/max31855/", "t": "ESPHome – MAX31855", "st": "ver", "d": "2026-12-15", "f": ["bus", "entities"] }]
+  }
+]

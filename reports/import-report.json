@@ -1,0 +1,45 @@
+{
+ "dataVersion": "2026.12.15-8e4d7079d5",
+ "previousVersion": "2026.12.15-8e4d7079d5",
+ "counts": {
+  "modules": 101,
+  "publicationModules": 70,
+  "researchModules": 31,
+  "boards": 19,
+  "researchBoards": 8,
+  "pinouts": 5,
+  "families": 11,
+  "tasks": 14,
+  "projects": 8,
+  "examples": 15,
+  "corrections": 5,
+  "openQuestions": 3
+ },
+ "diff": {
+  "added": [],
+  "removed": [],
+  "changed": []
+ },
+ "files": {
+  "catalog": {
+   "bytes": 514614,
+   "changed": false
+  },
+  "guide": {
+   "bytes": 274020,
+   "changed": false
+  },
+  "client": {
+   "bytes": 400671,
+   "changed": false
+  },
+  "docs": {
+   "bytes": 144195,
+   "changed": false
+  },
+  "version": {
+   "bytes": 264,
+   "changed": false
+  }
+ }
+}

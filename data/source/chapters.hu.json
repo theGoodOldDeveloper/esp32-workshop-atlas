@@ -1,0 +1,7231 @@
+[
+ {
+  "page": 1,
+  "title": "ESP32 • Home Assistant műhelyatlasz",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "figure",
+      "img": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 2,
+  "title": "Tartalom és használat",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "para",
+      "text": "A 6–9. oldal panelenként különbözik. A modulok vezetékezése az ESP32-DevKitC V4 WROOM-32E-re vonatkozik. Az 5V tápsín, a GPIO 3,3 V-os logikájú. A bekötések egymástól függetlenek."
+     },
+     {
+      "type": "toc",
+      "title": "Melyikkel kezdenék?",
+      "page": 3
+     },
+     {
+      "type": "toc",
+      "title": "Lapkacsaládok egy táblában",
+      "page": 5
+     },
+     {
+      "type": "toc",
+      "title": "ESP32-DevKitC V4",
+      "page": 6
+     },
+     {
+      "type": "toc",
+      "title": "A nyolc mintapanel értelmezése",
+      "page": 10
+     },
+     {
+      "type": "toc",
+      "title": "Hogyan jut el az adat a HA-ig?",
+      "page": 13
+     },
+     {
+      "type": "toc",
+      "title": "Érzékelők felismerése",
+      "page": 16
+     },
+     {
+      "type": "toc",
+      "title": "Hőmérséklet és páratartalom",
+      "page": 17
+     },
+     {
+      "type": "toc",
+      "title": "Levegőminőség és szellőzés",
+      "page": 23
+     },
+     {
+      "type": "toc",
+      "title": "Jelenlét, távolság és nyitás",
+      "page": 26
+     },
+     {
+      "type": "toc",
+      "title": "Fény, hang és kezelőszervek",
+      "page": 31
+     },
+     {
+      "type": "toc",
+      "title": "Kert, víz és mechanika",
+      "page": 37
+     },
+     {
+      "type": "toc",
+      "title": "Mérés és buszbővítés",
+      "page": 41
+     },
+     {
+      "type": "toc",
+      "title": "Kijelző, hang és további modulok",
+      "page": 45
+     },
+     {
+      "type": "toc",
+      "title": "Az első feltöltés menete",
+      "page": 52
+     },
+     {
+      "type": "toc",
+      "title": "Alapkonfiguráció • WROOM-32E",
+      "page": 53
+     },
+     {
+      "type": "toc",
+      "title": "Együtt működnek?",
+      "page": 61
+     },
+     {
+      "type": "toc",
+      "title": "Források és adatmodell",
+      "page": 64
+     },
+     {
+      "type": "toc",
+      "title": "Betűrendes mutató   /   1",
+      "page": 65
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 3,
+  "title": "Melyikkel kezdenék?",
+  "sections": [
+   {
+    "heading": "Első működő eszköz  /  filamentdoboz",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "ESP32-DevKitC V4 WROOM-32E + SHT40. Négy vezeték, egy busz, két mérés. A rádió és az USB-táp maradjon a dobozon kívül. A tömített átvezetésen csak a rövid érzékelőkábel menjen át."
+     }
+    ]
+   },
+   {
+    "heading": "Kis méret  /  XIAO ESP32-C3",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Akkor válaszd, ha a nyomtatott ház mérete fontos. A mikrovezérlő és az antenna helyét előbb tervezd meg, majd a tüskéket. Az apró SuperMini panelekhez kérj konkrét rajzot és mérj nyugalmi áramot."
+     }
+    ]
+   },
+   {
+    "heading": "Hang vagy grafika  /  ESP32-S3",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Kezdéshez N16R8 kivitel, 16 MB flash és 8 MB PSRAM. Ellenőrizd a memóriamódot és a szabad GPIO-kat. Mikrofonhoz és hangszóróhoz kész hangpanel is jó alap lehet."
+     }
+    ]
+   },
+   {
+    "heading": "ZHA-kísérlet  /  ESP32-C6",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "A meglévő koordinátorod mellett külön végpontként próbáld. Először egyetlen szabványos hőmérséklet-entitást társíts. A legtöbb műhelyprojektnél az egyszerűbb kiindulás a helyi Wi-Fi és natív API."
+     }
+    ]
+   },
+   {
+    "heading": "Vezetékes pont  /  Ethernet",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Gépházban, rossz rádiós helyen nézz leválasztott Ethernet-panelt. A PoE tápellátási szabványát a switchhez illeszd. Ellenőrizd a PHY által lefoglalt GPIO-kat."
+     }
+    ]
+   },
+   {
+    "heading": "Az atlasz határa",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "A rajzok tipikus felépítést és elektromos kapcsolatot mutatnak. A szenzorpiktogram nem méretarányos fotó vagy furatsablon. Egy kártya egy önálló próba. Összeépítés előtt készíts közös láb- és táptervet."
+     },
+     {
+      "type": "link",
+      "text": "Home Assistant • ESPHome integráció",
+      "url": "https://www.home-assistant.io/integrations/esphome/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 4,
+  "title": "Egy név mögött négy döntés",
+  "sections": [
+   {
+    "heading": "1   Lapka  /  SoC",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Az ESP32, S2, S3, C3 és C6 külön szilíciumcsalád. Meghatározza a CPU-t, a rádiókat, a perifériákat és a lehetséges lábakat. A klasszikus ESP32 példái nem vihetők át változtatás nélkül C3-ra."
+     }
+    ]
+   },
+   {
+    "heading": "2   Rádiómodul  /  WROOM, WROVER, MINI",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "A fémfedél alatt lapka, memória és rádiós áramkörök vannak. A klasszikus WROVER PSRAM-ot is ad, cserébe GPIO16 és 17 foglalt lehet. A MINI kompakt tokozás. A WROOM név önmagában nem mondja meg a RAM méretét."
+     }
+    ]
+   },
+   {
+    "heading": "3   Fejlesztőpanel  /  DevKit, XIAO, SuperMini",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "A panel adhat USB–UART hidat, stabilizátort, gombokat, töltőt és tüskesorokat. Ugyanaz a modul 30 vagy 38 lábas lapon más helyre kerülhet. A csatlakozó fizikai helyét mindig a panel rajza dönti el."
+     }
+    ]
+   },
+   {
+    "heading": "4   Kész funkció  /  CAM, kijelző, Ethernet",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "A beépített periféria a GPIO-k egy részét használja. A maradék lista alapján tervezz bővítést. Az USB-C aljzat nem bizonyít natív USB-t, és az akkualjzatból nem következik teljes akkumulátorvédelem."
+     }
+    ]
+   },
+   {
+    "heading": "A rendelési kód olvasása",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Példa ESP32-S3-WROOM-1-N8R8. Az adott modulcsaládban N8 = 8 MB flash, R8 = 8 MB PSRAM. A flash tartja a firmware-t, a PSRAM futás közbeni puffer. Az 1U külső antennacsatlakozós változat."
+     }
+    ]
+   },
+   {
+    "heading": "Amit vásárlás előtt ments el",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Elő- és hátoldali kép, pontos revízió, modul felirata, kapcsolási rajz, méretrajz és USB típusa. Ugyanezt tárold a projekt YAML-ja mellett. Később egy azonos nevű klón ettől még eltérhet."
+     },
+     {
+      "type": "link",
+      "text": "Espressif • modulváltozatok",
+      "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 5,
+  "title": "Lapkacsaládok egy táblában",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "table",
+      "head": [
+       "Család",
+       "Fő CPU",
+       "MHz¹",
+       "Rádió röviden",
+       "Tipikus szerep"
+      ],
+      "rows": [
+       [
+        "ESP8266",
+        "1 × L106",
+        "160",
+        "Wi-Fi 4",
+        "Régi NodeMCU, külön platform"
+       ],
+       [
+        "ESP32",
+        "1–2 × LX6",
+        "240",
+        "Wi-Fi 4, BT Classic, BLE",
+        "Általános műhelypanel"
+       ],
+       [
+        "ESP32-S2",
+        "1 × LX7",
+        "240",
+        "Wi-Fi 4, nincs BT",
+        "Natív USB, Wi-Fi periféria"
+       ],
+       [
+        "ESP32-S3",
+        "2 × LX7",
+        "240",
+        "Wi-Fi 4, BLE",
+        "Hang, képernyő, kamera"
+       ],
+       [
+        "ESP32-C2",
+        "1 × RISC-V",
+        "120",
+        "Wi-Fi 4, BLE",
+        "Egyszerű végpont, kevés láb"
+       ],
+       [
+        "ESP32-C3",
+        "1 × RISC-V",
+        "160",
+        "Wi-Fi 4, BLE",
+        "Kompakt érzékelő"
+       ],
+       [
+        "ESP32-C5",
+        "RISC-V",
+        "240",
+        "Wi-Fi 6 két sáv, BLE, 15.4",
+        "5 GHz-es hálózat is"
+       ],
+       [
+        "ESP32-C6",
+        "RISC-V",
+        "160",
+        "Wi-Fi 6, BLE, 15.4",
+        "ZHA vagy IP-alapú kísérlet"
+       ],
+       [
+        "ESP32-C61",
+        "RISC-V",
+        "160",
+        "Wi-Fi 6, BLE",
+        "Wi-Fi végpont"
+       ],
+       [
+        "ESP32-H2",
+        "RISC-V",
+        "96",
+        "BLE, 15.4, nincs Wi-Fi",
+        "Zigbee vagy Thread"
+       ],
+       [
+        "ESP32-P4",
+        "2 × RISC-V HP",
+        "400",
+        "Nincs beépített rádió",
+        "HMI, külső hálózati megoldás"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "heading": "¹ Felső érték, a konkrét modul korlátozhatja",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "A segéd- és kisfogyasztású magok nincsenek külön felsorolva. A Wi-Fi itt 2,4 GHz-es, kivéve a jelzett kétsávos típust. A 15.4 jelölés IEEE 802.15.4 rádiót jelent. Az ESPHome-ban választható órajel a hardverrevíziótól is függ."
+     }
+    ]
+   },
+   {
+    "heading": "További változatok",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Az ESPHome platformlistájában S31, H4 és H21 is szerepel. A fordítási cél megléte még nem garantálja az adott busz, rádiós mód vagy kész panel teljes támogatását. Ellenőrizd az egyes komponensek oldalát is."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome • platform és órajelek",
+      "url": "https://esphome.io/components/esp32/"
+     },
+     {
+      "type": "link",
+      "text": "Espressif • lapkák",
+      "url": "https://docs.espressif.com/projects/arduino-esp32/en/latest/boards/boards.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 6,
+  "title": "ESP32-DevKitC V4",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "figure",
+      "img": 1
+     },
+     {
+      "type": "pinrow",
+      "header": "J2",
+      "count": 19,
+      "pins": [
+       "3V3",
+       "EN",
+       "VP/36",
+       "VN/39",
+       "34",
+       "35",
+       "32",
+       "33",
+       "25",
+       "26",
+       "27",
+       "14",
+       "12",
+       "GND",
+       "13",
+       "D2",
+       "D3",
+       "CMD",
+       "5V"
+      ]
+     },
+     {
+      "type": "pinrow",
+      "header": "J3",
+      "count": 19,
+      "pins": [
+       "GND",
+       "23",
+       "22",
+       "TX/1",
+       "RX/3",
+       "21",
+       "GND",
+       "19",
+       "18",
+       "5",
+       "17",
+       "16",
+       "4",
+       "0",
+       "2",
+       "15",
+       "D1",
+       "D0",
+       "CLK"
+      ]
+     }
+    ]
+   },
+   {
+    "heading": "Azonosítás • a szám GPIO, a külső sorszám pozíció",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "WROOM-32E • 38 érintkező. Ez az atlasz referenciapanelje. A 30 lábas DOIT panel fizikai sorrendje eltér."
+     }
+    ]
+   },
+   {
+    "heading": "Szabadon választott példa",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "SDA 21, SCL 22. UART RX 16, TX 17. ADC1 bemenet 34. SPI óra 18, MOSI 23, MISO 19, CS 27."
+     }
+    ]
+   },
+   {
+    "heading": "Foglalt és feltételes pontok",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "34–39 csak bemenet, belső felhúzás nélkül. D0–D3, CMD és CLK a flash kapcsolatai. A 0, 2, 5, 12, 15 indítási szerepű. Wi-Fi mellett ADC1-et használj."
+     },
+     {
+      "type": "link",
+      "text": "Espressif • rajz és lábfunkciók",
+      "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 7,
+  "title": "ESP32-C3-DevKitM-1",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "figure",
+      "img": 2
+     },
+     {
+      "type": "pinrow",
+      "header": "J1",
+      "count": 15,
+      "pins": [
+       "GND",
+       "3V3",
+       "3V3",
+       "2",
+       "3",
+       "GND",
+       "RST",
+       "GND",
+       "0",
+       "1",
+       "10",
+       "GND",
+       "5V",
+       "5V",
+       "GND"
+      ]
+     },
+     {
+      "type": "pinrow",
+      "header": "J3",
+      "count": 15,
+      "pins": [
+       "GND",
+       "TX/21",
+       "RX/20",
+       "GND",
+       "9",
+       "8",
+       "GND",
+       "7",
+       "6",
+       "5",
+       "4",
+       "GND",
+       "18",
+       "19",
+       "GND"
+      ]
+     }
+    ]
+   },
+   {
+    "heading": "Azonosítás • a szám GPIO, a külső sorszám pozíció",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "MINI-1 • 30 érintkező. Kis Wi-Fi/BLE egység, USB–UART híddal. A C3 SuperMini és a XIAO sorrendje más."
+     }
+    ]
+   },
+   {
+    "heading": "Szabadon választott példa",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Próbához SDA 6, SCL 7, kontaktus 3. Ezeket a YAML-ban kifejezetten add meg."
+     }
+    ]
+   },
+   {
+    "heading": "Foglalt és feltételes pontok",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "GPIO2, 8, 9 indítási lábak. Az RGB LED a 8-as lábon van. Natív USB Serial/JTAG esetén 18 és 19 foglalt. A 20 és 21 a konzollal ütközhet."
+     },
+     {
+      "type": "link",
+      "text": "Espressif • rajz és lábfunkciók",
+      "url": "https://docs.espressif.com/projects/arduino-esp32/en/latest/boards/ESP32-C3-DevKitM-1.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 8,
+  "title": "ESP32-S3-DevKitC-1 v1.1",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "figure",
+      "img": 3
+     },
+     {
+      "type": "pinrow",
+      "header": "J1",
+      "count": 22,
+      "pins": [
+       "3V3",
+       "3V3",
+       "RST",
+       "4",
+       "5",
+       "6",
+       "7",
+       "15",
+       "16",
+       "17",
+       "18",
+       "8",
+       "3",
+       "46",
+       "9",
+       "10",
+       "11",
+       "12",
+       "13",
+       "14",
+       "5V",
+       "GND"
+      ]
+     },
+     {
+      "type": "pinrow",
+      "header": "J3",
+      "count": 22,
+      "pins": [
+       "GND",
+       "TX/43",
+       "RX/44",
+       "1",
+       "2",
+       "42",
+       "41",
+       "40",
+       "39",
+       "38",
+       "37",
+       "36",
+       "35",
+       "0",
+       "45",
+       "48",
+       "47",
+       "21",
+       "20",
+       "19",
+       "GND",
+       "GND"
+      ]
+     }
+    ]
+   },
+   {
+    "heading": "Azonosítás • a szám GPIO, a külső sorszám pozíció",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "44 érintkező, két USB-port. A híd és a natív USB külön út. PSRAM-os változattal jó hang- és kijelzőalap."
+     }
+    ]
+   },
+   {
+    "heading": "Szabadon választott példa",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "I²C próba SDA 8, SCL 9. Külön UART RX 17, TX 18. A natív USB a 19 és 20 lábat használja."
+     }
+    ]
+   },
+   {
+    "heading": "Foglalt és feltételes pontok",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Octal memóriánál 35–37 foglalt lehet. RGB v1.1 esetén 38, korábbi változaton 48. Indításkor figyelt lábak 0, 3, 45, 46."
+     },
+     {
+      "type": "link",
+      "text": "Espressif • rajz és lábfunkciók",
+      "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 9,
+  "title": "ESP32-C6-DevKitC-1 v1.2",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "figure",
+      "img": 4
+     },
+     {
+      "type": "pinrow",
+      "header": "J1",
+      "count": 16,
+      "pins": [
+       "3V3",
+       "RST",
+       "4",
+       "5",
+       "6",
+       "7",
+       "0",
+       "1",
+       "8",
+       "10",
+       "11",
+       "2",
+       "3",
+       "5V",
+       "GND",
+       "NC"
+      ]
+     },
+     {
+      "type": "pinrow",
+      "header": "J3",
+      "count": 16,
+      "pins": [
+       "GND",
+       "TX/16",
+       "RX/17",
+       "15",
+       "23",
+       "22",
+       "21",
+       "20",
+       "19",
+       "18",
+       "9",
+       "GND",
+       "13",
+       "12",
+       "GND",
+       "NC"
+      ]
+     }
+    ]
+   },
+   {
+    "heading": "Azonosítás • a szám GPIO, a külső sorszám pozíció",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "WROOM-1 • 32 pozíció. Az NC helyeket hagyd üresen. A Wi-Fi 6 itt is csak a 2,4 GHz-es hálózatra vonatkozik."
+     }
+    ]
+   },
+   {
+    "heading": "Szabadon választott példa",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "I²C próba SDA 6, SCL 7. A natív USB 12 és 13. A konzol TX 16, RX 17, a klasszikus példák UART-párja itt más feladatú."
+     }
+    ]
+   },
+   {
+    "heading": "Foglalt és feltételes pontok",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Indításkor figyelt 4, 5, 8, 9, 15. A panel RGB LED-je GPIO8. A 9-es BOOT vonalat külső áramkörrel ne húzd le induláskor."
+     },
+     {
+      "type": "link",
+      "text": "Espressif • rajz és lábfunkciók",
+      "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c6/esp32-c6-devkitc-1/user_guide.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 10,
+  "title": "A nyolc mintapanel értelmezése",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "figure",
+      "img": 5
+     }
+    ]
+   },
+   {
+    "heading": "A felhasználói mintakép olvasata",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "1. NodeMCU az ESP8266 családból. 2. DevKit egy panelkategória. 3. A CAM felszereltség. 4–5. Az S2 és S3 két külön lapka. 6. A SuperMini forma és kereskedelmi név. 7. A C6 külön rádiós család. 8. A T-Display S3 kijelzős készülékalap."
+     }
+    ]
+   },
+   {
+    "heading": "Melyik kép alapján szabad vezetékezni?",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "A két hozott montázs felismerési segédlet. A rajtuk lévő feliratokat és lábsorrendet mindig vesd össze a valódi példánnyal. A panel saját gyártói kapcsolási rajza az elsődleges."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 11,
+  "title": "Apró és integrált panelek",
+  "sections": [
+   {
+    "heading": "NodeMCU ESP8266 és D1 mini",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Meglévő egyszerű Wi-Fi mérőhöz jók, Bluetooth nélkül. Gyakori kiosztás D1 = GPIO5, D2 = GPIO4. Az A0 bemeneti osztó panelenként eltér. ESPHome-ban esp8266 platform kell."
+     }
+    ]
+   },
+   {
+    "heading": "ESP32-S2 és S2 mini",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Egy LX7 mag, USB OTG, Bluetooth nélkül. Egyedi USB-perifériához vagy hálózati kezelőhöz érdekes. A natív USB-hez fenntartott GPIO19/20 párost ne foglald el. BLE-proxyhoz másik típust válassz."
+     }
+    ]
+   },
+   {
+    "heading": "ESP32-C3 SuperMini",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Kicsi, általában USB-C-s panel. A beépített LED gyakran GPIO8, a BOOT GPIO9. A klón antennaillesztése, stabilizátora és LED-polaritása változhat. Az első teszt USB-ről történjen, periféria nélkül."
+     }
+    ]
+   },
+   {
+    "heading": "Seeed XIAO ESP32C3",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "D0–D3 rendre GPIO2, 3, 4, 5. D4/SDA = 6, D5/SCL = 7. D6/TX = 21, D7/RX = 20. D8/SCK = 8, D9/MISO = 9, D10/MOSI = 10. Figyelj a külső antennára és a BOOT funkcióra."
+     }
+    ]
+   },
+   {
+    "heading": "LILYGO T-Display-S3 • alap LCD",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "1,9 hüvelyk, 170×320, 16 MB flash, 8 MB PSRAM. LCD engedély 15, háttérfény 38, adat 39–42 és 45–48, vezérlés 5–9. Az érintős és AMOLED változatot külön kezeld."
+     }
+    ]
+   },
+   {
+    "heading": "További kész panelcsaládok",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "M5Stack ATOM vagy Core moduloknál a beépített gomb, LED, audio és Grove aljzat miatt modellenként válassz konfigurációt. A XIAO S3 Sense kamera- és mikrofonbővítése más lábakat foglal, mint a sima S3."
+     },
+     {
+      "type": "link",
+      "text": "Seeed • XIAO C3",
+      "url": "https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/"
+     },
+     {
+      "type": "link",
+      "text": "LILYGO • hardver",
+      "url": "https://github.com/Xinyuan-LilyGO/T-Display-S3"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 12,
+  "title": "Kamera, Ethernet és BLE",
+  "sections": [
+   {
+    "heading": "AI-Thinker ESP32-CAM • OV2640",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Szalagkábeles kamera, microSD és PSRAM. Gyakran külön USB-s alaplap kell. Táp nélkül igazítsd be a szalagkábelt. A programozó UART-ja 3,3 V logikájú legyen, a panel tápja stabil, a saját rajz szerinti."
+     }
+    ]
+   },
+   {
+    "heading": "A kamera által foglalt lábak • AI-Thinker",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "XCLK 0, SDA 26, SCL 27. D0–D7 sorban 5, 18, 19, 21, 36, 39, 34, 35. VSYNC 25, HREF 23, PCLK 22, PWDN 32. GPIO4 a vakuval és az SD-vel is ütközhet. A PSRAM-ot engedélyezni kell."
+     }
+    ]
+   },
+   {
+    "heading": "Próba a Creator 5 Pro mellett",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Első lépésben kis képfelbontással és ritka frissítéssel nézd a nyomtatás állapotát. A kamerát a forró téren és a mozgó részeken kívül rögzítsd. A megfigyelés nem helyettesíti a gép védelmeit."
+     }
+    ]
+   },
+   {
+    "heading": "Olimex ESP32-POE-ISO és ESP32-POE",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Az ISO galvanikusan leválasztott változat. A sima POE modellen egyszerre csatlakoztatott USB és táplált Ethernet kárt okozhat. Kövesd a gyártói tápellátási előírást. Az RMII busz több lábat lefoglal."
+     }
+    ]
+   },
+   {
+    "heading": "W5500 • SPI Ethernet",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Külön 3,3 V-kompatibilis modulnál példa SCK 18, MISO 19, MOSI 23, CS 27, INT 33, RST 25. Ezeket az ethernet komponensben állítsd be. Azonos lábakra másik SPI-eszközt csak támogatott közös busszal tervezz."
+     }
+    ]
+   },
+   {
+    "heading": "Bluetooth proxy",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Egy állandó tápú, BLE-képes panel az épület távoli részén továbbíthatja a hirdetéseket a HA-nak. Az aktív GATT-kapcsolatok erőforrást igényelnek. Hangvégponttal együtt előbb mérj memóriahasználatot."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome • kamerák",
+      "url": "https://esphome.io/components/esp32_camera/"
+     },
+     {
+      "type": "link",
+      "text": "Olimex • kézikönyv",
+      "url": "https://www.olimex.com/Products/IoT/ESP32/ESP32-POE-ISO/resources/ESP32-POE-user-manual.pdf"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 13,
+  "title": "Hogyan jut el az adat a HA-ig?",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "table",
+      "head": [
+       "Eszköz",
+       "Átvitel",
+       "Fogadó",
+       "HA-oldal"
+      ],
+      "rows": [
+       [
+        "ESPHome",
+        "Wi-Fi / Ethernet",
+        "Titkosított natív API",
+        "ESPHome"
+       ],
+       [
+        "BLE hőmérő",
+        "BLE → ESP proxy",
+        "Helyi IP-kapcsolat",
+        "Bluetooth + eszköz"
+       ],
+       [
+        "C6 / H2 végpont",
+        "Zigbee",
+        "Zigbee koordinátor",
+        "ZHA"
+       ],
+       [
+        "Thread eszköz",
+        "IPv6 / 802.15.4",
+        "Thread határútválasztó",
+        "Alkalmazástól függ"
+       ],
+       [
+        "MQTT kliens",
+        "IP",
+        "Helyi broker",
+        "MQTT"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "heading": "A te rendszeredben",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Az első Wi-Fi-s mérő a helyi hálózatról közvetlenül elérheti a HA-t. A ZHA koordinátor ehhez nem kell. Ha az automatikus felismerés VLAN-on nem jut át, add meg az IP-címet és vizsgáld a TCP 6053 elérhetőségét."
+     }
+    ]
+   },
+   {
+    "heading": "Zigbee a gyakorlatban",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "A jelenlegi ESPHome dokumentáció C5, C6 és H2 támogatást ír a zigbee komponenshez. A firmware-ben ki kell választani az elérhető funkciókat. ZHA-ban indíts párosítást, majd ellenőrizd a riportokat és a visszacsatlakozást."
+     }
+    ]
+   },
+   {
+    "heading": "Thread, Matter és Wi-Fi",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "A Thread IP-s hálózat. A Matter alkalmazási protokoll, amely Wi-Fi vagy Thread felett is futhat. Az OpenThread engedélyezése önmagában nem hoz létre Matter-tartozékot. A Zigbee hálózat külön marad."
+     }
+    ]
+   },
+   {
+    "heading": "Mi működjön központ nélkül?",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "A helyi GPIO-visszajelzést és a kritikus alapállapotot tartsd az eszközön. Próbáld ki az API-kiesést és a Wi-Fi elvesztését. Vizsgáld a reboot_timeout beállításokat, valamint a visszatérés utáni állapotot."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome • Zigbee",
+      "url": "https://esphome.io/components/zigbee/"
+     },
+     {
+      "type": "link",
+      "text": "OpenThread",
+      "url": "https://esphome.io/components/openthread/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 14,
+  "title": "Táp, jel és indítás",
+  "sections": [
+   {
+    "heading": "Két tápjelölés",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "3V3 = szabályozott 3,3 V. 5V = megfelelően méretezett 5 V-os tápsín, amely lehet külön tápegység. Ne kösd össze vaktában a külső pozitív sínt és az USB 5 V-ot. Az egyszerű jelkapcsolatokhoz közös GND kell."
+     }
+    ]
+   },
+   {
+    "heading": "Vezetékezés előtt",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Áramtalanítva azonosítsd a lábakat és ellenőrizd a zárlatot. Először a panel önmagában induljon. A modul jelét külön ellenőrizd. Az ESP GPIO-kat kezeld 3,3 V-os logikaként. A stabilizátor nem garantál jelszintillesztést."
+     }
+    ]
+   },
+   {
+    "heading": "ADC és feszültségosztó",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "5 V jel → 10 kΩ → mérőpont → 15 kΩ → GND. A mérőpont ideálisan 5 × 15 / 25 = 3,0 V. Ide csatlakozik a GPIO. Ez egyirányú jelhez való. Az ADC csillapítása a méréstartományt módosítja, a megengedett feszültséget nem."
+     }
+    ]
+   },
+   {
+    "heading": "Nagyobb terhelés",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Példa költségvetéshez 350 mA panelcsúcs + 200 mA periféria + 500 mA fény = 1050 mA. Azonos 5 V-os ágon 30% tartalékkal legalább 1,37 A. Ezek tervezési példaszámok. A saját eszközeid maximumaiból indulj ki."
+     }
+    ]
+   },
+   {
+    "heading": "Reset és BOOT",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "A strapping lábakat a lapka resetkor mintavételezi. Egy rossz felhúzás miatt az eszköz csak érzékelő nélkül indulhat. Induláskor lebegő meghajtóhoz hardveres alapállapot kell. Az EN vagy RST a reset vonala."
+     }
+    ]
+   },
+   {
+    "heading": "Határok",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "A kapcsolások kisfeszültségű próbapadra valók. Hálózati feszültséget ne vezess próbapanelre. Hosszú kültéri kábelezés, gépbiztonság és életvédelem külön védelmi tervezést és megfelelő készüléket igényel."
+     },
+     {
+      "type": "link",
+      "text": "Espressif • GPIO",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/gpio.html"
+     },
+     {
+      "type": "link",
+      "text": "ADC",
+      "url": "https://esphome.io/components/sensor/adc/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 15,
+  "title": "Buszok és közös vezetékek",
+  "sections": [
+   {
+    "heading": "I²C  /  párhuzamos",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Minden SDA a 21-re, minden SCL a 22-re. Mindkét vonalhoz külön felhúzás 3V3-ra, rövid buszon gyakori kezdés 4,7 kΩ. Négy párhuzamos 4,7 kΩ már 1,175 kΩ. Ellenőrizd a panelen lévő ellenállásokat és az eredő áramot."
+     }
+    ]
+   },
+   {
+    "heading": "SPI  /  közös óra, egyedi kiválasztás",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "SCK az óra, MOSI a vezérlőtől kifelé, MISO befelé. Minden periféria saját CS lábat kap. A kijelzőn az SDA gyakran SPI adatot jelöl. A vezérlő IC és a forraszhidak alapján azonosíts."
+     }
+    ]
+   },
+   {
+    "heading": "UART  /  keresztezve",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "A WROOM RX16 a periféria TX pontjára, TX17 annak RX pontjára megy. Egyezzen a sebesség, adatbitek, paritás és stopbit. A 8N1 nyolc adatbitet, paritás nélkül egy stopbitet jelent. Az RS-232 és RS-485 eltérő elektromos szabvány."
+     }
+    ]
+   },
+   {
+    "heading": "1-Wire  /  egyedi cím",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Kösd párhuzamosan a DQ lábakat, a teljes rövid buszra egy 4,7 kΩ felhúzóval. A háromvezetékes, táplált bekötés jó kiindulás. Hosszú csillagágak helyett próbálj rövid leágazású gerincet."
+     }
+    ]
+   },
+   {
+    "heading": "GPIO, ADC, PWM",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "A felhúzott bemenet nyitva magas, földre zárva alacsony. Az inverted beállítás teszi a zárást aktívvá. Az ADC feszültséget mintavételez. A PWM kitöltési tényezőt változtat, a kimenet terhelhetőségét nem növeli."
+     }
+    ]
+   },
+   {
+    "heading": "I²S  /  hang",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "BCLK a bitórajel, WS vagy LRCLK a csatornaválasztó, DIN és DOUT az adatirány. Közös órához egyező hangformátum és megfelelő driver kell. Az I²S hangvezetékeket és az I²C vezérlőbuszt tartsd külön."
+     },
+     {
+      "type": "link",
+      "text": "I²C",
+      "url": "https://esphome.io/components/i2c/"
+     },
+     {
+      "type": "link",
+      "text": "1-Wire",
+      "url": "https://esphome.io/components/one_wire/gpio/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 16,
+  "title": "Érzékelők felismerése",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "figure",
+      "img": 6
+     }
+    ]
+   },
+   {
+    "heading": "A második hozott montázs • keresés név vagy feladat szerint",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "A GY-521 hordozópanel és az MPU6050 lapka közös adatlapot kapott. A láng-, gáz- és pulzusérzékelők oktatási példák. A következő oldalakon a kék és zöld piktogramok funkciót jelölnek, a vezetékek felirata az irányadó."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 17,
+  "title": "Hőmérséklet és páratartalom",
+  "sections": [
+   {
+    "heading": "M001 · SHT40",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x44",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 7
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Digitális hőmérséklet és relatív pára. A szokásos SHT40 alapcíme 0x44, az SHT45 ugyanennek a családnak pontosabb tagja."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Filamentdobozban a fedél lezárása után kövesd a visszaszáradás idejét. Tegyél mellé egy másik szondát összehasonlításhoz."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "A panelt a rádiótól távol, réselt rekeszben tartsd. A belső fűtés alatt a minta torzít."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   sht4x",
+      "url": "https://esphome.io/components/sensor/sht4x/"
+     }
+    ]
+   },
+   {
+    "heading": "M002 · SHT31-D",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x44",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 8
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Hőmérséklet és RH, ADDR magas szinten 0x45. Így két azonos modul is elfér egy buszon."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Fürdő és előtér összevetése. A ventilátort a két abszolút páratartalom különbsége alapján járasd."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "A fröccsenő víztől membránnal védd. Az azonos című SHT40 mellett állítsd át a címet."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   sht3xd",
+      "url": "https://esphome.io/components/sensor/sht3xd/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 18,
+  "title": "Hőmérséklet és páratartalom   /   2",
+  "sections": [
+   {
+    "heading": "M003 · AHT20",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x38",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 9
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Olcsó kombinált érzékelő, rögzített cím. A platform neve a korábbi AHT10 típusra utal."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Szobánkénti klímatérképhez azonos helyen mérd össze a példányokat, majd dokumentáld az eltérést."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "Állítsd be a megfelelő változatot. A kombinált AHT20 + BMP280 panel két külön érzékelőt tartalmaz."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   aht10",
+      "url": "https://esphome.io/components/sensor/aht10/"
+     }
+    ]
+   },
+   {
+    "heading": "M004 · DHT11 / DHT22",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "DHT",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 10
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO27",
+        "DATA",
+        "4k7 felhúzás 3V3-ra"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Saját időzített adatvonal, a DHT22 másik neve AM2302. A kék DHT11 durvább felbontású."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Már meglévő kezdőkészletből műhelyklíma. Hasonlítsd össze az ugrások méretét az SHT40 görbéjével."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "Csak 3,3 V-on specifikált kivitelhez. A csupasz négylábú tok rács felől balról VCC, DATA, NC, GND. A modul sorrendje eltérhet."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   dht",
+      "url": "https://esphome.io/components/sensor/dht/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 19,
+  "title": "Hőmérséklet és páratartalom   /   3",
+  "sections": [
+   {
+    "heading": "M005 · BME280",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x76",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 11
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Hőmérséklet, légnyomás és RH. SDO alacsony szinten 0x76, magasan 0x77. I²C módban CSB magas."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Kerti állomáson számolj háromórás nyomásváltozást. A helyi mérést azonos magasságra korrigált adatokkal vesd össze."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "Ha nincs páraadat, ellenőrizd a chipazonosítót. A BMP280 külsőre nagyon hasonló."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   bme280",
+      "url": "https://esphome.io/components/sensor/bme280/"
+     }
+    ]
+   },
+   {
+    "heading": "M006 · BMP280",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x77",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 12
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Nyomás és hőmérséklet, két lehetséges cím 0x76 és 0x77. I²C-hez CSB magas."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Pince és padlás nyomástrendjének összevetése. Mérés előtt tedd egymás mellé a két panelt."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "Légmentesen zárt tokban a belső légteret méri. Hagyj védett nyomáskiegyenlítő nyílást."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   bmp280",
+      "url": "https://esphome.io/components/sensor/bmp280/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 20,
+  "title": "Hőmérséklet és páratartalom   /   4",
+  "sections": [
+   {
+    "heading": "M007 · DS18B20",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "1-Wire",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 13
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VDD"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO27",
+        "DQ",
+        "4k7 felhúzás 3V3-ra"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Digitális szonda, 9–12 bites felbontás, egyedi 64 bites ROM-azonosító. Több példány közös DQ vezetéken működik."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Előremenő és visszatérő csövet mérj azonos rögzítéssel, külső hőszigeteléssel. Cím szerint nevezd el a szondákat."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "TO-92 lapos oldal felől, lábak lefelé balról GND, DQ, VDD. A kábel színe gyártófüggő. Tartós 85 °C-nál ellenőrizd a tápot."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   dallas_temp",
+      "url": "https://esphome.io/components/sensor/dallas_temp/"
+     }
+    ]
+   },
+   {
+    "heading": "M008 · NTC 10 kΩ",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "ADC",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 14
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "R1",
+        "10 kΩ"
+       ],
+       [
+        "GPIO34",
+        "csomópont",
+        "R1 alsó vége + NTC felső"
+       ],
+       [
+        "GND",
+        "NTC",
+        "alsó"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "A névleges érték általában 25 °C-ra vonatkozik. A B értéket a konkrét termisztor adatlapjáról vedd."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Doboz falára ragasztva figyeld a felmelegedést. A lánc ADC, resistance, majd ntc. Az ábrán DOWNSTREAM az NTC."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "Két ponton ellenőrizd a jellemző tartományban. A B3950 csak az így jelölt típushoz jó."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   ntc",
+      "url": "https://esphome.io/components/sensor/ntc/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 21,
+  "title": "Hőmérséklet és páratartalom   /   5",
+  "sections": [
+   {
+    "heading": "M009 · LM35",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "ADC",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 15
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "5V",
+        "+Vs"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO34",
+        "Vout"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Analóg, 10 mV/°C. 25 °C körül 0,25 V a jel, az egyszerű kapcsolás pozitív hőmérsékletre való."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Régi alkatrész kipróbálásához mérj multiméterrel is. A voltban kapott eredményt szorozd százzal."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "Az 5 V táp nem kerülhet a bemenetre. A pontos tokrajzot ellenőrizd, alacsony feszültségnél az ESP ADC hibája nagy lehet."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   adc",
+      "url": "https://esphome.io/components/sensor/adc/"
+     }
+    ]
+   },
+   {
+    "heading": "M010 · MAX6675",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "SPI",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 16
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO18",
+        "SCK"
+       ],
+       [
+        "GPIO19",
+        "SO"
+       ],
+       [
+        "GPIO27",
+        "CS"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "K típusú hőelem átalakító hidegpont-kompenzációval, 0,25 °C lépéssel, csak olvasási SPI."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Szárítódoboz levegőjének független trendje. A szonda megengedett hőmérséklete külön korlát."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "A K+ és K− polaritás számít. A panel maradjon a meleg téren kívül, szigetelt mérőcsúccsal dolgozz."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   max6675",
+      "url": "https://esphome.io/components/sensor/max6675/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 22,
+  "title": "Hőmérséklet és páratartalom   /   6",
+  "sections": [
+   {
+    "heading": "M011 · MAX31865",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "SPI",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 17
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO18",
+        "SCK"
+       ],
+       [
+        "GPIO19",
+        "SDO"
+       ],
+       [
+        "GPIO23",
+        "SDI"
+       ],
+       [
+        "GPIO27",
+        "CS"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Ellenállás-hőmérő illesztő Pt100 vagy Pt1000 szondához. Két-, három- és négyvezetékes kapcsolás lehetséges."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Pontosan ismételhető csőméréshez illeszd az RTD névleges értékét és a panel referencia-ellenállását."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "A forraszhidakat a vezetékszámra állítsd. A szonda F és RTD kapcsait a konkrét modul rajza szerint párosítsd."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   max31865",
+      "url": "https://esphome.io/components/sensor/max31865/"
+     }
+    ]
+   },
+   {
+    "heading": "M012 · BME680",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x77",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 18
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Hőmérséklet, RH, nyomás és fűtött gázérzékelő ellenállása. Másik cím 0x76."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Főzés vagy takarítás után figyeld, mikor tér vissza az érték a megszokott alapvonalhoz."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "Az ellenállásból közvetlen CO2-koncentráció nem számolható. A fűtési profil és a pára befolyásolja a jelet."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   bme680",
+      "url": "https://esphome.io/components/sensor/bme680/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 23,
+  "title": "Levegőminőség és szellőzés",
+  "sections": [
+   {
+    "heading": "M013 · SCD40 / SCD41",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x62",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 19
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Fotoakusztikus CO2-mérés, RH és hőmérséklet. Az SCD41 egyszeri mérési módja ritkán ébredő csomóponthoz is érdekes."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Hálószobában ötperces átlagra indíts szellőzési jelzést. Külön visszaállási küszöbbel kerüld a kapcsolgatást."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "Az automatikus alapvonal-korrekcióhoz rendszeres friss levegő kell. Az áramcsúcsokra méretezd a tápot."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   scd4x",
+      "url": "https://esphome.io/components/sensor/scd4x/"
+     }
+    ]
+   },
+   {
+    "heading": "M014 · MH-Z19B",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "UART",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 20
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "5V",
+        "Vin"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO16",
+        "TX",
+        "9600"
+       ],
+       [
+        "GPIO17",
+        "RX"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "NDIR CO2-modul, 9600 bit/s. A típustól függő mérési tartományt ellenőrizd a címkén."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Nappali CO2-trend. A bemelegedési időben kapott adatot hagyd ki a szabályozásból."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "Ne kalibrálj zárt szobában becsült 400 ppm-re. Az automatikus korrekció pincében félrevezethet."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   mhz19",
+      "url": "https://esphome.io/components/sensor/mhz19/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 24,
+  "title": "Levegőminőség és szellőzés   /   2",
+  "sections": [
+   {
+    "heading": "M015 · SGP40 / SGP41",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x59",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 21
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Relatív VOC-index, az SGP41 NOx-indexet is ad. A két változat azonos című."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Főzés és tisztítószer hatása. Adj meg külső párát és hőmérsékletet a kompenzációhoz."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "A tanuló algoritmus a helyi háttérhez igazodik. Tartsd folyamatos üzemben, hidegindítás után várj."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   sgp4x",
+      "url": "https://esphome.io/components/sensor/sgp4x/"
+     }
+    ]
+   },
+   {
+    "heading": "M016 · PMS5003",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "UART",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 22
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "5V",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO16",
+        "TX",
+        "9600"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Ventilátoros optikai részecskeszámláló. PM1, PM2,5 és PM10 becslés, 9600 bit/s, 8N1."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Műhelyben mérj alapállapotot, majd azonos helyen a légtisztító bekapcsolása után lecsengést."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "Hagyd szabadon mindkét légnyílást. A pára torzíthat. Ultrafineméretű részecskék és gázok megítélésére kevés."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   pmsx003",
+      "url": "https://esphome.io/components/sensor/pmsx003/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 25,
+  "title": "Levegőminőség és szellőzés   /   3",
+  "sections": [
+   {
+    "heading": "M017 · SPS30",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x69",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 23
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "5V",
+        "VDD"
+       ],
+       [
+        "GND",
+        "GND+SEL"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Optikai porérzékelő I²C vagy UART kapcsolattal. I²C címe 0x69. SEL a bekapcsolás előtt kerüljön földre."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "A szűrő hatását azonos ventilátorfokozat és azonos mérési idő mellett értékeld."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "Az 5 V táp mellett az SDA és SCL felhúzása 3,3 V legyen. A légáram útját ne zárd rövidre a házban."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   sps30",
+      "url": "https://esphome.io/components/sensor/sps30/"
+     }
+    ]
+   },
+   {
+    "heading": "M018 · MQ-2 / MQ-3",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "ADC",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 24
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "5V",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO34",
+        "AO",
+        "10k soros + 15k GND-re"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Fűtött, keresztérzékeny félvezető. Az MQ-2 több éghető gázra, az MQ-3 alkoholgőzre is reagál."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Kizárólag demonstrációra naplózd a bemelegedési görbét tiszta levegőn. Az analóg érték relatív."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "Tápigényes és forró lehet. A DO kimenetet hagyd szabadon. Életvédelmi riasztásra vagy alkoholszint mérésére alkalmatlan."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   adc",
+      "url": "https://esphome.io/components/sensor/adc/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 26,
+  "title": "Jelenlét, távolság és nyitás",
+  "sections": [
+   {
+    "heading": "M019 · HC-SR501 PIR",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "GPIO",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 25
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "5V",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO27",
+        "OUT",
+        "3.3 V"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Passzív infravörös mozgásérzékelő, Fresnel-lencse, állítható késleltetés és újraindítási mód."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Folyosón keresztirányú mozgásra fordítsd. Az első percben hagyd stabilizálódni, utána teszteld mindkét irányból."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "Csak ellenőrzött 3,3 V OUT esetén közvetlen. A mozdulatlan embert elveszítheti. Kerüld a radiátort és a napsütést."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   binary_sensor/gpio",
+      "url": "https://esphome.io/components/binary_sensor/gpio/"
+     }
+    ]
+   },
+   {
+    "heading": "M020 · LD2410B / LD2410C",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "UART",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 26
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "5V",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO16",
+        "TX",
+        "256000"
+       ],
+       [
+        "GPIO17",
+        "RX"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "24 GHz-es radar mozgó és nyugalmi jelenléttel. Gyári UART 256000 bit/s, 8N1. A B és C panel alakja eltér."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Dolgozószobában ülve állítsd be a kapunkénti érzékenységet. Próbáld ki üres székkel, járó ventilátorral is."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "Vékony fal mögé is érzékelhet. A csatlakozó sorrendjét a konkrét modellen olvasd le. Az OUT opcionális."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   ld2410",
+      "url": "https://esphome.io/components/sensor/ld2410/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 27,
+  "title": "Jelenlét, távolság és nyitás   /   2",
+  "sections": [
+   {
+    "heading": "M021 · LD2450",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "UART",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 27
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "5V",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO16",
+        "TX",
+        "256000"
+       ],
+       [
+        "GPIO17",
+        "RX"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "24 GHz-es többcélú követés, legfeljebb három cél X és Y helyzete. Gyári UART 256000 bit/s."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Különítsd el az íróasztal és az ajtó zónáját. Sétálj végig a határokon, és naplózd a koordinátákat."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "Az irány és a szerelési szög meghatározza a koordinátákat. Ellenőrizd a firmware-verziót és az álló célok követését."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   ld2450",
+      "url": "https://esphome.io/components/sensor/ld2450/"
+     }
+    ]
+   },
+   {
+    "heading": "M022 · Reed kontaktus",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "GPIO",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 28
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "GND",
+        "B"
+       ],
+       [
+        "GPIO27",
+        "A",
+        "belső felhúzás"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Mágnessel működtetett száraz érintkező, két vezeték, polaritás nélkül. NO vagy NC kivitel."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Kapunál külön zárt és nyitott véghelyzetet mérj. A két jel egyidejű aktív állapota legyen hibajel."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "Mérd ki a nyugalmi állapotot. Hosszú kültéri szakaszhoz válassz védett bemeneti illesztőt. A motorvezérlő kimenetére ne kösd."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   binary_sensor/gpio",
+      "url": "https://esphome.io/components/binary_sensor/gpio/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 28,
+  "title": "Jelenlét, távolság és nyitás   /   3",
+  "sections": [
+   {
+    "heading": "M023 · HC-SR04",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "Impulzus",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 29
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "5V",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO25",
+        "TRIG"
+       ],
+       [
+        "GPIO26",
+        "ECHO",
+        "10k soros + 15k GND-re"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Ultrahangos futásidőmérés külön TRIG és ECHO vonallal. A gyakori kivitel 5 V-os."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Tartály tetején üres és tele távolságot rögzíts. Fogadj csak több mintán át stabil visszhangot."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "Az ECHO osztó kötelező 5 V jelnél. Csak 3,3 V triggert elfogadó típushoz. Pára és ferde felület elnyelheti a visszhangot."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   ultrasonic",
+      "url": "https://esphome.io/components/sensor/ultrasonic/"
+     }
+    ]
+   },
+   {
+    "heading": "M024 · VL53L0X",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x29",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 30
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Optikai ToF távolságmérés, indításkor 0x29. Több érzékelőhöz külön XSHUT vezérlés szükséges."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Postaládában a fedél távolságát mérd. Az üres és telt állapotot különböző felületű borítékokkal próbáld."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "3,3 V-kompatibilis illesztett panelt használj. A fedőablak visszaverődése és az erős napfény csökkenti a hatótávot."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   vl53l0x",
+      "url": "https://esphome.io/components/sensor/vl53l0x/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 29,
+  "title": "Jelenlét, távolság és nyitás   /   4",
+  "sections": [
+   {
+    "heading": "M025 · IR akadályérzékelő",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "GPIO",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 31
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO27",
+        "DO"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Infravörös adó és vevő, komparátorral, gyakran állítható küszöbbel. Sok panelen aktív alacsony jel."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Tekercs vagy tárgy jelenlétét figyeld rövid, rögzített távolságból. A fekete és fényes anyagot külön teszteld."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "A visszavert fény függ a színtől. Biztonsági fénysorompóként nem használható."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   binary_sensor/gpio",
+      "url": "https://esphome.io/components/binary_sensor/gpio/"
+     }
+    ]
+   },
+   {
+    "heading": "M026 · TCRT5000 vonalkövető",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "GPIO",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 32
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO27",
+        "DO"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Közeli reflexiós optocsatoló. Az ábra komparátoros modulra vonatkozik. A nyers alkatrész külön ellenállásokat igényel."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Forgó korong kontrasztos jelölésén számolj impulzusokat. Először kézzel fordíts pontosan tízet."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "Rögzítsd a légrést és árnyékold oldalról. Fordulatszámhoz pulse_meter és az egy fordulatra jutó jelek száma kell."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   binary_sensor/gpio",
+      "url": "https://esphome.io/components/binary_sensor/gpio/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 30,
+  "title": "Jelenlét, távolság és nyitás   /   5",
+  "sections": [
+   {
+    "heading": "M027 · Digitális Hall-modul",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "GPIO",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 33
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO27",
+        "DO"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Mágneses kapcsoló. A kiválasztott változat 3,3 V-os digitális panel, saját felhúzással."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Fiók véghelyzeténél próbáld megfordítani a mágnest, majd mérd meg a be- és kikapcsolási távolságot."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "A reteszelő kivitel ellentétes pólust is igényelhet. A gyakori A3144 tápigénye eltérhet, ellenőrizd az adatlapját."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   binary_sensor/gpio",
+      "url": "https://esphome.io/components/binary_sensor/gpio/"
+     }
+    ]
+   },
+   {
+    "heading": "M028 · Billenőkapcsoló",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "GPIO",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 34
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "GND",
+        "B"
+       ],
+       [
+        "GPIO27",
+        "A",
+        "belső felhúzás"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Golyós, higanymentes kétpólusú kontaktus. Dőléshatár átlépését jelzi, szögértéket nem ad."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Postaláda fedelére rögzítve a felnyitás eseményét naplózd. Szoftveresen szűrd a többszörös kapcsolást."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "Az érzékelő szögét felszerelt helyzetben állítsd be. Rázkódás és pattogás hamis eseményeket okozhat."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   binary_sensor/gpio",
+      "url": "https://esphome.io/components/binary_sensor/gpio/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 31,
+  "title": "Fény, hang és kezelőszervek",
+  "sections": [
+   {
+    "heading": "M029 · BH1750",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x23",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 35
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Digitális megvilágítás luxban, ADDR magas szinten 0x5C."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Redőny vezérléséhez vegyél tízperces átlagot, és külön küszöböt írj elő a két irányra."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "Helyben állítsd be a küszöböket a végleges fedéllel. A lámpa saját fénye visszacsatolást okozhat."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   bh1750",
+      "url": "https://esphome.io/components/sensor/bh1750/"
+     }
+    ]
+   },
+   {
+    "heading": "M030 · VEML7700",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x10",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 36
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Digitális fényérzékelő állítható erősítéssel és integrációs idővel. Címe rögzített."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Árnyékolásnál déli napsütésben és alkonyatkor is ellenőrizd a telítést. Azonos irányba néző eszközöket hasonlíts."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "A hosszabb integráció érzékenyebb, de lassabb. A diffúzor fényveszteségét a végső házzal mérd."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   veml7700",
+      "url": "https://esphome.io/components/sensor/veml7700/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 32,
+  "title": "Fény, hang és kezelőszervek   /   2",
+  "sections": [
+   {
+    "heading": "M031 · LDR fotóellenállás",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "ADC",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 37
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "LDR",
+        "felső"
+       ],
+       [
+        "GPIO34",
+        "csomópont",
+        "LDR alsó + R1 felső"
+       ],
+       [
+        "GND",
+        "R1",
+        "alsó 10 kΩ"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Passzív fényfüggő ellenállás. Az ábra szerinti felső LDR esetén a feszültség a fénnyel nő."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Szekrényvilágítás visszajelzése. Zárt és nyitott ajtónál külön rögzíts egy percnyi mintát."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "A jel nem lineáris luxérték. A komparátoros AO/DO panel már tartalmazhat osztót."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   adc",
+      "url": "https://esphome.io/components/sensor/adc/"
+     }
+    ]
+   },
+   {
+    "heading": "M032 · LTR390",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x53",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 38
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Külön láthatófény- és UV-csatorna. Az erősítés és a felbontás befolyásolja a skálát."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Napellenző két oldalán vizsgáld az árnyékolás relatív hatását azonos tájolással."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "Az ablaküveg és sok nyomtatott műanyag elnyeli az UV-t. Egyéni UV-dózis megállapítására ne használd."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   ltr390",
+      "url": "https://esphome.io/components/sensor/ltr390/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 33,
+  "title": "Fény, hang és kezelőszervek   /   3",
+  "sections": [
+   {
+    "heading": "M033 · TCS34725",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x29",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 39
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Vörös, zöld, kék és szűretlen fénycsatorna. A panel fehér megvilágító LED-et is tartalmazhat."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Készülék állapotjelzőjéről olvasd le a színt fényzáró, nyomtatott gallérral. Külön tanítsd a kikapcsolt állapotot."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "Saját LED-jét kapcsold ki fényforrás mérésénél. A VL53L0X címe ütközik. A képen szereplő TCS3200 frekvenciakimenetű."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   tcs34725",
+      "url": "https://esphome.io/components/sensor/tcs34725/"
+     }
+    ]
+   },
+   {
+    "heading": "M034 · IR lángérzékelő",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "GPIO",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 40
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO27",
+        "DO"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Széles infravörös tartományú fotodióda küszöbkapcsolóval. A DO csak a határ átlépését közli."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Oktatási optikai próbához használj infravörös távirányítót. Vizsgáld a környezeti fény hatását."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "A napsütés is kiválthatja. Tűzjelzéshez tanúsított érzékelőt használj."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   binary_sensor/gpio",
+      "url": "https://esphome.io/components/binary_sensor/gpio/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 34,
+  "title": "Fény, hang és kezelőszervek   /   4",
+  "sections": [
+   {
+    "heading": "M035 · Mikrofonos küszöbmodul",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "GPIO",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 41
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO27",
+        "DO"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Elektret mikrofon és komparátor, például KY-038 megfelelő változata. Egybites eseményjel."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Csengő közelében naplózd a hangimpulzusokat. A több rövid impulzust egy eseménnyé vond össze."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "A trimmer a küszöböt állítja. A modul nem mér hiteles dB értéket és beszédfelismeréshez kevés."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   binary_sensor/gpio",
+      "url": "https://esphome.io/components/binary_sensor/gpio/"
+     }
+    ]
+   },
+   {
+    "heading": "M036 · TTP223",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "GPIO",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 42
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO27",
+        "OUT"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Egycsatornás kapacitív érintőgomb. Forraszhíddal többféle aktivitás és kapcsolási mód választható."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Vékony, nyomtatott előlap mögött jelenetváltó. Indításkor ne érintsd a felületet, hogy beálljon a referencia."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "A végleges falvastagsággal teszteld. A vízfilm és a vezető töltetű filament hamis kapcsolást okozhat."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   binary_sensor/gpio",
+      "url": "https://esphome.io/components/binary_sensor/gpio/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 35,
+  "title": "Fény, hang és kezelőszervek   /   5",
+  "sections": [
+   {
+    "heading": "M037 · MPR121",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x5A",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 43
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "12 kapacitív csatorna, jellemző címtartomány 0x5A–0x5D. Az E0–E11 pontok elektródák."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Rézfóliából készíts három érintőzónát. A vezetékek legyenek rövidek és közel azonos hosszúak."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "A busz mellett az elektródákat is csatlakoztasd. A kioldási küszöb legyen kisebb az érintésinél."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   binary_sensor/mpr121",
+      "url": "https://esphome.io/components/binary_sensor/mpr121/"
+     }
+    ]
+   },
+   {
+    "heading": "M038 · EC11 forgójeladó",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "GPIO",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 44
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "GND",
+        "C"
+       ],
+       [
+        "GPIO25",
+        "A",
+        "felhúzás"
+       ],
+       [
+        "GPIO26",
+        "B",
+        "felhúzás"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Két fáziseltolt kontaktus és gyakran külön nyomógomb. Az ábra passzív jeladóra érvényes."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Fényerő vagy hangerő léptetése. Egy kattanásra jutó számlálást a felbontás beállításával igazítsd."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "Engedélyezd mindkét bemenet felhúzását. Fordított iránynál cseréld fel A és B jelét. A gomb külön GPIO-t kér."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   rotary_encoder",
+      "url": "https://esphome.io/components/sensor/rotary_encoder/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 36,
+  "title": "Fény, hang és kezelőszervek   /   6",
+  "sections": [
+   {
+    "heading": "M039 · TSOP38238",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "GPIO",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 45
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO27",
+        "OUT"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "38 kHz-es demoduláló infravörös vevő. A kimenet az impulzusburkolót adja."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "A távirányító egy gombját háromszor olvasd be. Ismétlődő protokoll és kód alapján indíts HA-jelenetet."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "A vevő lábsorrendjét ellenőrizd. Tápjára közvetlenül a tok mellé tegyél az adatlap szerinti szűrést."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   remote_receiver",
+      "url": "https://esphome.io/components/remote_receiver/"
+     }
+    ]
+   },
+   {
+    "heading": "M040 · Infravörös adó",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "Kimenet",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 46
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "5V",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO25",
+        "IN",
+        "3.3 V jel"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "940 nm körüli LED meghajtóval, modulált adatjelhez. A rajz kész 3,3 V bemenetű, áramkorlátozott modulra szól."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Régi ventilátor vezérléséhez előbb taníts be egy parancsot. A vételt tényleges állapotváltozással ellenőrizd."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "A váltóparancs elveszítheti a szinkront. Nagyáramú LED-et közvetlen GPIO-ról ne hajts."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   remote_transmitter",
+      "url": "https://esphome.io/components/remote_transmitter/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 37,
+  "title": "Kert, víz és mechanika",
+  "sections": [
+   {
+    "heading": "M041 · Kapacitív talajszonda",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "ADC",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 47
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO34",
+        "AO",
+        "0–3.3 V"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Szigetelt elektródapár és analóg oszcillátor. A gyakori v1.2 panelek kimeneti tartománya eltérhet."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Ugyanabban a földben mérj száraz és öntözés után lecsöpögött állapotot. Ebből készíts kétpontos relatív skálát."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "Csak 3,3 V-ról működő változathoz. Az elektronika maradjon a föld felett. A villás fémszondát az egyenáram korrodálja."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   adc",
+      "url": "https://esphome.io/components/sensor/adc/"
+     }
+    ]
+   },
+   {
+    "heading": "M042 · Esőlap / vízszintcsík",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "ADC",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 48
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO34",
+        "AO",
+        "0–3.3 V"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Víz által összekötött vezetősávok. Az ábra 3,3 V-os, analóg kimenetű modulra vonatkozik."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Ablakpárkányon nedvesedést jelezzen. Száradáskor késleltesd a visszaállást, és figyeld a tisztítás utáni alapjelet."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "A sótartalom befolyásolja. Tartós táp helyett kapcsolt mérőtápot használj. A jelből csapadékmennyiség nem adódik."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   adc",
+      "url": "https://esphome.io/components/sensor/adc/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 38,
+  "title": "Kert, víz és mechanika   /   2",
+  "sections": [
+   {
+    "heading": "M043 · Úszókapcsoló",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "GPIO",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 49
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "GND",
+        "B"
+       ],
+       [
+        "GPIO27",
+        "A",
+        "belső felhúzás"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Reed és mágneses úszó, kétvezetékes potenciálmentes változat. Egyetlen határszintet jelez."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Tartálynál két úszóval képezz alsó és felső állapotot. A fizikailag lehetetlen kombinációra kérj ellenőrzést."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "Előbb mérd ki, melyik helyzetben zár. Szivattyúvédelmet külön, önálló hardver biztosítson."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   binary_sensor/gpio",
+      "url": "https://esphome.io/components/binary_sensor/gpio/"
+     }
+    ]
+   },
+   {
+    "heading": "M044 · Billenőkanalas esőmérő",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "GPIO",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 50
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "GND",
+        "B"
+       ],
+       [
+        "GPIO27",
+        "A",
+        "belső felhúzás"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Minden billenés egy érintkezőimpulzus. Az egy billenésre jutó mm érték típusfüggő."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "A total számlálót szorozd a gyári mm/impulzus értékkel. Napi összeget HA Utility Meterrel képezz."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "Lassú kézi próbával ellenőrizd a darabszámot. Kültéri vonalhoz túlfeszültség-védett bemenet szükséges."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   pulse_meter",
+      "url": "https://esphome.io/components/sensor/pulse_meter/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 39,
+  "title": "Kert, víz és mechanika   /   3",
+  "sections": [
+   {
+    "heading": "M045 · SW-420",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "GPIO",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 51
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO27",
+        "DO"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Rugós rezgésérzékelő komparátorral, állítható küszöb. Eseményt mér, amplitúdót nem."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Mosógépen az utolsó rezgés óta eltelt időt és a korábbi tartós működést együtt figyeld."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "A szomszédos gép is rázza a burkolatot. Teszteld üres helyiségben és csukódó ajtó mellett."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   binary_sensor/gpio",
+      "url": "https://esphome.io/components/binary_sensor/gpio/"
+     }
+    ]
+   },
+   {
+    "heading": "M046 · MPU6050 / GY-521",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x68",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 52
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Háromtengelyű gyorsulás és háromtengelyű szögsebesség. GY-521 a hordozópanel, AD0 magas állásban 0x69."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Láda fedelének szögét nyugalomban a gravitáció irányából becsüld. Jelöld a panel tengelyeit a CAD-modellen."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "A giroszkóp integrálása sodródik. Ellenőrizd a modul stabilizátorát. A DS3231 ugyanazt a 0x68 címet használhatja."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   mpu6050",
+      "url": "https://esphome.io/components/sensor/mpu6050/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 40,
+  "title": "Kert, víz és mechanika   /   4",
+  "sections": [
+   {
+    "heading": "M047 · QMC5883L",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x0D",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 53
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Háromtengelyű mágneses térmérés. A hasonló nevű HMC5883L tipikus címe 0x1E, más driverrel."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Forgatható keret irányváltozását vizsgáld. Körbeforgatva mérd fel a tengelyek minimumát és maximumát."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "Acélcsavar, hangszóró és áramvezeték torzíthat. A GY-271 felirat önmagában nem határozza meg a chipet."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   qmc5883l",
+      "url": "https://esphome.io/components/sensor/qmc5883l/"
+     }
+    ]
+   },
+   {
+    "heading": "M048 · HX711",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "Soros",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 54
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO25",
+        "DT"
+       ],
+       [
+        "GPIO26",
+        "SCK"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "24 bites névleges hídmérő ADC külön adat- és órajellel. A csatorna tipikus erősítése 128."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Filamentmérleghez rögzíts üres és ismert tömegű pontot. A nettó tömegből vond le az üres orsót is."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "E+ és E− a gerjesztés, A+ és A− a híd jele. Színek helyett a cella adatlapját kövesd. Oldalirányú húzás mérési hibát okoz."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   hx711",
+      "url": "https://esphome.io/components/sensor/hx711/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 41,
+  "title": "Mérés és buszbővítés",
+  "sections": [
+   {
+    "heading": "M049 · INA219",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x40",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 55
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "DC söntös áram-, feszültség- és teljesítménymérés. Tipikus R100 jelölés 0,1 ohm."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "5 V-os próbapadon a forrás pozitív ága VIN+ pontra, VIN− a fogyasztó pozitív pontjára, közös negatívval."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "A sönt soros elem. Párhuzamosan kötve zárlatot okozhat. Az áramkorlátot a sönt és a panel terhelhetősége adja."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   ina219",
+      "url": "https://esphome.io/components/sensor/ina219/"
+     }
+    ]
+   },
+   {
+    "heading": "M050 · INA226",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x40",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 56
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "16 bites DC busz- és söntmérés, konfigurálható átlagolással. A tényleges söntértéket add meg."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "A modul IN+ és IN− közé iktatott söntjén mérd egy kisfeszültségű ventilátor áramát. Ellenőrizd a VBUS bekötését."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "Az INA219-cel ütközhet. Rövid áramcsúcsokat az átlagolás elfed, ezekhez gyorsabb műszer kell."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   ina226",
+      "url": "https://esphome.io/components/sensor/ina226/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 42,
+  "title": "Mérés és buszbővítés   /   2",
+  "sections": [
+   {
+    "heading": "M051 · ADS1115",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x48",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 57
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "16 bites delta-szigma ADC, négy egyvégű vagy két független differenciális pár. ADDR szerint 0x48–0x4B."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Két talajszondát köss A0 és A1 pontra közös földdel. Külön-külön kalibráld őket."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "A programozott méréshatár nem növeli a bemenet feszültségtűrését. 3,3 V táppal maradj a tápsínek között."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   ads1115",
+      "url": "https://esphome.io/components/sensor/ads1115/"
+     }
+    ]
+   },
+   {
+    "heading": "M052 · MCP23017",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x20",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 58
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "16 digitális I/O két porton, A0–A2 szerint 0x20–0x27. RESET legyen magas, címvezetékek fix szinten."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Nyolc nyomógombot köss GPA0–7 és GND közé, majd engedélyezd a bemeneti felhúzásokat."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "A busz sebessége korlátozza az eseménykövetést. A konkrét szilíciumrevízió GPx7 bemeneti korlátozását ellenőrizd."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   mcp230xx",
+      "url": "https://esphome.io/components/mcp230xx/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 43,
+  "title": "Mérés és buszbővítés   /   3",
+  "sections": [
+   {
+    "heading": "M053 · PCF8574",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x20",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 59
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Nyolc kvázi kétirányú vonal. Alapváltozat 0x20–0x27, A változat 0x38–0x3F."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Gombpanelhez P0–P7 bemeneti állapotban magasra írva, gombok a föld felé. A panelt 3,3 V-ról járasd."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "A magas szint gyengén hajtott. Relétekercshez külön meghajtó kell. LCD hátlapokon gyakori az 5 V felhúzás."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   pcf8574",
+      "url": "https://esphome.io/components/pcf8574/"
+     }
+    ]
+   },
+   {
+    "heading": "M054 · TCA9548A",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x70",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 60
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Nyolccsatornás I²C kapcsoló, cím 0x70–0x77. Azonos című modulok külön csatornára kerülhetnek."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Két SHT40 esetén SD0/SC0 az első, SD1/SC1 a második. ESPHome-ban külön buszazonosítót adj nekik."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "A leágazásokon ellenőrizd a felhúzókat. Két azonos című eszközt egyszerre ne kapcsolj közös ágra."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   tca9548a",
+      "url": "https://esphome.io/components/tca9548a/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 44,
+  "title": "Mérés és buszbővítés   /   4",
+  "sections": [
+   {
+    "heading": "M055 · DS3231",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x68",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 61
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Hőkompenzált valós idejű óra tartalék elemhez. Az esetleges EEPROM külön címen látszik."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Hálózat nélkül induló kijelző olvasson RTC-t, majd hiteles HA-időszinkron után írja vissza az órát."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "Töltőáramkörös panelbe ne tegyél nem tölthető CR2032-t. Az elemet és a modult együtt válaszd ki."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   time/ds3231",
+      "url": "https://esphome.io/components/time/ds3231/"
+     }
+    ]
+   },
+   {
+    "heading": "M056 · RS-485 / MAX3485",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "UART",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 62
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO16",
+        "RO"
+       ],
+       [
+        "GPIO17",
+        "DI"
+       ],
+       [
+        "GPIO25",
+        "DE+/RE"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "3,3 V-os fél-duplex adóvevő. Az összekötött DE és /RE irányjelet a megfelelő UART vezérli."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Leválasztott kisfeszültségű Modbus próbapadon egy ismert regisztert olvass. Egyezzen a cím, paritás és bájtok sorrendje."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "A/B sodrott érpár, lezárás csak a busz két végén az előírt impedanciával. Eltérő földpotenciálnál galvanikus leválasztás kell."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   modbus_controller",
+      "url": "https://esphome.io/components/modbus_controller/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 45,
+  "title": "Kijelző, hang és további modulok",
+  "sections": [
+   {
+    "heading": "M057 · SSD1306 OLED",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x3C",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 63
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Gyakori a 128×64 és 128×32 képpont. A négylábú I²C kivitel címe sokszor 0x3C vagy 0x3D."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Filamentdobozon nagy számjegyekkel RH, alul az utolsó mérés kora. Hiba esetén szám helyett vonalakat mutass."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "Az SH1106 más vezérlő. Tartós állóképhez csökkentsd a fényerőt vagy kapcsold le a kijelzőt."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   display/ssd1306",
+      "url": "https://esphome.io/components/display/ssd1306/"
+     }
+    ]
+   },
+   {
+    "heading": "M058 · ST7789 TFT",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "SPI",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 64
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO18",
+        "SCK"
+       ],
+       [
+        "GPIO23",
+        "MOSI"
+       ],
+       [
+        "GPIO27",
+        "CS"
+       ],
+       [
+        "GPIO26",
+        "DC"
+       ],
+       [
+        "GPIO25",
+        "RST"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Színes SPI kijelző, például 240×240 képpont. A rajz CS lábas, 3,3 V-os változathoz való."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Asztali HA-státuszpanelhez először négy színes sarokkal ellenőrizd a forgatást és az eltolást."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "A háttérvilágítás külön meghajtást kérhet. A párhuzamos T-Display S3 eltérő bekötést használ."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   display/mipi_spi",
+      "url": "https://esphome.io/components/display/mipi_spi/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 46,
+  "title": "Kijelző, hang és további modulok   /   2",
+  "sections": [
+   {
+    "heading": "M059 · Waveshare e-Paper",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "SPI",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 65
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO18",
+        "CLK"
+       ],
+       [
+        "GPIO23",
+        "DIN"
+       ],
+       [
+        "GPIO27",
+        "CS"
+       ],
+       [
+        "GPIO26",
+        "DC"
+       ],
+       [
+        "GPIO25",
+        "RST"
+       ],
+       [
+        "GPIO33",
+        "BUSY"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "SPI, külön BUSY bemenet. A pontos méret, vezérlő és revízió együtt határozza meg a modellt."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Szobai összefoglalóhoz ritkán frissíts. Írd ki az időpontot is, mert az utolsó kép áramtalanítva is ott maradhat."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "Csak illesztőpaneles 3,3 V változathoz. A teljes frissítési ciklust várd meg alvás előtt."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   display/waveshare_epaper",
+      "url": "https://esphome.io/components/display/waveshare_epaper/"
+     }
+    ]
+   },
+   {
+    "heading": "M060 · MFRC522 / RC522",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "SPI",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 66
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO18",
+        "SCK"
+       ],
+       [
+        "GPIO23",
+        "MOSI"
+       ],
+       [
+        "GPIO19",
+        "MISO"
+       ],
+       [
+        "GPIO27",
+        "SDA/CS"
+       ],
+       [
+        "GPIO26",
+        "RST"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "13,56 MHz-es RFID olvasó SPI módban. Sok modulon az SDA felirat itt CS funkciót jelent."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Azonosított kártyával válassz műhelyprofilt vagy indíts lejátszási listát. Két olvasás között várj eltávolításra."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "Az UID másolható, önálló beléptetéshez kevés. A tekercs mögötti fém erősen csökkentheti a hatótávot."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   binary_sensor/rc522",
+      "url": "https://esphome.io/components/binary_sensor/rc522/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 47,
+  "title": "Kijelző, hang és további modulok   /   3",
+  "sections": [
+   {
+    "heading": "M061 · INMP441",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²S",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 67
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VDD"
+       ],
+       [
+        "GND",
+        "GND+L/R"
+       ],
+       [
+        "GPIO26",
+        "SCK"
+       ],
+       [
+        "GPIO25",
+        "WS"
+       ],
+       [
+        "GPIO33",
+        "SD"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Digitális I²S mikrofon. SCK a bitórajel, WS a csatornaválasztó óra, SD az adat. L/R földön bal csatorna."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Helyi hangvégpont próbájához előbb csendben, majd lejátszás mellett vizsgáld az érthetőséget."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "Az alsó hangnyílást hagyd szabadon. A mikrofon önmagában nem biztosít visszhangkioltást. Komplett hanghoz S3 és PSRAM ajánlott."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   microphone/i2s_audio",
+      "url": "https://esphome.io/components/microphone/i2s_audio/"
+     }
+    ]
+   },
+   {
+    "heading": "M062 · MAX98357A",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²S",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 68
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "5V",
+        "VIN"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO26",
+        "BCLK"
+       ],
+       [
+        "GPIO25",
+        "LRC"
+       ],
+       [
+        "GPIO22",
+        "DIN"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "I²S mono erősítő. 3,3 V bemeneti logika, külön méretezett táp. A rajz engedélyezett állapotú modulhoz szól."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Rövid helyi visszajelző hangokhoz először kis hangerővel próbáld. A hangszórót SPK+ és SPK− közé kösd."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "Egyik hangszórókimenetet se földeld. Az erősítő tápárama és a mikrofon akusztikai leválasztása külön tervezendő."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   speaker/i2s_audio",
+      "url": "https://esphome.io/components/speaker/i2s_audio/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 48,
+  "title": "Kijelző, hang és további modulok   /   4",
+  "sections": [
+   {
+    "heading": "M063 · WS2812B",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "RMT",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 69
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "5V",
+        "+5V"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO25",
+        "DIN",
+        "AHCT125 majd 330 Ω"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Címezhető RGB lánc, az első elem DIN pontját kell hajtani. A nyíl az adatfolyam iránya."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Egy LED-del állítsd be a színsorrendet, majd korlátozott fényerővel bővítsd a láncot."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "5 V-os 74AHCT125, /OE földön, 100 nF helyi hidegítéssel. Külön biztosított táp, a LED-áram ne a DevKiten folyjon."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   light/esp32_rmt_led_strip",
+      "url": "https://esphome.io/components/light/esp32_rmt_led_strip/"
+     }
+    ]
+   },
+   {
+    "heading": "M064 · SG90 szervó",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "PWM",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 70
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "5V",
+        "V+"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO25",
+        "jel",
+        "50 Hz"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Kis pozíciószervó, gyakran 50 Hz vezérléssel. A jel szélessége adja az állást."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Könnyű mutatót mozgass egy nyomtatott skálán. Terhelés nélkül középhelyzetből indulj, majd szűk tartományban kalibrálj."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "Külön 5 V táp közös GND-vel. Csak 3,3 V jelet fogadó kivitelhez. A mechanikai végállás túláramot okozhat."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   servo",
+      "url": "https://esphome.io/components/servo/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 49,
+  "title": "Kijelző, hang és további modulok   /   5",
+  "sections": [
+   {
+    "heading": "M065 · MOSFET meghajtó",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "Kimenet",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 71
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "5V",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO25",
+        "IN",
+        "3.3 V jel"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Logikai szintű, 3,3 V-ról vezérelhető, alul kapcsoló DC modul. PWM kitöltéssel szabályozható."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "5 V-os egyszínű LED-szalag negatív ága OUT−, pozitív ága a biztosított táp pozitív pontjára kerüljön."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "A kapuküszöb kevés adat. Ellenőrizd a bekapcsolási ellenállást 3,3 V-nál, a hőterhelést és a kikapcsolt indulást."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   output/ledc",
+      "url": "https://esphome.io/components/output/ledc/"
+     }
+    ]
+   },
+   {
+    "heading": "M066 · Relémodul",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "Kimenet",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 72
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "5V",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO25",
+        "IN",
+        "3.3 V jel"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "5 V-os meghajtós modul igazolt 3,3 V IN bemenettel, potenciálmentes COM, NO és NC érintkezővel."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Próbához külön elemes LED-lámpa kapcsolójával sorosan használd a COM és NO pontokat. Vizsgáld az újraindítást."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "Csak kisfeszültségű próba. Aktív LOW esetén fordítsd a logikát. A firmware indulása előtti állapotot hardveresen is biztosítsd."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   switch/gpio",
+      "url": "https://esphome.io/components/switch/gpio/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 50,
+  "title": "Kijelző, hang és további modulok   /   6",
+  "sections": [
+   {
+    "heading": "M067 · NEO-6M GPS",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "UART",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 73
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO16",
+        "TX",
+        "9600"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "NMEA mondatokat küldő helymeghatározó. Gyakori a 9600 bit/s. Az ábra 3,3 V-os fejlesztőpanelhez való."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Mozgatható állomáson koordináta és idő. A pozíció mellé add át a műholdszámot és a mérés korát."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "A kerámiaantenna nézzen az ég felé. Beltérben az UART működhet érvényes helyadat nélkül is."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   gps",
+      "url": "https://esphome.io/components/gps/"
+     }
+    ]
+   },
+   {
+    "heading": "M068 · R503 ujjlenyomat-olvasó",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "UART",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 74
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO16",
+        "TX"
+       ],
+       [
+        "GPIO17",
+        "RX"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Soros, helyben tárolt mintákkal dolgozó olvasó. Gyakori az 57600 bit/s. A rajz 3,3 V-os R503 változathoz szól."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Saját asztali profil választására csak helyi azonosítót továbbíts. A törlést is próbáld ki."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "A LED és érintésérzékelő segédszálai változhatnak. A csatlakozórajzot ellenőrizd. Ne legyen egyetlen hozzáférési feltétel."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   fingerprint_grow",
+      "url": "https://esphome.io/components/fingerprint_grow/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 51,
+  "title": "Kijelző, hang és további modulok   /   7",
+  "sections": [
+   {
+    "heading": "M069 · TCS3200",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "Impulzus",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 75
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC+S0"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GND",
+        "S1+S2+S3"
+       ],
+       [
+        "GND",
+        "/OE"
+       ],
+       [
+        "GPIO27",
+        "OUT"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Színszűrős fotodiódák frekvenciakimenettel. S0 magas, S1 alacsony mellett a szokásos skálázás 20%."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Piros csatorna próbájához S2 és S3 alacsony. Használj azonos fényt és távolságot. A pulse_meter percenkénti impulzust ad, Hz-hez oszd 60-nal."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "Csak 3,3 V-os kimenetű kivitelhez. A teljes színméréshez S2/S3 léptetése és külön mintavétel kell. Nagy frekvencián használj hardveres számlálót."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   pulse_meter",
+      "url": "https://esphome.io/components/sensor/pulse_meter/"
+     }
+    ]
+   },
+   {
+    "heading": "M070 · Analóg pulzusmodul",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "ADC",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 76
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO34",
+        "AO",
+        "0–3.3 V"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Működés",
+      "text": "Reflexiós fényérzékelő erősített analóg kimenettel. A képen szereplő MAX30102 ezzel szemben I²C-s digitális optikai modul, tipikusan 0x57 címmel."
+     },
+     {
+      "type": "label",
+      "label": "HA-ötlet",
+      "text": "Oktatási kísérletben vizsgáld a kézmozgás és a külső fény okozta zavart. Csak összesített próbajel kerüljön a HA-ba."
+     },
+     {
+      "type": "label",
+      "label": "Figyelj",
+      "text": "Az ADC alapbeállítása túl lassú hullámforma mérésére. A rajz kizárólag az analóg változatra érvényes. Egészségügyi következtetésre nem alkalmas."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   adc",
+      "url": "https://esphome.io/components/sensor/adc/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 52,
+  "title": "Az első feltöltés menete",
+  "sections": [
+   {
+    "heading": "01    Azonosítsd a panelt",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "A minták ESP32-DevKitC V4 WROOM-32E-re készültek. Készíts adatátvitelre alkalmas USB-kábelt, rövid vezetékeket, multimétert és egy biztosan azonosított 3,3 V-os érzékelőt. Kezdetben a GPIO-k maradjanak szabadon."
+     }
+    ]
+   },
+   {
+    "heading": "02    Device Builder",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "HAOS alatt nyisd meg az ESPHome Device Builder alkalmazást. Hozz létre egyedi nevű eszközt. A varázsló által készített titkosítási kulcsot és OTA-jelszót őrizd meg. A következő oldalon szereplő neveket igazítsd a secrets.yaml kulcsaihoz."
+     }
+    ]
+   },
+   {
+    "heading": "03    Ellenőrzés és első telepítés",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Futtasd a Validate műveletet, majd fordíts. Az USB-t ahhoz a géphez csatlakoztasd, amelyről ténylegesen írsz. Böngészős telepítéshez adatportot támogató böngésző és biztonságos környezet kell. Ellenőrizd a soros portot."
+     }
+    ]
+   },
+   {
+    "heading": "04    Első indulás",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Ha a klasszikus panel nem lép letöltési módba, tartsd lenyomva a BOOT gombot, röviden nyomd meg az EN-t, majd a kapcsolódáskor engedd el a BOOT-ot. Figyeld a naplóban az IP-címet. A hálózat legyen 2,4 GHz-es."
+     }
+    ]
+   },
+   {
+    "heading": "05    Home Assistant",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Beállítások → Eszközök és szolgáltatások → ESPHome. Fogadd el a felismert eszközt vagy add meg az IP-t és a saját kulcsot. A helyi API-hoz nem kell MQTT broker. A későbbi firmware-csere mehet OTA-n."
+     }
+    ]
+   },
+   {
+    "heading": "06    Átvételi próba",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Áramtalanítva kösd be a modult. Ellenőrizd a naplót, a mértékegységet, az elérhetetlenséget és az újraindítást. Mentsd a működő konfigurációt és a pontos verziót. A minták dokumentációs példák, hardverteszt és fordítás nélkül."
+     },
+     {
+      "type": "link",
+      "text": "Natív API",
+      "url": "https://esphome.io/components/api/"
+     },
+     {
+      "type": "link",
+      "text": "OTA",
+      "url": "https://esphome.io/components/ota/esphome/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 53,
+  "title": "Alapkonfiguráció • WROOM-32E",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Ez az egyetlen teljes alapfájl. A további blokkokat külön próbáld vele. A secrets.yaml fájlban saját wifi_ssid, wifi_password, api_key és ota_password kulcsokra van szükség."
+     },
+     {
+      "type": "code",
+      "lang": "yaml",
+      "text": "esphome:\n  name: muhely-proba\n  friendly_name: Műhely próba\n\nesp32:\n  variant: esp32\n  framework:\n    type: esp-idf\n\nlogger:\n\napi:\n  encryption:\n    key: !secret api_key\n\nota:\n  - platform: esphome\n    password: !secret ota_password\n\nwifi:\n  ssid: !secret wifi_ssid\n  password: !secret wifi_password"
+     }
+    ]
+   },
+   {
+    "heading": "Beállítás",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "A kulcs a Device Builder által generált, 32 bájtos, Base64 formájú érték legyen. Az eszköznév hálózatonként egyedi. Jelszó vagy kulcs ne kerüljön a publikus Git-tárolóba."
+     }
+    ]
+   },
+   {
+    "heading": "Ellenőrzés",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Két újraindítás után is látszódjon az eszköz a HA-ban. Az alapfájl még nem hoz létre mérési entitást."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome • esp32",
+      "url": "https://esphome.io/components/esp32/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 54,
+  "title": "Filamentdoboz • SHT40 + BH1750",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Két modul egy I²C buszon. Mindkét VCC 3V3, mindkét GND közös. A két SDA GPIO21-re, a két SCL GPIO22-re megy. A fény a fedélnyitás kiegészítő jele lehet."
+     },
+     {
+      "type": "code",
+      "lang": "yaml",
+      "text": "i2c:\n  sda: GPIO21\n  scl: GPIO22\n  scan: true\n  frequency: 50kHz\n\nsensor:\n  - platform: sht4x\n    address: 0x44\n    temperature:\n      name: \"Doboz hőmérséklet\"\n    humidity:\n      name: \"Doboz páratartalom\"\n    update_interval: 60s\n  - platform: bh1750\n    address: 0x23\n    name: \"Doboz fény\"\n    update_interval: 10s"
+     }
+    ]
+   },
+   {
+    "heading": "Beállítás",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Csak SHT40 esetén a második platformblokk elhagyható. A naplóban 0x44 és 0x23 várható. A fényérzékelőt takard le, majd világítsd meg."
+     }
+    ]
+   },
+   {
+    "heading": "Ellenőrzés",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Figyeld a fedélnyitás előtti és utáni RH-t azonos hőmérsékleten. Az RH a levegő állapotát jelzi. A filament belső nedvessége ebből közvetlenül nem mérhető."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome • sensor/sht4x",
+      "url": "https://esphome.io/components/sensor/sht4x/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 55,
+  "title": "Csőhőmérő • DS18B20",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "para",
+      "text": "A háromvezetékes kapcsoláshoz VDD 3V3, GND közös, DQ GPIO27. Egy 4,7 kΩ-os ellenállás a DQ és a 3V3 közé kerül."
+     },
+     {
+      "type": "code",
+      "lang": "yaml",
+      "text": "one_wire:\n  - platform: gpio\n    pin: GPIO27\n\nsensor:\n  - platform: dallas_temp\n    name: \"Csőhőmérséklet\"\n    resolution: 12\n    update_interval: 30s"
+     }
+    ]
+   },
+   {
+    "heading": "Beállítás",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Egyetlen szondával kezdd. Kettőnél olvasd ki mindkét azonosítót a naplóból, és két dallas_temp bejegyzésben külön address értékekkel rögzítsd az előremenő és a visszatérő ágat."
+     }
+    ]
+   },
+   {
+    "heading": "Ellenőrzés",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Azonos hőmérsékleten mérd meg a két szonda eltérését. Ezután az egyiket kézzel melegítsd meg. A különbség előjelének a megfelelő irányba kell változnia."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome • sensor/dallas_temp",
+      "url": "https://esphome.io/components/sensor/dallas_temp/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 56,
+  "title": "Kapuvisszajelzés • két kontaktus",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Két önálló, alaphelyzetben nyitott reed kontaktus a GPIO32 és GND, illetve GPIO33 és GND között. Ez a próba kizárólag állapotot olvas, a motort nem vezérli."
+     },
+     {
+      "type": "code",
+      "lang": "yaml",
+      "text": "binary_sensor:\n  - platform: gpio\n    name: \"Zárt véghelyzet aktív\"\n    pin:\n      number: GPIO32\n      mode: INPUT_PULLUP\n      inverted: true\n    filters:\n      - delayed_on: 70ms\n      - delayed_off: 70ms\n  - platform: gpio\n    name: \"Nyitott véghelyzet aktív\"\n    pin:\n      number: GPIO33\n      mode: INPUT_PULLUP\n      inverted: true\n    filters:\n      - delayed_on: 70ms\n      - delayed_off: 70ms"
+     }
+    ]
+   },
+   {
+    "heading": "Beállítás",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Csak az első aktív = zárt. Csak a második aktív = nyitott. Mindkettő aktív = hibás. Egyik sem aktív = köztes vagy ismeretlen, önmagában nem bizonyít mozgást."
+     }
+    ]
+   },
+   {
+    "heading": "Ellenőrzés",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "A Shelly impulzusából ne következtess biztos véghelyzetre. A szokásos futásidő után megmaradó ismeretlen állapothoz rendelj értesítést."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome • binary_sensor/gpio",
+      "url": "https://esphome.io/components/binary_sensor/gpio/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 57,
+  "title": "Jelenlét • LD2410",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Stabil 5 V, közös GND. Radar TX → GPIO16, radar RX → GPIO17. Csak igazolt 3,3 V-os UART-szintekkel, WROOM-32E panelen."
+     },
+     {
+      "type": "code",
+      "lang": "yaml",
+      "text": "uart:\n  tx_pin: GPIO17\n  rx_pin: GPIO16\n  baud_rate: 256000\n  parity: NONE\n  stop_bits: 1\n\nld2410:\n\nbinary_sensor:\n  - platform: ld2410\n    has_target:\n      name: \"Jelenlét\"\n    has_moving_target:\n      name: \"Mozgó cél\"\n    has_still_target:\n      name: \"Álló cél\""
+     }
+    ]
+   },
+   {
+    "heading": "Beállítás",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Három próba következzen. Üres szoba járó ventilátorral, mozgó személy, majd öt perc ülés. A téves jelek távolsága alapján szűkítsd a figyelt kapukat."
+     }
+    ]
+   },
+   {
+    "heading": "Ellenőrzés",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "A világítás gyors felkapcsolásához egy PIR jelét is használhatod. Lekapcsolást csak tartós radaros távollétkor engedj. Elérhetetlen érzékelőt ne értékelj üres szobaként."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome • sensor/ld2410",
+      "url": "https://esphome.io/components/sensor/ld2410/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 58,
+  "title": "Talajszonda • kétpontos skála",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Az AO a GPIO34-re megy, a közös GND mellett. Az alábbi 2,55 V és 1,18 V csak szemléltető minta. Első méréshez hagyd el a második platformot, majd írd be a saját értékeidet."
+     },
+     {
+      "type": "code",
+      "lang": "yaml",
+      "text": "sensor:\n  - platform: adc\n    pin: GPIO34\n    id: talaj_v\n    name: \"Szonda feszültség\"\n    attenuation: auto\n    update_interval: 30s\n  - platform: copy\n    source_id: talaj_v\n    name: \"Talaj relatív nedvesség\"\n    unit_of_measurement: \"%\"\n    device_class: moisture\n    filters:\n      - calibrate_linear:\n          - 1.18 -> 100.0\n          - 2.55 -> 0.0\n      - clamp:\n          min_value: 0\n          max_value: 100"
+     }
+    ]
+   },
+   {
+    "heading": "Beállítás",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "A kalibrációt azonos földben és merülési mélységgel végezd. Félúton a két mintafeszültség között körülbelül 50% várható. Ez viszonyszám."
+     }
+    ]
+   },
+   {
+    "heading": "Ellenőrzés",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "A nyers feszültséget is tartsd meg. A levált kábel vagy végértéken ragadt jel a korlátozás után hihető százaléknak látszhat."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome • sensor/adc",
+      "url": "https://esphome.io/components/sensor/adc/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 59,
+  "title": "BLE-proxy • vezeték nélkül",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Ehhez a próbához az alapkonfiguráción kívül nem kell külső áramkör. Használj folyamatos tápot, és válassz a BLE-eszközhöz közeli, jó Wi-Fi-lefedettségű helyet."
+     },
+     {
+      "type": "code",
+      "lang": "yaml",
+      "text": "esp32_ble_tracker:\n\nbluetooth_proxy:\n  active: true\n\nsensor:\n  - platform: wifi_signal\n    name: \"Proxy Wi-Fi RSSI\"\n    update_interval: 60s\n  - platform: uptime\n    name: \"Proxy üzemidő\""
+     }
+    ]
+   },
+   {
+    "heading": "Beállítás",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Az első BLE-komponenst tartalmazó feltöltésnél partícióváltás miatt USB-re lehet szükség. Az active funkció az aktív kapcsolatok továbbítását engedélyezi. A szkennelés aktív módja külön beállítás."
+     }
+    ]
+   },
+   {
+    "heading": "Ellenőrzés",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "A HA Bluetooth-integrációjában keresd a távoli adaptert, majd egy támogatott érzékelővel igazold a vételt. A Wi-Fi RSSI a proxy és a hozzáférési pont közti kapcsolatot méri."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome • bluetooth_proxy",
+      "url": "https://esphome.io/components/bluetooth_proxy/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 60,
+  "title": "Az első HA-automatizálás",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "code",
+      "lang": "yaml",
+      "text": "alias: Filamentdoboz magas páratartalom\ntriggers:\n  - trigger: numeric_state\n    entity_id: sensor.doboz_paratartalom\n    above: 35\n    for: \"00:20:00\"\nactions:\n  - action: persistent_notification.create\n    data:\n      notification_id: filamentdoboz\n      title: \"Ellenőrizd a filamentdobozt\"\n      message: \"Tartósan 35% feletti a páratartalom.\"\nmode: single"
+     }
+    ]
+   },
+   {
+    "heading": "Hová kerüljön?",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "A Home Assistant automatizálásszerkesztőjének YAML nézetébe. Az entity_id értékét cseréld a Fejlesztői eszközökben talált tényleges azonosítóra. A 35% próbafeltétel, az anyag és a tárolás alapján módosítsd."
+     }
+    ]
+   },
+   {
+    "heading": "Mitől indul?",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "A küszöb alól fölé lépve indul a várakozás. Ha az érték induláskor már magas, a trigger önmagában nem jelez azonnal. Az újraindítás és az automatizálások újratöltése megszakítja a for várakozást."
+     }
+    ]
+   },
+   {
+    "heading": "Gyors teszt",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Ideiglenesen csökkentsd a várakozást 30 másodpercre, és válassz ténylegesen átléphető határt. A nyomkövetésben nézd meg a kiváltó eseményt. Utána állítsd vissza az értékeket."
+     }
+    ]
+   },
+   {
+    "heading": "Üzemi változat",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Adj hozzá külön elérhetetlenségi figyelmeztetést és időszakos állapotvizsgálatot. Az ismétlések elkerülésére használhatsz segédváltozót, amely csak alacsonyabb visszaállási küszöb alatt törlődik."
+     },
+     {
+      "type": "link",
+      "text": "HA • numeric_state",
+      "url": "https://www.home-assistant.io/docs/automation/trigger/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 61,
+  "title": "Együtt működnek?",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "table",
+      "head": [
+       "Együtt használnád",
+       "Ütközés",
+       "Megoldás"
+      ],
+      "rows": [
+       [
+        "SHT40 + SHT31",
+        "0x44",
+        "SHT31 ADDR → 0x45"
+       ],
+       [
+        "DS3231 + MPU6050",
+        "0x68",
+        "MPU AD0 → 0x69, ha szabad"
+       ],
+       [
+        "VL53L0X + TCS34725",
+        "0x29",
+        "XSHUT + új cím vagy multiplexer"
+       ],
+       [
+        "INA219 + INA226",
+        "0x40",
+        "Címhíd a gyártói táblázat szerint"
+       ],
+       [
+        "PMS5003 + LD2410",
+        "RX16",
+        "Két UART, eltérő lábak és sebesség"
+       ],
+       [
+        "Reed + DS18B20",
+        "GPIO27",
+        "Reed át GPIO32-re"
+       ],
+       [
+        "WS2812B + szervó",
+        "GPIO25",
+        "Külön kimenet és megfelelő tápsín"
+       ],
+       [
+        "WROVER + radar",
+        "16 / 17",
+        "Szabad GPIO-kra irányított UART"
+       ],
+       [
+        "Két azonos SHT40",
+        "Fix cím",
+        "TCA9548A vagy második I²C busz"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "heading": "Összevont próba • egy DevKitC V4",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "SHT40 0x44 + BH1750 0x23 + SSD1306 0x3C a 21/22 páron. Radar 16/17, reed 32, DS18B20 27, talajszonda 34. Ez a lábkiosztás ütközésmentes a megadott WROOM-panelen. A tápterhelést külön számold ki."
+     }
+    ]
+   },
+   {
+    "heading": "YAML összevonása",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Egy fájlban egy sensor: főkulcs legyen, alatta több platform listaként. Ugyanez vonatkozik a binary_sensor: kulcsra. Két külön UART vagy I²C esetén egyedi id és a fogyasztóban megfelelő buszazonosító kell."
+     }
+    ]
+   },
+   {
+    "heading": "Mérés és visszagörgetés",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Egyesével add hozzá a komponenseket. Minden lépésnél nézd a soros naplót, az újraindulásokat, a mérési időt és a tápot. Változtatás előtt mentsd az utolsó működő verziót."
+     },
+     {
+      "type": "link",
+      "text": "I²C-multiplexer",
+      "url": "https://esphome.io/components/tca9548a/"
+     },
+     {
+      "type": "link",
+      "text": "Soros busz",
+      "url": "https://esphome.io/components/uart/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 62,
+  "title": "Háztervezés és tartós üzem",
+  "sections": [
+   {
+    "heading": "Nyomtatott ház • először próbadarab",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Mérd meg a saját panelt a forrasztási csúcsokkal, csatlakozóval és bedugott kábellel együtt. Nyomtass csak egy 5–10 mm magas próbakávát. Oldalanként 0,3 mm hézag kiindulási próba lehet, a gép és az anyag alapján pontosítsd."
+     }
+    ]
+   },
+   {
+    "heading": "Antenna és érzékelő",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "A nyomtatott antenna kerüljön a ház szélére. Tartsd távol a fémet, kábelt és vezető filamentet. A hőmérő külön, átszellőző rekeszbe kerüljön. A PIR lencséje és az optika elé ne tervezz tömör falat."
+     }
+    ]
+   },
+   {
+    "heading": "Rögzítés és javíthatóság",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Használj távtartót, tehermentesített kábelkivezetést és oldható fedelet. Maradjon hozzáférés a BOOT, RESET és USB pontokhoz. Jelöld a panelt, a tápfeszültséget, csatlakozóirányt és a firmware nevét."
+     }
+    ]
+   },
+   {
+    "heading": "Kültéri mérés",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "A csatlakozó lefelé álljon, legyen csepphurok. A sugárzásvédő lamellák mögött mozoghasson a levegő. A nyomtatott házat önmagában ne tekintsd vízállónak. Pára és UV elleni védelemhez minősített tok is kellhet."
+     }
+    ]
+   },
+   {
+    "heading": "Akkumulátoros üzem becslése",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Példa 300 s ciklusban 5 s × 100 mA és 295 s × 0,1 mA. Az átlag 1,765 mA. Egy 2000 mAh forrás 80%-ban használható kapacitással azonos feszültségszinten kb. 38 napot adna. A teljes panel tényleges áramát mérd."
+     }
+    ]
+   },
+   {
+    "heading": "Alvó eszköz",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "A bekapcsolt LED, USB-híd és stabilizátor többet fogyaszthat a lapkánál. Hagyj időt a mérésre és az API csatlakozására. Készíts karbantartási ébrenléti módot OTA-hoz. Folyamatos radarhoz és proxyhoz célszerű állandó táp."
+     },
+     {
+      "type": "link",
+      "text": "Deep sleep",
+      "url": "https://esphome.io/components/deep_sleep/"
+     },
+     {
+      "type": "link",
+      "text": "Bluetooth proxy",
+      "url": "https://esphome.io/components/bluetooth_proxy/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 63,
+  "title": "Hiba esetén hol mérj?",
+  "sections": [
+   {
+    "heading": "Nincs soros port",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Adatkábel és másik USB-aljzat → operációs rendszer eszközlistája → híd típusa (CP210x, CH340 vagy natív USB) → másik program által foglalt port. Cserélj egyszerre csak egy dolgot."
+     }
+    ]
+   },
+   {
+    "heading": "Brownout vagy véletlen reset",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Válaszd le a nagy terhelést. Próbálj rövid kábelt és stabil tápegységet. Mérj a panelnél terhelés közben. A multiméter a nagyon rövid feszültségesést nem feltétlenül mutatja."
+     }
+    ]
+   },
+   {
+    "heading": "Az I²C kereső üres vagy minden cím válaszol",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Nézd meg a közös földet és az SDA/SCL sorrendjét. Nyugalomban mindkét jel magas legyen. Húzd le a modulokat, majd egyesével tedd vissza. Ha a cím megvan, de a driver hibázik, ellenőrizd a chip típusát."
+     }
+    ]
+   },
+   {
+    "heading": "UART-on nincs adat",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "TX és RX keresztben, közös GND, helyes sebesség és 8N1. A naplózó ne használja ugyanazt a fizikai soros portot. A modul tápcsatlakozójának sorrendjét ne a vezeték színéből állapítsd meg."
+     }
+    ]
+   },
+   {
+    "heading": "HA-ban unavailable",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "A naplóban előbb a Wi-Fi IP-címét és a kapcsolat stabilitását vizsgáld, majd a 6053-as portot és API-kulcsot. Jó hálózat mellett egyetlen kieső entitás inkább szenzor- vagy buszhibára utalhat."
+     }
+    ]
+   },
+   {
+    "heading": "Átadás előtti teszt",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Próbálj hidegindítást, áramszünetet, router- és HA-újraindítást, leválasztott érzékelőt. Legyen külön ismeretlen állapot. Naplózz legalább egy teljes használati ciklust, mielőtt automatizmust bízol a mérésre."
+     },
+     {
+      "type": "link",
+      "text": "Ethernet",
+      "url": "https://esphome.io/components/ethernet/"
+     },
+     {
+      "type": "link",
+      "text": "HA • értesítés",
+      "url": "https://www.home-assistant.io/integrations/persistent_notification/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 64,
+  "title": "Források és adatmodell",
+  "sections": [
+   {
+    "heading": "Hogyan használd a hivatkozásokat?",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "A modulok alján az ESPHome komponensoldal nyílik meg. Generikus GPIO, ADC és PWM esetén ez az elektromos jel feldolgozásához ad útmutatást. Egy konkrét klón tápfeszültségét, lábsorrendjét és terhelhetőségét a saját adatlapján ellenőrizd."
+     }
+    ]
+   },
+   {
+    "heading": "Képanyag és rajzok",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "A két teljes montázs a projektben kapott ESP32 top 8 device.jpg és Sensor module inspiration.jpg. A MINTAKÉP jelű részletek a második montázsból valók. A többi ábra saját funkcióvázlat. A piktogramokon látható érintkezőszám és pozíció dekoratív. A névvel jelölt vonalak adják a kapcsolatokat."
+     }
+    ]
+   },
+   {
+    "heading": "A Markdown importja",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "A fájl végén a json kódblokk tartalmazza a 70 modult. Az id azonosítja a rekordot, a page a PDF fizikai oldala. A wiring tömbben board_pin, module_pin és condition szerepel. A cím hexadecimális szöveg vagy null. A panelválasztó külön fejezet."
+     }
+    ]
+   },
+   {
+    "heading": "Szűrés és keresés",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Indexeld a nevet, kategóriát, buszt és felhasználási példát. A perjellel elválasztott nevek közös adatlapra utalnak. Azonos board_pin két külön rekordban nem jelent automatikusan hibát, hiszen például az I²C busz megosztható."
+     },
+     {
+      "type": "link",
+      "text": "Espressif • fejlesztőkészletek",
+      "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/"
+     },
+     {
+      "type": "link",
+      "text": "ESPHome • komponenskatalógus",
+      "url": "https://esphome.io/components/"
+     },
+     {
+      "type": "link",
+      "text": "Home Assistant • ESPHome",
+      "url": "https://www.home-assistant.io/integrations/esphome/"
+     },
+     {
+      "type": "link",
+      "text": "Espressif • GPIO és indítás",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/gpio.html"
+     },
+     {
+      "type": "link",
+      "text": "Adafruit • ultrahang és szintillesztés",
+      "url": "https://learn.adafruit.com/ultrasonic-sonar-distance-sensors/pinouts"
+     },
+     {
+      "type": "link",
+      "text": "ESPHome • adatok másolása",
+      "url": "https://esphome.io/components/copy/"
+     },
+     {
+      "type": "link",
+      "text": "HA • számalapú trigger",
+      "url": "https://www.home-assistant.io/triggers/numeric_state/"
+     },
+     {
+      "type": "link",
+      "text": "ESPHome • hangasszisztens",
+      "url": "https://esphome.io/components/voice_assistant/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 65,
+  "title": "Betűrendes mutató   /   1",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "index",
+      "term": "1-Wire",
+      "page": 15
+     },
+     {
+      "type": "index",
+      "term": "3D nyomtatás",
+      "page": 62
+     },
+     {
+      "type": "index",
+      "term": "A nyolc mintapanel értelmezése",
+      "page": 10
+     },
+     {
+      "type": "index",
+      "term": "ADC",
+      "page": 15
+     },
+     {
+      "type": "index",
+      "term": "ADS1115",
+      "page": 42
+     },
+     {
+      "type": "index",
+      "term": "AHT20",
+      "page": 18
+     },
+     {
+      "type": "index",
+      "term": "Akkumulátor",
+      "page": 62
+     },
+     {
+      "type": "index",
+      "term": "Alapkonfiguráció • WROOM-32E",
+      "page": 53
+     },
+     {
+      "type": "index",
+      "term": "AM2302",
+      "page": 18
+     },
+     {
+      "type": "index",
+      "term": "Analóg pulzusmodul",
+      "page": 51
+     },
+     {
+      "type": "index",
+      "term": "Apró és integrált panelek",
+      "page": 11
+     },
+     {
+      "type": "index",
+      "term": "Az első feltöltés menete",
+      "page": 52
+     },
+     {
+      "type": "index",
+      "term": "Az első HA-automatizálás",
+      "page": 60
+     },
+     {
+      "type": "index",
+      "term": "BH1750",
+      "page": 31
+     },
+     {
+      "type": "index",
+      "term": "Billenőkanalas esőmérő",
+      "page": 38
+     },
+     {
+      "type": "index",
+      "term": "Billenőkapcsoló",
+      "page": 30
+     },
+     {
+      "type": "index",
+      "term": "BLE-proxy • vezeték nélkül",
+      "page": 59
+     },
+     {
+      "type": "index",
+      "term": "BME280",
+      "page": 19
+     },
+     {
+      "type": "index",
+      "term": "BME680",
+      "page": 22
+     },
+     {
+      "type": "index",
+      "term": "BMP280",
+      "page": 19
+     },
+     {
+      "type": "index",
+      "term": "BOOT",
+      "page": 14
+     },
+     {
+      "type": "index",
+      "term": "Brownout",
+      "page": 63
+     },
+     {
+      "type": "index",
+      "term": "Buszok és közös vezetékek",
+      "page": 15
+     },
+     {
+      "type": "index",
+      "term": "CO2",
+      "page": 23
+     },
+     {
+      "type": "index",
+      "term": "Csőhőmérő • DS18B20",
+      "page": 55
+     },
+     {
+      "type": "index",
+      "term": "D1 mini",
+      "page": 11
+     },
+     {
+      "type": "index",
+      "term": "Deep sleep",
+      "page": 62
+     },
+     {
+      "type": "index",
+      "term": "DHT11",
+      "page": 18
+     },
+     {
+      "type": "index",
+      "term": "DHT11 / DHT22",
+      "page": 18
+     },
+     {
+      "type": "index",
+      "term": "DHT22",
+      "page": 18
+     },
+     {
+      "type": "index",
+      "term": "Digitális Hall-modul",
+      "page": 30
+     },
+     {
+      "type": "index",
+      "term": "DS18B20",
+      "page": 20
+     },
+     {
+      "type": "index",
+      "term": "DS3231",
+      "page": 44
+     },
+     {
+      "type": "index",
+      "term": "EC11 forgójeladó",
+      "page": 35
+     },
+     {
+      "type": "index",
+      "term": "Egy név mögött négy döntés",
+      "page": 4
+     },
+     {
+      "type": "index",
+      "term": "Együtt működnek?",
+      "page": 61
+     },
+     {
+      "type": "index",
+      "term": "Érzékelők felismerése",
+      "page": 16
+     },
+     {
+      "type": "index",
+      "term": "Esőlap",
+      "page": 37
+     },
+     {
+      "type": "index",
+      "term": "Esőlap / vízszintcsík",
+      "page": 37
+     },
+     {
+      "type": "index",
+      "term": "ESP32",
+      "page": 5
+     },
+     {
+      "type": "index",
+      "term": "ESP32-C2",
+      "page": 5
+     },
+     {
+      "type": "index",
+      "term": "ESP32-C3",
+      "page": 5
+     },
+     {
+      "type": "index",
+      "term": "ESP32-C3-DevKitM-1",
+      "page": 7
+     },
+     {
+      "type": "index",
+      "term": "ESP32-C5",
+      "page": 5
+     },
+     {
+      "type": "index",
+      "term": "ESP32-C6",
+      "page": 5
+     },
+     {
+      "type": "index",
+      "term": "ESP32-C6-DevKitC-1 v1.2",
+      "page": 9
+     },
+     {
+      "type": "index",
+      "term": "ESP32-C61",
+      "page": 5
+     },
+     {
+      "type": "index",
+      "term": "ESP32-CAM",
+      "page": 12
+     },
+     {
+      "type": "index",
+      "term": "ESP32-DevKitC V4",
+      "page": 6
+     },
+     {
+      "type": "index",
+      "term": "ESP32-H2",
+      "page": 5
+     },
+     {
+      "type": "index",
+      "term": "ESP32-P4",
+      "page": 5
+     },
+     {
+      "type": "index",
+      "term": "ESP32-S2",
+      "page": 5
+     },
+     {
+      "type": "index",
+      "term": "ESP32-S3",
+      "page": 5
+     },
+     {
+      "type": "index",
+      "term": "ESP32-S3-DevKitC-1 v1.1",
+      "page": 8
+     },
+     {
+      "type": "index",
+      "term": "ESP8266",
+      "page": 5
+     },
+     {
+      "type": "index",
+      "term": "Feszültségosztó",
+      "page": 14
+     },
+     {
+      "type": "index",
+      "term": "Filamentdoboz • SHT40 + BH1750",
+      "page": 54
+     },
+     {
+      "type": "index",
+      "term": "Források és adatmodell",
+      "page": 64
+     },
+     {
+      "type": "index",
+      "term": "GPIO",
+      "page": 15
+     },
+     {
+      "type": "index",
+      "term": "Grove",
+      "page": 11
+     },
+     {
+      "type": "index",
+      "term": "GY-521",
+      "page": 39
+     },
+     {
+      "type": "index",
+      "term": "Háztervezés és tartós üzem",
+      "page": 62
+     },
+     {
+      "type": "index",
+      "term": "HC-SR04",
+      "page": 28
+     },
+     {
+      "type": "index",
+      "term": "HC-SR501 PIR",
+      "page": 26
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 66,
+  "title": "Betűrendes mutató   /   2",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "index",
+      "term": "Hiba esetén hol mérj?",
+      "page": 63
+     },
+     {
+      "type": "index",
+      "term": "Hibakeresés",
+      "page": 63
+     },
+     {
+      "type": "index",
+      "term": "HMC5883L",
+      "page": 40
+     },
+     {
+      "type": "index",
+      "term": "Hogyan jut el az adat a HA-ig?",
+      "page": 13
+     },
+     {
+      "type": "index",
+      "term": "HX711",
+      "page": 40
+     },
+     {
+      "type": "index",
+      "term": "I²C",
+      "page": 15
+     },
+     {
+      "type": "index",
+      "term": "I²S",
+      "page": 15
+     },
+     {
+      "type": "index",
+      "term": "INA219",
+      "page": 41
+     },
+     {
+      "type": "index",
+      "term": "INA226",
+      "page": 41
+     },
+     {
+      "type": "index",
+      "term": "Infravörös adó",
+      "page": 36
+     },
+     {
+      "type": "index",
+      "term": "INMP441",
+      "page": 47
+     },
+     {
+      "type": "index",
+      "term": "IR akadályérzékelő",
+      "page": 29
+     },
+     {
+      "type": "index",
+      "term": "IR lángérzékelő",
+      "page": 33
+     },
+     {
+      "type": "index",
+      "term": "Jelenlét • LD2410",
+      "page": 57
+     },
+     {
+      "type": "index",
+      "term": "Kamera, Ethernet és BLE",
+      "page": 12
+     },
+     {
+      "type": "index",
+      "term": "Kapacitív talajszonda",
+      "page": 37
+     },
+     {
+      "type": "index",
+      "term": "Kapuvisszajelzés • két kontaktus",
+      "page": 56
+     },
+     {
+      "type": "index",
+      "term": "Lapkacsaládok egy táblában",
+      "page": 5
+     },
+     {
+      "type": "index",
+      "term": "LD2410B",
+      "page": 26
+     },
+     {
+      "type": "index",
+      "term": "LD2410B / LD2410C",
+      "page": 26
+     },
+     {
+      "type": "index",
+      "term": "LD2410C",
+      "page": 26
+     },
+     {
+      "type": "index",
+      "term": "LD2450",
+      "page": 27
+     },
+     {
+      "type": "index",
+      "term": "LDR fotóellenállás",
+      "page": 32
+     },
+     {
+      "type": "index",
+      "term": "LILYGO",
+      "page": 11
+     },
+     {
+      "type": "index",
+      "term": "LM35",
+      "page": 21
+     },
+     {
+      "type": "index",
+      "term": "LTR390",
+      "page": 32
+     },
+     {
+      "type": "index",
+      "term": "M5Stack",
+      "page": 11
+     },
+     {
+      "type": "index",
+      "term": "Matter",
+      "page": 13
+     },
+     {
+      "type": "index",
+      "term": "MAX30102",
+      "page": 51
+     },
+     {
+      "type": "index",
+      "term": "MAX31865",
+      "page": 22
+     },
+     {
+      "type": "index",
+      "term": "MAX3485",
+      "page": 44
+     },
+     {
+      "type": "index",
+      "term": "MAX6675",
+      "page": 21
+     },
+     {
+      "type": "index",
+      "term": "MAX98357A",
+      "page": 47
+     },
+     {
+      "type": "index",
+      "term": "MCP23017",
+      "page": 42
+     },
+     {
+      "type": "index",
+      "term": "Melyikkel kezdenék?",
+      "page": 3
+     },
+     {
+      "type": "index",
+      "term": "MFRC522",
+      "page": 46
+     },
+     {
+      "type": "index",
+      "term": "MFRC522 / RC522",
+      "page": 46
+     },
+     {
+      "type": "index",
+      "term": "MH-Z19B",
+      "page": 23
+     },
+     {
+      "type": "index",
+      "term": "Mikrofonos küszöbmodul",
+      "page": 34
+     },
+     {
+      "type": "index",
+      "term": "MINI",
+      "page": 4
+     },
+     {
+      "type": "index",
+      "term": "MOSFET meghajtó",
+      "page": 49
+     },
+     {
+      "type": "index",
+      "term": "MPR121",
+      "page": 35
+     },
+     {
+      "type": "index",
+      "term": "MPU6050",
+      "page": 39
+     },
+     {
+      "type": "index",
+      "term": "MPU6050 / GY-521",
+      "page": 39
+     },
+     {
+      "type": "index",
+      "term": "MQ-2",
+      "page": 25
+     },
+     {
+      "type": "index",
+      "term": "MQ-2 / MQ-3",
+      "page": 25
+     },
+     {
+      "type": "index",
+      "term": "MQ-3",
+      "page": 25
+     },
+     {
+      "type": "index",
+      "term": "MQTT",
+      "page": 13
+     },
+     {
+      "type": "index",
+      "term": "N8R8",
+      "page": 4
+     },
+     {
+      "type": "index",
+      "term": "NEO-6M GPS",
+      "page": 50
+     },
+     {
+      "type": "index",
+      "term": "NodeMCU",
+      "page": 11
+     },
+     {
+      "type": "index",
+      "term": "NTC 10 kΩ",
+      "page": 20
+     },
+     {
+      "type": "index",
+      "term": "Olimex",
+      "page": 12
+     },
+     {
+      "type": "index",
+      "term": "OV2640",
+      "page": 12
+     },
+     {
+      "type": "index",
+      "term": "PCF8574",
+      "page": 43
+     },
+     {
+      "type": "index",
+      "term": "PIR",
+      "page": 26
+     },
+     {
+      "type": "index",
+      "term": "PMS5003",
+      "page": 24
+     },
+     {
+      "type": "index",
+      "term": "PoE",
+      "page": 12
+     },
+     {
+      "type": "index",
+      "term": "PSRAM",
+      "page": 4
+     },
+     {
+      "type": "index",
+      "term": "PWM",
+      "page": 15
+     },
+     {
+      "type": "index",
+      "term": "QMC5883L",
+      "page": 40
+     },
+     {
+      "type": "index",
+      "term": "R503 ujjlenyomat-olvasó",
+      "page": 50
+     },
+     {
+      "type": "index",
+      "term": "RC522",
+      "page": 46
+     },
+     {
+      "type": "index",
+      "term": "Reed kontaktus",
+      "page": 27
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 67,
+  "title": "Importálható moduladatok",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "index",
+      "term": "Relémodul",
+      "page": 49
+     },
+     {
+      "type": "index",
+      "term": "RMT",
+      "page": 48
+     },
+     {
+      "type": "index",
+      "term": "RS-485",
+      "page": 44
+     },
+     {
+      "type": "index",
+      "term": "RS-485 / MAX3485",
+      "page": 44
+     },
+     {
+      "type": "index",
+      "term": "SCD40",
+      "page": 23
+     },
+     {
+      "type": "index",
+      "term": "SCD40 / SCD41",
+      "page": 23
+     },
+     {
+      "type": "index",
+      "term": "SCD41",
+      "page": 23
+     },
+     {
+      "type": "index",
+      "term": "SG90 szervó",
+      "page": 48
+     },
+     {
+      "type": "index",
+      "term": "SGP40",
+      "page": 24
+     },
+     {
+      "type": "index",
+      "term": "SGP40 / SGP41",
+      "page": 24
+     },
+     {
+      "type": "index",
+      "term": "SGP41",
+      "page": 24
+     },
+     {
+      "type": "index",
+      "term": "SHT31-D",
+      "page": 17
+     },
+     {
+      "type": "index",
+      "term": "SHT40",
+      "page": 17
+     },
+     {
+      "type": "index",
+      "term": "SPI",
+      "page": 15
+     },
+     {
+      "type": "index",
+      "term": "SPS30",
+      "page": 25
+     },
+     {
+      "type": "index",
+      "term": "SSD1306 OLED",
+      "page": 45
+     },
+     {
+      "type": "index",
+      "term": "ST7789 TFT",
+      "page": 45
+     },
+     {
+      "type": "index",
+      "term": "SuperMini",
+      "page": 11
+     },
+     {
+      "type": "index",
+      "term": "SW-420",
+      "page": 39
+     },
+     {
+      "type": "index",
+      "term": "Szervó",
+      "page": 48
+     },
+     {
+      "type": "index",
+      "term": "Szintillesztés",
+      "page": 14
+     },
+     {
+      "type": "index",
+      "term": "T-Display-S3",
+      "page": 11
+     },
+     {
+      "type": "index",
+      "term": "Talajszonda • kétpontos skála",
+      "page": 58
+     },
+     {
+      "type": "index",
+      "term": "Táp, jel és indítás",
+      "page": 14
+     },
+     {
+      "type": "index",
+      "term": "Tápellátás",
+      "page": 14
+     },
+     {
+      "type": "index",
+      "term": "Tartalom és használat",
+      "page": 2
+     },
+     {
+      "type": "index",
+      "term": "TCA9548A",
+      "page": 43
+     },
+     {
+      "type": "index",
+      "term": "TCRT5000 vonalkövető",
+      "page": 29
+     },
+     {
+      "type": "index",
+      "term": "TCS3200",
+      "page": 51
+     },
+     {
+      "type": "index",
+      "term": "TCS34725",
+      "page": 33
+     },
+     {
+      "type": "index",
+      "term": "Thread",
+      "page": 13
+     },
+     {
+      "type": "index",
+      "term": "ToF",
+      "page": 28
+     },
+     {
+      "type": "index",
+      "term": "TSOP38238",
+      "page": 36
+     },
+     {
+      "type": "index",
+      "term": "TTP223",
+      "page": 34
+     },
+     {
+      "type": "index",
+      "term": "UART",
+      "page": 15
+     },
+     {
+      "type": "index",
+      "term": "Úszókapcsoló",
+      "page": 38
+     },
+     {
+      "type": "index",
+      "term": "VEML7700",
+      "page": 31
+     },
+     {
+      "type": "index",
+      "term": "vízszintcsík",
+      "page": 37
+     },
+     {
+      "type": "index",
+      "term": "VL53L0X",
+      "page": 28
+     },
+     {
+      "type": "index",
+      "term": "VOC",
+      "page": 24
+     },
+     {
+      "type": "index",
+      "term": "W5500",
+      "page": 12
+     },
+     {
+      "type": "index",
+      "term": "Waveshare e-Paper",
+      "page": 46
+     },
+     {
+      "type": "index",
+      "term": "WROOM",
+      "page": 4
+     },
+     {
+      "type": "index",
+      "term": "WROVER",
+      "page": 4
+     },
+     {
+      "type": "index",
+      "term": "WS2812B",
+      "page": 48
+     },
+     {
+      "type": "index",
+      "term": "XIAO ESP32C3",
+      "page": 11
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,698 @@
+[
+ {
+  "term": "1-Wire",
+  "page": 15
+ },
+ {
+  "term": "3D nyomtatás",
+  "page": 62
+ },
+ {
+  "term": "A nyolc mintapanel értelmezése",
+  "page": 10
+ },
+ {
+  "term": "ADC",
+  "page": 15
+ },
+ {
+  "term": "ADS1115",
+  "page": 42
+ },
+ {
+  "term": "AHT20",
+  "page": 18
+ },
+ {
+  "term": "Akkumulátor",
+  "page": 62
+ },
+ {
+  "term": "Alapkonfiguráció • WROOM-32E",
+  "page": 53
+ },
+ {
+  "term": "AM2302",
+  "page": 18
+ },
+ {
+  "term": "Analóg pulzusmodul",
+  "page": 51
+ },
+ {
+  "term": "Apró és integrált panelek",
+  "page": 11
+ },
+ {
+  "term": "Az első feltöltés menete",
+  "page": 52
+ },
+ {
+  "term": "Az első HA-automatizálás",
+  "page": 60
+ },
+ {
+  "term": "BH1750",
+  "page": 31
+ },
+ {
+  "term": "Billenőkanalas esőmérő",
+  "page": 38
+ },
+ {
+  "term": "Billenőkapcsoló",
+  "page": 30
+ },
+ {
+  "term": "BLE-proxy • vezeték nélkül",
+  "page": 59
+ },
+ {
+  "term": "BME280",
+  "page": 19
+ },
+ {
+  "term": "BME680",
+  "page": 22
+ },
+ {
+  "term": "BMP280",
+  "page": 19
+ },
+ {
+  "term": "BOOT",
+  "page": 14
+ },
+ {
+  "term": "Brownout",
+  "page": 63
+ },
+ {
+  "term": "Buszok és közös vezetékek",
+  "page": 15
+ },
+ {
+  "term": "CO2",
+  "page": 23
+ },
+ {
+  "term": "Csőhőmérő • DS18B20",
+  "page": 55
+ },
+ {
+  "term": "D1 mini",
+  "page": 11
+ },
+ {
+  "term": "Deep sleep",
+  "page": 62
+ },
+ {
+  "term": "DHT11",
+  "page": 18
+ },
+ {
+  "term": "DHT11 / DHT22",
+  "page": 18
+ },
+ {
+  "term": "DHT22",
+  "page": 18
+ },
+ {
+  "term": "Digitális Hall-modul",
+  "page": 30
+ },
+ {
+  "term": "DS18B20",
+  "page": 20
+ },
+ {
+  "term": "DS3231",
+  "page": 44
+ },
+ {
+  "term": "EC11 forgójeladó",
+  "page": 35
+ },
+ {
+  "term": "Egy név mögött négy döntés",
+  "page": 4
+ },
+ {
+  "term": "Együtt működnek?",
+  "page": 61
+ },
+ {
+  "term": "Érzékelők felismerése",
+  "page": 16
+ },
+ {
+  "term": "Esőlap",
+  "page": 37
+ },
+ {
+  "term": "Esőlap / vízszintcsík",
+  "page": 37
+ },
+ {
+  "term": "ESP32",
+  "page": 5
+ },
+ {
+  "term": "ESP32-C2",
+  "page": 5
+ },
+ {
+  "term": "ESP32-C3",
+  "page": 5
+ },
+ {
+  "term": "ESP32-C3-DevKitM-1",
+  "page": 7
+ },
+ {
+  "term": "ESP32-C5",
+  "page": 5
+ },
+ {
+  "term": "ESP32-C6",
+  "page": 5
+ },
+ {
+  "term": "ESP32-C6-DevKitC-1 v1.2",
+  "page": 9
+ },
+ {
+  "term": "ESP32-C61",
+  "page": 5
+ },
+ {
+  "term": "ESP32-CAM",
+  "page": 12
+ },
+ {
+  "term": "ESP32-DevKitC V4",
+  "page": 6
+ },
+ {
+  "term": "ESP32-H2",
+  "page": 5
+ },
+ {
+  "term": "ESP32-P4",
+  "page": 5
+ },
+ {
+  "term": "ESP32-S2",
+  "page": 5
+ },
+ {
+  "term": "ESP32-S3",
+  "page": 5
+ },
+ {
+  "term": "ESP32-S3-DevKitC-1 v1.1",
+  "page": 8
+ },
+ {
+  "term": "ESP8266",
+  "page": 5
+ },
+ {
+  "term": "Feszültségosztó",
+  "page": 14
+ },
+ {
+  "term": "Filamentdoboz • SHT40 + BH1750",
+  "page": 54
+ },
+ {
+  "term": "Források és adatmodell",
+  "page": 64
+ },
+ {
+  "term": "GPIO",
+  "page": 15
+ },
+ {
+  "term": "Grove",
+  "page": 11
+ },
+ {
+  "term": "GY-521",
+  "page": 39
+ },
+ {
+  "term": "Háztervezés és tartós üzem",
+  "page": 62
+ },
+ {
+  "term": "HC-SR04",
+  "page": 28
+ },
+ {
+  "term": "HC-SR501 PIR",
+  "page": 26
+ },
+ {
+  "term": "Hiba esetén hol mérj?",
+  "page": 63
+ },
+ {
+  "term": "Hibakeresés",
+  "page": 63
+ },
+ {
+  "term": "HMC5883L",
+  "page": 40
+ },
+ {
+  "term": "Hogyan jut el az adat a HA-ig?",
+  "page": 13
+ },
+ {
+  "term": "HX711",
+  "page": 40
+ },
+ {
+  "term": "I²C",
+  "page": 15
+ },
+ {
+  "term": "I²S",
+  "page": 15
+ },
+ {
+  "term": "INA219",
+  "page": 41
+ },
+ {
+  "term": "INA226",
+  "page": 41
+ },
+ {
+  "term": "Infravörös adó",
+  "page": 36
+ },
+ {
+  "term": "INMP441",
+  "page": 47
+ },
+ {
+  "term": "IR akadályérzékelő",
+  "page": 29
+ },
+ {
+  "term": "IR lángérzékelő",
+  "page": 33
+ },
+ {
+  "term": "Jelenlét • LD2410",
+  "page": 57
+ },
+ {
+  "term": "Kamera, Ethernet és BLE",
+  "page": 12
+ },
+ {
+  "term": "Kapacitív talajszonda",
+  "page": 37
+ },
+ {
+  "term": "Kapuvisszajelzés • két kontaktus",
+  "page": 56
+ },
+ {
+  "term": "Lapkacsaládok egy táblában",
+  "page": 5
+ },
+ {
+  "term": "LD2410B",
+  "page": 26
+ },
+ {
+  "term": "LD2410B / LD2410C",
+  "page": 26
+ },
+ {
+  "term": "LD2410C",
+  "page": 26
+ },
+ {
+  "term": "LD2450",
+  "page": 27
+ },
+ {
+  "term": "LDR fotóellenállás",
+  "page": 32
+ },
+ {
+  "term": "LILYGO",
+  "page": 11
+ },
+ {
+  "term": "LM35",
+  "page": 21
+ },
+ {
+  "term": "LTR390",
+  "page": 32
+ },
+ {
+  "term": "M5Stack",
+  "page": 11
+ },
+ {
+  "term": "Matter",
+  "page": 13
+ },
+ {
+  "term": "MAX30102",
+  "page": 51
+ },
+ {
+  "term": "MAX31865",
+  "page": 22
+ },
+ {
+  "term": "MAX3485",
+  "page": 44
+ },
+ {
+  "term": "MAX6675",
+  "page": 21
+ },
+ {
+  "term": "MAX98357A",
+  "page": 47
+ },
+ {
+  "term": "MCP23017",
+  "page": 42
+ },
+ {
+  "term": "Melyikkel kezdenék?",
+  "page": 3
+ },
+ {
+  "term": "MFRC522",
+  "page": 46
+ },
+ {
+  "term": "MFRC522 / RC522",
+  "page": 46
+ },
+ {
+  "term": "MH-Z19B",
+  "page": 23
+ },
+ {
+  "term": "Mikrofonos küszöbmodul",
+  "page": 34
+ },
+ {
+  "term": "MINI",
+  "page": 4
+ },
+ {
+  "term": "MOSFET meghajtó",
+  "page": 49
+ },
+ {
+  "term": "MPR121",
+  "page": 35
+ },
+ {
+  "term": "MPU6050",
+  "page": 39
+ },
+ {
+  "term": "MPU6050 / GY-521",
+  "page": 39
+ },
+ {
+  "term": "MQ-2",
+  "page": 25
+ },
+ {
+  "term": "MQ-2 / MQ-3",
+  "page": 25
+ },
+ {
+  "term": "MQ-3",
+  "page": 25
+ },
+ {
+  "term": "MQTT",
+  "page": 13
+ },
+ {
+  "term": "N8R8",
+  "page": 4
+ },
+ {
+  "term": "NEO-6M GPS",
+  "page": 50
+ },
+ {
+  "term": "NodeMCU",
+  "page": 11
+ },
+ {
+  "term": "NTC 10 kΩ",
+  "page": 20
+ },
+ {
+  "term": "Olimex",
+  "page": 12
+ },
+ {
+  "term": "OV2640",
+  "page": 12
+ },
+ {
+  "term": "PCF8574",
+  "page": 43
+ },
+ {
+  "term": "PIR",
+  "page": 26
+ },
+ {
+  "term": "PMS5003",
+  "page": 24
+ },
+ {
+  "term": "PoE",
+  "page": 12
+ },
+ {
+  "term": "PSRAM",
+  "page": 4
+ },
+ {
+  "term": "PWM",
+  "page": 15
+ },
+ {
+  "term": "QMC5883L",
+  "page": 40
+ },
+ {
+  "term": "R503 ujjlenyomat-olvasó",
+  "page": 50
+ },
+ {
+  "term": "RC522",
+  "page": 46
+ },
+ {
+  "term": "Reed kontaktus",
+  "page": 27
+ },
+ {
+  "term": "Relémodul",
+  "page": 49
+ },
+ {
+  "term": "RMT",
+  "page": 48
+ },
+ {
+  "term": "RS-485",
+  "page": 44
+ },
+ {
+  "term": "RS-485 / MAX3485",
+  "page": 44
+ },
+ {
+  "term": "SCD40",
+  "page": 23
+ },
+ {
+  "term": "SCD40 / SCD41",
+  "page": 23
+ },
+ {
+  "term": "SCD41",
+  "page": 23
+ },
+ {
+  "term": "SG90 szervó",
+  "page": 48
+ },
+ {
+  "term": "SGP40",
+  "page": 24
+ },
+ {
+  "term": "SGP40 / SGP41",
+  "page": 24
+ },
+ {
+  "term": "SGP41",
+  "page": 24
+ },
+ {
+  "term": "SHT31-D",
+  "page": 17
+ },
+ {
+  "term": "SHT40",
+  "page": 17
+ },
+ {
+  "term": "SPI",
+  "page": 15
+ },
+ {
+  "term": "SPS30",
+  "page": 25
+ },
+ {
+  "term": "SSD1306 OLED",
+  "page": 45
+ },
+ {
+  "term": "ST7789 TFT",
+  "page": 45
+ },
+ {
+  "term": "SuperMini",
+  "page": 11
+ },
+ {
+  "term": "SW-420",
+  "page": 39
+ },
+ {
+  "term": "Szervó",
+  "page": 48
+ },
+ {
+  "term": "Szintillesztés",
+  "page": 14
+ },
+ {
+  "term": "T-Display-S3",
+  "page": 11
+ },
+ {
+  "term": "Talajszonda • kétpontos skála",
+  "page": 58
+ },
+ {
+  "term": "Táp, jel és indítás",
+  "page": 14
+ },
+ {
+  "term": "Tápellátás",
+  "page": 14
+ },
+ {
+  "term": "Tartalom és használat",
+  "page": 2
+ },
+ {
+  "term": "TCA9548A",
+  "page": 43
+ },
+ {
+  "term": "TCRT5000 vonalkövető",
+  "page": 29
+ },
+ {
+  "term": "TCS3200",
+  "page": 51
+ },
+ {
+  "term": "TCS34725",
+  "page": 33
+ },
+ {
+  "term": "Thread",
+  "page": 13
+ },
+ {
+  "term": "ToF",
+  "page": 28
+ },
+ {
+  "term": "TSOP38238",
+  "page": 36
+ },
+ {
+  "term": "TTP223",
+  "page": 34
+ },
+ {
+  "term": "UART",
+  "page": 15
+ },
+ {
+  "term": "Úszókapcsoló",
+  "page": 38
+ },
+ {
+  "term": "VEML7700",
+  "page": 31
+ },
+ {
+  "term": "vízszintcsík",
+  "page": 37
+ },
+ {
+  "term": "VL53L0X",
+  "page": 28
+ },
+ {
+  "term": "VOC",
+  "page": 24
+ },
+ {
+  "term": "W5500",
+  "page": 12
+ },
+ {
+  "term": "Waveshare e-Paper",
+  "page": 46
+ },
+ {
+  "term": "WROOM",
+  "page": 4
+ },
+ {
+  "term": "WROVER",
+  "page": 4
+ },
+ {
+  "term": "WS2812B",
+  "page": 48
+ },
+ {
+  "term": "XIAO ESP32C3",
+  "page": 11
+ }
+]

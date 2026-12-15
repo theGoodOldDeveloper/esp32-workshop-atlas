@@ -1,0 +1,193 @@
+{
+  "M029": {
+    "k": "carrier", "chip": "BH1750", "al": ["GY-302", "BH1750FVI", "lux meter", "fénymérő"],
+    "q": ["illuminance"], "roles": ["sensor"], "rooms": ["living", "office", "garden"], "tasks": ["presence-lighting", "filament", "climate"], "tech": ["photodiode"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "addr": [{ "v": "0x23", "c": { "en": "ADDR low", "hu": "ADDR alacsony" } }, { "v": "0x5C", "c": { "en": "ADDR high", "hu": "ADDR magas" } }],
+    "p": [{ "k": "range-lux", "v": [1, 65535], "st": "ds" }],
+    "es": { "p": ["bh1750"], "s": "official" }, "diff": 1,
+    "other": { "en": "For very dark or very bright places the TSL2591 or VEML7700 has a wider dynamic range.", "hu": "Nagyon sötét vagy nagyon világos helyre a TSL2591 vagy a VEML7700 dinamikatartománya nagyobb." },
+    "needs": { "en": "I²C; mount where the controlled lamp does not shine on it.", "hu": "I²C; ott rögzítsd, ahol a vezérelt lámpa nem világít rá." },
+    "rel": [{ "t": "alternative", "id": "M030" }, { "t": "alternative", "id": "R026" }]
+  },
+  "M030": {
+    "k": "carrier", "chip": "VEML7700", "al": ["Vishay VEML7700", "ambient light"],
+    "q": ["illuminance"], "roles": ["sensor"], "rooms": ["living", "office"], "tasks": ["presence-lighting"], "tech": ["photodiode"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "addr": [{ "v": "0x10", "c": { "en": "fixed", "hu": "fix" } }],
+    "p": [{ "k": "range-lux", "v": [0, 120000], "st": "ds" }],
+    "es": { "p": ["veml7700"], "s": "official" }, "diff": 1,
+    "other": { "en": "A BH1750 is cheaper and simpler when the light range is moderate.", "hu": "Mérsékelt fénytartományhoz a BH1750 olcsóbb és egyszerűbb." },
+    "needs": { "en": "I²C; measure diffuser loss in the final housing.", "hu": "I²C; a végleges házban mérd meg a fényszóró veszteségét." },
+    "rel": [{ "t": "alternative", "id": "M029" }]
+  },
+  "M031": {
+    "k": "component", "chip": "LDR", "al": ["GL5528", "photoresistor", "fotoellenállás", "light dependent resistor"],
+    "q": ["light-level"], "roles": ["sensor"], "rooms": ["living", "garden"], "tasks": ["learning", "presence-lighting"], "tech": ["photoresistor"],
+    "sup": [3.3, 3.3, "pub"], "logic": "3.3",
+    "es": { "p": ["adc", "resistance"], "s": "generic" }, "diff": 1,
+    "other": { "en": "For lux values use a BH1750 or VEML7700.", "hu": "Lux értékhez BH1750 vagy VEML7700 kell." },
+    "needs": { "en": "10 kΩ resistor, ADC1 pin.", "hu": "10 kΩ-os ellenállás, ADC1-es láb." },
+    "rel": [{ "t": "alternative", "id": "M029" }]
+  },
+  "M032": {
+    "k": "carrier", "chip": "LTR390", "al": ["LTR-390UV", "UV index"],
+    "q": ["uv", "illuminance"], "roles": ["sensor"], "rooms": ["outdoor", "garden"], "tasks": ["weather"], "tech": ["photodiode"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "addr": [{ "v": "0x53", "c": { "en": "fixed", "hu": "fix" } }],
+    "es": { "p": ["ltr390"], "s": "official" }, "diff": 2,
+    "other": { "en": "Not for personal UV dose; behind glass or plastic it reads low.", "hu": "Személyes UV-dózisra nem való; üveg vagy műanyag mögött alacsonyabbat mér." },
+    "needs": { "en": "I²C and a UV-transparent window (quartz or open).", "hu": "I²C és UV-áteresztő ablak (kvarc vagy nyitott)." }
+  },
+  "M033": {
+    "k": "carrier", "chip": "TCS34725", "al": ["RGB colour sensor", "színérzékelő"],
+    "q": ["color", "illuminance"], "roles": ["sensor"], "rooms": ["workshop"], "tasks": ["learning", "lighting"], "tech": ["photodiode"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "addr": [{ "v": "0x29", "c": { "en": "fixed", "hu": "fix" } }],
+    "es": { "p": ["tcs34725"], "s": "official" }, "diff": 2,
+    "other": { "en": "If you also need gestures or proximity, the APDS9960 includes colour channels.", "hu": "Ha gesztus vagy közelség is kell, az APDS9960 színcsatornákat is ad." },
+    "needs": { "en": "I²C; separate bus or multiplexer if a VL53L0X is present.", "hu": "I²C; VL53L0X mellett külön busz vagy multiplexer." },
+    "rel": [{ "t": "address-conflict", "id": "M024" }, { "t": "address-conflict", "id": "R026" }, { "t": "alternative", "id": "M069" }, { "t": "alternative", "id": "R025" }]
+  },
+  "M034": {
+    "k": "module", "chip": "IR flame sensor", "al": ["KY-026", "flame detector", "lángérzékelő"],
+    "q": ["flame"], "roles": ["sensor"], "rooms": ["workshop"], "tasks": ["learning", "printer"], "tech": ["photodiode"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "es": { "p": ["binary_sensor.gpio"], "s": "generic" }, "diff": 1,
+    "other": { "en": "Never a fire alarm: use a certified smoke or heat detector and let HA only observe it.", "hu": "Tűzjelzőnek nem jó: tanúsított füst- vagy hőérzékelő kell, a HA legfeljebb figyelje." },
+    "needs": { "en": "One GPIO; shielding from sunlight.", "hu": "Egy GPIO; napfény elleni árnyékolás." }
+  },
+  "M035": {
+    "k": "module", "chip": "Microphone threshold module", "al": ["KY-038", "KY-037", "sound sensor", "hangérzékelő", "clap sensor"],
+    "q": ["sound-event"], "roles": ["sensor"], "rooms": ["living", "workshop"], "tasks": ["learning"], "tech": ["electret"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "es": { "p": ["binary_sensor.gpio"], "s": "generic" }, "diff": 1,
+    "other": { "en": "For sound level or voice use an I²S microphone such as the INMP441.", "hu": "Hangszinthez vagy beszédhez I²S mikrofon, pl. INMP441 kell." },
+    "needs": { "en": "One GPIO, trimmer adjustment.", "hu": "Egy GPIO, trimmerbeállítás." },
+    "rel": [{ "t": "alternative", "id": "M061" }]
+  },
+  "M036": {
+    "k": "module", "chip": "TTP223", "al": ["touch button", "érintőgomb", "capacitive touch"],
+    "q": ["touch"], "roles": ["control"], "rooms": ["living", "bedroom", "kitchen"], "tasks": ["local-display"], "tech": ["capacitive"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "es": { "p": ["binary_sensor.gpio"], "s": "generic" }, "diff": 1,
+    "other": { "en": "For several keys use the MPR121, or the ESP32’s own touch pins (classic ESP32 and S2/S3).", "hu": "Több gombhoz MPR121, vagy az ESP32 saját touch lábai (klasszikus ESP32 és S2/S3)." },
+    "needs": { "en": "One GPIO; test through the final wall thickness.", "hu": "Egy GPIO; a végleges falvastagságon át próbáld ki." },
+    "rel": [{ "t": "alternative", "id": "M037" }]
+  },
+  "M037": {
+    "k": "carrier", "chip": "MPR121", "al": ["12-key touch", "capacitive keypad"],
+    "q": ["touch"], "roles": ["control"], "rooms": ["living", "kitchen"], "tasks": ["local-display"], "tech": ["capacitive"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "addr": [{ "v": "0x5A", "c": { "en": "ADDR to GND", "hu": "ADDR GND-re" } }, { "v": "0x5B", "c": { "en": "ADDR to VCC", "hu": "ADDR VCC-re" } }, { "v": "0x5C", "c": { "en": "ADDR to SDA", "hu": "ADDR SDA-ra" } }, { "v": "0x5D", "c": { "en": "ADDR to SCL", "hu": "ADDR SCL-re" } }],
+    "p": [{ "k": "channels", "v": 12, "st": "pub" }],
+    "es": { "p": ["mpr121"], "s": "official" }, "diff": 2,
+    "other": { "en": "For a single button the TTP223 is enough.", "hu": "Egyetlen gombhoz elég a TTP223." },
+    "needs": { "en": "I²C and electrodes (copper pads or foil).", "hu": "I²C és elektródák (rézfelület vagy fólia)." },
+    "rel": [{ "t": "address-conflict", "id": "R011", "n": { "en": "MLX90614 also uses 0x5A", "hu": "Az MLX90614 is 0x5A-t használ" } }]
+  },
+  "M038": {
+    "k": "component", "chip": "EC11", "al": ["rotary encoder", "forgójeladó", "KY-040"],
+    "q": ["rotation-input"], "roles": ["control"], "rooms": ["living", "workshop"], "tasks": ["local-display"], "tech": ["mechanical"],
+    "sup": null, "logic": "3.3",
+    "es": { "p": ["rotary_encoder"], "s": "official" }, "diff": 1,
+    "other": { "en": "For an absolute position after power loss use the AS5600 magnetic encoder.", "hu": "Áramszünet utáni abszolút pozícióhoz az AS5600 mágneses jeladó kell." },
+    "needs": { "en": "Two GPIOs with pull-ups, a third for the push button.", "hu": "Két felhúzott GPIO, a nyomógombhoz egy harmadik." },
+    "rel": [{ "t": "alternative", "id": "R017" }]
+  },
+  "M039": {
+    "k": "component", "chip": "TSOP38238", "al": ["IR receiver", "IR vevő", "VS1838B", "TSOP4838"],
+    "q": ["ir-receive"], "roles": ["sensor"], "rooms": ["living"], "tasks": ["remote-control"], "tech": ["photodiode"],
+    "sup": [2.5, 5.5, "ds"], "logic": "3.3",
+    "p": [{ "k": "carrier-freq", "v": 38, "st": "pub" }],
+    "es": { "p": ["remote_receiver"], "s": "official" }, "diff": 2,
+    "other": { "en": "For 36 or 56 kHz remotes pick the matching TSOP variant.", "hu": "36 vagy 56 kHz-es távirányítóhoz a megfelelő TSOP-változat kell." },
+    "needs": { "en": "One GPIO, 100 Ω + 4.7 µF supply filter close to the part.", "hu": "Egy GPIO, 100 Ω + 4,7 µF-os tápszűrő közvetlenül mellette." },
+    "rel": [{ "t": "complements", "id": "M040" }]
+  },
+  "M040": {
+    "k": "module", "chip": "IR transmitter", "al": ["IR LED", "infravörös adó", "KY-005"],
+    "q": ["ir-transmit"], "roles": ["actuator"], "rooms": ["living", "bedroom"], "tasks": ["remote-control"], "tech": ["infrared-led"],
+    "sup": [5, 5, "pub"], "logic": "3.3",
+    "p": [{ "k": "wavelength", "v": 940, "st": "pub" }],
+    "es": { "p": ["remote_transmitter"], "s": "official" }, "diff": 2,
+    "other": { "en": "If the device has a network API (many ACs and TVs), use the HA integration instead of IR.", "hu": "Ha a készüléknek van hálózati API-ja (sok klíma és TV), az IR helyett a HA-integráció a jobb." },
+    "needs": { "en": "A transistor-driven module; line of sight to the device.", "hu": "Tranzisztoros meghajtású modul; rálátás a készülékre." },
+    "rel": [{ "t": "complements", "id": "M039" }]
+  },
+  "M041": {
+    "k": "module", "chip": "Capacitive soil moisture v1.2", "al": ["soil moisture", "talajnedvesség", "capacitive soil sensor v1.2", "v2.0"],
+    "q": ["soil-moisture"], "roles": ["sensor"], "rooms": ["garden", "living"], "tasks": ["irrigation"], "tech": ["capacitive"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3", "logicNote": { "en": "Some v1.2 boards carry a regulator that drops out at 3.3 V or no regulator at all: check before buying.", "hu": "Egyes v1.2 paneleken a stabilizátor 3,3 V-ról nem működik, vagy hiányzik: vásárlás előtt ellenőrizd." },
+    "es": { "p": ["adc"], "s": "generic" }, "diff": 1,
+    "other": { "en": "For absolute volumetric water content you need a calibrated probe; this gives a relative value.", "hu": "Abszolút térfogati víztartalomhoz kalibrált szonda kell; ez viszonyszámot ad." },
+    "needs": { "en": "ADC1 input, two-point calibration in your own soil, sealed edge.", "hu": "ADC1-bemenet, kétpontos kalibráció a saját földben, lezárt panelszél." },
+    "ts": [{ "s": { "en": "Value creeps over weeks", "hu": "Az érték hetek alatt elmászik" }, "f": { "en": "Moisture enters the cut edge of the PCB. Seal it with lacquer or heat-shrink and re-calibrate.", "hu": "A panel vágott szélén nedvesség jut be. Lakkal vagy zsugorcsővel zárd le, és kalibráld újra." } }]
+  },
+  "M042": {
+    "k": "module", "chip": "Rain plate / water strip", "al": ["rain sensor", "esőérzékelő", "water level sensor", "vízszintérzékelő", "leak sensor", "szivárgás"],
+    "q": ["water-presence"], "roles": ["sensor"], "rooms": ["utility", "bathroom", "kitchen", "garden"], "tasks": ["leak", "weather"], "tech": ["resistive"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "es": { "p": ["adc", "binary_sensor.gpio"], "s": "generic" }, "diff": 1,
+    "other": { "en": "For a level threshold a float switch lasts longer; for depth an ultrasonic or pressure sensor is needed.", "hu": "Szintküszöbhöz az úszókapcsoló tartósabb; mélységhez ultrahangos vagy nyomásérzékelő kell." },
+    "needs": { "en": "Switch the supply from a GPIO only for the measurement to limit corrosion.", "hu": "A tápot csak méréskor kapcsold GPIO-ról, hogy kevésbé korrodáljon." },
+    "rel": [{ "t": "alternative", "id": "M043" }]
+  },
+  "M043": {
+    "k": "component", "chip": "Float switch", "al": ["úszókapcsoló", "level switch", "szintkapcsoló"],
+    "q": ["water-level"], "roles": ["sensor"], "rooms": ["garden", "utility", "cellar"], "tasks": ["tank-level", "leak"], "tech": ["reed"],
+    "sup": null, "logic": "3.3",
+    "es": { "p": ["binary_sensor.gpio"], "s": "generic" }, "diff": 1,
+    "other": { "en": "For a continuous level use an A02YYUW ultrasonic sensor.", "hu": "Folyamatos szinthez A02YYUW ultrahangos szenzor kell." },
+    "needs": { "en": "One GPIO with pull-up; independent hardware dry-run protection for pumps.", "hu": "Egy felhúzott GPIO; szivattyúnál független hardveres szárazfutás-védelem." },
+    "rel": [{ "t": "alternative", "id": "R015" }]
+  },
+  "M044": {
+    "k": "device", "chip": "Tipping bucket rain gauge", "al": ["rain gauge", "esőmérő", "WH-SP-RG"],
+    "q": ["rainfall"], "roles": ["sensor"], "rooms": ["garden", "outdoor"], "tasks": ["weather", "irrigation"], "tech": ["reed"],
+    "sup": null, "logic": "3.3",
+    "es": { "p": ["pulse_meter", "pulse_counter"], "s": "generic" }, "diff": 1,
+    "other": { "en": "A rain plate only says ‘wet’; use this gauge for millimetres.", "hu": "Az esőlap csak „nedves” jelet ad; milliméterhez ez a mérő kell." },
+    "needs": { "en": "Pulse input with debounce, mm-per-tip value of your gauge.", "hu": "Pergésmentesített impulzusbemenet, a mérő billenésenkénti mm-értéke." },
+    "rel": [{ "t": "alternative", "id": "M042" }]
+  },
+  "M045": {
+    "k": "module", "chip": "SW-420", "al": ["vibration sensor", "rezgésérzékelő"],
+    "q": ["vibration"], "roles": ["sensor"], "rooms": ["utility", "workshop"], "tasks": ["security", "motion-mechanics"], "tech": ["mechanical"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "es": { "p": ["binary_sensor.gpio"], "s": "generic" }, "diff": 1,
+    "other": { "en": "To tell a washing machine is running, an MPU6050 or a DC/AC power measurement gives a clearer signal.", "hu": "Mosógép járásának felismeréséhez az MPU6050 vagy egy teljesítménymérés egyértelműbb." },
+    "needs": { "en": "One GPIO; delayed_on/off filters.", "hu": "Egy GPIO; delayed_on/off szűrők." },
+    "rel": [{ "t": "alternative", "id": "M046" }]
+  },
+  "M046": {
+    "k": "carrier", "chip": "MPU6050", "carrierName": "GY-521", "al": ["GY-521", "MPU-6050", "IMU", "gyroscope", "giroszkóp", "accelerometer", "gyorsulásmérő"],
+    "q": ["acceleration", "angular-rate", "temperature"], "roles": ["sensor"], "rooms": ["workshop", "garage"], "tasks": ["motion-mechanics", "security"], "tech": ["mems-imu"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3", "logicNote": { "en": "The GY-521 has an on-board regulator; signal pull-ups go to its 3.3 V rail.", "hu": "A GY-521-en saját stabilizátor van; a jelfelhúzók annak 3,3 V-os sínjére mennek." },
+    "addr": [{ "v": "0x68", "c": { "en": "AD0 low", "hu": "AD0 alacsony" } }, { "v": "0x69", "c": { "en": "AD0 high", "hu": "AD0 magas" } }],
+    "es": { "p": ["mpu6050"], "s": "official" }, "diff": 2,
+    "other": { "en": "For a simple tilt threshold a tilt switch is enough; for an absolute angle on a shaft the AS5600.", "hu": "Egyszerű dőlésküszöbhöz elég a billenőkapcsoló; tengely abszolút szögéhez az AS5600." },
+    "needs": { "en": "I²C; move AD0 high when a DS3231 is on the bus.", "hu": "I²C; DS3231 mellett az AD0-t húzd magasra." },
+    "rel": [{ "t": "address-conflict", "id": "M055" }, { "t": "carrier-of", "chip": "MPU6050", "n": { "en": "GY-521 is the carrier board; MPU6050 is the sensor IC", "hu": "A GY-521 a hordozópanel, az MPU6050 az érzékelő IC" } }]
+  },
+  "M047": {
+    "k": "carrier", "chip": "QMC5883L", "al": ["GY-271", "HMC5883L", "compass", "iránytű", "magnetometer"],
+    "q": ["magnetic-field"], "roles": ["sensor"], "rooms": ["outdoor"], "tasks": ["motion-mechanics"], "tech": ["magnetoresistive"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "addr": [{ "v": "0x0D", "c": { "en": "QMC5883L", "hu": "QMC5883L" } }],
+    "es": { "p": ["qmc5883l"], "s": "official", "n": { "en": "HMC5883L (0x1E) needs the hmc5883l platform.", "hu": "A HMC5883L-hez (0x1E) a hmc5883l platform kell." } }, "diff": 2,
+    "other": { "en": "Run an I²C scan: 0x0D is a QMC5883L, 0x1E an HMC5883L.", "hu": "Futtass I²C-keresést: 0x0D = QMC5883L, 0x1E = HMC5883L." },
+    "needs": { "en": "I²C; distance from steel and current-carrying wires.", "hu": "I²C; távolság az acéltól és az áramvezetőktől." }
+  },
+  "M048": {
+    "k": "carrier", "chip": "HX711", "al": ["load cell amplifier", "mérlegcella", "weight sensor", "súlymérő"],
+    "q": ["weight"], "roles": ["adc", "sensor"], "rooms": ["kitchen", "workshop", "garden"], "tasks": ["weighing", "filament"], "tech": ["strain-gauge", "delta-sigma"],
+    "sup": [2.7, 5.5, "ds"], "logic": "3.3",
+    "p": [{ "k": "adc-bits", "v": 24, "st": "pub" }, { "k": "sample-rate", "v": [10, 80], "st": "ds" }],
+    "es": { "p": ["hx711"], "s": "official" }, "diff": 2,
+    "other": { "en": "The NAU7802 does the same on I²C and shares the bus with other sensors.", "hu": "A NAU7802 ugyanezt I²C-n végzi, és megosztja a buszt más szenzorokkal." },
+    "needs": { "en": "Two GPIOs, a load cell, a rigid mount and a calibration weight.", "hu": "Két GPIO, mérlegcella, merev rögzítés és kalibrálósúly." },
+    "rel": [{ "t": "alternative", "id": "R020" }],
+    "ts": [{ "s": { "en": "Weight drifts slowly", "hu": "A tömeg lassan elmászik" }, "f": { "en": "Temperature and creep of the cell: let it warm up, tare periodically when empty, avoid side loads.", "hu": "A cella hőmérséklete és kúszása: hagyd bemelegedni, üresen időnként tárázz, kerüld az oldalterhelést." } }]
+  }
+}

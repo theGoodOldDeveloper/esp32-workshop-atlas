@@ -1,0 +1,35 @@
+{
+  "$comment": "Corrections, clarifications and additions to the publication that are not tied to one module record (record-level fixes live in the enrichment files under 'fix'). The original text is never changed; the app shows both.",
+  "items": [
+    {
+      "id": "C-P13-ZIGBEE", "scope": "page:13", "field": "Zigbee in practice", "kind": "addition",
+      "orig": "The ESPHome documentation lists C5, C6 and H2 support for the zigbee component.",
+      "now": { "en": "Confirmed. The ESPHome zigbee component also supports nRF52 targets, and Zigbee2MQTT needs version 2.8.0 or newer for ESPHome Zigbee end devices.", "hu": "Igazolva. Az ESPHome zigbee komponense nRF52-célt is támogat, és ESPHome Zigbee-végponthoz Zigbee2MQTT 2.8.0 vagy újabb kell." },
+      "why": { "en": "Checked on the component page on 2026-12-15.", "hu": "A komponensoldalon ellenőrizve 2026-12-15-én." },
+      "src": "https://esphome.io/components/zigbee/"
+    },
+    {
+      "id": "C-P45-MIPI", "scope": "page:45", "field": "ST7789 / ILI9341 driver", "kind": "clarification",
+      "orig": "ST7789 card links to the mipi_spi component.",
+      "now": { "en": "The older ili9xxx display platform is deprecated; new examples should use mipi_spi (the backlight is a separate light/output).", "hu": "A régebbi ili9xxx kijelzőplatform elavult; új példákban a mipi_spi a javasolt (a háttérfény külön light/output)." },
+      "why": { "en": "ESPHome ili9xxx page marks the platform deprecated (2026-12-15).", "hu": "Az ESPHome ili9xxx oldala elavultnak jelöli (2026-12-15)." },
+      "src": "https://esphome.io/components/display/ili9xxx/"
+    },
+    {
+      "id": "C-P8-UART", "scope": "board:esp32-s3-devkitc-1-v1.1", "field": "Example UART pins", "kind": "clarification",
+      "orig": "Use RX 17 and TX 18 for a separate UART.",
+      "now": { "en": "Works through the GPIO matrix. Note that the default IO_MUX functions in the Espressif pin table are U1TXD on GPIO17 and U1RXD on GPIO18 – the reverse; either assignment is valid when set explicitly in YAML.", "hu": "A GPIO-mátrixon át működik. Az Espressif lábtáblájában az alapértelmezett IO_MUX-funkció a GPIO17-en U1TXD, a GPIO18-on U1RXD – fordítva; a YAML-ban kifejezetten megadva mindkettő érvényes." },
+      "why": { "en": "Espressif ESP32-S3-DevKitC-1 v1.1 pin table (2026-12-15).", "hu": "Espressif ESP32-S3-DevKitC-1 v1.1 lábtábla (2026-12-15)." },
+      "src": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html"
+    },
+    {
+      "id": "C-ESPHOME-VERSION", "scope": "page:52", "field": "Example status", "kind": "addition",
+      "orig": "These documentation examples have not been compiled or tested on hardware.",
+      "now": { "en": "The six publication snippets (pages 54–59, each merged with the page-53 base) and the eight project files pass `esphome config` with ESPHome 2026.11.3. They are still not compiled or tested on hardware.", "hu": "A hat kiadványbeli részlet (54–59. oldal, mindegyik az 53. oldali alappal összefésülve) és a nyolc projektfájl átmegy az `esphome config` ellenőrzésen ESPHome 2026.11.3-mal. Lefordítva és hardveren tesztelve továbbra sincsenek." },
+      "why": { "en": "scripts/validate_esphome.py, see data/examples/validation.json.", "hu": "scripts/validate_esphome.py, lásd data/examples/validation.json." }
+    }
+  ],
+  "openQuestions": [
+    { "scope": "board:wt32-eth01", "q": { "en": "WT32-ETH01: PHY address, clock and power pin need the vendor datasheet; the ESPHome device page returned 404.", "hu": "WT32-ETH01: a PHY-cím, az órajel- és a tápláb a gyártói adatlapból igazolandó; az ESPHome eszközoldala 404-et adott." } }
+  ]
+}

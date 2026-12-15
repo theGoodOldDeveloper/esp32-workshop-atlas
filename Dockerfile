@@ -1,0 +1,35 @@
+# ESP32 • Home Assistant Workshop Atlas – production image (Next.js standalone).
+# Build:  docker compose build      Run: docker compose up -d
+# The publication PDFs are never copied into the image (see .dockerignore).
+
+FROM node:22-alpine AS deps
+WORKDIR /app
+COPY package.json package-lock.json .npmrc ./
+RUN npm ci --no-audit --no-fund
+
+FROM node:22-alpine AS build
+WORKDIR /app
+ENV NEXT_TELEMETRY_DISABLED=1
+ARG SITE_URL=http://localhost:3000
+ARG MAILERLITE_FORM_URL=https://preview.mailerlite.io/forms/1669220/206930130626413906/share
+ENV SITE_URL=$SITE_URL \
+    NEXT_PUBLIC_SITE_URL=$SITE_URL \
+    NEXT_PUBLIC_MAILERLITE_FORM_URL=$MAILERLITE_FORM_URL
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+# import + validation + next build + precache manifest (fails on data errors)
+RUN npm run build
+
+FROM node:22-alpine AS run
+WORKDIR /app
+ENV NODE_ENV=production \
+    NEXT_TELEMETRY_DISABLED=1 \
+    HOSTNAME=0.0.0.0 \
+    PORT=3000
+RUN addgroup -S atlas && adduser -S atlas -G atlas
+COPY --from=build --chown=atlas:atlas /app/.next/standalone ./
+USER atlas
+EXPOSE 3000
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+  CMD wget -qO- "http://127.0.0.1:${PORT}/api/health" >/dev/null || exit 1
+CMD ["node", "server.js"]

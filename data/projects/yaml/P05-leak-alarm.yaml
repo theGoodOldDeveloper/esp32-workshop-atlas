@@ -1,0 +1,65 @@
+substitutions:
+  name: leak-alarm
+  friendly_name: Leak alarm
+  wet_threshold: "2.0"
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+
+esp32:
+  variant: esp32
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  encryption:
+    key: !secret api_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+output:
+  - platform: gpio
+    pin: GPIO25
+    id: probe_power
+
+sensor:
+  - platform: adc
+    pin: GPIO34
+    id: leak_v
+    name: "Leak probe voltage"
+    attenuation: 12db
+    update_interval: never
+
+binary_sensor:
+  - platform: gpio
+    name: "Float switch"
+    pin:
+      number: GPIO27
+      mode: INPUT_PULLUP
+      inverted: true
+    filters:
+      - delayed_on: 200ms
+      - delayed_off: 200ms
+  - platform: template
+    name: "Water detected"
+    device_class: moisture
+    lambda: |-
+      if (isnan(id(leak_v).state)) return {};
+      return id(leak_v).state < ${wet_threshold};
+
+interval:
+  - interval: 30s
+    then:
+      - output.turn_on: probe_power
+      - delay: 200ms
+      - component.update: leak_v
+      - output.turn_off: probe_power

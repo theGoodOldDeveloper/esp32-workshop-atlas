@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+test-results
+playwright-report
+.env
+.env.*
+!.env.example
+*.pdf
+**/*.pdf
+*.zip
+*.tsbuildinfo
+.git
+.claude

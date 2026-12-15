@@ -1,0 +1,186 @@
+[
+  {
+    "id": "R012", "name": "LD2412", "names": { "en": "HLK-LD2412 24 GHz presence radar", "hu": "HLK-LD2412 24 GHz-es jelenlétradar" }, "cat": "presence-distance", "bus": ["uart"],
+    "k": "module", "chip": "LD2412", "al": ["HLK-LD2412", "Hi-Link", "mmWave"],
+    "wiring": { "status": "needs-check", "reason": { "en": "The UART settings are confirmed (115200 bit/s, 8N1) but the supply voltage of the LD2412 board was not verified in this research round. Check the Hi-Link manual before powering it.", "hu": "Az UART-beállítás igazolt (115200 bit/s, 8N1), de az LD2412 tápfeszültségét ebben a körben nem ellenőriztük. Bekapcsolás előtt nézd meg a Hi-Link leírást." } },
+    "text": {
+      "description": { "en": "24 GHz radar reporting moving and still targets, distances, per-gate energies and a light level, with dynamic background correction.", "hu": "24 GHz-es radar mozgó és álló céllal, távolsággal, kapunkénti energiával és fényszinttel, dinamikus háttérkorrekcióval." },
+      "application": { "en": "Keep the office light on while someone works quietly; dynamic background correction helps in rooms with fans.", "hu": "Csendes munka közben is égve tartja az irodai lámpát; a dinamikus háttérkorrekció segít ventilátoros szobában." },
+      "caution": { "en": "Changing the module’s baud rate stops communication until the UART block matches. Gate energies need engineering mode.", "hu": "A baud rate módosítása után a kommunikáció leáll, amíg az UART-blokk nem egyezik. A kapuenergiákhoz mérnöki mód kell." }
+    },
+    "q": ["motion", "presence-static", "distance", "light-level"], "roles": ["sensor"], "rooms": ["office", "living", "bathroom"], "tasks": ["presence-lighting"], "tech": ["radar-24ghz"],
+    "sup": null, "logic": "unknown",
+    "p": [{ "k": "baud", "v": 115200, "st": "ver" }, { "k": "radar-freq", "v": 24, "st": "ds" }],
+    "es": { "p": ["ld2412"], "s": "official", "ver": true }, "diff": 2,
+    "other": { "en": "The LD2410 is the documented reference in this atlas with a verified wiring diagram.", "hu": "Az atlaszban az LD2410 a referencia, igazolt bekötéssel." },
+    "needs": { "en": "UART at 115200 bit/s, verified supply.", "hu": "UART 115200 bit/s-mal, igazolt táp." },
+    "rel": [{ "t": "alternative", "id": "M020" }],
+    "src": [{ "u": "https://esphome.io/components/sensor/ld2412/", "t": "ESPHome – LD2412", "st": "ver", "d": "2026-12-15", "f": ["baud", "entities"] }]
+  },
+  {
+    "id": "R013", "name": "LD2420", "names": { "en": "HLK-LD2420 24 GHz motion radar", "hu": "HLK-LD2420 24 GHz-es mozgásradar" }, "cat": "presence-distance", "bus": ["uart"],
+    "k": "module", "chip": "LD2420", "al": ["HLK-LD2420", "Hi-Link"],
+    "wiring": { "status": "typical", "pins": [{ "b": "3V3", "m": "3V3" }, { "b": "GND", "m": "GND" }, { "b": "GPIO16", "m": "OT1/TX", "c": { "en": "firmware ≥ v1.5.3 swaps OT1/OT2 roles", "hu": "v1.5.3-tól az OT1/OT2 szerep felcserélődik" } }, { "b": "GPIO17", "m": "RX" }] },
+    "text": {
+      "description": { "en": "Small 24 GHz radar giving target presence and the distance of moving targets. Baud rate depends on firmware: 256000 up to v1.5.2, 115200 from v1.5.3.", "hu": "Kis 24 GHz-es radar jelenléttel és a mozgó cél távolságával. A baud rate firmware-függő: v1.5.2-ig 256000, v1.5.3-tól 115200." },
+      "application": { "en": "Corridor or stairway presence where only a has_target signal is needed.", "hu": "Folyosói vagy lépcsőházi jelenlét, ahol elég a has_target jel." },
+      "caution": { "en": "No still-target entity is exposed. Installing older firmware can brick the module; only v1.5.6+ can be upgraded.", "hu": "Nincs álló cél entitás. Régebbi firmware telepítése tönkreteheti a modult; csak v1.5.6-tól frissíthető." }
+    },
+    "q": ["motion", "distance"], "roles": ["sensor"], "rooms": ["entrance"], "tasks": ["presence-lighting"], "tech": ["radar-24ghz"],
+    "sup": [3.3, 3.3, "ver"], "logic": "3.3",
+    "p": [{ "k": "baud", "v": "256000 / 115200", "st": "ver", "c": { "en": "≤ v1.5.2 / ≥ v1.5.3", "hu": "≤ v1.5.2 / ≥ v1.5.3" } }],
+    "es": { "p": ["ld2420"], "s": "official", "ver": true }, "diff": 2,
+    "other": { "en": "For reliable seated presence choose the LD2410 with its still-target output.", "hu": "Megbízható ülő jelenléthez az LD2410 kell az álló cél kimenetével." },
+    "needs": { "en": "3.3 V, UART at the firmware’s baud rate, 30 s of empty room for calibration.", "hu": "3,3 V, a firmware-nek megfelelő UART-sebesség, kalibráláshoz 30 s üres szoba." },
+    "rel": [{ "t": "alternative", "id": "M020" }],
+    "src": [{ "u": "https://esphome.io/components/sensor/ld2420/", "t": "ESPHome – LD2420", "st": "ver", "d": "2026-12-15", "f": ["supply", "baud", "firmware", "entities"] }]
+  },
+  {
+    "id": "R014", "name": "Seeed MR24HPC1", "names": { "en": "Seeed MR24HPC1 static presence radar", "hu": "Seeed MR24HPC1 álló jelenlét radar" }, "cat": "presence-distance", "bus": ["uart"],
+    "k": "module", "chip": "MR24HPC1", "al": ["Seeed 24GHz mmWave Human Static Presence Lite", "MR24HPC1"],
+    "wiring": { "status": "needs-check", "reason": { "en": "UART 115200 8N1 is confirmed; supply and signal levels were not verified here. Use Seeed’s board documentation.", "hu": "Az UART 115200 8N1 igazolt; a tápot és a jelszintet itt nem ellenőriztük. Használd a Seeed paneldokumentációját." } },
+    "text": {
+      "description": { "en": "24 GHz human presence radar with standard scenes and custom thresholds; reports presence, movement signs and motion distance.", "hu": "24 GHz-es emberjelenlét-radar alapjelenetekkel és egyedi küszöbökkel; jelenlétet, mozgásjeleket és mozgástávolságot ad." },
+      "application": { "en": "Bedroom or bathroom presence where a scene preset is easier than gate tuning.", "hu": "Háló- vagy fürdőszobai jelenlét, ahol egy jelenet-előbeállítás egyszerűbb a kapuhangolásnál." },
+      "caution": { "en": "Sensitivity only applies in standard mode; custom values apply after custom_set_end. The underlying_open_function costs resources and disables the basic judgements.", "hu": "Az érzékenység csak standard módban hat; az egyedi értékek a custom_set_end után élnek. Az underlying_open_function erőforrást visz, és kikapcsolja az alapdöntéseket." }
+    },
+    "q": ["motion", "presence-static", "distance"], "roles": ["sensor"], "rooms": ["bedroom", "bathroom", "living"], "tasks": ["presence-lighting"], "tech": ["radar-24ghz"],
+    "sup": null, "logic": "unknown",
+    "p": [{ "k": "baud", "v": 115200, "st": "ver" }, { "k": "range-distance", "v": [0, 4], "st": "ver", "c": { "en": "sensitivity 3 in standard mode", "hu": "3-as érzékenység standard módban" } }],
+    "es": { "p": ["seeed_mr24hpc1"], "s": "official", "ver": true }, "diff": 2,
+    "other": { "en": "The LD2410 is cheaper with a wiring diagram verified in this atlas.", "hu": "Az LD2410 olcsóbb, és az atlaszban igazolt a bekötése." },
+    "needs": { "en": "UART 115200, verified supply.", "hu": "UART 115200, igazolt táp." },
+    "rel": [{ "t": "alternative", "id": "M020" }],
+    "src": [{ "u": "https://esphome.io/components/seeed_mr24hpc1/", "t": "ESPHome – Seeed MR24HPC1", "st": "ver", "d": "2026-12-15", "f": ["baud", "entities", "modes"] }]
+  },
+  {
+    "id": "R015", "name": "A02YYUW", "names": { "en": "A02YYUW waterproof ultrasonic sensor", "hu": "A02YYUW vízálló ultrahangos szenzor" }, "cat": "presence-distance", "bus": ["uart"],
+    "k": "module", "chip": "A02YYUW", "al": ["DFRobot SEN0311", "waterproof ultrasonic", "tank level", "JSN-SR04T alternative"],
+    "wiring": { "status": "typical", "pins": [{ "b": "3V3", "m": "VCC" }, { "b": "GND", "m": "GND" }, { "b": "GPIO16", "m": "TX", "c": { "en": "9600 bit/s; output follows the 3.3 V supply", "hu": "9600 bit/s; a kimenet a 3,3 V-os tápot követi" } }, { "b": "GPIO17", "m": "RX", "c": { "en": "low = processed output mode (module default)", "hu": "alacsony = feldolgozott kimeneti mód (alapállapot)" } }] },
+    "text": {
+      "description": { "en": "Sealed ultrasonic distance sensor with UART output, 3 to 450 cm at 1 mm resolution. The PWM and RS-485 versions are not supported by ESPHome’s component.", "hu": "Zárt ultrahangos távolságmérő UART-kimenettel, 3–450 cm, 1 mm-es felbontás. A PWM- és RS-485-ös változatot az ESPHome komponense nem támogatja." },
+      "application": { "en": "Rain-water tank or well level; mount looking straight down, away from the walls.", "hu": "Esővíztartály vagy kút szintje; függőlegesen lefelé, a falaktól távol rögzítve." },
+      "caution": { "en": "Several readings per second arrive: use filters such as median and throttle. Condensation on the transducer can cause false echoes.", "hu": "Másodpercenként több mérés érkezik: használj median és throttle szűrőt. A jeladón lecsapódó pára hamis visszhangot okozhat." }
+    },
+    "q": ["distance", "water-level"], "roles": ["sensor"], "rooms": ["garden", "cellar", "outdoor"], "tasks": ["tank-level"], "tech": ["ultrasonic"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "p": [{ "k": "range-distance", "v": [0.03, 4.5], "st": "ver" }, { "k": "baud", "v": 9600, "st": "ver" }, { "k": "waterproof", "v": true, "st": "ds" }],
+    "es": { "p": ["a02yyuw"], "s": "official", "ver": true }, "diff": 1,
+    "other": { "en": "For a single alarm level, a float switch is simpler and has no dead zone.", "hu": "Egyetlen riasztási szinthez az úszókapcsoló egyszerűbb, és nincs holttere." },
+    "needs": { "en": "UART RX pin, a mounting hole in the tank lid, filters.", "hu": "UART RX láb, furat a tartály fedelén, szűrők." },
+    "rel": [{ "t": "alternative", "id": "M023" }, { "t": "alternative", "id": "M043" }],
+    "src": [{ "u": "https://esphome.io/components/sensor/a02yyuw/", "t": "ESPHome – A02YYUW", "st": "ver", "d": "2026-12-15", "f": ["range", "baud", "variants"] }]
+  },
+  {
+    "id": "R016", "name": "VL53L1X", "names": { "en": "VL53L1X time-of-flight sensor", "hu": "VL53L1X repülési idős távolságmérő" }, "cat": "presence-distance", "bus": ["i2c"],
+    "k": "carrier", "chip": "VL53L1X", "al": ["ToF", "ST VL53L1X", "GY-53"],
+    "addr": [{ "v": "0x29", "c": { "en": "default; change with address + enable_pin (XSHUT)", "hu": "alap; address + enable_pin (XSHUT) segítségével váltható" } }],
+    "wiring": { "status": "typical", "pins": [{ "b": "3V3", "m": "VCC" }, { "b": "GND", "m": "GND" }, { "b": "GPIO21", "m": "SDA" }, { "b": "GPIO22", "m": "SCL" }] },
+    "text": {
+      "description": { "en": "Laser ToF ranging up to ~4 m in the dark (long mode), with short (~1.3 m) and medium (~3 m) modes and a configurable region of interest.", "hu": "Lézeres ToF-távolságmérés sötétben kb. 4 m-ig (hosszú mód), rövid (kb. 1,3 m) és közepes (kb. 3 m) móddal, állítható mérőablakkal." },
+      "application": { "en": "Garage parking aid or bin level; desk occupancy at short range.", "hu": "Garázsbeállást segítő jelzés vagy kukatöltöttség; rövid távú asztalfoglaltság." },
+      "caution": { "en": "Bright sunlight shortens range. The offset option is in mm while readings are in metres.", "hu": "Erős napfény csökkenti a hatótávot. Az offset mm-ben, a mért érték méterben van." }
+    },
+    "q": ["distance"], "roles": ["sensor"], "rooms": ["garage", "office"], "tasks": ["door-window", "tank-level"], "tech": ["optical-tof"],
+    "sup": [3.3, 3.3, "ver"], "logic": "3.3",
+    "p": [{ "k": "range-distance", "v": [0.04, 4], "st": "ver", "c": { "en": "long mode, dark", "hu": "hosszú mód, sötétben" } }],
+    "es": { "p": ["vl53l1x"], "s": "official", "ver": true }, "diff": 2,
+    "other": { "en": "In liquids or outdoors under sun use the ultrasonic A02YYUW.", "hu": "Folyadékhoz vagy napsütötte kültérre az ultrahangos A02YYUW." },
+    "needs": { "en": "I²C; XSHUT pins for several sensors.", "hu": "I²C; több szenzornál XSHUT lábak." },
+    "rel": [{ "t": "successor-of", "id": "M024" }, { "t": "address-conflict", "id": "M033" }, { "t": "address-conflict", "id": "R026" }],
+    "src": [{ "u": "https://esphome.io/components/sensor/vl53l1x/", "t": "ESPHome – VL53L1X", "st": "ver", "d": "2026-12-15", "f": ["address", "supply", "modes"] }]
+  },
+  {
+    "id": "R025", "name": "APDS9960", "names": { "en": "APDS9960 gesture, proximity and colour sensor", "hu": "APDS9960 gesztus-, közelség- és színérzékelő" }, "cat": "light-sound-controls", "bus": ["i2c"],
+    "k": "carrier", "chip": "APDS9960", "al": ["APDS-9960", "gesture sensor"],
+    "addr": [{ "v": "0x39", "c": { "en": "fixed", "hu": "fix" } }],
+    "wiring": { "status": "typical", "pins": [{ "b": "3V3", "m": "VCC" }, { "b": "GND", "m": "GND" }, { "b": "GPIO21", "m": "SDA" }, { "b": "GPIO22", "m": "SCL" }, { "b": "3V3", "m": "VL", "c": { "en": "some boards need VL powered for gestures", "hu": "egyes paneleken a gesztushoz a VL-t is táplálni kell" } }] },
+    "text": {
+      "description": { "en": "Clear, red, green, blue and proximity channels plus up/down/left/right gesture binary sensors.", "hu": "Világos, vörös, zöld, kék és közelségi csatorna, valamint fel/le/balra/jobbra gesztus bináris szenzorok." },
+      "application": { "en": "Touch-free light switch behind a thin cover, e.g. in the kitchen.", "hu": "Érintés nélküli villanykapcsoló vékony burkolat mögött, pl. konyhában." },
+      "caution": { "en": "Gestures need a clear window and close range (a few centimetres).", "hu": "A gesztushoz tiszta ablak és kis (pár centiméteres) távolság kell." }
+    },
+    "q": ["gesture", "proximity", "color"], "roles": ["control", "sensor"], "rooms": ["kitchen", "bathroom"], "tasks": ["lighting"], "tech": ["photodiode"],
+    "sup": [3.3, 3.3, "ds"], "logic": "3.3",
+    "es": { "p": ["apds9960"], "s": "official", "ver": true }, "diff": 2,
+    "other": { "en": "For one simple button a TTP223 is more reliable.", "hu": "Egy egyszerű gombhoz a TTP223 megbízhatóbb." },
+    "needs": { "en": "I²C, a clear cover window.", "hu": "I²C, átlátszó burkolatablak." },
+    "rel": [{ "t": "alternative", "id": "M033" }],
+    "src": [{ "u": "https://esphome.io/components/sensor/apds9960/", "t": "ESPHome – APDS9960", "st": "ver", "d": "2026-12-15", "f": ["address", "entities", "VL pin"] }]
+  },
+  {
+    "id": "R026", "name": "TSL2591", "names": { "en": "TSL2591 high-dynamic-range light sensor", "hu": "TSL2591 nagy dinamikájú fényérzékelő" }, "cat": "light-sound-controls", "bus": ["i2c"],
+    "k": "carrier", "chip": "TSL2591", "al": ["ams TSL2591", "lux"],
+    "addr": [{ "v": "0x29", "c": { "en": "fixed; the chip also occupies 0x28", "hu": "fix; a lapka a 0x28-at is foglalja" } }],
+    "wiring": { "status": "typical", "pins": [{ "b": "3V3", "m": "VIN" }, { "b": "GND", "m": "GND" }, { "b": "GPIO21", "m": "SDA" }, { "b": "GPIO22", "m": "SCL" }] },
+    "text": {
+      "description": { "en": "Light sensor with full-spectrum and infrared channels, calculated lux, and adjustable gain and integration time for very dark to very bright scenes.", "hu": "Fényérzékelő teljes spektrumú és infravörös csatornával, számolt luxszal, állítható erősítéssel és integrálási idővel a nagyon sötéttől a nagyon világosig." },
+      "application": { "en": "Twilight switching outdoors or bedtime lighting where a BH1750 bottoms out.", "hu": "Alkonykapcsolás kültéren vagy éjszakai világítás, ahol a BH1750 már nem mér elég mélyen." },
+      "caution": { "en": "Calibrate lux against a reference; the address cannot be changed and collides with VL53L0X/VL53L1X/TCS34725.", "hu": "A luxot referenciához kalibráld; a cím nem állítható, és ütközik a VL53L0X/VL53L1X/TCS34725-tel." }
+    },
+    "q": ["illuminance"], "roles": ["sensor"], "rooms": ["outdoor", "bedroom", "living"], "tasks": ["presence-lighting", "weather"], "tech": ["photodiode"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "p": [{ "k": "warmup", "v": 0.7, "st": "ver", "c": { "en": "first reading after power-up", "hu": "első mérés bekapcsolás után" } }],
+    "es": { "p": ["tsl2591"], "s": "official", "ver": true }, "diff": 2,
+    "other": { "en": "For ordinary indoor light the BH1750 is enough.", "hu": "Átlagos beltéri fényhez elég a BH1750." },
+    "needs": { "en": "I²C; separate bus or multiplexer next to other 0x29 parts.", "hu": "I²C; más 0x29-es alkatrész mellett külön busz vagy multiplexer." },
+    "rel": [{ "t": "alternative", "id": "M029" }, { "t": "address-conflict", "id": "M024" }, { "t": "address-conflict", "id": "M033" }],
+    "src": [{ "u": "https://esphome.io/components/sensor/tsl2591/", "t": "ESPHome – TSL2591", "st": "ver", "d": "2026-12-15", "f": ["address", "entities"] }]
+  },
+  {
+    "id": "R017", "name": "AS5600", "names": { "en": "AS5600 magnetic angle encoder", "hu": "AS5600 mágneses szögjeladó" }, "cat": "garden-water", "bus": ["i2c"],
+    "k": "carrier", "chip": "AS5600", "al": ["AS5600L", "magnetic encoder", "absolute encoder"],
+    "addr": [{ "v": "0x36", "c": { "en": "AS5600, fixed", "hu": "AS5600, fix" } }, { "v": "0x40", "c": { "en": "AS5600L default, programmable", "hu": "AS5600L alap, programozható" } }],
+    "wiring": { "status": "typical", "pins": [{ "b": "3V3", "m": "VCC" }, { "b": "GND", "m": "GND+DIR", "c": { "en": "DIR must not float", "hu": "A DIR nem lebeghet" } }, { "b": "GPIO21", "m": "SDA" }, { "b": "GPIO22", "m": "SCL" }] },
+    "text": {
+      "description": { "en": "12-bit contactless absolute angle sensor reading a diametric magnet on a shaft; reports position, raw position, magnet status and gain.", "hu": "12 bites érintés nélküli abszolút szögérzékelő, amely a tengelyen lévő diametrálisan mágnesezett mágnest olvassa; pozíciót, nyers pozíciót, mágnesállapotot és erősítést ad." },
+      "application": { "en": "Wind-vane direction, valve position or a knob that keeps its position after power loss.", "hu": "Szélzászló iránya, szelepállás vagy áramszünet után is pozícióját tartó forgatógomb." },
+      "caution": { "en": "Gain range depends on the supply (0–128 at 3.3 V). Status codes: 4 good, 5 magnet too strong, 6 too weak. Minimum programmed range 18°.", "hu": "Az erősítés tartománya tápfüggő (3,3 V-on 0–128). Állapotkódok: 4 jó, 5 túl erős, 6 túl gyenge mágnes. A legkisebb programozott tartomány 18°." }
+    },
+    "q": ["angle", "magnetic-field"], "roles": ["sensor"], "rooms": ["outdoor", "workshop"], "tasks": ["weather", "motion-mechanics"], "tech": ["hall"],
+    "sup": [3.3, 5, "ver"], "logic": "3.3",
+    "p": [{ "k": "resolution-angle", "v": 12, "st": "ver" }],
+    "es": { "p": ["as5600"], "s": "official", "ver": true }, "diff": 2,
+    "other": { "en": "For a simple open/closed end stop a reed or Hall switch is enough.", "hu": "Egyszerű nyitott/zárt végálláshoz elég a reed vagy Hall-kapcsoló." },
+    "needs": { "en": "I²C, a diametric magnet 0.5–3 mm above the chip, DIR tied to GND or VCC.", "hu": "I²C, diametrális mágnes 0,5–3 mm-re a lapka felett, a DIR GND-re vagy VCC-re kötve." },
+    "rel": [{ "t": "address-conflict", "id": "R024" }, { "t": "alternative", "id": "M038" }],
+    "src": [{ "u": "https://esphome.io/components/sensor/as5600/", "t": "ESPHome – AS5600", "st": "ver", "d": "2026-12-15", "f": ["address", "gain", "status", "DIR"] }]
+  },
+  {
+    "id": "R020", "name": "NAU7802", "names": { "en": "NAU7802 24-bit load-cell ADC (I²C)", "hu": "NAU7802 24 bites mérlegcella-ADC (I²C)" }, "cat": "garden-water", "bus": ["i2c"],
+    "k": "carrier", "chip": "NAU7802", "al": ["Qwiic Scale", "load cell", "mérlegcella"],
+    "addr": [{ "v": "0x2A", "c": { "en": "fixed (data sheet; not stated on the ESPHome page)", "hu": "fix (adatlap; az ESPHome-oldal nem írja)" } }],
+    "wiring": { "status": "typical", "pins": [{ "b": "3V3", "m": "3V3" }, { "b": "GND", "m": "GND" }, { "b": "GPIO21", "m": "SDA" }, { "b": "GPIO22", "m": "SCL" }] },
+    "text": {
+      "description": { "en": "24-bit bridge ADC with programmable gain and an internal LDO, on I²C so it can share the bus with climate sensors.", "hu": "24 bites híd-ADC programozható erősítéssel és belső LDO-val, I²C-n, így klímaszenzorokkal közös buszon lehet." },
+      "application": { "en": "Filament spool scale: remaining grams next to the box humidity.", "hu": "Filamenttekercs-mérleg: a maradék gramm a doboz páratartalma mellett." },
+      "caution": { "en": "Output is raw counts: convert with calibrate_linear. ldo_voltage must be below VCC. INT/DRDY is not used.", "hu": "A kimenet nyers érték: calibrate_linear-rel váltsd át. Az ldo_voltage legyen kisebb a VCC-nél. Az INT/DRDY nincs használva." }
+    },
+    "q": ["weight"], "roles": ["adc", "sensor"], "rooms": ["workshop", "kitchen"], "tasks": ["weighing", "filament"], "tech": ["strain-gauge", "delta-sigma"],
+    "sup": [3.3, 3.3, "ds"], "logic": "3.3",
+    "p": [{ "k": "adc-bits", "v": 24, "st": "ds" }, { "k": "sample-rate", "v": [10, 320], "st": "ds" }],
+    "es": { "p": ["nau7802"], "s": "official", "ver": true }, "diff": 2,
+    "other": { "en": "The HX711 is cheaper and already documented with a wiring diagram in this atlas.", "hu": "A HX711 olcsóbb, és az atlaszban már van bekötési rajza." },
+    "needs": { "en": "I²C, a 4-wire load cell, a calibration weight.", "hu": "I²C, négyvezetékes mérlegcella, kalibrálósúly." },
+    "rel": [{ "t": "alternative", "id": "M048" }],
+    "src": [{ "u": "https://esphome.io/components/sensor/nau7802/", "t": "ESPHome – NAU7802", "st": "ver", "d": "2026-12-15", "f": ["gain", "ldo", "raw output"] }]
+  },
+  {
+    "id": "R030", "name": "YF-S201", "names": { "en": "YF-S201 Hall water-flow sensor", "hu": "YF-S201 Hall-elvű vízátfolyásmérő" }, "cat": "garden-water", "bus": ["pulse"],
+    "k": "device", "chip": "YF-S201", "al": ["flow meter", "átfolyásmérő", "water flow sensor", "YF-B1"],
+    "wiring": { "status": "typical", "pins": [{ "b": "5V", "m": "VCC (red)" }, { "b": "GND", "m": "GND (black)" }, { "b": "GPIO27", "m": "OUT (yellow)", "c": { "en": "10k series + 15k to GND (5 V pulses)", "hu": "10k soros + 15k GND-re (5 V-os impulzus)" } }] },
+    "text": {
+      "description": { "en": "Turbine with a Hall sensor that outputs a pulse train proportional to flow; count it with pulse_counter.", "hu": "Hall-szenzoros turbina, amely az átfolyással arányos impulzussorozatot ad; pulse_counter-rel számold." },
+      "application": { "en": "Garden irrigation consumption or leak suspicion when water flows while nobody is home.", "hu": "Kerti öntözés fogyasztása vagy szivárgásgyanú, ha senki sincs otthon, mégis folyik a víz." },
+      "caution": { "en": "The pulses-per-litre factor varies by unit; calibrate with a bucket. Not approved for drinking-water installations or billing.", "hu": "A liter/impulzus tényező példányonként eltér; vödörrel kalibráld. Ivóvíz-hálózatba és elszámolásra nem engedélyezett." }
+    },
+    "q": ["water-flow", "rpm"], "roles": ["sensor"], "rooms": ["garden", "utility"], "tasks": ["leak", "irrigation"], "tech": ["turbine", "hall"],
+    "sup": [5, 18, "ds"], "logic": "5", "logicNote": { "en": "Output pulses reach the supply voltage: use the divider.", "hu": "A kimenő impulzus eléri a tápfeszültséget: használd az osztót." },
+    "p": [{ "k": "range-flow", "v": [1, 30], "st": "ds" }, { "k": "pulses-per-litre", "v": 450, "st": "ds", "c": { "en": "≈ 7.5 Hz per L/min, calibrate", "hu": "≈ 7,5 Hz / (L/min), kalibráld" } }],
+    "es": { "p": ["pulse_counter"], "s": "generic", "ver": true }, "diff": 1,
+    "other": { "en": "To detect water on the floor use a leak strip; a flow sensor only sees flow through itself.", "hu": "Padlón megjelenő vízhez szivárgáscsík kell; az átfolyásmérő csak a rajta átfolyó vizet látja." },
+    "needs": { "en": "5 V, a pulse input with divider, a plumbing fitting.", "hu": "5 V, osztós impulzusbemenet, csatlakozó idom." },
+    "rel": [{ "t": "complements", "id": "M042" }],
+    "src": [{ "u": "https://esphome.io/components/sensor/pulse_counter/", "t": "ESPHome – Pulse Counter", "st": "ver", "d": "2026-12-15", "f": ["pcnt", "filter"] }]
+  }
+]

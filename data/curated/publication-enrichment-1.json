@@ -1,0 +1,316 @@
+{
+  "$comment": "Typed overlay for the original M001–M028 records. Never edit the source JSON; edit here. Status codes: ver (checked 2026-12-15), pub (atlas), ds (typical datasheet value, not re-checked). sup = supply range of the module as wired in the reference diagram (V). logic = voltage on the ESP-facing signal pins.",
+  "M001": {
+    "k": "carrier", "chip": "SHT40", "al": ["SHT4x", "SHT40-AD1B", "SHT45", "Sensirion"],
+    "q": ["temperature", "humidity"], "roles": ["sensor"], "rooms": ["living", "bedroom", "workshop", "office"], "tasks": ["climate", "filament", "printer"], "tech": ["capacitive-rh", "bandgap"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "addr": [{ "v": "0x44", "c": { "en": "SHT40-AD1B (most boards)", "hu": "SHT40-AD1B (a legtöbb panel)" } }, { "v": "0x45", "c": { "en": "SHT40-BD1B ordering variant", "hu": "SHT40-BD1B rendelési változat" } }],
+    "p": [
+      { "k": "range-rh", "v": [0, 100], "st": "ds" },
+      { "k": "acc-rh", "v": 1.8, "st": "ds", "c": { "en": "SHT40, typical, 25–75 %RH at 25 °C", "hu": "SHT40, tipikus, 25–75 %RH, 25 °C" } },
+      { "k": "acc-rh-low", "v": null, "st": "unknown", "c": { "en": "Not stated in the atlas; read the tolerance chart of the datasheet before relying on readings below 25 %RH", "hu": "Az atlasz nem adja meg; 25 %RH alatti méréshez nézd meg az adatlap tűrésdiagramját" } },
+      { "k": "acc-temp", "v": 0.2, "st": "ds", "c": { "en": "typical, 0–65 °C", "hu": "tipikus, 0–65 °C" } },
+      { "k": "range-temp", "v": [-40, 125], "st": "ds" }
+    ],
+    "es": { "p": ["sht4x"], "s": "official", "ver": true },
+    "diff": 1,
+    "other": { "en": "Choose the SHT45 variant if you need tighter humidity tolerance, or a BME280 if you also want air pressure.", "hu": "Szűkebb páratűréshez az SHT45 változat, légnyomáshoz a BME280 a jobb választás." },
+    "needs": { "en": "Four wires, I²C on GPIO21/22, a vented spot away from the ESP32.", "hu": "Négy vezeték, I²C a GPIO21/22-n, szellőző hely az ESP32-től távol." },
+    "var": [
+      { "id": "SHT40", "name": "SHT40", "p": [{ "k": "acc-rh", "v": 1.8, "st": "ds" }, { "k": "acc-temp", "v": 0.2, "st": "ds" }] },
+      { "id": "SHT45", "name": "SHT45", "p": [{ "k": "acc-rh", "v": 1.0, "st": "ds" }, { "k": "acc-temp", "v": 0.1, "st": "ds" }], "n": { "en": "Same package and address family, tighter tolerance; ESPHome uses the same sht4x platform.", "hu": "Azonos tok és címcsalád, szűkebb tűrés; ESPHome-ban ugyanaz az sht4x platform." } }
+    ],
+    "rel": [{ "t": "alternative", "id": "M002" }, { "t": "alternative", "id": "M005" }, { "t": "address-conflict", "id": "M002", "n": { "en": "Both default to 0x44", "hu": "Mindkettő alapcíme 0x44" } }],
+    "ts": [
+      { "s": { "en": "Humidity reads a few percent low after a heater cycle", "hu": "Fűtési ciklus után pár százalékkal alacsonyabb a pára" }, "f": { "en": "Leave heater_max_duty at 0 unless condensation is expected; the heater warms the sensor and biases RH.", "hu": "A heater_max_duty maradjon 0, ha nincs páralecsapódás; a fűtés melegíti az érzékelőt és torzítja az RH-t." } },
+      { "s": { "en": "Temperature is 1–3 °C too high", "hu": "1–3 °C-kal magasabb hőmérséklet" }, "f": { "en": "Self-heating from the ESP32 or its regulator: move the sensor out of the enclosure or onto a cable, or apply an offset after comparing with a reference.", "hu": "Az ESP32 vagy a stabilizátor melegíti: vidd a szenzort a dobozon kívülre vagy kábelre, illetve referenciához hasonlítva állíts be eltolást." } }
+    ]
+  },
+  "M002": {
+    "k": "carrier", "chip": "SHT31-D", "al": ["SHT31", "SHT3x", "SHT30", "SHT35", "GY-SHT31-D"],
+    "q": ["temperature", "humidity"], "roles": ["sensor"], "rooms": ["bathroom", "living", "entrance"], "tasks": ["climate", "ventilation"], "tech": ["capacitive-rh", "bandgap"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "addr": [{ "v": "0x44", "c": { "en": "ADDR low (default)", "hu": "ADDR alacsony (alap)" } }, { "v": "0x45", "c": { "en": "ADDR pulled high", "hu": "ADDR magasra húzva" } }],
+    "p": [{ "k": "acc-rh", "v": 2, "st": "ds", "c": { "en": "SHT31, typical", "hu": "SHT31, tipikus" } }, { "k": "acc-temp", "v": 0.3, "st": "ds" }, { "k": "range-temp", "v": [-40, 125], "st": "ds" }],
+    "es": { "p": ["sht3xd"], "s": "official" }, "diff": 1,
+    "other": { "en": "For a new design the SHT40 is smaller and more current-efficient; keep the SHT31 where a second address is needed.", "hu": "Új tervhez az SHT40 kisebb és takarékosabb; az SHT31 akkor jó, ha második cím kell." },
+    "needs": { "en": "I²C bus; a solder bridge or wire on ADDR for 0x45.", "hu": "I²C-busz; 0x45-höz forraszhíd vagy vezeték az ADDR lábon." },
+    "rel": [{ "t": "alternative", "id": "M001" }, { "t": "address-conflict", "id": "M001" }]
+  },
+  "M003": {
+    "k": "carrier", "chip": "AHT20", "al": ["AHT10", "AHT21", "AHT2x", "Aosong", "ASAIR"],
+    "q": ["temperature", "humidity"], "roles": ["sensor"], "rooms": ["living", "bedroom"], "tasks": ["climate", "learning"], "tech": ["capacitive-rh", "bandgap"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "addr": [{ "v": "0x38", "c": { "en": "fixed", "hu": "fix" } }],
+    "p": [{ "k": "acc-rh", "v": 2, "st": "ds" }, { "k": "acc-temp", "v": 0.3, "st": "ds" }],
+    "es": { "p": ["aht10"], "s": "official", "n": { "en": "Use variant: AHT20 in the aht10 platform.", "hu": "Az aht10 platformban add meg: variant: AHT20." } }, "diff": 1,
+    "other": { "en": "Two AHT20 cannot share a bus without a multiplexer; pick an SHT31 or SHT40 variant for two sensors.", "hu": "Két AHT20 nem fér el egy buszon multiplexer nélkül; két érzékelőhöz SHT31 vagy SHT40 változat kell." },
+    "needs": { "en": "I²C bus; check that the combo board is not an AHT20 + BMP280 pair.", "hu": "I²C-busz; ellenőrizd, nem AHT20 + BMP280 kombópanel-e." },
+    "rel": [{ "t": "often-confused", "id": "M006", "n": { "en": "AHT20 + BMP280 combo boards carry both chips", "hu": "Az AHT20 + BMP280 kombópanelen mindkét lapka rajta van" } }]
+  },
+  "M004": {
+    "k": "sensor-ic", "chip": "DHT11 / DHT22", "al": ["DHT11", "DHT22", "AM2302", "AM2301", "DHT21", "RHT03"],
+    "q": ["temperature", "humidity"], "roles": ["sensor"], "rooms": ["workshop", "living"], "tasks": ["climate", "learning"], "tech": ["capacitive-rh", "ntc"],
+    "sup": [3.3, 5.5, "ds"], "logic": "3.3", "logicNote": { "en": "Data line follows the supply; with 3V3 power the pull-up keeps it at 3.3 V.", "hu": "Az adatvonal a tápot követi; 3V3 táppal a felhúzás 3,3 V-on tartja." },
+    "p": [{ "k": "res-temp", "v": 0.1, "st": "ds", "c": { "en": "DHT22", "hu": "DHT22" } }, { "k": "response-time", "v": 2, "st": "ds", "c": { "en": "minimum interval between reads", "hu": "két olvasás közti minimális idő" } }],
+    "es": { "p": ["dht"], "s": "official" }, "diff": 1,
+    "other": { "en": "For anything you will automate on, an I²C sensor (SHT40, AHT20) is faster, more stable and needs no timing-critical line.", "hu": "Ha automatizálsz rá, egy I²C-s érzékelő (SHT40, AHT20) gyorsabb, stabilabb, és nem kell időzítéskritikus vonal." },
+    "needs": { "en": "One GPIO with a 4.7 kΩ pull-up to 3V3 (many modules have it on board).", "hu": "Egy GPIO 4,7 kΩ-os felhúzással 3V3-ra (sok modulon már rajta van)." },
+    "var": [
+      { "id": "DHT11", "name": "DHT11", "al": ["blue DHT"], "p": [{ "k": "range-temp", "v": [0, 50], "st": "ds" }, { "k": "acc-temp", "v": 2, "st": "ds" }, { "k": "range-rh", "v": [20, 90], "st": "ds" }, { "k": "acc-rh", "v": 5, "st": "ds" }], "n": { "en": "Coarse 1-unit steps; only for learning.", "hu": "Durva, egész lépések; csak tanuláshoz." } },
+      { "id": "DHT22", "name": "DHT22 / AM2302", "p": [{ "k": "range-temp", "v": [-40, 80], "st": "ds" }, { "k": "acc-temp", "v": 0.5, "st": "ds" }, { "k": "range-rh", "v": [0, 100], "st": "ds" }, { "k": "acc-rh", "v": 2, "st": "ds" }], "n": { "en": "White case. Set model: AM2302 or DHT22 in ESPHome.", "hu": "Fehér tok. ESPHome-ban model: DHT22 vagy AM2302." } }
+    ],
+    "rel": [{ "t": "alternative", "id": "M001" }, { "t": "alternative", "id": "M003" }],
+    "ts": [{ "s": { "en": "Reads NaN or ‘Requesting data failed’", "hu": "NaN vagy „Requesting data failed” üzenet" }, "f": { "en": "Check the pull-up, keep the cable short, and set the correct model; DHT11 and DHT22 use different timing.", "hu": "Ellenőrizd a felhúzást, rövid kábelt használj, és add meg a helyes modellt; a DHT11 és DHT22 időzítése eltér." } }]
+  },
+  "M005": {
+    "k": "carrier", "chip": "BME280", "al": ["Bosch BME280", "GY-BME280", "BME 280"],
+    "q": ["temperature", "humidity", "pressure"], "roles": ["sensor"], "rooms": ["living", "outdoor", "garden"], "tasks": ["climate", "weather", "filament"], "tech": ["capacitive-rh", "piezoresistive"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3", "logicNote": { "en": "Check that a 5 V-labelled board has a regulator and level shifter; bare 3.3 V boards must stay on 3V3.", "hu": "5 V-osnak jelölt panelen ellenőrizd a stabilizátort és a szintillesztőt; a csupasz 3,3 V-os panel csak 3V3-ról mehet." },
+    "addr": [{ "v": "0x76", "c": { "en": "SDO to GND (most low-cost boards)", "hu": "SDO GND-re (a legtöbb olcsó panel)" } }, { "v": "0x77", "c": { "en": "SDO to VCC (e.g. Adafruit boards)", "hu": "SDO VCC-re (pl. Adafruit panelek)" } }],
+    "p": [{ "k": "range-pressure", "v": [300, 1100], "st": "ds" }, { "k": "acc-pressure", "v": 1, "st": "ds" }, { "k": "acc-rh", "v": 3, "st": "ds" }, { "k": "acc-temp", "v": 1, "st": "ds", "c": { "en": "0–65 °C", "hu": "0–65 °C" } }],
+    "es": { "p": ["bme280_i2c", "bme280_spi"], "s": "official" }, "diff": 1,
+    "other": { "en": "If you only need temperature and humidity, an SHT40 is more accurate for RH. A board that reports no humidity is probably a BMP280.", "hu": "Ha csak hőmérséklet és pára kell, az SHT40 párában pontosabb. Ha a panel nem ad páratartalmat, valószínűleg BMP280." },
+    "needs": { "en": "I²C bus, CSB held high (usually on board), SDO level decides the address.", "hu": "I²C-busz, CSB magasan (általában a panelen), az SDO szintje dönti el a címet." },
+    "rel": [{ "t": "often-confused", "id": "M006", "n": { "en": "Same footprint; the BMP280 has no humidity", "hu": "Azonos kinézet; a BMP280 nem mér párát" } }, { "t": "alternative", "id": "M012" }, { "t": "alternative", "id": "M001" }],
+    "ts": [{ "s": { "en": "Driver reports wrong chip ID or humidity stays empty", "hu": "Hibás chip ID vagy üres páratartalom" }, "f": { "en": "Chip ID 0x60 = BME280, 0x58 = BMP280. Swap to the bmp280 platform or buy a genuine BME280.", "hu": "Chip ID 0x60 = BME280, 0x58 = BMP280. Válts bmp280 platformra, vagy szerezz valódi BME280-at." } }]
+  },
+  "M006": {
+    "k": "carrier", "chip": "BMP280", "al": ["GY-BMP280", "BMP 280"],
+    "q": ["temperature", "pressure"], "roles": ["sensor"], "rooms": ["outdoor", "living"], "tasks": ["weather"], "tech": ["piezoresistive"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "addr": [{ "v": "0x76", "c": { "en": "SDO to GND", "hu": "SDO GND-re" } }, { "v": "0x77", "c": { "en": "SDO to VCC (as listed in the atlas)", "hu": "SDO VCC-re (az atlasz szerinti)" } }],
+    "p": [{ "k": "range-pressure", "v": [300, 1100], "st": "ds" }, { "k": "acc-pressure", "v": 1, "st": "ds" }],
+    "es": { "p": ["bmp280_i2c", "bmp280_spi"], "s": "official" }, "diff": 1,
+    "other": { "en": "It does not measure humidity. For RH pick a BME280 or add an SHT40.", "hu": "Páratartalmat nem mér. RH-hoz BME280 vagy kiegészítő SHT40 kell." },
+    "needs": { "en": "I²C bus and a vent if enclosed.", "hu": "I²C-busz, zárt dobozban szellőzőnyílás." },
+    "rel": [{ "t": "often-confused", "id": "M005" }, { "t": "successor", "id": "R009" }]
+  },
+  "M007": {
+    "k": "sensor-ic", "chip": "DS18B20", "al": ["Dallas", "Maxim DS18B20", "1-Wire probe", "waterproof probe"],
+    "q": ["temperature"], "roles": ["sensor"], "rooms": ["utility", "garden", "outdoor", "kitchen"], "tasks": ["heating", "frost", "climate"], "tech": ["bandgap"],
+    "sup": [3, 5.5, "ds"], "logic": "3.3",
+    "p": [{ "k": "range-temp", "v": [-55, 125], "st": "ds" }, { "k": "acc-temp", "v": 0.5, "st": "ds", "c": { "en": "−10…+85 °C", "hu": "−10…+85 °C" } }, { "k": "res-temp", "v": 0.0625, "st": "ds", "c": { "en": "12-bit", "hu": "12 bites" } }, { "k": "waterproof", "v": true, "st": "pub", "c": { "en": "steel-tube probe versions", "hu": "acélcsöves szondaváltozat" } }],
+    "es": { "p": ["one_wire", "dallas_temp"], "s": "official" }, "diff": 1,
+    "other": { "en": "Above 125 °C use a thermocouple (MAX6675) or RTD (MAX31865). For air humidity it is not suitable.", "hu": "125 °C felett hőelem (MAX6675) vagy RTD (MAX31865) kell. Páramérésre nem alkalmas." },
+    "needs": { "en": "One GPIO plus a single 4.7 kΩ pull-up for the whole bus.", "hu": "Egy GPIO és egyetlen 4,7 kΩ-os felhúzás az egész buszra." },
+    "rel": [{ "t": "alternative", "id": "M008" }, { "t": "alternative", "id": "R010" }],
+    "ts": [{ "s": { "en": "Reading stuck at 85 °C or −127 °C", "hu": "85 °C-on vagy −127 °C-on ragadt érték" }, "f": { "en": "85 °C is the power-on value: check VDD and the pull-up. −127 °C means no response: check DQ wiring and the address.", "hu": "A 85 °C a bekapcsolási érték: ellenőrizd a VDD-t és a felhúzást. A −127 °C nincs válasz: DQ bekötés és cím." } }]
+  },
+  "M008": {
+    "k": "component", "chip": "NTC 10 kΩ", "al": ["thermistor", "termisztor", "B3950", "MF52", "NTC10K"],
+    "q": ["temperature"], "roles": ["sensor"], "rooms": ["utility", "workshop"], "tasks": ["heating", "printer"], "tech": ["ntc"],
+    "sup": [3.3, 3.3, "pub"], "logic": "3.3",
+    "p": [{ "k": "range-temp", "v": null, "st": "unknown", "c": { "en": "Depends on the part and its beta value", "hu": "Alkatrész- és béta-függő" } }],
+    "es": { "p": ["adc", "resistance", "ntc"], "s": "generic" }, "diff": 2,
+    "other": { "en": "When calibration time is limited, a DS18B20 gives a digital, already calibrated value.", "hu": "Ha kevés idő jut kalibrálásra, a DS18B20 digitális, gyárilag kalibrált értéket ad." },
+    "needs": { "en": "10 kΩ fixed resistor, an ADC1 pin (GPIO32–39) and the beta value of the exact thermistor.", "hu": "10 kΩ-os fix ellenállás, ADC1-es láb (GPIO32–39) és a konkrét termisztor bétaértéke." },
+    "rel": [{ "t": "alternative", "id": "M007" }]
+  },
+  "M009": {
+    "k": "sensor-ic", "chip": "LM35", "al": ["LM35DZ", "TI LM35"],
+    "q": ["temperature"], "roles": ["sensor"], "rooms": ["workshop"], "tasks": ["learning"], "tech": ["bandgap"],
+    "sup": [4, 30, "ds"], "logic": "3.3", "logicNote": { "en": "Output stays ≤1.5 V up to 150 °C, so it is safe for the ADC even with a 5 V supply.", "hu": "A kimenet 150 °C-ig 1,5 V alatt marad, így 5 V-os táp mellett is biztonságos az ADC-nek." },
+    "p": [{ "k": "acc-temp", "v": 0.5, "st": "ds", "c": { "en": "at 25 °C (LM35A)", "hu": "25 °C-on (LM35A)" } }],
+    "es": { "p": ["adc"], "s": "generic" }, "diff": 2,
+    "other": { "en": "The ESP32 ADC is weakest at low voltages; a DS18B20 or TMP117 gives better accuracy with less effort.", "hu": "Az ESP32 ADC alacsony feszültségen a leggyengébb; a DS18B20 vagy TMP117 kevesebb munkával pontosabb." },
+    "needs": { "en": "5 V supply (minimum 4 V), ADC1 input, attenuation for 0–1.5 V.", "hu": "5 V-os táp (min. 4 V), ADC1-bemenet, 0–1,5 V-hoz illő csillapítás." },
+    "rel": [{ "t": "alternative", "id": "R010" }]
+  },
+  "M010": {
+    "k": "carrier", "chip": "MAX6675", "al": ["K-type", "K típusú hőelem", "thermocouple amplifier"],
+    "q": ["temperature"], "roles": ["sensor"], "rooms": ["workshop", "kitchen"], "tasks": ["printer", "heating"], "tech": ["thermocouple"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "p": [{ "k": "range-temp", "v": [0, 1024], "st": "ds" }, { "k": "res-temp", "v": 0.25, "st": "pub" }],
+    "es": { "p": ["max6675"], "s": "official" }, "diff": 2,
+    "other": { "en": "The MAX31855 also reads below 0 °C and reports thermocouple faults.", "hu": "A MAX31855 0 °C alatt is mér, és jelzi a hőelemhibát." },
+    "needs": { "en": "SPI (SCK, MISO, CS), a type K thermocouple with correct polarity.", "hu": "SPI (SCK, MISO, CS), helyes polaritású K típusú hőelem." },
+    "rel": [{ "t": "successor", "id": "R023" }, { "t": "alternative", "id": "M011" }]
+  },
+  "M011": {
+    "k": "carrier", "chip": "MAX31865", "al": ["PT100", "PT1000", "RTD", "Pt100"],
+    "q": ["temperature"], "roles": ["sensor"], "rooms": ["utility", "kitchen", "workshop"], "tasks": ["heating"], "tech": ["rtd"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "p": [{ "k": "adc-bits", "v": 15, "st": "ds" }],
+    "es": { "p": ["max31865"], "s": "official" }, "diff": 3,
+    "other": { "en": "For pipe temperatures below 125 °C a DS18B20 is simpler.", "hu": "125 °C alatti csőhőmérséklethez a DS18B20 egyszerűbb." },
+    "needs": { "en": "SPI with MOSI, the correct reference resistor (430 Ω for Pt100, 4.3 kΩ for Pt1000) and solder bridges for 2/3/4 wires.", "hu": "SPI MOSI-val, megfelelő referenciaellenállás (Pt100-hoz 430 Ω, Pt1000-hez 4,3 kΩ) és forraszhidak a 2/3/4 vezetékhez." },
+    "rel": [{ "t": "alternative", "id": "M010" }]
+  },
+  "M012": {
+    "k": "carrier", "chip": "BME680", "al": ["BME688", "Bosch BME680", "BSEC"],
+    "q": ["temperature", "humidity", "pressure", "gas-resistance", "voc-index"], "roles": ["sensor"], "rooms": ["living", "office", "bedroom"], "tasks": ["climate", "ventilation"], "tech": ["capacitive-rh", "piezoresistive", "mox"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "addr": [{ "v": "0x77", "c": { "en": "SDO high (atlas default)", "hu": "SDO magas (atlasz alapértéke)" } }, { "v": "0x76", "c": { "en": "SDO low; ESPHome’s default", "hu": "SDO alacsony; az ESPHome alapértéke" } }],
+    "p": [{ "k": "acc-rh", "v": 3, "st": "ds" }, { "k": "acc-pressure", "v": 0.6, "st": "ds" }],
+    "es": { "p": ["bme680", "bme68x_bsec2"], "s": "official", "ver": true, "n": { "en": "bme680 gives raw gas resistance. bme68x_bsec2 adds IAQ and CO₂-equivalent but its licence forbids distributing compiled firmware.", "hu": "A bme680 nyers gázellenállást ad. A bme68x_bsec2 IAQ-t és CO₂-egyenértéket is számol, de licence tiltja a lefordított firmware terjesztését." } },
+    "diff": 2,
+    "other": { "en": "For real CO₂ use an SCD40/SCD41 or SCD30; the BME680 only estimates air quality.", "hu": "Valódi CO₂-höz SCD40/SCD41 vagy SCD30 kell; a BME680 csak becsli a levegőminőséget." },
+    "needs": { "en": "I²C; always set address: explicitly because ESPHome defaults to 0x76.", "hu": "I²C; mindig add meg az address értéket, mert az ESPHome alapértéke 0x76." },
+    "rel": [{ "t": "alternative", "id": "M013" }, { "t": "alternative", "id": "M015" }],
+    "fix": [{ "field": "address", "kind": "clarification", "orig": "0x77", "now": { "en": "0x77 or 0x76 depending on SDO; ESPHome default is 0x76", "hu": "0x77 vagy 0x76 az SDO-tól függően; az ESPHome alapértéke 0x76" }, "why": { "en": "The ESPHome bme680 page lists 0x76 as default; without an explicit address a 0x77 board is not found.", "hu": "Az ESPHome bme680 oldala 0x76-ot ad alapnak; kifejezett cím nélkül a 0x77-es panelt nem találja." }, "src": "https://esphome.io/components/sensor/bme680/" }]
+  },
+  "M013": {
+    "k": "carrier", "chip": "SCD40 / SCD41", "al": ["SCD4x", "SCD40", "SCD41", "Sensirion CO2"],
+    "q": ["co2", "temperature", "humidity"], "roles": ["sensor"], "rooms": ["bedroom", "office", "living"], "tasks": ["ventilation", "climate"], "tech": ["photoacoustic"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "addr": [{ "v": "0x62", "c": { "en": "fixed", "hu": "fix" } }],
+    "p": [{ "k": "current-peak", "v": 175, "st": "ds" }, { "k": "warmup", "v": null, "st": "unknown" }],
+    "es": { "p": ["scd4x"], "s": "official" }, "diff": 1,
+    "other": { "en": "For a cellar or a room that never gets fresh air, disable automatic self-calibration or use a sensor you can force-calibrate outdoors.", "hu": "Pincében vagy soha nem szellőző helyiségben kapcsold ki az automatikus kalibrációt, vagy kültéren kényszerkalibrálható szenzort használj." },
+    "needs": { "en": "I²C, a supply that handles short current peaks, weekly exposure to fresh air for ASC.", "hu": "I²C, rövid áramcsúcsokat bíró táp, az ASC-hez hetente friss levegő." },
+    "var": [
+      { "id": "SCD40", "name": "SCD40", "p": [{ "k": "range-co2", "v": [400, 2000], "st": "ds", "c": { "en": "specified range", "hu": "specifikált tartomány" } }, { "k": "acc-co2", "v": "±(50 ppm + 5 %)", "st": "ds" }] },
+      { "id": "SCD41", "name": "SCD41", "p": [{ "k": "range-co2", "v": [400, 5000], "st": "ds" }, { "k": "acc-co2", "v": "±(50 ppm + 5 %)", "st": "ds", "c": { "en": "400–2000 ppm", "hu": "400–2000 ppm" } }], "n": { "en": "Adds single-shot mode for low-power nodes.", "hu": "Egyszeri mérési mód kis fogyasztású végponthoz." } }
+    ],
+    "rel": [{ "t": "alternative", "id": "M014" }, { "t": "alternative", "id": "R001" }, { "t": "alternative", "id": "R002" }]
+  },
+  "M014": {
+    "k": "module", "chip": "MH-Z19B", "al": ["MH-Z19", "MH-Z19C", "Winsen", "NDIR CO2"],
+    "q": ["co2"], "roles": ["sensor"], "rooms": ["living", "office", "bedroom"], "tasks": ["ventilation"], "tech": ["ndir"],
+    "sup": [4.5, 5.5, "ds"], "logic": "3.3", "logicNote": { "en": "UART is 3.3 V level although the module needs 5 V power.", "hu": "Az UART 3,3 V-os szintű, bár a modul 5 V-os tápot kér." },
+    "p": [{ "k": "baud", "v": 9600, "st": "pub" }, { "k": "range-co2", "v": [0, 5000], "st": "ds", "c": { "en": "common version; check the label", "hu": "gyakori változat; nézd a címkét" } }, { "k": "current-peak", "v": 150, "st": "ds" }],
+    "es": { "p": ["mhz19"], "s": "official" }, "diff": 1,
+    "other": { "en": "Counterfeits are common; the SenseAir S8 or SCD4x are better documented alternatives.", "hu": "Sok a hamisítvány; a SenseAir S8 vagy az SCD4x jobban dokumentált." },
+    "needs": { "en": "5 V supply, crossed UART (TX→RX), and a decision about automatic baseline correction.", "hu": "5 V-os táp, keresztezett UART (TX→RX), döntés az automatikus alapvonal-korrekcióról." },
+    "rel": [{ "t": "alternative", "id": "R002" }, { "t": "alternative", "id": "M013" }]
+  },
+  "M015": {
+    "k": "carrier", "chip": "SGP40 / SGP41", "al": ["SGP4x", "SGP40", "SGP41", "VOC index"],
+    "q": ["voc-index", "nox-index"], "roles": ["sensor"], "rooms": ["living", "kitchen", "office"], "tasks": ["ventilation", "climate"], "tech": ["mox"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "addr": [{ "v": "0x59", "c": { "en": "fixed for both", "hu": "mindkettőnél fix" } }],
+    "es": { "p": ["sgp4x"], "s": "official" }, "diff": 2,
+    "other": { "en": "A VOC index is relative and is not CO₂. For ventilation by occupancy use a direct CO₂ sensor.", "hu": "A VOC-index relatív, nem CO₂. Jelenlét szerinti szellőztetéshez közvetlen CO₂-szenzor kell." },
+    "needs": { "en": "Continuous power and a temperature/RH source for compensation.", "hu": "Folyamatos táp és hőmérséklet/RH-forrás a kompenzációhoz." },
+    "var": [{ "id": "SGP40", "name": "SGP40", "q": ["voc-index"] }, { "id": "SGP41", "name": "SGP41", "q": ["voc-index", "nox-index"] }],
+    "rel": [{ "t": "alternative", "id": "R004" }, { "t": "alternative", "id": "M012" }]
+  },
+  "M016": {
+    "k": "module", "chip": "PMS5003", "al": ["Plantower", "PMS7003", "PMSA003", "PMSx003"],
+    "q": ["particulates"], "roles": ["sensor"], "rooms": ["living", "workshop", "outdoor"], "tasks": ["ventilation", "printer", "climate"], "tech": ["optical-scattering"],
+    "sup": [4.5, 5.5, "ds"], "logic": "3.3",
+    "p": [{ "k": "baud", "v": 9600, "st": "pub" }, { "k": "current-active", "v": 100, "st": "ds" }, { "k": "pm-range", "v": [0, 500], "st": "ds", "c": { "en": "effective range", "hu": "hatásos tartomány" } }],
+    "es": { "p": ["pmsx003"], "s": "official" }, "diff": 1,
+    "other": { "en": "If you want PM plus VOC, NOx, T and RH in one part, look at the SEN55.", "hu": "Ha PM mellett VOC, NOx, T és RH is kell egy alkatrészben, nézd a SEN55-öt." },
+    "needs": { "en": "5 V for the fan, UART RX, and the fine-pitch connector cable.", "hu": "5 V a ventilátornak, UART RX és a sűrű lábosztású csatlakozókábel." },
+    "rel": [{ "t": "alternative", "id": "M017" }, { "t": "alternative", "id": "R003" }, { "t": "alternative", "id": "R006" }]
+  },
+  "M017": {
+    "k": "module", "chip": "SPS30", "al": ["Sensirion SPS30"],
+    "q": ["particulates"], "roles": ["sensor"], "rooms": ["living", "workshop"], "tasks": ["ventilation", "printer"], "tech": ["optical-scattering"],
+    "sup": [4.5, 5.5, "ds"], "logic": "3.3", "logicNote": { "en": "Pull SDA/SCL up to 3V3 only.", "hu": "Az SDA/SCL-t csak 3V3-ra húzd fel." },
+    "addr": [{ "v": "0x69", "c": { "en": "fixed, SEL grounded", "hu": "fix, SEL földre kötve" } }],
+    "es": { "p": ["sps30"], "s": "official" }, "diff": 2,
+    "other": { "en": "The SEN55 adds gases and climate in one package at the same address; the PMS5003 is cheaper.", "hu": "A SEN55 ugyanazon a címen gázokat és klímát is mér; a PMS5003 olcsóbb." },
+    "needs": { "en": "5 V supply, SEL to GND before power-up, external 3.3 V pull-ups.", "hu": "5 V-os táp, SEL földre bekapcsolás előtt, külső 3,3 V-os felhúzók." },
+    "rel": [{ "t": "address-conflict", "id": "R003" }, { "t": "alternative", "id": "M016" }]
+  },
+  "M018": {
+    "k": "module", "chip": "MQ-2 / MQ-3", "al": ["MQ2", "MQ3", "MQ-135", "gas sensor", "gázérzékelő"],
+    "q": ["combustible-gas"], "roles": ["sensor"], "rooms": ["kitchen", "workshop"], "tasks": ["learning"], "tech": ["mox"],
+    "sup": [5, 5, "ds"], "logic": "5", "logicNote": { "en": "AO can reach 5 V: use the 10k/15k divider. Leave DO unconnected.", "hu": "Az AO elérheti az 5 V-ot: használd a 10k/15k osztót. A DO maradjon bekötetlen." },
+    "p": [{ "k": "current-active", "v": 150, "st": "ds", "c": { "en": "heater", "hu": "fűtés" } }, { "k": "warmup", "v": null, "st": "unknown", "c": { "en": "burn-in per data sheet", "hu": "beégetés az adatlap szerint" } }],
+    "es": { "p": ["adc"], "s": "generic" }, "diff": 2,
+    "other": { "en": "For safety use a certified gas or CO alarm; for air-quality trends an SGP41 or ENS160 is far more practical.", "hu": "Biztonsághoz tanúsított gáz- vagy CO-riasztó kell; levegőminőségi trendhez az SGP41 vagy ENS160 sokkal célszerűbb." },
+    "needs": { "en": "5 V at ~150 mA, voltage divider on AO, ADC1 pin.", "hu": "5 V kb. 150 mA-rel, feszültségosztó az AO-n, ADC1-es láb." },
+    "var": [{ "id": "MQ-2", "name": "MQ-2", "n": { "en": "LPG, propane, hydrogen, smoke (cross-sensitive)", "hu": "PB-gáz, propán, hidrogén, füst (keresztérzékeny)" } }, { "id": "MQ-3", "name": "MQ-3", "n": { "en": "Alcohol vapour", "hu": "Alkoholgőz" } }],
+    "rel": [{ "t": "alternative", "id": "M015" }]
+  },
+  "M019": {
+    "k": "module", "chip": "HC-SR501", "al": ["PIR", "BISS0001", "AM312", "motion sensor", "mozgásérzékelő"],
+    "q": ["motion"], "roles": ["sensor"], "rooms": ["entrance", "living", "garage"], "tasks": ["presence-lighting", "security"], "tech": ["pir"],
+    "sup": [4.5, 20, "ds"], "logic": "3.3", "logicNote": { "en": "OUT is driven by the module’s own 3.3 V regulator.", "hu": "Az OUT-ot a modul saját 3,3 V-os stabilizátora hajtja." },
+    "p": [{ "k": "range-distance", "v": [0, 7], "st": "ds" }, { "k": "fov", "v": 110, "st": "ds" }, { "k": "current-sleep", "v": 65, "st": "ds" }],
+    "es": { "p": ["binary_sensor.gpio"], "s": "generic" }, "diff": 1,
+    "other": { "en": "PIR only sees movement. For people sitting still (desk, sofa) add or use an mmWave radar such as the LD2410.", "hu": "A PIR csak mozgást lát. Mozdulatlanul ülő emberhez (íróasztal, kanapé) mmWave radar kell, pl. LD2410." },
+    "needs": { "en": "5 V supply, one GPIO, a minute of settling after power-up.", "hu": "5 V-os táp, egy GPIO, bekapcsolás után egy perc beállás." },
+    "rel": [{ "t": "alternative", "id": "M020" }],
+    "ts": [{ "s": { "en": "Lights switch off while someone sits still", "hu": "Lekapcsol a lámpa, miközben valaki mozdulatlanul ül" }, "f": { "en": "Expected PIR behaviour. Combine PIR for the fast ON with radar presence for the OFF decision.", "hu": "Ez a PIR természetes működése. A gyors bekapcsoláshoz PIR, a lekapcsolás döntéséhez radaros jelenlét." } }]
+  },
+  "M020": {
+    "k": "module", "chip": "LD2410B / LD2410C", "al": ["LD2410", "HLK-LD2410", "Hi-Link", "mmWave", "radar"],
+    "q": ["motion", "presence-static", "distance"], "roles": ["sensor"], "rooms": ["office", "living", "bedroom", "bathroom"], "tasks": ["presence-lighting"], "tech": ["radar-24ghz"],
+    "sup": [5, 5, "ds"], "logic": "3.3", "logicNote": { "en": "UART and OUT are 3.3 V level.", "hu": "Az UART és az OUT 3,3 V-os szintű." },
+    "p": [{ "k": "baud", "v": 256000, "st": "pub" }, { "k": "radar-freq", "v": 24, "st": "pub" }, { "k": "range-distance", "v": [0, 6], "st": "ds" }, { "k": "current-active", "v": 80, "st": "ds" }],
+    "es": { "p": ["ld2410"], "s": "official" }, "diff": 2,
+    "other": { "en": "If you need positions of several people, choose the LD2450. For a simpler UART setup at 115200 bit/s, the LD2412.", "hu": "Ha több ember helyzete kell, az LD2450. Egyszerűbb, 115200 bit/s-os UART-hoz az LD2412." },
+    "needs": { "en": "Stable 5 V, crossed UART at 256000 bit/s, mounting at chest height and gate tuning on site.", "hu": "Stabil 5 V, keresztezett UART 256000 bit/s-mal, mellmagas rögzítés és helyszíni kapuhangolás." },
+    "var": [{ "id": "LD2410B", "name": "LD2410B", "n": { "en": "Adds Bluetooth for the phone app", "hu": "Bluetooth a telefonos apphoz" } }, { "id": "LD2410C", "name": "LD2410C", "n": { "en": "Different board shape with 2.54 mm pins", "hu": "Eltérő panelforma 2,54 mm-es tüskékkel" } }],
+    "rel": [{ "t": "alternative", "id": "M021" }, { "t": "alternative", "id": "R012" }, { "t": "alternative", "id": "R014" }, { "t": "complements", "id": "M019" }]
+  },
+  "M021": {
+    "k": "module", "chip": "LD2450", "al": ["HLK-LD2450", "Hi-Link", "mmWave tracking", "radar"],
+    "q": ["motion", "target-tracking", "distance"], "roles": ["sensor"], "rooms": ["living", "office"], "tasks": ["presence-lighting"], "tech": ["radar-24ghz"],
+    "sup": [5, 5, "ds"], "logic": "3.3",
+    "p": [{ "k": "baud", "v": 256000, "st": "pub" }, { "k": "targets", "v": 3, "st": "pub" }, { "k": "range-distance", "v": [0, 6], "st": "ds" }],
+    "es": { "p": ["ld2450"], "s": "official" }, "diff": 3,
+    "other": { "en": "It tracks moving targets; a person sitting completely still can drop out. For reliable stationary presence an LD2410 is the safer choice.", "hu": "Mozgó célokat követ; teljesen mozdulatlanul ülő ember kieshet. Megbízható álló jelenléthez az LD2410 a biztosabb." },
+    "needs": { "en": "5 V, UART 256000 bit/s, a fixed mounting angle and zone set-up.", "hu": "5 V, UART 256000 bit/s, rögzített szerelési szög és zónabeállítás." },
+    "rel": [{ "t": "alternative", "id": "M020" }]
+  },
+  "M022": {
+    "k": "component", "chip": "Reed switch", "al": ["reed kontaktus", "reed contact", "reed relé", "door sensor", "ajtónyitás-érzékelő", "magnetic contact", "MC-38"],
+    "q": ["contact"], "roles": ["sensor"], "rooms": ["entrance", "garage", "living"], "tasks": ["door-window", "security"], "tech": ["reed"],
+    "sup": null, "logic": "3.3", "logicNote": { "en": "Dry contact; the internal pull-up provides 3.3 V.", "hu": "Száraz érintkező; a belső felhúzás adja a 3,3 V-ot." },
+    "es": { "p": ["binary_sensor.gpio"], "s": "generic" }, "diff": 1,
+    "other": { "en": "If the magnet cannot sit close to the switch, a Hall sensor or a ToF distance sensor can work instead.", "hu": "Ha a mágnes nem lehet közel, Hall-szenzor vagy ToF-távolságmérő lehet a megoldás." },
+    "needs": { "en": "Two wires, one GPIO with pull-up, a debounce filter.", "hu": "Két vezeték, egy felhúzott GPIO, pergésszűrő." },
+    "rel": [{ "t": "alternative", "id": "M027" }]
+  },
+  "M023": {
+    "k": "module", "chip": "HC-SR04", "al": ["ultrasonic", "ultrahang", "HC-SR04P", "RCWL-1601"],
+    "q": ["distance"], "roles": ["sensor"], "rooms": ["garage", "garden"], "tasks": ["tank-level", "learning"], "tech": ["ultrasonic"],
+    "sup": [5, 5, "ds"], "logic": "5", "logicNote": { "en": "ECHO is 5 V on the classic version: the 10k/15k divider is required.", "hu": "A klasszikus változaton az ECHO 5 V-os: a 10k/15k osztó kötelező." },
+    "p": [{ "k": "range-distance", "v": [0.02, 4], "st": "ds" }],
+    "es": { "p": ["ultrasonic"], "s": "official" }, "diff": 2,
+    "other": { "en": "In a tank or outdoors use the sealed A02YYUW; for short indoor ranges a VL53L1X avoids echo problems.", "hu": "Tartályba vagy kültérre a zárt A02YYUW, rövid beltéri távhoz a VL53L1X jobb, nincs visszhangprobléma." },
+    "needs": { "en": "5 V, two GPIOs, a divider on ECHO.", "hu": "5 V, két GPIO, osztó az ECHO-n." },
+    "rel": [{ "t": "alternative", "id": "R015" }, { "t": "alternative", "id": "R016" }]
+  },
+  "M024": {
+    "k": "carrier", "chip": "VL53L0X", "al": ["ToF", "time of flight", "GY-530"],
+    "q": ["distance"], "roles": ["sensor"], "rooms": ["garage", "workshop"], "tasks": ["door-window", "tank-level"], "tech": ["optical-tof"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "addr": [{ "v": "0x29", "c": { "en": "power-on default; can be changed in software with XSHUT", "hu": "bekapcsolási alapcím; XSHUT-tal szoftveresen átállítható" } }],
+    "p": [{ "k": "range-distance", "v": [0.03, 2], "st": "ds" }],
+    "es": { "p": ["vl53l0x"], "s": "official" }, "diff": 2,
+    "other": { "en": "For up to ~4 m and configurable regions use the VL53L1X.", "hu": "Kb. 4 m-ig és állítható mérőablakkal a VL53L1X." },
+    "needs": { "en": "I²C, an XSHUT GPIO per sensor when using more than one.", "hu": "I²C, több szenzornál szenzoronként egy XSHUT GPIO." },
+    "rel": [{ "t": "successor", "id": "R016" }, { "t": "address-conflict", "id": "M033" }]
+  },
+  "M025": {
+    "k": "module", "chip": "IR obstacle sensor", "al": ["FC-51", "IR akadályérzékelő", "infrared obstacle"],
+    "q": ["proximity"], "roles": ["sensor"], "rooms": ["workshop"], "tasks": ["learning"], "tech": ["optical-reflective"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "es": { "p": ["binary_sensor.gpio"], "s": "generic" }, "diff": 1,
+    "other": { "en": "For a measured distance use a ToF sensor; for people detection a PIR or radar.", "hu": "Mért távolsághoz ToF-szenzor, emberérzékeléshez PIR vagy radar." },
+    "needs": { "en": "One GPIO; tune the trimmer on site.", "hu": "Egy GPIO; a trimmert a helyszínen állítsd be." }
+  },
+  "M026": {
+    "k": "module", "chip": "TCRT5000", "al": ["line sensor", "vonalkövető", "reflective optocoupler"],
+    "q": ["proximity", "rpm"], "roles": ["sensor"], "rooms": ["utility", "workshop"], "tasks": ["energy", "motion-mechanics"], "tech": ["optical-reflective"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "es": { "p": ["binary_sensor.gpio", "pulse_meter"], "s": "generic" }, "diff": 1,
+    "other": { "en": "For a gas or water meter dial a Hall or reed pick-up is often more reliable.", "hu": "Gáz- vagy vízóra tárcsájához gyakran a Hall- vagy reed-jeladó megbízhatóbb." },
+    "needs": { "en": "Fixed 2–10 mm gap, shield from ambient light.", "hu": "Rögzített 2–10 mm-es távolság, árnyékolás a szórt fény ellen." }
+  },
+  "M027": {
+    "k": "module", "chip": "Hall sensor (digital)", "al": ["A3144", "KY-003", "Hall-modul", "magnet sensor"],
+    "q": ["magnetic-field", "contact", "rpm"], "roles": ["sensor"], "rooms": ["garage", "utility"], "tasks": ["door-window", "motion-mechanics"], "tech": ["hall"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3", "logicNote": { "en": "Use a 3.3 V-capable board; the A3144 itself is specified from 4.5 V.", "hu": "3,3 V-ot bíró panelt használj; maga az A3144 4,5 V-tól specifikált." },
+    "es": { "p": ["binary_sensor.gpio"], "s": "generic" }, "diff": 1,
+    "other": { "en": "For an absolute angle rather than a switch event, use the AS5600.", "hu": "Kapcsolási esemény helyett abszolút szöghöz az AS5600." },
+    "needs": { "en": "A magnet with the correct pole facing the sensor.", "hu": "Mágnes, a megfelelő pólussal a szenzor felé." },
+    "rel": [{ "t": "alternative", "id": "M022" }, { "t": "alternative", "id": "R017" }]
+  },
+  "M028": {
+    "k": "component", "chip": "Tilt switch", "al": ["SW-520D", "billenőkapcsoló", "ball tilt"],
+    "q": ["tilt"], "roles": ["sensor"], "rooms": ["garage"], "tasks": ["door-window", "security"], "tech": ["mechanical"],
+    "sup": null, "logic": "3.3",
+    "es": { "p": ["binary_sensor.gpio"], "s": "generic" }, "diff": 1,
+    "other": { "en": "To measure the actual angle use an MPU6050.", "hu": "A tényleges szög méréséhez MPU6050 kell." },
+    "needs": { "en": "One GPIO with pull-up and a debounce filter.", "hu": "Egy felhúzott GPIO és pergésszűrő." },
+    "rel": [{ "t": "alternative", "id": "M046" }]
+  }
+}

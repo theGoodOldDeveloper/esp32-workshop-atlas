@@ -1,0 +1,706 @@
+[
+ {
+  "term": "1-Wire",
+  "page": 15
+ },
+ {
+  "term": "10 kΩ NTC thermistor",
+  "page": 20
+ },
+ {
+  "term": "3D printing",
+  "page": 62
+ },
+ {
+  "term": "ADC",
+  "page": 15
+ },
+ {
+  "term": "ADS1115",
+  "page": 42
+ },
+ {
+  "term": "AHT20",
+  "page": 18
+ },
+ {
+  "term": "AM2302",
+  "page": 18
+ },
+ {
+  "term": "Analog pulse sensor",
+  "page": 51
+ },
+ {
+  "term": "Base configuration • WROOM-32E",
+  "page": 53
+ },
+ {
+  "term": "Battery",
+  "page": 62
+ },
+ {
+  "term": "BH1750",
+  "page": 31
+ },
+ {
+  "term": "BLE proxy • wireless link",
+  "page": 59
+ },
+ {
+  "term": "BME280",
+  "page": 19
+ },
+ {
+  "term": "BME680",
+  "page": 22
+ },
+ {
+  "term": "BMP280",
+  "page": 19
+ },
+ {
+  "term": "BOOT",
+  "page": 14
+ },
+ {
+  "term": "Brownout",
+  "page": 63
+ },
+ {
+  "term": "Buses and shared wiring",
+  "page": 15
+ },
+ {
+  "term": "Camera, Ethernet and BLE",
+  "page": 12
+ },
+ {
+  "term": "Capacitive soil probe",
+  "page": 37
+ },
+ {
+  "term": "Chip families at a glance",
+  "page": 5
+ },
+ {
+  "term": "CO2",
+  "page": 23
+ },
+ {
+  "term": "Compact and integrated boards",
+  "page": 11
+ },
+ {
+  "term": "Contents and how to use this atlas",
+  "page": 2
+ },
+ {
+  "term": "D1 mini",
+  "page": 11
+ },
+ {
+  "term": "Deep sleep",
+  "page": 62
+ },
+ {
+  "term": "DHT11",
+  "page": 18
+ },
+ {
+  "term": "DHT11 / DHT22",
+  "page": 18
+ },
+ {
+  "term": "DHT22",
+  "page": 18
+ },
+ {
+  "term": "Digital Hall sensor",
+  "page": 30
+ },
+ {
+  "term": "DS18B20",
+  "page": 20
+ },
+ {
+  "term": "DS3231",
+  "page": 44
+ },
+ {
+  "term": "EC11 rotary encoder",
+  "page": 35
+ },
+ {
+  "term": "Enclosures and long-term operation",
+  "page": 62
+ },
+ {
+  "term": "ESP32",
+  "page": 5
+ },
+ {
+  "term": "ESP32-C2",
+  "page": 5
+ },
+ {
+  "term": "ESP32-C3",
+  "page": 5
+ },
+ {
+  "term": "ESP32-C3-DevKitM-1",
+  "page": 7
+ },
+ {
+  "term": "ESP32-C5",
+  "page": 5
+ },
+ {
+  "term": "ESP32-C6",
+  "page": 5
+ },
+ {
+  "term": "ESP32-C6-DevKitC-1 v1.2",
+  "page": 9
+ },
+ {
+  "term": "ESP32-C61",
+  "page": 5
+ },
+ {
+  "term": "ESP32-CAM",
+  "page": 12
+ },
+ {
+  "term": "ESP32-DevKitC V4",
+  "page": 6
+ },
+ {
+  "term": "ESP32-H2",
+  "page": 5
+ },
+ {
+  "term": "ESP32-P4",
+  "page": 5
+ },
+ {
+  "term": "ESP32-S2",
+  "page": 5
+ },
+ {
+  "term": "ESP32-S3",
+  "page": 5
+ },
+ {
+  "term": "ESP32-S3-DevKitC-1 v1.1",
+  "page": 8
+ },
+ {
+  "term": "ESP8266",
+  "page": 5
+ },
+ {
+  "term": "Filament dry box • SHT40 + BH1750",
+  "page": 54
+ },
+ {
+  "term": "Flashing your first device",
+  "page": 52
+ },
+ {
+  "term": "Float switch",
+  "page": 38
+ },
+ {
+  "term": "Four choices behind a board name",
+  "page": 4
+ },
+ {
+  "term": "Gate position • two contacts",
+  "page": 56
+ },
+ {
+  "term": "GPIO",
+  "page": 15
+ },
+ {
+  "term": "Grove",
+  "page": 11
+ },
+ {
+  "term": "GY-521",
+  "page": 39
+ },
+ {
+  "term": "HC-SR04",
+  "page": 28
+ },
+ {
+  "term": "HC-SR501 PIR",
+  "page": 26
+ },
+ {
+  "term": "HMC5883L",
+  "page": 40
+ },
+ {
+  "term": "How does data reach Home Assistant?",
+  "page": 13
+ },
+ {
+  "term": "HX711",
+  "page": 40
+ },
+ {
+  "term": "I²C",
+  "page": 15
+ },
+ {
+  "term": "I²S",
+  "page": 15
+ },
+ {
+  "term": "Identifying sensors",
+  "page": 16
+ },
+ {
+  "term": "Identifying the eight example boards",
+  "page": 10
+ },
+ {
+  "term": "INA219",
+  "page": 41
+ },
+ {
+  "term": "INA226",
+  "page": 41
+ },
+ {
+  "term": "INMP441",
+  "page": 47
+ },
+ {
+  "term": "IR flame sensor",
+  "page": 33
+ },
+ {
+  "term": "IR obstacle sensor",
+  "page": 29
+ },
+ {
+  "term": "IR transmitter",
+  "page": 36
+ },
+ {
+  "term": "LD2410B",
+  "page": 26
+ },
+ {
+  "term": "LD2410B / LD2410C",
+  "page": 26
+ },
+ {
+  "term": "LD2410C",
+  "page": 26
+ },
+ {
+  "term": "LD2450",
+  "page": 27
+ },
+ {
+  "term": "LDR photoresistor",
+  "page": 32
+ },
+ {
+  "term": "Level shifting",
+  "page": 14
+ },
+ {
+  "term": "LILYGO",
+  "page": 11
+ },
+ {
+  "term": "LM35",
+  "page": 21
+ },
+ {
+  "term": "LTR390",
+  "page": 32
+ },
+ {
+  "term": "M5Stack",
+  "page": 11
+ },
+ {
+  "term": "Matter",
+  "page": 13
+ },
+ {
+  "term": "MAX30102",
+  "page": 51
+ },
+ {
+  "term": "MAX31865",
+  "page": 22
+ },
+ {
+  "term": "MAX3485",
+  "page": 44
+ },
+ {
+  "term": "MAX6675",
+  "page": 21
+ },
+ {
+  "term": "MAX98357A",
+  "page": 47
+ },
+ {
+  "term": "MCP23017",
+  "page": 42
+ },
+ {
+  "term": "MFRC522",
+  "page": 46
+ },
+ {
+  "term": "MFRC522 / RC522",
+  "page": 46
+ },
+ {
+  "term": "MH-Z19B",
+  "page": 23
+ },
+ {
+  "term": "Microphone threshold module",
+  "page": 34
+ },
+ {
+  "term": "MINI",
+  "page": 4
+ },
+ {
+  "term": "MOSFET driver",
+  "page": 49
+ },
+ {
+  "term": "MPR121",
+  "page": 35
+ },
+ {
+  "term": "MPU6050",
+  "page": 39
+ },
+ {
+  "term": "MPU6050 / GY-521",
+  "page": 39
+ },
+ {
+  "term": "MQ-2",
+  "page": 25
+ },
+ {
+  "term": "MQ-2 / MQ-3",
+  "page": 25
+ },
+ {
+  "term": "MQ-3",
+  "page": 25
+ },
+ {
+  "term": "MQTT",
+  "page": 13
+ },
+ {
+  "term": "N8R8",
+  "page": 4
+ },
+ {
+  "term": "NEO-6M GPS",
+  "page": 50
+ },
+ {
+  "term": "NodeMCU",
+  "page": 11
+ },
+ {
+  "term": "Olimex",
+  "page": 12
+ },
+ {
+  "term": "OV2640",
+  "page": 12
+ },
+ {
+  "term": "PCF8574",
+  "page": 43
+ },
+ {
+  "term": "Pipe temperature • DS18B20",
+  "page": 55
+ },
+ {
+  "term": "PIR",
+  "page": 26
+ },
+ {
+  "term": "PMS5003",
+  "page": 24
+ },
+ {
+  "term": "PoE",
+  "page": 12
+ },
+ {
+  "term": "Power supply",
+  "page": 14
+ },
+ {
+  "term": "Power, signals and startup",
+  "page": 14
+ },
+ {
+  "term": "Presence detection • LD2410",
+  "page": 57
+ },
+ {
+  "term": "PSRAM",
+  "page": 4
+ },
+ {
+  "term": "PWM",
+  "page": 15
+ },
+ {
+  "term": "QMC5883L",
+  "page": 40
+ },
+ {
+  "term": "R503 fingerprint reader",
+  "page": 50
+ },
+ {
+  "term": "Rain plate",
+  "page": 37
+ },
+ {
+  "term": "Rain plate / water level strip",
+  "page": 37
+ },
+ {
+  "term": "RC522",
+  "page": 46
+ },
+ {
+  "term": "Reed switch",
+  "page": 27
+ },
+ {
+  "term": "Relay module",
+  "page": 49
+ },
+ {
+  "term": "RMT",
+  "page": 48
+ },
+ {
+  "term": "RS-485",
+  "page": 44
+ },
+ {
+  "term": "RS-485 / MAX3485",
+  "page": 44
+ },
+ {
+  "term": "SCD40",
+  "page": 23
+ },
+ {
+  "term": "SCD40 / SCD41",
+  "page": 23
+ },
+ {
+  "term": "SCD41",
+  "page": 23
+ },
+ {
+  "term": "Servo",
+  "page": 48
+ },
+ {
+  "term": "SG90 servo",
+  "page": 48
+ },
+ {
+  "term": "SGP40",
+  "page": 24
+ },
+ {
+  "term": "SGP40 / SGP41",
+  "page": 24
+ },
+ {
+  "term": "SGP41",
+  "page": 24
+ },
+ {
+  "term": "SHT31-D",
+  "page": 17
+ },
+ {
+  "term": "SHT40",
+  "page": 17
+ },
+ {
+  "term": "Soil probe • two-point calibration",
+  "page": 58
+ },
+ {
+  "term": "Sources and data model",
+  "page": 64
+ },
+ {
+  "term": "SPI",
+  "page": 15
+ },
+ {
+  "term": "SPS30",
+  "page": 25
+ },
+ {
+  "term": "SSD1306 OLED",
+  "page": 45
+ },
+ {
+  "term": "ST7789 TFT",
+  "page": 45
+ },
+ {
+  "term": "SuperMini",
+  "page": 11
+ },
+ {
+  "term": "SW-420",
+  "page": 39
+ },
+ {
+  "term": "T-Display-S3",
+  "page": 11
+ },
+ {
+  "term": "TCA9548A",
+  "page": 43
+ },
+ {
+  "term": "TCRT5000 line sensor",
+  "page": 29
+ },
+ {
+  "term": "TCS3200",
+  "page": 51
+ },
+ {
+  "term": "TCS34725",
+  "page": 33
+ },
+ {
+  "term": "Thread",
+  "page": 13
+ },
+ {
+  "term": "Tilt switch",
+  "page": 30
+ },
+ {
+  "term": "Tipping bucket rain gauge",
+  "page": 38
+ },
+ {
+  "term": "ToF",
+  "page": 28
+ },
+ {
+  "term": "Troubleshooting",
+  "page": 63
+ },
+ {
+  "term": "Troubleshooting on the bench",
+  "page": 63
+ },
+ {
+  "term": "TSOP38238",
+  "page": 36
+ },
+ {
+  "term": "TTP223",
+  "page": 34
+ },
+ {
+  "term": "UART",
+  "page": 15
+ },
+ {
+  "term": "VEML7700",
+  "page": 31
+ },
+ {
+  "term": "VL53L0X",
+  "page": 28
+ },
+ {
+  "term": "VOC",
+  "page": 24
+ },
+ {
+  "term": "Voltage divider",
+  "page": 14
+ },
+ {
+  "term": "W5500",
+  "page": 12
+ },
+ {
+  "term": "water level strip",
+  "page": 37
+ },
+ {
+  "term": "Waveshare e-Paper",
+  "page": 46
+ },
+ {
+  "term": "Which board should you start with?",
+  "page": 3
+ },
+ {
+  "term": "Will they work together?",
+  "page": 61
+ },
+ {
+  "term": "WROOM",
+  "page": 4
+ },
+ {
+  "term": "WROVER",
+  "page": 4
+ },
+ {
+  "term": "WS2812B",
+  "page": 48
+ },
+ {
+  "term": "XIAO ESP32C3",
+  "page": 11
+ },
+ {
+  "term": "Your first HA automation",
+  "page": 60
+ },
+ {
+  "term": "ZHA",
+  "page": 13
+ },
+ {
+  "term": "Zigbee",
+  "page": 13
+ }
+]

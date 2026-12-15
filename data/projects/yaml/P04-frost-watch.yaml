@@ -1,0 +1,39 @@
+substitutions:
+  name: frost-watch
+  friendly_name: Frost watch
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+
+esp32:
+  variant: esp32
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  encryption:
+    key: !secret api_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+one_wire:
+  - platform: gpio
+    pin: GPIO27
+
+sensor:
+  - platform: dallas_temp
+    name: "Outdoor temperature"
+    resolution: 12
+    update_interval: 60s
+  - platform: wifi_signal
+    name: "Wi-Fi RSSI"
+    update_interval: 120s

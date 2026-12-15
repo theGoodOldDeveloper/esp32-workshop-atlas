@@ -1,0 +1,7169 @@
+[
+ {
+  "page": 1,
+  "title": "ESP32 • Home Assistant Workshop Atlas",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "figure",
+      "img": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 2,
+  "title": "Contents and how to use this atlas",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "para",
+      "text": "CONTENTS"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 3,
+  "title": "Which board should you start with?",
+  "sections": [
+   {
+    "heading": "First build  /  filament dry box",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Pair an ESP32-DevKitC V4 WROOM-32E with an SHT40. Four wires and one bus give you two readings. Keep the radio and USB supply outside the box. Run only the short sensor cable through a sealed entry."
+     }
+    ]
+   },
+   {
+    "heading": "Small enclosures  /  XIAO ESP32-C3",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Choose this board when space is tight in a 3D-printed enclosure. Position the controller and antenna first, then plan the headers. For tiny SuperMini boards, obtain the exact schematic and measure idle current."
+     }
+    ]
+   },
+   {
+    "heading": "Audio or graphics  /  ESP32-S3",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Start with an N16R8 version featuring 16 MB of flash and 8 MB of PSRAM. Check the memory mode and available GPIOs. A dedicated audio board can simplify a microphone and speaker build."
+     }
+    ]
+   },
+   {
+    "heading": "Experimenting with ZHA  /  ESP32-C6",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Try it as a separate end device on your existing coordinator. Start by pairing a device with a single standard temperature entity. For most workshop projects, local Wi-Fi and the native API are easier to set up."
+     }
+    ]
+   },
+   {
+    "heading": "Wired connections  /  Ethernet",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "For equipment cabinets and areas with weak radio coverage, consider an isolated Ethernet board. Match its PoE standard to the switch and check which GPIOs the PHY uses."
+     }
+    ]
+   },
+   {
+    "heading": "How to interpret the diagrams",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Diagrams show typical layouts and electrical connections. Sensor icons are schematic. Do not use them as scale drawings or drilling templates. Each card describes a separate test. Plan pin assignments and power for the entire build before combining modules."
+     },
+     {
+      "type": "link",
+      "text": "Home Assistant • ESPHome integration",
+      "url": "https://www.home-assistant.io/integrations/esphome/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 4,
+  "title": "Four choices behind a board name",
+  "sections": [
+   {
+    "heading": "1   Chip  /  SoC",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "ESP32, S2, S3, C3 and C6 are distinct chip families. The chip determines the CPU, radios, peripherals and possible pins. Adapt classic ESP32 examples before using them on a C3."
+     }
+    ]
+   },
+   {
+    "heading": "2   Radio module  /  WROOM, WROVER, MINI",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "The metal shield covers the chip, memory and radio circuitry. Classic WROVER modules add PSRAM, which may occupy GPIO16 and 17. MINI denotes a compact package. The WROOM name alone does not specify RAM capacity."
+     }
+    ]
+   },
+   {
+    "heading": "3   Development board  /  DevKit, XIAO, SuperMini",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "The board may include a USB-to-UART bridge, regulator, buttons, charger and pin headers. The same module can have different pin positions on 30-pin and 38-pin boards. Use the board drawing to locate each connection."
+     }
+    ]
+   },
+   {
+    "heading": "4   Built-in features  /  camera, display, Ethernet",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Onboard peripherals occupy GPIOs. Plan expansions around the remaining pins. A USB-C socket does not guarantee native USB support. A battery connector alone does not guarantee full battery protection."
+     }
+    ]
+   },
+   {
+    "heading": "Reading an order code",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Take the ESP32-S3-WROOM-1-N8R8. In this family, N8 means 8 MB of flash and R8 means 8 MB of PSRAM. Flash stores firmware. PSRAM provides runtime buffer space. The 1U variant has an external antenna connector."
+     }
+    ]
+   },
+   {
+    "heading": "What to save before ordering",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Save front and back photos, the exact revision, module markings, schematic, dimensioned drawing and USB type alongside the project YAML. A future clone with the same name may differ."
+     },
+     {
+      "type": "link",
+      "text": "Espressif • module variants",
+      "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 5,
+  "title": "Chip families at a glance",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "table",
+      "head": [
+       "Family",
+       "Main CPU",
+       "MHz¹",
+       "Radios",
+       "Typical use"
+      ],
+      "rows": [
+       [
+        "ESP8266",
+        "1 × L106",
+        "160",
+        "Wi-Fi 4",
+        "Legacy NodeMCU, separate platform"
+       ],
+       [
+        "ESP32",
+        "1–2 × LX6",
+        "240",
+        "Wi-Fi 4, BT Classic, BLE",
+        "General workshop board"
+       ],
+       [
+        "ESP32-S2",
+        "1 × LX7",
+        "240",
+        "Wi-Fi 4, no BT",
+        "Native USB, Wi-Fi peripherals"
+       ],
+       [
+        "ESP32-S3",
+        "2 × LX7",
+        "240",
+        "Wi-Fi 4, BLE",
+        "Audio, display, camera"
+       ],
+       [
+        "ESP32-C2",
+        "1 × RISC-V",
+        "120",
+        "Wi-Fi 4, BLE",
+        "Basic endpoint, few pins"
+       ],
+       [
+        "ESP32-C3",
+        "1 × RISC-V",
+        "160",
+        "Wi-Fi 4, BLE",
+        "Compact sensor"
+       ],
+       [
+        "ESP32-C5",
+        "RISC-V",
+        "240",
+        "Dual-band Wi-Fi 6, BLE, 15.4",
+        "Also supports 5 GHz"
+       ],
+       [
+        "ESP32-C6",
+        "RISC-V",
+        "160",
+        "Wi-Fi 6, BLE, 15.4",
+        "ZHA or IP experiments"
+       ],
+       [
+        "ESP32-C61",
+        "RISC-V",
+        "160",
+        "Wi-Fi 6, BLE",
+        "Wi-Fi endpoint"
+       ],
+       [
+        "ESP32-H2",
+        "RISC-V",
+        "96",
+        "BLE, 15.4, no Wi-Fi",
+        "Zigbee or Thread"
+       ],
+       [
+        "ESP32-P4",
+        "2 × RISC-V HP",
+        "400",
+        "No onboard radio",
+        "HMI, external networking"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "heading": "¹ Maximum clock speed. The actual module may impose a lower limit.",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Auxiliary and low-power cores are omitted. Wi-Fi operates at 2.4 GHz except on the dual-band model indicated. The abbreviation 15.4 denotes IEEE 802.15.4 radio. Available ESPHome clock speeds also depend on hardware revision."
+     }
+    ]
+   },
+   {
+    "heading": "Other variants",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "ESPHome also lists S31, H4 and H21 targets. A build target alone does not guarantee full support for a particular bus, radio mode or assembled board. Check the individual component pages too."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome • platform and clock speeds",
+      "url": "https://esphome.io/components/esp32/"
+     },
+     {
+      "type": "link",
+      "text": "Espressif • chips",
+      "url": "https://docs.espressif.com/projects/arduino-esp32/en/latest/boards/boards.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 6,
+  "title": "ESP32-DevKitC V4",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "figure",
+      "img": 1
+     },
+     {
+      "type": "pinrow",
+      "header": "J2",
+      "count": 19,
+      "pins": [
+       "3V3",
+       "EN",
+       "VP/36",
+       "VN/39",
+       "34",
+       "35",
+       "32",
+       "33",
+       "25",
+       "26",
+       "27",
+       "14",
+       "12",
+       "GND",
+       "13",
+       "D2",
+       "D3",
+       "CMD",
+       "5V"
+      ]
+     },
+     {
+      "type": "pinrow",
+      "header": "J3",
+      "count": 19,
+      "pins": [
+       "GND",
+       "23",
+       "22",
+       "TX/1",
+       "RX/3",
+       "21",
+       "GND",
+       "19",
+       "18",
+       "5",
+       "17",
+       "16",
+       "4",
+       "0",
+       "2",
+       "15",
+       "D1",
+       "D0",
+       "CLK"
+      ]
+     }
+    ]
+   },
+   {
+    "heading": "Pin labels show GPIO numbers. Outer numbers show header positions.",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "WROOM-32E • 38 pins. This is the reference board for the atlas. The 30-pin DOIT board uses a different physical layout."
+     }
+    ]
+   },
+   {
+    "heading": "Example pin assignment",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "SDA 21, SCL 22. UART RX 16, TX 17. ADC1 input 34. SPI clock 18, MOSI 23, MISO 19, CS 27."
+     }
+    ]
+   },
+   {
+    "heading": "Reserved pins and restrictions",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "GPIO34–39 are input-only and lack internal pull-ups. D0–D3, CMD and CLK connect to flash. Pins 0, 2, 5, 12 and 15 affect startup. Use ADC1 with Wi-Fi."
+     },
+     {
+      "type": "link",
+      "text": "Espressif • schematic and pin functions",
+      "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 7,
+  "title": "ESP32-C3-DevKitM-1",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "figure",
+      "img": 2
+     },
+     {
+      "type": "pinrow",
+      "header": "J1",
+      "count": 15,
+      "pins": [
+       "GND",
+       "3V3",
+       "3V3",
+       "2",
+       "3",
+       "GND",
+       "RST",
+       "GND",
+       "0",
+       "1",
+       "10",
+       "GND",
+       "5V",
+       "5V",
+       "GND"
+      ]
+     },
+     {
+      "type": "pinrow",
+      "header": "J3",
+      "count": 15,
+      "pins": [
+       "GND",
+       "TX/21",
+       "RX/20",
+       "GND",
+       "9",
+       "8",
+       "GND",
+       "7",
+       "6",
+       "5",
+       "4",
+       "GND",
+       "18",
+       "19",
+       "GND"
+      ]
+     }
+    ]
+   },
+   {
+    "heading": "Pin labels show GPIO numbers. Outer numbers show header positions.",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "MINI-1 • 30 pins. Compact Wi-Fi/BLE board with a USB-to-UART bridge. The C3 SuperMini and XIAO have different pinouts."
+     }
+    ]
+   },
+   {
+    "heading": "Example pin assignment",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Try SDA 6, SCL 7 and GPIO3 for a switch. Set these explicitly in YAML."
+     }
+    ]
+   },
+   {
+    "heading": "Reserved pins and restrictions",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "GPIO2, 8 and 9 are strapping pins. The RGB LED uses GPIO8. Native USB Serial/JTAG occupies 18 and 19. Pins 20 and 21 may conflict with the console."
+     },
+     {
+      "type": "link",
+      "text": "Espressif • schematic and pin functions",
+      "url": "https://docs.espressif.com/projects/arduino-esp32/en/latest/boards/ESP32-C3-DevKitM-1.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 8,
+  "title": "ESP32-S3-DevKitC-1 v1.1",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "figure",
+      "img": 3
+     },
+     {
+      "type": "pinrow",
+      "header": "J1",
+      "count": 22,
+      "pins": [
+       "3V3",
+       "3V3",
+       "RST",
+       "4",
+       "5",
+       "6",
+       "7",
+       "15",
+       "16",
+       "17",
+       "18",
+       "8",
+       "3",
+       "46",
+       "9",
+       "10",
+       "11",
+       "12",
+       "13",
+       "14",
+       "5V",
+       "GND"
+      ]
+     },
+     {
+      "type": "pinrow",
+      "header": "J3",
+      "count": 22,
+      "pins": [
+       "GND",
+       "TX/43",
+       "RX/44",
+       "1",
+       "2",
+       "42",
+       "41",
+       "40",
+       "39",
+       "38",
+       "37",
+       "36",
+       "35",
+       "0",
+       "45",
+       "48",
+       "47",
+       "21",
+       "20",
+       "19",
+       "GND",
+       "GND"
+      ]
+     }
+    ]
+   },
+   {
+    "heading": "Pin labels show GPIO numbers. Outer numbers show header positions.",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "44 pins and two USB ports. The bridge and native USB use separate paths. A PSRAM model works well for audio and displays."
+     }
+    ]
+   },
+   {
+    "heading": "Example pin assignment",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Try SDA 8 and SCL 9 for I²C. Use RX 17 and TX 18 for a separate UART. Native USB uses pins 19 and 20."
+     }
+    ]
+   },
+   {
+    "heading": "Reserved pins and restrictions",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Octal memory may occupy 35–37. The RGB LED uses 38 on v1.1 and 48 on earlier versions. Strapping pins are 0, 3, 45 and 46."
+     },
+     {
+      "type": "link",
+      "text": "Espressif • schematic and pin functions",
+      "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 9,
+  "title": "ESP32-C6-DevKitC-1 v1.2",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "figure",
+      "img": 4
+     },
+     {
+      "type": "pinrow",
+      "header": "J1",
+      "count": 16,
+      "pins": [
+       "3V3",
+       "RST",
+       "4",
+       "5",
+       "6",
+       "7",
+       "0",
+       "1",
+       "8",
+       "10",
+       "11",
+       "2",
+       "3",
+       "5V",
+       "GND",
+       "NC"
+      ]
+     },
+     {
+      "type": "pinrow",
+      "header": "J3",
+      "count": 16,
+      "pins": [
+       "GND",
+       "TX/16",
+       "RX/17",
+       "15",
+       "23",
+       "22",
+       "21",
+       "20",
+       "19",
+       "18",
+       "9",
+       "GND",
+       "13",
+       "12",
+       "GND",
+       "NC"
+      ]
+     }
+    ]
+   },
+   {
+    "heading": "Pin labels show GPIO numbers. Outer numbers show header positions.",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "WROOM-1 • 32 positions. Leave NC positions open. This board supports Wi-Fi 6 on 2.4 GHz only."
+     }
+    ]
+   },
+   {
+    "heading": "Example pin assignment",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Try SDA 6 and SCL 7 for I²C. Native USB uses 12 and 13. Console TX 16 and RX 17 occupy the pair used for the peripheral UART in classic ESP32 examples."
+     }
+    ]
+   },
+   {
+    "heading": "Reserved pins and restrictions",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Pins 4, 5, 8, 9 and 15 are sampled at startup. The onboard RGB LED uses GPIO8. Keep external circuits from pulling BOOT (GPIO9) low during startup."
+     },
+     {
+      "type": "link",
+      "text": "Espressif • schematic and pin functions",
+      "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c6/esp32-c6-devkitc-1/user_guide.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 10,
+  "title": "Identifying the eight example boards",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "figure",
+      "img": 5
+     }
+    ]
+   },
+   {
+    "heading": "Reading the reference image",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "1. NodeMCU belongs to the ESP8266 family. 2. DevKit is a board category. 3. CAM denotes a camera feature. 4–5. S2 and S3 are distinct chips. 6. SuperMini is a form factor and trade name. 7. C6 is a separate chip family with its own radio features. 8. T-Display S3 includes a display."
+     }
+    ]
+   },
+   {
+    "heading": "Which image should you use for wiring?",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Both collages help identify hardware. Compare their labels and pin order with the board in your hands. Use the board manufacturer's schematic as your primary reference."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 11,
+  "title": "Compact and integrated boards",
+  "sections": [
+   {
+    "heading": "NodeMCU ESP8266 and D1 mini",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Useful for existing Wi-Fi sensors that do not need Bluetooth. Typical mapping is D1 = GPIO5 and D2 = GPIO4. The A0 input divider varies by board. Select the esp8266 platform in ESPHome."
+     }
+    ]
+   },
+   {
+    "heading": "ESP32-S2 and S2 mini",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "One LX7 core, USB OTG and no Bluetooth. Useful for custom USB peripherals or network controls. Reserve GPIO19/20 for native USB. Choose another chip for a BLE proxy."
+     }
+    ]
+   },
+   {
+    "heading": "ESP32-C3 SuperMini",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "A small board, usually with USB-C. The built-in LED often uses GPIO8 and BOOT uses GPIO9. Antenna matching, regulator and LED polarity vary across clones. First test on USB power with no peripherals attached."
+     }
+    ]
+   },
+   {
+    "heading": "Seeed XIAO ESP32C3",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "D0–D3 map to GPIO2, 3, 4 and 5 respectively. D4/SDA = 6, D5/SCL = 7. D6/TX = 21, D7/RX = 20. D8/SCK = 8, D9/MISO = 9, D10/MOSI = 10. Check the external antenna and BOOT function."
+     }
+    ]
+   },
+   {
+    "heading": "LILYGO T-Display-S3 • standard LCD",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "1.9 inches, 170×320 pixels, 16 MB flash, 8 MB PSRAM. LCD enable 15, backlight 38, data 39–42 and 45–48, control 5–9. Touch and AMOLED versions require separate configurations."
+     }
+    ]
+   },
+   {
+    "heading": "Other integrated boards",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Configure each M5Stack ATOM or Core model according to its buttons, LED, audio and Grove connector. The XIAO S3 Sense camera and microphone expansion uses pins that are free on the standard S3."
+     },
+     {
+      "type": "link",
+      "text": "Seeed • XIAO C3",
+      "url": "https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/"
+     },
+     {
+      "type": "link",
+      "text": "LILYGO • hardware",
+      "url": "https://github.com/Xinyuan-LilyGO/T-Display-S3"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 12,
+  "title": "Camera, Ethernet and BLE",
+  "sections": [
+   {
+    "heading": "AI-Thinker ESP32-CAM • OV2640",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Ribbon-connected camera, microSD and PSRAM. You may need a separate USB baseboard. Disconnect power before seating the ribbon cable. Use 3.3 V UART logic on the programmer and a stable board supply as specified in the schematic."
+     }
+    ]
+   },
+   {
+    "heading": "Camera pin assignments • AI-Thinker",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "XCLK 0, SDA 26, SCL 27. D0–D7 map to 5, 18, 19, 21, 36, 39, 34, 35 in order. VSYNC 25, HREF 23, PCLK 22, PWDN 32. GPIO4 may conflict with both the flash LED and SD card. Enable PSRAM."
+     }
+    ]
+   },
+   {
+    "heading": "Monitoring a Creator 5 Pro",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Start with low resolution and infrequent updates to check print progress. Mount the camera outside the hot zone and clear of moving parts. Keep all printer safety systems in use."
+     }
+    ]
+   },
+   {
+    "heading": "Olimex ESP32-POE-ISO and ESP32-POE",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "The ISO version provides galvanic isolation. Connecting USB and powered Ethernet simultaneously can damage the standard POE model. Follow the manufacturer's power instructions. RMII occupies several pins."
+     }
+    ]
+   },
+   {
+    "heading": "W5500 • SPI Ethernet",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "For a separate 3.3 V-compatible module, try SCK 18, MISO 19, MOSI 23, CS 27, INT 33 and RST 25. Set these in the ethernet component. Share pins with another SPI device only if the configuration supports a shared bus."
+     }
+    ]
+   },
+   {
+    "heading": "Bluetooth proxy",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "A continuously powered BLE board in a distant room can forward advertisements to HA. Active GATT connections consume resources. Check memory use before combining this role with a voice endpoint."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome • cameras",
+      "url": "https://esphome.io/components/esp32_camera/"
+     },
+     {
+      "type": "link",
+      "text": "Olimex • manual",
+      "url": "https://www.olimex.com/Products/IoT/ESP32/ESP32-POE-ISO/resources/ESP32-POE-user-manual.pdf"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 13,
+  "title": "How does data reach Home Assistant?",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "table",
+      "head": [
+       "Device",
+       "Transport",
+       "Receiver",
+       "HA integration"
+      ],
+      "rows": [
+       [
+        "ESPHome",
+        "Wi-Fi / Ethernet",
+        "Encrypted native API",
+        "ESPHome"
+       ],
+       [
+        "BLE thermometer",
+        "BLE → ESP proxy",
+        "Local IP connection",
+        "Bluetooth + device"
+       ],
+       [
+        "C6 / H2 end device",
+        "Zigbee",
+        "Zigbee coordinator",
+        "ZHA"
+       ],
+       [
+        "Thread device",
+        "IPv6 / 802.15.4",
+        "Thread border router",
+        "Depends on application"
+       ],
+       [
+        "MQTT client",
+        "IP",
+        "Local broker",
+        "MQTT"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "heading": "On your network",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Your first Wi-Fi sensor can reach HA directly over the LAN. No ZHA coordinator is required. If discovery fails across VLANs, enter the IP address manually and check connectivity on TCP port 6053."
+     }
+    ]
+   },
+   {
+    "heading": "Zigbee in practice",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "The ESPHome documentation lists C5, C6 and H2 support for the zigbee component. Select the features exposed by the firmware. Start pairing in ZHA, then check reporting and reconnection."
+     }
+    ]
+   },
+   {
+    "heading": "Thread, Matter and Wi-Fi",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Thread is an IP network. Matter is an application protocol that can run over Wi-Fi or Thread. Enabling OpenThread alone does not create a Matter accessory. Zigbee uses a separate network."
+     }
+    ]
+   },
+   {
+    "heading": "What should work without the hub?",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Keep local GPIO feedback and essential default states on the device. Test both API and Wi-Fi outages. Check the reboot_timeout settings and the state after reconnection."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome • Zigbee",
+      "url": "https://esphome.io/components/zigbee/"
+     },
+     {
+      "type": "link",
+      "text": "OpenThread",
+      "url": "https://esphome.io/components/openthread/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 14,
+  "title": "Power, signals and startup",
+  "sections": [
+   {
+    "heading": "Two power labels",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "3V3 means regulated 3.3 V. 5V means a suitably rated 5 V rail, possibly from a separate supply. Check the power circuit before connecting an external positive rail to USB 5 V. Basic signal connections need a common ground."
+     }
+    ]
+   },
+   {
+    "heading": "Before wiring",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "With power disconnected, identify the pins and check for shorts. Start the board on its own first. Check the module signal separately. Treat ESP GPIOs as 3.3 V logic. A voltage regulator does not guarantee logic level translation."
+     }
+    ]
+   },
+   {
+    "heading": "ADC and voltage dividers",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "5 V signal → 10 kΩ → junction → 15 kΩ → GND. Ideally the junction voltage is 5 × 15 / 25 = 3.0 V. Connect the GPIO there. Use this divider for one-way signals. ADC attenuation changes the measurement range only. The maximum safe pin voltage stays the same."
+     }
+    ]
+   },
+   {
+    "heading": "Higher loads",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Example power budget: 350 mA board peak + 200 mA peripherals + 500 mA lighting = 1,050 mA. On a shared 5 V rail, a 30% margin calls for at least 1.37 A. These are illustrative figures. Use the maximum ratings of your own devices."
+     }
+    ]
+   },
+   {
+    "heading": "Reset and BOOT",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "The chip samples strapping pins at reset. An incorrect pull-up may prevent startup until you unplug a sensor. Set a hardware default for any driver input that floats at startup. EN or RST is the reset line."
+     }
+    ]
+   },
+   {
+    "heading": "Limits of these examples",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "These circuits are for low-voltage bench tests. Never bring mains voltage onto a breadboard. Long outdoor cables, machine safety and life-safety systems require dedicated protection design and suitable equipment."
+     },
+     {
+      "type": "link",
+      "text": "Espressif • GPIO",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/gpio.html"
+     },
+     {
+      "type": "link",
+      "text": "ADC",
+      "url": "https://esphome.io/components/sensor/adc/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 15,
+  "title": "Buses and shared wiring",
+  "sections": [
+   {
+    "heading": "I²C  /  parallel wiring",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Connect all SDA lines to 21 and all SCL lines to 22. Pull each line up to 3V3 separately. A common starting value on a short bus is 4.7 kΩ. Four 4.7 kΩ resistors in parallel give 1.175 kΩ. Check onboard resistors and the resulting current."
+     }
+    ]
+   },
+   {
+    "heading": "SPI  /  shared clock, individual chip selects",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "SCK is the clock. MOSI carries data from the controller and MISO carries it back. Give each peripheral its own CS pin. On displays, SDA often labels an SPI data line. Identify the interface from the controller IC and solder bridges."
+     }
+    ]
+   },
+   {
+    "heading": "UART  /  crossed connections",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Connect WROOM RX16 to peripheral TX and TX17 to peripheral RX. Match baud rate, data bits, parity and stop bits. 8N1 means eight data bits, no parity and one stop bit. RS-232 and RS-485 use different electrical standards."
+     }
+    ]
+   },
+   {
+    "heading": "1-Wire  /  unique addresses",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Connect DQ pins in parallel with a single 4.7 kΩ pull-up for the entire short bus. Start with a powered three-wire connection. Use a trunk with short stubs to avoid long star branches."
+     }
+    ]
+   },
+   {
+    "heading": "GPIO, ADC, PWM",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "A pulled-up input reads high when open and low when grounded. Set inverted to make closure active. An ADC samples voltage. PWM varies duty cycle without increasing the output current rating."
+     }
+    ]
+   },
+   {
+    "heading": "I²S  /  audio",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "BCLK is the bit clock. WS or LRCLK selects the channel. DIN and DOUT indicate data direction. Sharing clocks requires compatible audio formats and a suitable driver. Keep I²S audio signals separate from the I²C control bus."
+     },
+     {
+      "type": "link",
+      "text": "I²C",
+      "url": "https://esphome.io/components/i2c/"
+     },
+     {
+      "type": "link",
+      "text": "1-Wire",
+      "url": "https://esphome.io/components/one_wire/gpio/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 16,
+  "title": "Identifying sensors",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "figure",
+      "img": 6
+     }
+    ]
+   },
+   {
+    "heading": "Sensor reference image • search by name or task",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "The GY-521 carrier and MPU6050 chip share a card. Flame, gas and pulse sensors are educational examples. The blue and green icons on the following pages show function. Follow the wire labels for connections."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 17,
+  "title": "Temperature and humidity",
+  "sections": [
+   {
+    "heading": "M001 · SHT40",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x44",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 7
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Digital temperature and relative humidity (RH). The standard SHT40 defaults to 0x44. The SHT45 offers higher accuracy in the same family."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Track how long a filament box takes to dry out again after closing the lid. Add a second probe for comparison."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Keep the board in a vented compartment away from the radio. Readings are biased while the internal heater runs."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   sht4x",
+      "url": "https://esphome.io/components/sensor/sht4x/"
+     }
+    ]
+   },
+   {
+    "heading": "M002 · SHT31-D",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x44",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 8
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Temperature and RH. Pull ADDR high for 0x45 so two identical modules can share one bus."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Compare the bathroom and hallway. Run the fan based on the difference in absolute humidity."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Fit a membrane to protect against splashes. Change the address if an SHT40 already uses the default address."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   sht3xd",
+      "url": "https://esphome.io/components/sensor/sht3xd/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 18,
+  "title": "Temperature and humidity   /   2",
+  "sections": [
+   {
+    "heading": "M003 · AHT20",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x38",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 9
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Low-cost combined sensor with a fixed address. Its platform name refers to the earlier AHT10."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "For a room-by-room climate map, compare all units in the same spot first and record their offsets."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Select the correct variant. An AHT20 + BMP280 board contains two separate sensors."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   aht10",
+      "url": "https://esphome.io/components/sensor/aht10/"
+     }
+    ]
+   },
+   {
+    "heading": "M004 · DHT11 / DHT22",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "DHT",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 10
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO27",
+        "DATA",
+        "4.7 kΩ pull-up to 3V3"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Uses a dedicated timed data line. The DHT22 is also called AM2302. The blue DHT11 has coarser resolution."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Monitor workshop conditions with an existing starter kit. Compare the size of the steps in the graph with an SHT40."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Use only versions rated for 3.3 V. Facing the grille of a bare four-pin package, the order from the left is VCC, DATA, NC, GND. Module pinouts vary."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   dht",
+      "url": "https://esphome.io/components/sensor/dht/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 19,
+  "title": "Temperature and humidity   /   3",
+  "sections": [
+   {
+    "heading": "M005 · BME280",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x76",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 11
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Temperature, air pressure and RH. SDO low selects 0x76 and high selects 0x77. Hold CSB high for I²C."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Calculate the three-hour pressure change at a garden station. Compare readings corrected to the same elevation."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "If humidity is missing, check the chip ID. The BMP280 looks very similar."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   bme280",
+      "url": "https://esphome.io/components/sensor/bme280/"
+     }
+    ]
+   },
+   {
+    "heading": "M006 · BMP280",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x77",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 12
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Pressure and temperature. Possible addresses are 0x76 and 0x77. Hold CSB high for I²C."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Compare pressure trends in the cellar and attic. Place both boards side by side before deployment."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "An airtight case traps the air being measured. Provide a protected pressure equalization vent."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   bmp280",
+      "url": "https://esphome.io/components/sensor/bmp280/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 20,
+  "title": "Temperature and humidity   /   4",
+  "sections": [
+   {
+    "heading": "M007 · DS18B20",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "1-Wire",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 13
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VDD"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO27",
+        "DQ",
+        "4.7 kΩ pull-up to 3V3"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Digital probe with 9–12 bit resolution and a unique 64-bit ROM ID. Several probes can share one DQ line."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Mount probes identically on supply and return pipes and insulate them from the room. Label them by address."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Facing the flat TO-92 side with leads down, the order is GND, DQ, VDD from the left. Cable colors vary. Check power if readings stay at 85 °C."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   dallas_temp",
+      "url": "https://esphome.io/components/sensor/dallas_temp/"
+     }
+    ]
+   },
+   {
+    "heading": "M008 · 10 kΩ NTC thermistor",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "ADC",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 14
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "R1",
+        "10 kΩ"
+       ],
+       [
+        "GPIO34",
+        "junction",
+        "R1 low end + NTC high end"
+       ],
+       [
+        "GND",
+        "NTC",
+        "low end"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Nominal resistance usually refers to 25 °C. Use the beta value from the specific thermistor's data sheet."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Attach it to an enclosure wall to track heating. Chain ADC, resistance and ntc components. The NTC is DOWNSTREAM in this diagram."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Check two points in the working range. Use B3950 only for a part with that rating."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   ntc",
+      "url": "https://esphome.io/components/sensor/ntc/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 21,
+  "title": "Temperature and humidity   /   5",
+  "sections": [
+   {
+    "heading": "M009 · LM35",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "ADC",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 15
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "5V",
+        "+Vs"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO34",
+        "Vout"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Analog output of 10 mV/°C. At 25 °C expect about 0.25 V. The simple circuit covers positive temperatures."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Check a spare part with a multimeter too. Multiply the reading in volts by 100 for °C."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Keep the 5 V supply off the input. Verify the exact package pinout. ESP ADC error can be significant at low voltages."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   adc",
+      "url": "https://esphome.io/components/sensor/adc/"
+     }
+    ]
+   },
+   {
+    "heading": "M010 · MAX6675",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "SPI",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 16
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO18",
+        "SCK"
+       ],
+       [
+        "GPIO19",
+        "SO"
+       ],
+       [
+        "GPIO27",
+        "CS"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Type K thermocouple converter with cold-junction compensation, 0.25 °C steps and read-only SPI."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Track dryer air temperature independently. Observe the probe's own temperature limit."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Respect K+ and K− polarity. Keep the board outside the heated compartment and use an insulated probe tip."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   max6675",
+      "url": "https://esphome.io/components/sensor/max6675/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 22,
+  "title": "Temperature and humidity   /   6",
+  "sections": [
+   {
+    "heading": "M011 · MAX31865",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "SPI",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 17
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO18",
+        "SCK"
+       ],
+       [
+        "GPIO19",
+        "SDO"
+       ],
+       [
+        "GPIO23",
+        "SDI"
+       ],
+       [
+        "GPIO27",
+        "CS"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "RTD interface for Pt100 or Pt1000 probes. Supports two-, three- and four-wire connections."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "For repeatable pipe readings, configure the nominal RTD value and the board's reference resistance correctly."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Set solder bridges for the wire count. Pair F and RTD terminals according to your module diagram."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   max31865",
+      "url": "https://esphome.io/components/sensor/max31865/"
+     }
+    ]
+   },
+   {
+    "heading": "M012 · BME680",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x77",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 18
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Temperature, RH, pressure and heated gas sensor resistance. Alternate address 0x76."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "After cooking or cleaning, track how long it takes to return to the usual baseline."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Resistance alone cannot give a direct CO2 concentration. Heater profile and humidity affect the signal."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   bme680",
+      "url": "https://esphome.io/components/sensor/bme680/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 23,
+  "title": "Air quality and ventilation",
+  "sections": [
+   {
+    "heading": "M013 · SCD40 / SCD41",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x62",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 19
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Photoacoustic CO2 measurement plus RH and temperature. SCD41 single-shot mode suits nodes that wake infrequently."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Trigger a bedroom ventilation reminder from a five-minute average. Use a separate reset threshold to prevent rapid switching."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Automatic baseline correction needs regular exposure to fresh air. Size the supply for peak current."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   scd4x",
+      "url": "https://esphome.io/components/sensor/scd4x/"
+     }
+    ]
+   },
+   {
+    "heading": "M014 · MH-Z19B",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "UART",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 20
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "5V",
+        "Vin"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO16",
+        "TX",
+        "9600"
+       ],
+       [
+        "GPIO17",
+        "RX"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "NDIR CO2 module, 9600 bit/s. Check the label for the measurement range of your version."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Track living room CO2. Exclude warm-up readings from control decisions."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Never calibrate in a closed room by assuming 400 ppm. Automatic correction may mislead in a cellar."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   mhz19",
+      "url": "https://esphome.io/components/sensor/mhz19/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 24,
+  "title": "Air quality and ventilation   /   2",
+  "sections": [
+   {
+    "heading": "M015 · SGP40 / SGP41",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x59",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 21
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Relative VOC index. The SGP41 also provides a NOx index. Both versions share the same address."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Track the effects of cooking and cleaning products. Supply external humidity and temperature readings for compensation."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "The algorithm learns the local background. Run continuously and allow time to settle after a cold start."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   sgp4x",
+      "url": "https://esphome.io/components/sensor/sgp4x/"
+     }
+    ]
+   },
+   {
+    "heading": "M016 · PMS5003",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "UART",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 22
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "5V",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO16",
+        "TX",
+        "9600"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Fan-assisted optical particle counter. Estimates PM1, PM2.5 and PM10 at 9600 bit/s, 8N1."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Record a workshop baseline, then measure the decline in the same location after switching on the air purifier."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Keep both air openings clear. Humidity can bias results. This sensor cannot adequately assess ultrafine particles or gases."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   pmsx003",
+      "url": "https://esphome.io/components/sensor/pmsx003/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 25,
+  "title": "Air quality and ventilation   /   3",
+  "sections": [
+   {
+    "heading": "M017 · SPS30",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x69",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 23
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "5V",
+        "VDD"
+       ],
+       [
+        "GND",
+        "GND+SEL"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Optical dust sensor with I²C or UART. I²C address 0x69. Ground SEL before powering up for I²C."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Compare filter performance at the same fan speed over equal periods."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Use 3.3 V pull-ups on SDA and SCL with the 5 V supply. Prevent exhaust air from flowing straight back into the inlet."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   sps30",
+      "url": "https://esphome.io/components/sensor/sps30/"
+     }
+    ]
+   },
+   {
+    "heading": "M018 · MQ-2 / MQ-3",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "ADC",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 24
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "5V",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO34",
+        "AO",
+        "10k series + 15k to GND"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Heated semiconductor sensors with cross-sensitivity. MQ-2 responds to several combustible gases and MQ-3 to alcohol vapor."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "For demonstration only, log the warm-up curve in clean air. The analog value is relative."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "High power draw and hot surfaces are possible. Leave DO disconnected. Unsuitable for life-safety alarms or measuring alcohol levels."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   adc",
+      "url": "https://esphome.io/components/sensor/adc/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 26,
+  "title": "Presence, distance and opening detection",
+  "sections": [
+   {
+    "heading": "M019 · HC-SR501 PIR",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "GPIO",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 25
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "5V",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO27",
+        "OUT",
+        "3.3 V"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Passive infrared motion detector with a Fresnel lens, adjustable delay and retrigger mode."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Aim across a hallway. Let it stabilize for the first minute, then test in both directions."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Connect directly only after verifying 3.3 V OUT. It may miss a stationary person. Avoid radiators and direct sunlight."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   binary_sensor/gpio",
+      "url": "https://esphome.io/components/binary_sensor/gpio/"
+     }
+    ]
+   },
+   {
+    "heading": "M020 · LD2410B / LD2410C",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "UART",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 26
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "5V",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO16",
+        "TX",
+        "256000"
+       ],
+       [
+        "GPIO17",
+        "RX"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "24 GHz radar detects moving and stationary occupants. Default UART is 256000 bit/s, 8N1. B and C boards differ in shape."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Adjust sensitivity for each range gate while seated at your desk. Repeat with an empty chair and a running fan."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "It may detect through thin walls. Read the connector order on your exact model. OUT is optional."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   ld2410",
+      "url": "https://esphome.io/components/sensor/ld2410/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 27,
+  "title": "Presence, distance and opening detection   /   2",
+  "sections": [
+   {
+    "heading": "M021 · LD2450",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "UART",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 27
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "5V",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO16",
+        "TX",
+        "256000"
+       ],
+       [
+        "GPIO17",
+        "RX"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "24 GHz tracking of up to three targets with X and Y coordinates. Default UART is 256000 bit/s."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Define separate desk and doorway zones. Walk along the boundaries and log the coordinates."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Orientation and mounting angle determine the coordinates. Check firmware version and tracking of stationary targets."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   ld2450",
+      "url": "https://esphome.io/components/sensor/ld2450/"
+     }
+    ]
+   },
+   {
+    "heading": "M022 · Reed switch",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "GPIO",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 28
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "GND",
+        "B"
+       ],
+       [
+        "GPIO27",
+        "A",
+        "internal pull-up"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Magnetically operated dry contact with two nonpolarized wires. Available as NO or NC."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Sense fully open and fully closed gate positions separately. Flag both signals active at once as a fault."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Measure the resting state. Use a protected input interface for long outdoor runs. Keep clear of motor controller outputs."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   binary_sensor/gpio",
+      "url": "https://esphome.io/components/binary_sensor/gpio/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 28,
+  "title": "Presence, distance and opening detection   /   3",
+  "sections": [
+   {
+    "heading": "M023 · HC-SR04",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "Pulse",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 29
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "5V",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO25",
+        "TRIG"
+       ],
+       [
+        "GPIO26",
+        "ECHO",
+        "10k series + 15k to GND"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Ultrasonic time-of-flight measurement with separate TRIG and ECHO lines. Common versions use 5 V."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Mount at the top of a tank and record empty and full distances. Accept only echoes stable over several samples."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "A 5 V ECHO needs a divider. Use a version that accepts 3.3 V triggers. Condensation and sloping surfaces can weaken echoes."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   ultrasonic",
+      "url": "https://esphome.io/components/sensor/ultrasonic/"
+     }
+    ]
+   },
+   {
+    "heading": "M024 · VL53L0X",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x29",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 30
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Optical time-of-flight ranging. Starts at 0x29. Multiple sensors need independent XSHUT control."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Measure distance to a mailbox lid. Test empty and full conditions using envelopes with different finishes."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Use a level-shifted 3.3 V-compatible board. Cover reflections and bright sunlight may reduce range."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   vl53l0x",
+      "url": "https://esphome.io/components/sensor/vl53l0x/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 29,
+  "title": "Presence, distance and opening detection   /   4",
+  "sections": [
+   {
+    "heading": "M025 · IR obstacle sensor",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "GPIO",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 31
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO27",
+        "DO"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Infrared emitter and receiver with a comparator, often with an adjustable threshold. Many boards are active low."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Detect a spool or object at a fixed short distance. Test black and glossy materials separately."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Reflected intensity depends on color. Never use as a safety light curtain."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   binary_sensor/gpio",
+      "url": "https://esphome.io/components/binary_sensor/gpio/"
+     }
+    ]
+   },
+   {
+    "heading": "M026 · TCRT5000 line sensor",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "GPIO",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 32
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO27",
+        "DO"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Short-range reflective optocoupler. The diagram shows a comparator board. The bare part needs separate resistors."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Count a contrasting mark on a rotating disc. Start by turning it exactly ten revolutions by hand."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Fix the gap and shield against side light. For RPM use pulse_meter and the number of pulses per revolution."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   binary_sensor/gpio",
+      "url": "https://esphome.io/components/binary_sensor/gpio/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 30,
+  "title": "Presence, distance and opening detection   /   5",
+  "sections": [
+   {
+    "heading": "M027 · Digital Hall sensor",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "GPIO",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 33
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO27",
+        "DO"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Magnetic switch. This example uses a 3.3 V digital board with its own pull-up."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "At the drawer end stop, try reversing the magnet. Measure the distances where the switch turns on and off."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Latching versions may need the opposite pole to reset. Check the common A3144's supply requirements in its data sheet."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   binary_sensor/gpio",
+      "url": "https://esphome.io/components/binary_sensor/gpio/"
+     }
+    ]
+   },
+   {
+    "heading": "M028 · Tilt switch",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "GPIO",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 34
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "GND",
+        "B"
+       ],
+       [
+        "GPIO27",
+        "A",
+        "internal pull-up"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Mercury-free, two-terminal ball contact. Indicates a tilt threshold crossing without measuring the angle."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Mount on the mailbox lid and log openings. Filter repeated switching in software."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Set the angle in its installed position. Vibration and contact bounce can cause false events."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   binary_sensor/gpio",
+      "url": "https://esphome.io/components/binary_sensor/gpio/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 31,
+  "title": "Light, sound and controls",
+  "sections": [
+   {
+    "heading": "M029 · BH1750",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x23",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 35
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Digital illuminance in lux. ADDR high selects 0x5C."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "For shutter control, average readings over ten minutes and set separate thresholds for each direction."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Set thresholds on site with the final cover fitted. Light from a controlled lamp can create feedback."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   bh1750",
+      "url": "https://esphome.io/components/sensor/bh1750/"
+     }
+    ]
+   },
+   {
+    "heading": "M030 · VEML7700",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x10",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 36
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Digital light sensor with adjustable gain and integration time. Fixed address."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "For shading control, check for saturation at noon and dusk. Compare units facing the same direction."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Longer integration increases sensitivity and slows response. Measure diffuser losses in the final housing."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   veml7700",
+      "url": "https://esphome.io/components/sensor/veml7700/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 32,
+  "title": "Light, sound and controls   /   2",
+  "sections": [
+   {
+    "heading": "M031 · LDR photoresistor",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "ADC",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 37
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "LDR",
+        "high end"
+       ],
+       [
+        "GPIO34",
+        "junction",
+        "LDR low end + R1 high end"
+       ],
+       [
+        "GND",
+        "R1",
+        "low end 10 kΩ"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Passive light-dependent resistor. With the LDR on the high side as shown, voltage rises with light."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Monitor cabinet lighting. Record a minute each with the door closed and open."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "The output is nonlinear and does not directly measure lux. AO/DO comparator boards may already contain a divider."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   adc",
+      "url": "https://esphome.io/components/sensor/adc/"
+     }
+    ]
+   },
+   {
+    "heading": "M032 · LTR390",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x53",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 38
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Separate visible light and UV channels. Gain and resolution affect scaling."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Compare relative shading on opposite sides of an awning with both sensors facing the same way."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Window glass and many printed plastics absorb UV. Do not use for personal UV dose measurements."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   ltr390",
+      "url": "https://esphome.io/components/sensor/ltr390/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 33,
+  "title": "Light, sound and controls   /   3",
+  "sections": [
+   {
+    "heading": "M033 · TCS34725",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x29",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 39
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Red, green, blue and clear channels. The board may include a white illumination LED."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Read an appliance status light through an opaque 3D-printed collar. Record the off state separately."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Disable the onboard LED when measuring a light source. The VL53L0X shares its address. The pictured TCS3200 uses frequency output."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   tcs34725",
+      "url": "https://esphome.io/components/sensor/tcs34725/"
+     }
+    ]
+   },
+   {
+    "heading": "M034 · IR flame sensor",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "GPIO",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 40
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO27",
+        "DO"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Broadband infrared photodiode with a threshold switch. DO reports only whether the threshold has been crossed."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Use an IR remote for an educational optics test. Explore how ambient light affects the output."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Sunlight can trigger it. Use a certified detector for fire alarms."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   binary_sensor/gpio",
+      "url": "https://esphome.io/components/binary_sensor/gpio/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 34,
+  "title": "Light, sound and controls   /   4",
+  "sections": [
+   {
+    "heading": "M035 · Microphone threshold module",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "GPIO",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 41
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO27",
+        "DO"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Electret microphone and comparator, such as a suitable KY-038 variant. Provides a one-bit event signal."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Log sound pulses near a doorbell. Merge several short pulses into one event."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "The trimmer sets the threshold. This module cannot provide calibrated dB readings or support speech recognition by itself."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   binary_sensor/gpio",
+      "url": "https://esphome.io/components/binary_sensor/gpio/"
+     }
+    ]
+   },
+   {
+    "heading": "M036 · TTP223",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "GPIO",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 42
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO27",
+        "OUT"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Single-channel capacitive touch button. Solder bridges select output polarity and switching mode."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Switch scenes through a thin printed faceplate. Leave the pad untouched during startup to establish a baseline."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Test at the final wall thickness. Water films and conductive filament fillers may cause false triggers."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   binary_sensor/gpio",
+      "url": "https://esphome.io/components/binary_sensor/gpio/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 35,
+  "title": "Light, sound and controls   /   5",
+  "sections": [
+   {
+    "heading": "M037 · MPR121",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x5A",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 43
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "12 capacitive channels, typically addressed at 0x5A–0x5D. E0–E11 connect to electrodes."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Make three touch zones from copper foil. Keep the leads short and nearly equal in length."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Connect the electrodes as well as the bus. Set the release threshold below the touch threshold."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   binary_sensor/mpr121",
+      "url": "https://esphome.io/components/binary_sensor/mpr121/"
+     }
+    ]
+   },
+   {
+    "heading": "M038 · EC11 rotary encoder",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "GPIO",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 44
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "GND",
+        "C"
+       ],
+       [
+        "GPIO25",
+        "A",
+        "pull-up"
+       ],
+       [
+        "GPIO26",
+        "B",
+        "pull-up"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Two contacts with a phase offset and often a separate push button. The diagram covers a passive encoder."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Step through brightness or volume levels. Adjust resolution to match the count per detent."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Enable pull-ups on both inputs. Swap A and B if rotation reads backward. The button needs a separate GPIO."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   rotary_encoder",
+      "url": "https://esphome.io/components/sensor/rotary_encoder/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 36,
+  "title": "Light, sound and controls   /   6",
+  "sections": [
+   {
+    "heading": "M039 · TSOP38238",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "GPIO",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 45
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO27",
+        "OUT"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "38 kHz demodulating infrared receiver. Its output follows the pulse envelope."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Read one remote button three times. Trigger an HA scene when the same protocol and code recur."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Check the receiver pinout. Fit the supply filter specified in the data sheet close to the package."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   remote_receiver",
+      "url": "https://esphome.io/components/remote_receiver/"
+     }
+    ]
+   },
+   {
+    "heading": "M040 · IR transmitter",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "Output",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 46
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "5V",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO25",
+        "IN",
+        "3.3 V signal"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "An LED near 940 nm with a driver for modulated signals. The diagram assumes a current-limited module with a 3.3 V input."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Learn one command for an older fan first. Verify reception by observing the actual change of state."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Toggle commands can lose synchronization. Never drive a high-current LED directly from a GPIO."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   remote_transmitter",
+      "url": "https://esphome.io/components/remote_transmitter/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 37,
+  "title": "Garden, water and mechanics",
+  "sections": [
+   {
+    "heading": "M041 · Capacitive soil probe",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "ADC",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 47
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO34",
+        "AO",
+        "0–3.3 V"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Insulated electrodes and an analog oscillator. Output ranges vary among common v1.2 boards."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Measure the same soil dry and again after watering and draining. Use those points to define a relative scale."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Use a version that works at 3.3 V. Keep electronics above the soil. DC corrodes exposed metal fork probes."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   adc",
+      "url": "https://esphome.io/components/sensor/adc/"
+     }
+    ]
+   },
+   {
+    "heading": "M042 · Rain plate / water level strip",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "ADC",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 48
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO34",
+        "AO",
+        "0–3.3 V"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Water bridges conductive tracks. The diagram shows a 3.3 V module with analog output."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Detect moisture on a windowsill. Delay reset during drying and check the baseline after cleaning."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Salinity affects readings. Switch on power only for measurements. The signal cannot quantify rainfall."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   adc",
+      "url": "https://esphome.io/components/sensor/adc/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 38,
+  "title": "Garden, water and mechanics   /   2",
+  "sections": [
+   {
+    "heading": "M043 · Float switch",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "GPIO",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 49
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "GND",
+        "B"
+       ],
+       [
+        "GPIO27",
+        "A",
+        "internal pull-up"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Reed switch and magnetic float. This two-wire dry contact detects a single level threshold."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Use two floats to indicate low and high levels in a tank. Request a check if the combination is physically impossible."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Measure which position closes the contact. Provide independent hardware protection for the pump."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   binary_sensor/gpio",
+      "url": "https://esphome.io/components/binary_sensor/gpio/"
+     }
+    ]
+   },
+   {
+    "heading": "M044 · Tipping bucket rain gauge",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "GPIO",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 50
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "GND",
+        "B"
+       ],
+       [
+        "GPIO27",
+        "A",
+        "internal pull-up"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Each tip produces one contact pulse. Millimeters per tip depend on the gauge."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Multiply the total count by the manufacturer's mm per pulse. Use HA Utility Meter for daily totals."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Check the count by tipping slowly by hand. Outdoor wiring requires a surge-protected input."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   pulse_meter",
+      "url": "https://esphome.io/components/sensor/pulse_meter/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 39,
+  "title": "Garden, water and mechanics   /   3",
+  "sections": [
+   {
+    "heading": "M045 · SW-420",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "GPIO",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 51
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO27",
+        "DO"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Spring vibration sensor with a comparator and adjustable threshold. Detects events without measuring amplitude."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "For a washing machine, combine the time since the last vibration with evidence of a sustained run beforehand."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Nearby machines can shake the case. Test in an empty room and while closing a door."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   binary_sensor/gpio",
+      "url": "https://esphome.io/components/binary_sensor/gpio/"
+     }
+    ]
+   },
+   {
+    "heading": "M046 · MPU6050 / GY-521",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x68",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 52
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Three-axis acceleration and three-axis angular velocity. GY-521 is the carrier. AD0 high selects 0x69."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Estimate a stationary box lid's angle from gravity. Mark board axes on your CAD model."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Integrated gyro readings drift. Check the module regulator. A DS3231 may share the 0x68 address."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   mpu6050",
+      "url": "https://esphome.io/components/sensor/mpu6050/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 40,
+  "title": "Garden, water and mechanics   /   4",
+  "sections": [
+   {
+    "heading": "M047 · QMC5883L",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x0D",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 53
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Three-axis magnetic field sensor. The similarly named HMC5883L typically uses 0x1E and a different driver."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Track changes in a rotating frame's direction. Turn it through a full circle and record each axis minimum and maximum."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Steel screws, speakers and power wires can distort readings. A GY-271 marking alone does not identify the chip."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   qmc5883l",
+      "url": "https://esphome.io/components/sensor/qmc5883l/"
+     }
+    ]
+   },
+   {
+    "heading": "M048 · HX711",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "Serial",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 54
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO25",
+        "DT"
+       ],
+       [
+        "GPIO26",
+        "SCK"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Nominal 24-bit bridge ADC with separate data and clock lines. Channel A typically uses gain 128."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "For a filament scale, record an empty reading and a known mass. Subtract the empty spool mass to obtain filament weight."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "E+ and E− provide excitation. A+ and A− carry the bridge signal. Follow the load cell data sheet over wire colors. Side loads introduce errors."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   hx711",
+      "url": "https://esphome.io/components/sensor/hx711/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 41,
+  "title": "Measurement and bus expansion",
+  "sections": [
+   {
+    "heading": "M049 · INA219",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x40",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 55
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "DC shunt sensor for current, voltage and power. R100 typically denotes 0.1 ohm."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "On a 5 V bench, connect supply positive to VIN+ and VIN− to load positive. Share the negative return."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Wire the shunt in series. A parallel connection can cause a short circuit. Both shunt and board ratings limit current."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   ina219",
+      "url": "https://esphome.io/components/sensor/ina219/"
+     }
+    ]
+   },
+   {
+    "heading": "M050 · INA226",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x40",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 56
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "16-bit DC bus and shunt measurements with configurable averaging. Enter the actual shunt resistance."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Measure a low-voltage fan's current through the shunt between IN+ and IN−. Check the VBUS connection."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "The address may conflict with an INA219. Averaging hides brief current peaks. Use a faster instrument for those."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   ina226",
+      "url": "https://esphome.io/components/sensor/ina226/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 42,
+  "title": "Measurement and bus expansion   /   2",
+  "sections": [
+   {
+    "heading": "M051 · ADS1115",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x48",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 57
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "16-bit delta-sigma ADC with four single-ended inputs or two independent differential pairs. ADDR selects 0x48–0x4B."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Connect two soil probes to A0 and A1 with common ground. Calibrate them individually."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "The programmed range does not increase input voltage tolerance. With a 3.3 V supply, stay between the supply rails."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   ads1115",
+      "url": "https://esphome.io/components/sensor/ads1115/"
+     }
+    ]
+   },
+   {
+    "heading": "M052 · MCP23017",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x20",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 58
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "16 digital I/O lines on two ports. A0–A2 select 0x20–0x27. Hold RESET high and set each address line to a defined level."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Connect eight buttons between GPA0–7 and GND, then enable input pull-ups."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Bus speed limits event tracking. Check the GPx7 input restriction for your silicon revision."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   mcp230xx",
+      "url": "https://esphome.io/components/mcp230xx/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 43,
+  "title": "Measurement and bus expansion   /   3",
+  "sections": [
+   {
+    "heading": "M053 · PCF8574",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x20",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 59
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Eight quasi-bidirectional lines. Standard version 0x20–0x27, A version 0x38–0x3F."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "For a button panel, write P0–P7 high to use as inputs and connect buttons to ground. Run the board at 3.3 V."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "The high state has weak drive. Relay coils require a separate driver. LCD backpacks often have 5 V pull-ups."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   pcf8574",
+      "url": "https://esphome.io/components/pcf8574/"
+     }
+    ]
+   },
+   {
+    "heading": "M054 · TCA9548A",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x70",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 60
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Eight-channel I²C switch at 0x70–0x77. Put modules with identical addresses on separate channels."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "For two SHT40s, use SD0/SC0 for the first and SD1/SC1 for the second. Assign distinct ESPHome bus IDs."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Check pull-ups on each branch. Never connect two devices with the same address to the common bus simultaneously."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   tca9548a",
+      "url": "https://esphome.io/components/tca9548a/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 44,
+  "title": "Measurement and bus expansion   /   4",
+  "sections": [
+   {
+    "heading": "M055 · DS3231",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x68",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 61
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Temperature-compensated real-time clock with battery backup. An optional EEPROM appears at a separate address."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Have an offline display read the RTC at startup. Update the RTC after receiving valid time from HA."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Never fit a non-rechargeable CR2032 to a board with an active charging circuit. Choose the board and battery together."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   time/ds3231",
+      "url": "https://esphome.io/components/time/ds3231/"
+     }
+    ]
+   },
+   {
+    "heading": "M056 · RS-485 / MAX3485",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "UART",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 62
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO16",
+        "RO"
+       ],
+       [
+        "GPIO17",
+        "DI"
+       ],
+       [
+        "GPIO25",
+        "DE+/RE"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "3.3 V half-duplex transceiver. The relevant UART controls the joined DE and /RE direction pins."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "On an isolated low-voltage Modbus bench, read one known register. Match address, parity and byte order."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Use twisted pair for A/B. Terminate only at the two bus ends with the specified impedance. Different ground potentials require galvanic isolation."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   modbus_controller",
+      "url": "https://esphome.io/components/modbus_controller/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 45,
+  "title": "Displays, audio and other modules",
+  "sections": [
+   {
+    "heading": "M057 · SSD1306 OLED",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²C 0x3C",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 63
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO21",
+        "SDA"
+       ],
+       [
+        "GPIO22",
+        "SCL"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Common resolutions are 128×64 and 128×32. Four-pin I²C versions often use 0x3C or 0x3D."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Show RH in large digits on a filament box and the age of the last reading below. Display dashes on error."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "The SH1106 uses a different controller. For static images, lower brightness or turn the display off between readings."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   display/ssd1306",
+      "url": "https://esphome.io/components/display/ssd1306/"
+     }
+    ]
+   },
+   {
+    "heading": "M058 · ST7789 TFT",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "SPI",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 64
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO18",
+        "SCK"
+       ],
+       [
+        "GPIO23",
+        "MOSI"
+       ],
+       [
+        "GPIO27",
+        "CS"
+       ],
+       [
+        "GPIO26",
+        "DC"
+       ],
+       [
+        "GPIO25",
+        "RST"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Color SPI display, for example 240×240 pixels. The diagram covers a 3.3 V version with CS."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "For a desktop HA status display, use four colored corners to check rotation and offsets first."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "The backlight may need a separate driver. The parallel T-Display S3 uses different wiring."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   display/mipi_spi",
+      "url": "https://esphome.io/components/display/mipi_spi/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 46,
+  "title": "Displays, audio and other modules   /   2",
+  "sections": [
+   {
+    "heading": "M059 · Waveshare e-Paper",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "SPI",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 65
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO18",
+        "CLK"
+       ],
+       [
+        "GPIO23",
+        "DIN"
+       ],
+       [
+        "GPIO27",
+        "CS"
+       ],
+       [
+        "GPIO26",
+        "DC"
+       ],
+       [
+        "GPIO25",
+        "RST"
+       ],
+       [
+        "GPIO33",
+        "BUSY"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "SPI with a separate BUSY input. Size, controller and revision together identify the exact model."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Update a room summary infrequently. Include a timestamp because the last image may remain visible without power."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Use a 3.3 V version with an interface board. Wait for the full refresh cycle to finish before sleeping."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   display/waveshare_epaper",
+      "url": "https://esphome.io/components/display/waveshare_epaper/"
+     }
+    ]
+   },
+   {
+    "heading": "M060 · MFRC522 / RC522",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "SPI",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 66
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO18",
+        "SCK"
+       ],
+       [
+        "GPIO23",
+        "MOSI"
+       ],
+       [
+        "GPIO19",
+        "MISO"
+       ],
+       [
+        "GPIO27",
+        "SDA/CS"
+       ],
+       [
+        "GPIO26",
+        "RST"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "13.56 MHz RFID reader in SPI mode. On many modules SDA serves as CS here."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Use a known card to select a workshop profile or start a playlist. Wait for card removal before another read."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "UIDs can be copied. Do not rely on a UID alone for access control. Metal behind the coil can sharply reduce range."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   binary_sensor/rc522",
+      "url": "https://esphome.io/components/binary_sensor/rc522/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 47,
+  "title": "Displays, audio and other modules   /   3",
+  "sections": [
+   {
+    "heading": "M061 · INMP441",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²S",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 67
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VDD"
+       ],
+       [
+        "GND",
+        "GND+L/R"
+       ],
+       [
+        "GPIO26",
+        "SCK"
+       ],
+       [
+        "GPIO25",
+        "WS"
+       ],
+       [
+        "GPIO33",
+        "SD"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Digital I²S microphone. SCK carries the bit clock, WS selects the channel and SD carries data. Ground L/R for the left channel."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "For a local voice endpoint, test intelligibility in silence and again during audio playback."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Keep the bottom sound port clear. The microphone alone provides no echo cancellation. Consider an S3 with PSRAM for a full audio setup."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   microphone/i2s_audio",
+      "url": "https://esphome.io/components/microphone/i2s_audio/"
+     }
+    ]
+   },
+   {
+    "heading": "M062 · MAX98357A",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "I²S",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 68
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "5V",
+        "VIN"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO26",
+        "BCLK"
+       ],
+       [
+        "GPIO25",
+        "LRC"
+       ],
+       [
+        "GPIO22",
+        "DIN"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "I²S mono amplifier with 3.3 V input logic. Size its supply separately. The diagram assumes an enabled module."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Try short local feedback tones at low volume first. Connect the speaker between SPK+ and SPK−."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Never ground either speaker output. Plan amplifier supply current and microphone acoustic isolation separately."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   speaker/i2s_audio",
+      "url": "https://esphome.io/components/speaker/i2s_audio/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 48,
+  "title": "Displays, audio and other modules   /   4",
+  "sections": [
+   {
+    "heading": "M063 · WS2812B",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "RMT",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 69
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "5V",
+        "+5V"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO25",
+        "DIN",
+        "AHCT125 then 330 Ω"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Addressable RGB chain. Drive DIN on the first LED. The arrow shows the data direction."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Set the color order with one LED, then expand the chain at limited brightness."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Use a 5 V 74AHCT125 with /OE grounded and 100 nF local decoupling. Use a separately fused supply. Keep LED current off the DevKit."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   light/esp32_rmt_led_strip",
+      "url": "https://esphome.io/components/light/esp32_rmt_led_strip/"
+     }
+    ]
+   },
+   {
+    "heading": "M064 · SG90 servo",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "PWM",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 70
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "5V",
+        "V+"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO25",
+        "signal",
+        "50 Hz"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Small position servo, often controlled at 50 Hz. Pulse width sets position."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Move a light pointer over a printed scale. Start unloaded at the center and calibrate over a narrow range."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Use separate 5 V power and common GND. Verify 3.3 V signal compatibility. Mechanical end stops can cause overcurrent."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   servo",
+      "url": "https://esphome.io/components/servo/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 49,
+  "title": "Displays, audio and other modules   /   5",
+  "sections": [
+   {
+    "heading": "M065 · MOSFET driver",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "Output",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 71
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "5V",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO25",
+        "IN",
+        "3.3 V signal"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Logic-level low-side DC switch module controlled by 3.3 V. Vary PWM duty cycle to adjust output."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Connect a single-color 5 V LED strip's negative lead to OUT− and its positive lead to the fused supply positive."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Gate threshold alone is insufficient. Check on-resistance at 3.3 V, thermal load and the off state at startup."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   output/ledc",
+      "url": "https://esphome.io/components/output/ledc/"
+     }
+    ]
+   },
+   {
+    "heading": "M066 · Relay module",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "Output",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 72
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "5V",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO25",
+        "IN",
+        "3.3 V signal"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "5 V driver board with verified 3.3 V IN and isolated dry contacts labeled COM, NO and NC."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "For testing, wire COM and NO in series with the switch of a separate battery-powered LED lamp. Check restart behavior."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Low-voltage testing only. Invert logic for active LOW. Set a safe hardware state before firmware starts."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   switch/gpio",
+      "url": "https://esphome.io/components/switch/gpio/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 50,
+  "title": "Displays, audio and other modules   /   6",
+  "sections": [
+   {
+    "heading": "M067 · NEO-6M GPS",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "UART",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 73
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO16",
+        "TX",
+        "9600"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Positioning receiver that sends NMEA sentences, often at 9600 bit/s. The diagram assumes a 3.3 V development board."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Report coordinates and time from a mobile station. Include satellite count and fix age with the position."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Face the ceramic antenna toward the sky. Indoors, UART traffic may continue without a valid fix."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   gps",
+      "url": "https://esphome.io/components/gps/"
+     }
+    ]
+   },
+   {
+    "heading": "M068 · R503 fingerprint reader",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "UART",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 74
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO16",
+        "TX"
+       ],
+       [
+        "GPIO17",
+        "RX"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Serial reader with locally stored templates. A common speed is 57600 bit/s. The diagram covers a 3.3 V R503."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "Send only a local ID to select your own desktop profile. Test template deletion too."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "LED and touch sensor leads vary. Verify the connector diagram. Use an additional access control factor."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   fingerprint_grow",
+      "url": "https://esphome.io/components/fingerprint_grow/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 51,
+  "title": "Displays, audio and other modules   /   7",
+  "sections": [
+   {
+    "heading": "M069 · TCS3200",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "Pulse",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 75
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC+S0"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GND",
+        "S1+S2+S3"
+       ],
+       [
+        "GND",
+        "/OE"
+       ],
+       [
+        "GPIO27",
+        "OUT"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Color-filtered photodiodes with frequency output. S0 high and S1 low typically select 20% scaling."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "For red, set S2 and S3 low. Keep lighting and distance constant. Divide pulse_meter readings in pulses per minute by 60 for Hz."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Use only 3.3 V outputs. For full color, sequence S2/S3 and sample each setting separately. Use a hardware counter at high frequencies."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   pulse_meter",
+      "url": "https://esphome.io/components/sensor/pulse_meter/"
+     }
+    ]
+   },
+   {
+    "heading": "M070 · Analog pulse sensor",
+    "blocks": [
+     {
+      "type": "busline",
+      "bus": "ADC",
+      "board": "DevKitC V4 WROOM-32E"
+     },
+     {
+      "type": "figure",
+      "img": 76
+     },
+     {
+      "type": "table",
+      "head": [
+       "ESP vagy táp",
+       "Modul",
+       "Feltétel"
+      ],
+      "rows": [
+       [
+        "3V3",
+        "VCC"
+       ],
+       [
+        "GND",
+        "GND"
+       ],
+       [
+        "GPIO34",
+        "AO",
+        "0–3.3 V"
+       ]
+      ]
+     },
+     {
+      "type": "label",
+      "label": "Function",
+      "text": "Reflective optical sensor with amplified analog output. The pictured MAX30102 is a digital I²C optical module, typically at 0x57."
+     },
+     {
+      "type": "label",
+      "label": "HA project",
+      "text": "In an educational experiment, observe interference from hand movements and ambient light. Send only aggregated test data to HA."
+     },
+     {
+      "type": "label",
+      "label": "Caution",
+      "text": "Default ADC sampling is too slow for waveforms. The diagram applies only to the analog version. Do not draw medical conclusions."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome   /   adc",
+      "url": "https://esphome.io/components/sensor/adc/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 52,
+  "title": "Flashing your first device",
+  "sections": [
+   {
+    "heading": "01    Identify the board",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "These examples target the ESP32-DevKitC V4 WROOM-32E. Have a USB data cable, short wires, a multimeter and a verified 3.3 V sensor ready. Leave the GPIOs disconnected for now."
+     }
+    ]
+   },
+   {
+    "heading": "02    Device Builder",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Open ESPHome Device Builder in HAOS. Create a device with a unique name. Keep the encryption key and OTA password generated by the wizard. Match the names on the next page to your secrets.yaml keys."
+     }
+    ]
+   },
+   {
+    "heading": "03    Validate and install",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Run Validate, then compile. Plug the USB cable into the computer that will flash the board. Browser installation requires a browser with serial port support and a secure context. Confirm the serial port."
+     }
+    ]
+   },
+   {
+    "heading": "04    First startup",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "If the classic board fails to enter download mode, hold BOOT, briefly press EN and release BOOT as the connection starts. Look for the IP address in the logs. Use a 2.4 GHz network."
+     }
+    ]
+   },
+   {
+    "heading": "05    Home Assistant",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Go to Settings → Devices & services → ESPHome. Accept the discovered device or enter its IP address and your key. The local API works without an MQTT broker. Future firmware updates can use OTA."
+     }
+    ]
+   },
+   {
+    "heading": "06    Acceptance test",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Disconnect power before wiring the module. Check logs, units, unavailable states and restart behavior. Save the working configuration and exact version. These documentation examples have not been compiled or tested on hardware."
+     },
+     {
+      "type": "link",
+      "text": "Native API",
+      "url": "https://esphome.io/components/api/"
+     },
+     {
+      "type": "link",
+      "text": "OTA",
+      "url": "https://esphome.io/components/ota/esphome/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 53,
+  "title": "Base configuration • WROOM-32E",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "para",
+      "text": "This is the only complete base file. Try each subsequent block separately with this file. Define your own wifi_ssid, wifi_password, api_key and ota_password entries in secrets.yaml."
+     },
+     {
+      "type": "code",
+      "lang": "yaml",
+      "text": "esphome:\n  name: workshop-test\n  friendly_name: Workshop test\n\nesp32:\n  variant: esp32\n  framework:\n    type: esp-idf\n\nlogger:\n\napi:\n  encryption:\n    key: !secret api_key\n\nota:\n  - platform: esphome\n    password: !secret ota_password\n\nwifi:\n  ssid: !secret wifi_ssid\n  password: !secret wifi_password"
+     }
+    ]
+   },
+   {
+    "heading": "Setup",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Use the Base64-encoded 32-byte key generated by Device Builder. Give each device a unique name on the network. Keep passwords and keys out of public Git repositories."
+     }
+    ]
+   },
+   {
+    "heading": "Verification",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Check that the device still appears in HA after two restarts. The base file does not create any measurement entities yet."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome • esp32",
+      "url": "https://esphome.io/components/esp32/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 54,
+  "title": "Filament dry box • SHT40 + BH1750",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Two modules share one I²C bus. Connect both VCC pins to 3V3 and both grounds to common GND. Both SDA lines go to GPIO21 and both SCL lines to GPIO22. Light can provide an extra clue that the lid has opened."
+     },
+     {
+      "type": "code",
+      "lang": "yaml",
+      "text": "i2c:\n  sda: GPIO21\n  scl: GPIO22\n  scan: true\n  frequency: 50kHz\n\nsensor:\n  - platform: sht4x\n    address: 0x44\n    temperature:\n      name: \"Box temperature\"\n    humidity:\n      name: \"Box humidity\"\n    update_interval: 60s\n  - platform: bh1750\n    address: 0x23\n    name: \"Box light\"\n    update_interval: 10s"
+     }
+    ]
+   },
+   {
+    "heading": "Setup",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Omit the second platform block if using only an SHT40. With both modules, expect 0x44 and 0x23 in the logs. Cover the light sensor, then shine a light on it."
+     }
+    ]
+   },
+   {
+    "heading": "Verification",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Compare RH before and after opening the lid at the same temperature. RH describes the air in the box. It cannot directly measure moisture inside the filament."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome • sensor/sht4x",
+      "url": "https://esphome.io/components/sensor/sht4x/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 55,
+  "title": "Pipe temperature • DS18B20",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "para",
+      "text": "For three-wire operation, connect VDD to 3V3, GND to common ground and DQ to GPIO27. Fit a 4.7 kΩ resistor between DQ and 3V3."
+     },
+     {
+      "type": "code",
+      "lang": "yaml",
+      "text": "one_wire:\n  - platform: gpio\n    pin: GPIO27\n\nsensor:\n  - platform: dallas_temp\n    name: \"Pipe temperature\"\n    resolution: 12\n    update_interval: 30s"
+     }
+    ]
+   },
+   {
+    "heading": "Setup",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Start with one probe. For two, read both IDs from the logs. Create separate dallas_temp entries with distinct address values for the supply and return lines."
+     }
+    ]
+   },
+   {
+    "heading": "Verification",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Measure the offset between the two probes at the same temperature. Warm one by hand and check that the temperature difference changes in the expected direction."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome • sensor/dallas_temp",
+      "url": "https://esphome.io/components/sensor/dallas_temp/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 56,
+  "title": "Gate position • two contacts",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Connect two independent normally open reed switches between GPIO32 and GND and between GPIO33 and GND. This test reads position only. It does not control the motor."
+     },
+     {
+      "type": "code",
+      "lang": "yaml",
+      "text": "binary_sensor:\n  - platform: gpio\n    name: \"Closed limit active\"\n    pin:\n      number: GPIO32\n      mode: INPUT_PULLUP\n      inverted: true\n    filters:\n      - delayed_on: 70ms\n      - delayed_off: 70ms\n  - platform: gpio\n    name: \"Open limit active\"\n    pin:\n      number: GPIO33\n      mode: INPUT_PULLUP\n      inverted: true\n    filters:\n      - delayed_on: 70ms\n      - delayed_off: 70ms"
+     }
+    ]
+   },
+   {
+    "heading": "Setup",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "First contact only = closed. Second only = open. Both active = fault. Neither active = intermediate or unknown. This alone does not prove movement."
+     }
+    ]
+   },
+   {
+    "heading": "Verification",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "A Shelly pulse cannot confirm an end position. Send a notification if the state remains unknown beyond the normal travel time."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome • binary_sensor/gpio",
+      "url": "https://esphome.io/components/binary_sensor/gpio/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 57,
+  "title": "Presence detection • LD2410",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Use stable 5 V and a common ground. Radar TX → GPIO16, radar RX → GPIO17. Use this WROOM-32E example only with verified 3.3 V UART logic."
+     },
+     {
+      "type": "code",
+      "lang": "yaml",
+      "text": "uart:\n  tx_pin: GPIO17\n  rx_pin: GPIO16\n  baud_rate: 256000\n  parity: NONE\n  stop_bits: 1\n\nld2410:\n\nbinary_sensor:\n  - platform: ld2410\n    has_target:\n      name: \"Presence\"\n    has_moving_target:\n      name: \"Moving target\"\n    has_still_target:\n      name: \"Stationary target\""
+     }
+    ]
+   },
+   {
+    "heading": "Setup",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Test an empty room with a fan running, a moving person and someone sitting still for five minutes. Narrow the monitored range gates based on the distances of false detections."
+     }
+    ]
+   },
+   {
+    "heading": "Verification",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Use a PIR for fast light activation if needed. Switch off only after sustained radar absence. Treat an unavailable sensor as an unknown state."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome • sensor/ld2410",
+      "url": "https://esphome.io/components/sensor/ld2410/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 58,
+  "title": "Soil probe • two-point calibration",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Connect AO to GPIO34 and share GND. The 2.55 V and 1.18 V values below are examples. Omit the second platform for the first reading, then enter your own values."
+     },
+     {
+      "type": "code",
+      "lang": "yaml",
+      "text": "sensor:\n  - platform: adc\n    pin: GPIO34\n    id: soil_v\n    name: \"Probe voltage\"\n    attenuation: auto\n    update_interval: 30s\n  - platform: copy\n    source_id: soil_v\n    name: \"Relative soil moisture\"\n    unit_of_measurement: \"%\"\n    device_class: moisture\n    filters:\n      - calibrate_linear:\n          - 1.18 -> 100.0\n          - 2.55 -> 0.0\n      - clamp:\n          min_value: 0\n          max_value: 100"
+     }
+    ]
+   },
+   {
+    "heading": "Setup",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Calibrate in the same soil at the same insertion depth. Halfway between the two sample voltages, expect about 50%. This is a relative scale."
+     }
+    ]
+   },
+   {
+    "heading": "Verification",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Keep the raw voltage too. After clamping, a disconnected cable or a signal stuck at a limit can look like a plausible percentage."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome • sensor/adc",
+      "url": "https://esphome.io/components/sensor/adc/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 59,
+  "title": "BLE proxy • wireless link",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "para",
+      "text": "This test needs only the base board and configuration, with no external circuitry. Provide continuous power and choose a spot near the BLE device with good Wi-Fi coverage."
+     },
+     {
+      "type": "code",
+      "lang": "yaml",
+      "text": "esp32_ble_tracker:\n\nbluetooth_proxy:\n  active: true\n\nsensor:\n  - platform: wifi_signal\n    name: \"Proxy Wi-Fi RSSI\"\n    update_interval: 60s\n  - platform: uptime\n    name: \"Proxy uptime\""
+     }
+    ]
+   },
+   {
+    "heading": "Setup",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "The first firmware with BLE may require USB flashing because of a partition change. The active option enables forwarding of active connections. Active scanning has a separate setting."
+     }
+    ]
+   },
+   {
+    "heading": "Verification",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Find the remote adapter in the HA Bluetooth integration. Confirm reception with a supported sensor. Wi-Fi RSSI measures the link between the proxy and its access point."
+     },
+     {
+      "type": "link",
+      "text": "ESPHome • bluetooth_proxy",
+      "url": "https://esphome.io/components/bluetooth_proxy/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 60,
+  "title": "Your first HA automation",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "code",
+      "lang": "yaml",
+      "text": "alias: High filament box humidity\ntriggers:\n  - trigger: numeric_state\n    entity_id: sensor.box_humidity\n    above: 35\n    for: \"00:20:00\"\nactions:\n  - action: persistent_notification.create\n    data:\n      notification_id: filament_box\n      title: \"Check the filament box\"\n      message: \"Humidity has stayed above 35% for 20 minutes.\"\nmode: single"
+     }
+    ]
+   },
+   {
+    "heading": "Where does the code go?",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Paste it into the YAML view of the Home Assistant automation editor. Replace entity_id with the actual ID from Developer Tools. Adjust the 35% test threshold to your material and storage conditions."
+     }
+    ]
+   },
+   {
+    "heading": "What triggers it?",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "The timer starts when the reading crosses above the threshold. If it is already high at startup, this trigger alone will not alert immediately. Restarting or reloading automations interrupts the for timer."
+     }
+    ]
+   },
+   {
+    "heading": "Quick test",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Temporarily shorten the delay to 30 seconds and set a threshold you can cross. Check the trigger in the automation trace. Restore the original values afterward."
+     }
+    ]
+   },
+   {
+    "heading": "For everyday use",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Add an alert for unavailable readings and a periodic state check. To suppress repeat alerts, use a helper that resets only below a lower threshold."
+     },
+     {
+      "type": "link",
+      "text": "HA • numeric_state",
+      "url": "https://www.home-assistant.io/docs/automation/trigger/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 61,
+  "title": "Will they work together?",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "table",
+      "head": [
+       "Combination",
+       "Conflict",
+       "Solution"
+      ],
+      "rows": [
+       [
+        "SHT40 + SHT31",
+        "0x44",
+        "SHT31 ADDR → 0x45"
+       ],
+       [
+        "DS3231 + MPU6050",
+        "0x68",
+        "Set MPU AD0 for 0x69 if free"
+       ],
+       [
+        "VL53L0X + TCS34725",
+        "0x29",
+        "XSHUT + new address or multiplexer"
+       ],
+       [
+        "INA219 + INA226",
+        "0x40",
+        "Set jumper per manufacturer's table"
+       ],
+       [
+        "PMS5003 + LD2410",
+        "RX16",
+        "Use two UARTs with distinct pins and rates"
+       ],
+       [
+        "Reed + DS18B20",
+        "GPIO27",
+        "Move reed switch to GPIO32"
+       ],
+       [
+        "WS2812B + servo",
+        "GPIO25",
+        "Separate outputs and adequate power"
+       ],
+       [
+        "WROVER + radar",
+        "16 / 17",
+        "Map UART to available GPIOs"
+       ],
+       [
+        "Two SHT40 sensors",
+        "Fixed address",
+        "TCA9548A or second I²C bus"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "heading": "Combined test • one DevKitC V4",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "SHT40 at 0x44, BH1750 at 0x23 and SSD1306 at 0x3C share pins 21/22. Radar uses 16/17, reed switch 32, DS18B20 27 and soil probe 34. These assignments avoid pin conflicts on the specified WROOM board. Calculate the power budget separately."
+     }
+    ]
+   },
+   {
+    "heading": "Combining YAML",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Use one top-level sensor: key per file with a list of platforms underneath. The same applies to binary_sensor:. For two UARTs or I²C buses, assign unique IDs and reference the correct bus ID in each component."
+     }
+    ]
+   },
+   {
+    "heading": "Testing and rollback",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Add one component at a time. At each step, check serial logs, restarts, measurement timing and supply voltage. Save the last working version before making changes."
+     },
+     {
+      "type": "link",
+      "text": "I²C multiplexer",
+      "url": "https://esphome.io/components/tca9548a/"
+     },
+     {
+      "type": "link",
+      "text": "Serial bus",
+      "url": "https://esphome.io/components/uart/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 62,
+  "title": "Enclosures and long-term operation",
+  "sections": [
+   {
+    "heading": "Printed enclosure • start with a test piece",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Measure your board including solder tips, connectors and the plugged-in cable. Print a test rim just 5–10 mm tall. Start with 0.3 mm clearance per side and adjust for your printer and material."
+     }
+    ]
+   },
+   {
+    "heading": "Antenna and sensor",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Place the PCB antenna near the enclosure edge. Keep metal, cables and conductive filament away. Give the thermometer its own ventilated compartment. Leave a clear opening in front of PIR lenses and optics."
+     }
+    ]
+   },
+   {
+    "heading": "Mounting and service access",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Use standoffs, cable strain relief and a removable cover. Keep BOOT, RESET and USB accessible. Label the board, supply voltage, connector orientation and firmware name."
+     }
+    ]
+   },
+   {
+    "heading": "Outdoor measurements",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Point connectors down and add a drip loop. Allow air to circulate behind the radiation shield louvers. A printed enclosure alone cannot guarantee water resistance. Moisture and UV exposure may call for a rated housing."
+     }
+    ]
+   },
+   {
+    "heading": "Estimating battery life",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "In a 300 s cycle, 5 s × 100 mA plus 295 s × 0.1 mA averages 1.765 mA. At the same voltage, a 2,000 mAh source with 80% usable capacity would last about 38 days. Measure the actual current of the whole board."
+     }
+    ]
+   },
+   {
+    "heading": "Sleeping devices",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "The power LED, USB bridge and regulator may draw more than the chip. Allow enough time for measurement and API connection. Provide a maintenance mode that stays awake for OTA. Continuous radar and proxy operation favor a permanent supply."
+     },
+     {
+      "type": "link",
+      "text": "Deep sleep",
+      "url": "https://esphome.io/components/deep_sleep/"
+     },
+     {
+      "type": "link",
+      "text": "Bluetooth proxy",
+      "url": "https://esphome.io/components/bluetooth_proxy/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 63,
+  "title": "Troubleshooting on the bench",
+  "sections": [
+   {
+    "heading": "No serial port",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Check the data cable and another USB socket, then the OS device list, bridge type (CP210x, CH340 or native USB) and whether another program has the port open. Change one thing at a time."
+     }
+    ]
+   },
+   {
+    "heading": "Brownout or random reset",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Disconnect heavy loads. Try a short cable and stable supply. Measure voltage at the board under load. A multimeter may miss very brief voltage dips."
+     }
+    ]
+   },
+   {
+    "heading": "I²C scan finds nothing or every address responds",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Check common ground and SDA/SCL order. Both signals should idle high. Disconnect modules and reconnect one at a time. If the address appears but the driver fails, check the exact chip type."
+     }
+    ]
+   },
+   {
+    "heading": "No UART data",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Cross TX and RX, share GND and check the baud rate and 8N1 settings. Keep the logger off the same physical serial port. Identify power pins from the pinout, never from wire colors alone."
+     }
+    ]
+   },
+   {
+    "heading": "Unavailable in HA",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Check the Wi-Fi IP address and connection stability in the logs, then port 6053 and the API key. If the network is stable and only one entity drops out, suspect a sensor or bus fault."
+     }
+    ]
+   },
+   {
+    "heading": "Before putting the device into service",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Test a cold start, power loss, router and HA restarts, and a disconnected sensor. Provide a distinct unknown state. Log at least one full usage cycle before relying on the measurement for automation."
+     },
+     {
+      "type": "link",
+      "text": "Ethernet",
+      "url": "https://esphome.io/components/ethernet/"
+     },
+     {
+      "type": "link",
+      "text": "HA • notifications",
+      "url": "https://www.home-assistant.io/integrations/persistent_notification/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 64,
+  "title": "Sources and data model",
+  "sections": [
+   {
+    "heading": "Using the links",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Each module links to the relevant ESPHome component page. For generic GPIO, ADC and PWM, this explains how to process the signal. Check the specific clone's data sheet for supply voltage, pin order and load limits."
+     }
+    ]
+   },
+   {
+    "heading": "Photos and illustrations",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "The two supplied collages are ESP32 top 8 device.jpg and Sensor module inspiration.jpg. Images labeled EXAMPLE PHOTO come from the second collage. The other illustrations are original functional sketches. Icon pin counts and positions are illustrative. Follow the labeled connections."
+     }
+    ]
+   },
+   {
+    "heading": "Importing the original Markdown file",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "The JSON code block at the end of the original Markdown file contains 70 modules. Each record has an id and a physical PDF page number in page. The wiring array contains board_pin, module_pin and condition. The address is a hexadecimal string or null. Board selection has its own chapter."
+     }
+    ]
+   },
+   {
+    "heading": "Filtering and search",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Index the name, category, bus and application. Names separated by a slash share one card. The same board_pin in two records may be valid. For example, several devices can share an I²C bus."
+     },
+     {
+      "type": "link",
+      "text": "Espressif • development kits",
+      "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/"
+     },
+     {
+      "type": "link",
+      "text": "ESPHome • component catalog",
+      "url": "https://esphome.io/components/"
+     },
+     {
+      "type": "link",
+      "text": "Home Assistant • ESPHome",
+      "url": "https://www.home-assistant.io/integrations/esphome/"
+     },
+     {
+      "type": "link",
+      "text": "Espressif • GPIO and startup",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/gpio.html"
+     },
+     {
+      "type": "link",
+      "text": "Adafruit • ultrasonic sensors and level shifting",
+      "url": "https://learn.adafruit.com/ultrasonic-sonar-distance-sensors/pinouts"
+     },
+     {
+      "type": "link",
+      "text": "ESPHome • copying sensor data",
+      "url": "https://esphome.io/components/copy/"
+     },
+     {
+      "type": "link",
+      "text": "HA • numeric state trigger",
+      "url": "https://www.home-assistant.io/triggers/numeric_state/"
+     },
+     {
+      "type": "link",
+      "text": "ESPHome • voice assistant",
+      "url": "https://esphome.io/components/voice_assistant/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 65,
+  "title": "Alphabetical index   /   1",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "index",
+      "term": "1-Wire",
+      "page": 15
+     },
+     {
+      "type": "index",
+      "term": "10 kΩ NTC thermistor",
+      "page": 20
+     },
+     {
+      "type": "index",
+      "term": "3D printing",
+      "page": 62
+     },
+     {
+      "type": "index",
+      "term": "ADC",
+      "page": 15
+     },
+     {
+      "type": "index",
+      "term": "ADS1115",
+      "page": 42
+     },
+     {
+      "type": "index",
+      "term": "AHT20",
+      "page": 18
+     },
+     {
+      "type": "index",
+      "term": "AM2302",
+      "page": 18
+     },
+     {
+      "type": "index",
+      "term": "Analog pulse sensor",
+      "page": 51
+     },
+     {
+      "type": "index",
+      "term": "Base configuration • WROOM-32E",
+      "page": 53
+     },
+     {
+      "type": "index",
+      "term": "Battery",
+      "page": 62
+     },
+     {
+      "type": "index",
+      "term": "BH1750",
+      "page": 31
+     },
+     {
+      "type": "index",
+      "term": "BLE proxy • wireless link",
+      "page": 59
+     },
+     {
+      "type": "index",
+      "term": "BME280",
+      "page": 19
+     },
+     {
+      "type": "index",
+      "term": "BME680",
+      "page": 22
+     },
+     {
+      "type": "index",
+      "term": "BMP280",
+      "page": 19
+     },
+     {
+      "type": "index",
+      "term": "BOOT",
+      "page": 14
+     },
+     {
+      "type": "index",
+      "term": "Brownout",
+      "page": 63
+     },
+     {
+      "type": "index",
+      "term": "Buses and shared wiring",
+      "page": 15
+     },
+     {
+      "type": "index",
+      "term": "Camera, Ethernet and BLE",
+      "page": 12
+     },
+     {
+      "type": "index",
+      "term": "Capacitive soil probe",
+      "page": 37
+     },
+     {
+      "type": "index",
+      "term": "Chip families at a glance",
+      "page": 5
+     },
+     {
+      "type": "index",
+      "term": "CO2",
+      "page": 23
+     },
+     {
+      "type": "index",
+      "term": "Compact and integrated boards",
+      "page": 11
+     },
+     {
+      "type": "index",
+      "term": "Contents and how to use this atlas",
+      "page": 2
+     },
+     {
+      "type": "index",
+      "term": "D1 mini",
+      "page": 11
+     },
+     {
+      "type": "index",
+      "term": "Deep sleep",
+      "page": 62
+     },
+     {
+      "type": "index",
+      "term": "DHT11",
+      "page": 18
+     },
+     {
+      "type": "index",
+      "term": "DHT11 / DHT22",
+      "page": 18
+     },
+     {
+      "type": "index",
+      "term": "DHT22",
+      "page": 18
+     },
+     {
+      "type": "index",
+      "term": "Digital Hall sensor",
+      "page": 30
+     },
+     {
+      "type": "index",
+      "term": "DS18B20",
+      "page": 20
+     },
+     {
+      "type": "index",
+      "term": "DS3231",
+      "page": 44
+     },
+     {
+      "type": "index",
+      "term": "EC11 rotary encoder",
+      "page": 35
+     },
+     {
+      "type": "index",
+      "term": "Enclosures and long-term operation",
+      "page": 62
+     },
+     {
+      "type": "index",
+      "term": "ESP32",
+      "page": 5
+     },
+     {
+      "type": "index",
+      "term": "ESP32-C2",
+      "page": 5
+     },
+     {
+      "type": "index",
+      "term": "ESP32-C3",
+      "page": 5
+     },
+     {
+      "type": "index",
+      "term": "ESP32-C3-DevKitM-1",
+      "page": 7
+     },
+     {
+      "type": "index",
+      "term": "ESP32-C5",
+      "page": 5
+     },
+     {
+      "type": "index",
+      "term": "ESP32-C6",
+      "page": 5
+     },
+     {
+      "type": "index",
+      "term": "ESP32-C6-DevKitC-1 v1.2",
+      "page": 9
+     },
+     {
+      "type": "index",
+      "term": "ESP32-C61",
+      "page": 5
+     },
+     {
+      "type": "index",
+      "term": "ESP32-CAM",
+      "page": 12
+     },
+     {
+      "type": "index",
+      "term": "ESP32-DevKitC V4",
+      "page": 6
+     },
+     {
+      "type": "index",
+      "term": "ESP32-H2",
+      "page": 5
+     },
+     {
+      "type": "index",
+      "term": "ESP32-P4",
+      "page": 5
+     },
+     {
+      "type": "index",
+      "term": "ESP32-S2",
+      "page": 5
+     },
+     {
+      "type": "index",
+      "term": "ESP32-S3",
+      "page": 5
+     },
+     {
+      "type": "index",
+      "term": "ESP32-S3-DevKitC-1 v1.1",
+      "page": 8
+     },
+     {
+      "type": "index",
+      "term": "ESP8266",
+      "page": 5
+     },
+     {
+      "type": "index",
+      "term": "Filament dry box • SHT40 + BH1750",
+      "page": 54
+     },
+     {
+      "type": "index",
+      "term": "Flashing your first device",
+      "page": 52
+     },
+     {
+      "type": "index",
+      "term": "Float switch",
+      "page": 38
+     },
+     {
+      "type": "index",
+      "term": "Four choices behind a board name",
+      "page": 4
+     },
+     {
+      "type": "index",
+      "term": "Gate position • two contacts",
+      "page": 56
+     },
+     {
+      "type": "index",
+      "term": "GPIO",
+      "page": 15
+     },
+     {
+      "type": "index",
+      "term": "Grove",
+      "page": 11
+     },
+     {
+      "type": "index",
+      "term": "GY-521",
+      "page": 39
+     },
+     {
+      "type": "index",
+      "term": "HC-SR04",
+      "page": 28
+     },
+     {
+      "type": "index",
+      "term": "HC-SR501 PIR",
+      "page": 26
+     },
+     {
+      "type": "index",
+      "term": "HMC5883L",
+      "page": 40
+     },
+     {
+      "type": "index",
+      "term": "How does data reach Home Assistant?",
+      "page": 13
+     },
+     {
+      "type": "index",
+      "term": "HX711",
+      "page": 40
+     },
+     {
+      "type": "index",
+      "term": "I²C",
+      "page": 15
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 66,
+  "title": "Alphabetical index   /   2",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "index",
+      "term": "I²S",
+      "page": 15
+     },
+     {
+      "type": "index",
+      "term": "Identifying sensors",
+      "page": 16
+     },
+     {
+      "type": "index",
+      "term": "Identifying the eight example boards",
+      "page": 10
+     },
+     {
+      "type": "index",
+      "term": "INA219",
+      "page": 41
+     },
+     {
+      "type": "index",
+      "term": "INA226",
+      "page": 41
+     },
+     {
+      "type": "index",
+      "term": "INMP441",
+      "page": 47
+     },
+     {
+      "type": "index",
+      "term": "IR flame sensor",
+      "page": 33
+     },
+     {
+      "type": "index",
+      "term": "IR obstacle sensor",
+      "page": 29
+     },
+     {
+      "type": "index",
+      "term": "IR transmitter",
+      "page": 36
+     },
+     {
+      "type": "index",
+      "term": "LD2410B",
+      "page": 26
+     },
+     {
+      "type": "index",
+      "term": "LD2410B / LD2410C",
+      "page": 26
+     },
+     {
+      "type": "index",
+      "term": "LD2410C",
+      "page": 26
+     },
+     {
+      "type": "index",
+      "term": "LD2450",
+      "page": 27
+     },
+     {
+      "type": "index",
+      "term": "LDR photoresistor",
+      "page": 32
+     },
+     {
+      "type": "index",
+      "term": "Level shifting",
+      "page": 14
+     },
+     {
+      "type": "index",
+      "term": "LILYGO",
+      "page": 11
+     },
+     {
+      "type": "index",
+      "term": "LM35",
+      "page": 21
+     },
+     {
+      "type": "index",
+      "term": "LTR390",
+      "page": 32
+     },
+     {
+      "type": "index",
+      "term": "M5Stack",
+      "page": 11
+     },
+     {
+      "type": "index",
+      "term": "Matter",
+      "page": 13
+     },
+     {
+      "type": "index",
+      "term": "MAX30102",
+      "page": 51
+     },
+     {
+      "type": "index",
+      "term": "MAX31865",
+      "page": 22
+     },
+     {
+      "type": "index",
+      "term": "MAX3485",
+      "page": 44
+     },
+     {
+      "type": "index",
+      "term": "MAX6675",
+      "page": 21
+     },
+     {
+      "type": "index",
+      "term": "MAX98357A",
+      "page": 47
+     },
+     {
+      "type": "index",
+      "term": "MCP23017",
+      "page": 42
+     },
+     {
+      "type": "index",
+      "term": "MFRC522",
+      "page": 46
+     },
+     {
+      "type": "index",
+      "term": "MFRC522 / RC522",
+      "page": 46
+     },
+     {
+      "type": "index",
+      "term": "MH-Z19B",
+      "page": 23
+     },
+     {
+      "type": "index",
+      "term": "Microphone threshold module",
+      "page": 34
+     },
+     {
+      "type": "index",
+      "term": "MINI",
+      "page": 4
+     },
+     {
+      "type": "index",
+      "term": "MOSFET driver",
+      "page": 49
+     },
+     {
+      "type": "index",
+      "term": "MPR121",
+      "page": 35
+     },
+     {
+      "type": "index",
+      "term": "MPU6050",
+      "page": 39
+     },
+     {
+      "type": "index",
+      "term": "MPU6050 / GY-521",
+      "page": 39
+     },
+     {
+      "type": "index",
+      "term": "MQ-2",
+      "page": 25
+     },
+     {
+      "type": "index",
+      "term": "MQ-2 / MQ-3",
+      "page": 25
+     },
+     {
+      "type": "index",
+      "term": "MQ-3",
+      "page": 25
+     },
+     {
+      "type": "index",
+      "term": "MQTT",
+      "page": 13
+     },
+     {
+      "type": "index",
+      "term": "N8R8",
+      "page": 4
+     },
+     {
+      "type": "index",
+      "term": "NEO-6M GPS",
+      "page": 50
+     },
+     {
+      "type": "index",
+      "term": "NodeMCU",
+      "page": 11
+     },
+     {
+      "type": "index",
+      "term": "Olimex",
+      "page": 12
+     },
+     {
+      "type": "index",
+      "term": "OV2640",
+      "page": 12
+     },
+     {
+      "type": "index",
+      "term": "PCF8574",
+      "page": 43
+     },
+     {
+      "type": "index",
+      "term": "Pipe temperature • DS18B20",
+      "page": 55
+     },
+     {
+      "type": "index",
+      "term": "PIR",
+      "page": 26
+     },
+     {
+      "type": "index",
+      "term": "PMS5003",
+      "page": 24
+     },
+     {
+      "type": "index",
+      "term": "PoE",
+      "page": 12
+     },
+     {
+      "type": "index",
+      "term": "Power supply",
+      "page": 14
+     },
+     {
+      "type": "index",
+      "term": "Power, signals and startup",
+      "page": 14
+     },
+     {
+      "type": "index",
+      "term": "Presence detection • LD2410",
+      "page": 57
+     },
+     {
+      "type": "index",
+      "term": "PSRAM",
+      "page": 4
+     },
+     {
+      "type": "index",
+      "term": "PWM",
+      "page": 15
+     },
+     {
+      "type": "index",
+      "term": "QMC5883L",
+      "page": 40
+     },
+     {
+      "type": "index",
+      "term": "R503 fingerprint reader",
+      "page": 50
+     },
+     {
+      "type": "index",
+      "term": "Rain plate",
+      "page": 37
+     },
+     {
+      "type": "index",
+      "term": "Rain plate / water level strip",
+      "page": 37
+     },
+     {
+      "type": "index",
+      "term": "RC522",
+      "page": 46
+     },
+     {
+      "type": "index",
+      "term": "Reed switch",
+      "page": 27
+     },
+     {
+      "type": "index",
+      "term": "Relay module",
+      "page": 49
+     },
+     {
+      "type": "index",
+      "term": "RMT",
+      "page": 48
+     },
+     {
+      "type": "index",
+      "term": "RS-485",
+      "page": 44
+     },
+     {
+      "type": "index",
+      "term": "RS-485 / MAX3485",
+      "page": 44
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "page": 67,
+  "title": "Alphabetical index   /   3",
+  "sections": [
+   {
+    "heading": null,
+    "blocks": [
+     {
+      "type": "index",
+      "term": "SCD40",
+      "page": 23
+     },
+     {
+      "type": "index",
+      "term": "SCD40 / SCD41",
+      "page": 23
+     },
+     {
+      "type": "index",
+      "term": "SCD41",
+      "page": 23
+     },
+     {
+      "type": "index",
+      "term": "Servo",
+      "page": 48
+     },
+     {
+      "type": "index",
+      "term": "SG90 servo",
+      "page": 48
+     },
+     {
+      "type": "index",
+      "term": "SGP40",
+      "page": 24
+     },
+     {
+      "type": "index",
+      "term": "SGP40 / SGP41",
+      "page": 24
+     },
+     {
+      "type": "index",
+      "term": "SGP41",
+      "page": 24
+     },
+     {
+      "type": "index",
+      "term": "SHT31-D",
+      "page": 17
+     },
+     {
+      "type": "index",
+      "term": "SHT40",
+      "page": 17
+     },
+     {
+      "type": "index",
+      "term": "Soil probe • two-point calibration",
+      "page": 58
+     },
+     {
+      "type": "index",
+      "term": "Sources and data model",
+      "page": 64
+     },
+     {
+      "type": "index",
+      "term": "SPI",
+      "page": 15
+     },
+     {
+      "type": "index",
+      "term": "SPS30",
+      "page": 25
+     },
+     {
+      "type": "index",
+      "term": "SSD1306 OLED",
+      "page": 45
+     },
+     {
+      "type": "index",
+      "term": "ST7789 TFT",
+      "page": 45
+     },
+     {
+      "type": "index",
+      "term": "SuperMini",
+      "page": 11
+     },
+     {
+      "type": "index",
+      "term": "SW-420",
+      "page": 39
+     },
+     {
+      "type": "index",
+      "term": "T-Display-S3",
+      "page": 11
+     },
+     {
+      "type": "index",
+      "term": "TCA9548A",
+      "page": 43
+     },
+     {
+      "type": "index",
+      "term": "TCRT5000 line sensor",
+      "page": 29
+     },
+     {
+      "type": "index",
+      "term": "TCS3200",
+      "page": 51
+     },
+     {
+      "type": "index",
+      "term": "TCS34725",
+      "page": 33
+     },
+     {
+      "type": "index",
+      "term": "Thread",
+      "page": 13
+     },
+     {
+      "type": "index",
+      "term": "Tilt switch",
+      "page": 30
+     },
+     {
+      "type": "index",
+      "term": "Tipping bucket rain gauge",
+      "page": 38
+     },
+     {
+      "type": "index",
+      "term": "ToF",
+      "page": 28
+     },
+     {
+      "type": "index",
+      "term": "Troubleshooting",
+      "page": 63
+     },
+     {
+      "type": "index",
+      "term": "Troubleshooting on the bench",
+      "page": 63
+     },
+     {
+      "type": "index",
+      "term": "TSOP38238",
+      "page": 36
+     },
+     {
+      "type": "index",
+      "term": "TTP223",
+      "page": 34
+     },
+     {
+      "type": "index",
+      "term": "UART",
+      "page": 15
+     },
+     {
+      "type": "index",
+      "term": "VEML7700",
+      "page": 31
+     },
+     {
+      "type": "index",
+      "term": "VL53L0X",
+      "page": 28
+     },
+     {
+      "type": "index",
+      "term": "VOC",
+      "page": 24
+     },
+     {
+      "type": "index",
+      "term": "Voltage divider",
+      "page": 14
+     },
+     {
+      "type": "index",
+      "term": "W5500",
+      "page": 12
+     },
+     {
+      "type": "index",
+      "term": "water level strip",
+      "page": 37
+     },
+     {
+      "type": "index",
+      "term": "Waveshare e-Paper",
+      "page": 46
+     },
+     {
+      "type": "index",
+      "term": "Which board should you start with?",
+      "page": 3
+     },
+     {
+      "type": "index",
+      "term": "Will they work together?",
+      "page": 61
+     },
+     {
+      "type": "index",
+      "term": "WROOM",
+      "page": 4
+     },
+     {
+      "type": "index",
+      "term": "WROVER",
+      "page": 4
+     },
+     {
+      "type": "index",
+      "term": "WS2812B",
+      "page": 48
+     },
+     {
+      "type": "index",
+      "term": "XIAO ESP32C3",
+      "page": 11
+     },
+     {
+      "type": "index",
+      "term": "Your first HA automation",
+      "page": 60
+     },
+     {
+      "type": "index",
+      "term": "ZHA",
+      "page": 13
+     },
+     {
+      "type": "index",
+      "term": "Zigbee",
+      "page": 13
+     }
+    ]
+   },
+   {
+    "heading": "Reading the diagrams",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "The header layouts on pages 6–9 vary by board. Module diagrams use the WROOM-32E on page 6. The 5V label denotes a power rail. GPIO logic is always 3.3 V. Check for pin conflicts before combining circuits."
+     }
+    ]
+   },
+   {
+    "heading": "Navigation",
+    "blocks": [
+     {
+      "type": "para",
+      "text": "Click a row or use the PDF bookmarks. The footer links back here and to the index. Blue ESPHome links open the detailed documentation."
+     }
+    ]
+   }
+  ]
+ }
+]

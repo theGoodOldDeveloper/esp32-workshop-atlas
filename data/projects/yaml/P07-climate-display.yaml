@@ -1,0 +1,60 @@
+substitutions:
+  name: climate-display
+  friendly_name: Climate display
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+
+esp32:
+  variant: esp32
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  encryption:
+    key: !secret api_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+  scan: true
+
+sensor:
+  - platform: sht4x
+    address: 0x44
+    temperature:
+      name: "Temperature"
+      id: t
+    humidity:
+      name: "Humidity"
+      id: rh
+    update_interval: 30s
+
+font:
+  - file: "gfonts://Roboto"
+    id: big
+    size: 20
+  - file: "gfonts://Roboto"
+    id: small
+    size: 12
+
+display:
+  - platform: ssd1306_i2c
+    model: "SSD1306 128x64"
+    address: 0x3C
+    update_interval: 5s
+    lambda: |-
+      it.printf(0, 0, id(small), "%s", "${friendly_name}");
+      if (!isnan(id(t).state)) it.printf(0, 16, id(big), "%.1f °C", id(t).state);
+      if (!isnan(id(rh).state)) it.printf(0, 40, id(big), "%.0f %%", id(rh).state);

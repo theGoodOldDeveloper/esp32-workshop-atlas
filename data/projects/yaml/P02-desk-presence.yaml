@@ -1,0 +1,68 @@
+substitutions:
+  name: desk-presence
+  friendly_name: Desk presence
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+
+esp32:
+  variant: esp32
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  encryption:
+    key: !secret api_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+uart:
+  id: radar_uart
+  tx_pin: GPIO17
+  rx_pin: GPIO16
+  baud_rate: 256000
+  parity: NONE
+  stop_bits: 1
+
+ld2410:
+  uart_id: radar_uart
+
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+  scan: true
+
+binary_sensor:
+  - platform: ld2410
+    has_target:
+      name: "Presence"
+    has_moving_target:
+      name: "Moving target"
+    has_still_target:
+      name: "Stationary target"
+  - platform: gpio
+    name: "PIR motion"
+    pin:
+      number: GPIO35
+      mode: INPUT
+    device_class: motion
+
+sensor:
+  - platform: ld2410
+    moving_distance:
+      name: "Moving distance"
+    still_distance:
+      name: "Still distance"
+  - platform: bh1750
+    address: 0x23
+    name: "Desk illuminance"
+    update_interval: 10s

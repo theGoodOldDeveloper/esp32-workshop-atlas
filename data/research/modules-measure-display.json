@@ -1,0 +1,168 @@
+[
+  {
+    "id": "R018", "name": "INA3221", "names": { "en": "INA3221 three-channel power monitor", "hu": "INA3221 háromcsatornás teljesítménymérő" }, "cat": "measurement-bus", "bus": ["i2c"],
+    "k": "carrier", "chip": "INA3221", "al": ["3-channel current sensor"],
+    "addr": [{ "v": "0x40", "c": { "en": "A0 to GND (default)", "hu": "A0 GND-re (alap)" } }, { "v": "0x41–0x43", "c": { "en": "A0 to VS, SDA or SCL", "hu": "A0 VS-re, SDA-ra vagy SCL-re" } }],
+    "wiring": { "status": "typical", "pins": [{ "b": "3V3", "m": "VS" }, { "b": "GND", "m": "GND" }, { "b": "GPIO21", "m": "SDA" }, { "b": "GPIO22", "m": "SCL" }], "note": { "en": "All three channels share one ground.", "hu": "A három csatorna közös földet használ." } },
+    "text": {
+      "description": { "en": "Three high-side shunt channels with current, power, bus and shunt voltage each, plus summed values.", "hu": "Három felső oldali söntcsatorna, mindegyiken áram, teljesítmény, busz- és söntfeszültség, plusz összegzett értékek." },
+      "application": { "en": "Solar charger: panel, battery and load currents on one small board.", "hu": "Napelemes töltő: panel-, akku- és fogyasztóáram egy kis panelen." },
+      "caution": { "en": "Summed shunt voltage is only meaningful with identical shunts. In single-shot mode the update interval must exceed a full conversion plus 5 ms.", "hu": "Az összegzett söntfeszültség csak azonos söntöknél értelmes. Egyszeri módban a frissítés legyen hosszabb egy teljes konverzió + 5 ms-nál." }
+    },
+    "q": ["current", "voltage", "power"], "roles": ["power-monitor"], "rooms": ["garage", "workshop"], "tasks": ["energy", "battery-node"], "tech": ["shunt"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "p": [{ "k": "channels", "v": 3, "st": "ver" }, { "k": "shunt", "v": 0.1, "st": "ver", "c": { "en": "default setting", "hu": "alapbeállítás" } }, { "k": "max-bus-voltage", "v": 26, "st": "ds" }],
+    "es": { "p": ["ina3221"], "s": "official", "ver": true }, "diff": 2,
+    "other": { "en": "For one channel with energy counting the INA228 is the better part.", "hu": "Egy csatornához energiaszámlálással az INA228 a jobb." },
+    "needs": { "en": "I²C, common ground between all measured circuits.", "hu": "I²C, közös föld minden mért áramkörrel." },
+    "rel": [{ "t": "address-conflict", "id": "M049" }, { "t": "alternative", "id": "R019" }],
+    "src": [{ "u": "https://esphome.io/components/sensor/ina3221/", "t": "ESPHome – INA3221", "st": "ver", "d": "2026-12-15", "f": ["address", "entities", "shunt"] }]
+  },
+  {
+    "id": "R019", "name": "INA228", "names": { "en": "INA228 85 V power and energy monitor", "hu": "INA228 85 V-os teljesítmény- és energiamérő" }, "cat": "measurement-bus", "bus": ["i2c"],
+    "k": "carrier", "chip": "INA228", "al": ["INA2xx", "INA237", "INA238", "INA229"],
+    "addr": [{ "v": "0x40", "c": { "en": "default", "hu": "alap" } }, { "v": "0x41–0x4F", "c": { "en": "A0/A1 straps", "hu": "A0/A1 kötések" } }],
+    "wiring": { "status": "typical", "pins": [{ "b": "3V3", "m": "VIN" }, { "b": "GND", "m": "GND" }, { "b": "GPIO21", "m": "SDA" }, { "b": "GPIO22", "m": "SCL" }] },
+    "text": {
+      "description": { "en": "20-bit shunt monitor with on-chip energy and charge accumulation, die temperature, and a −0.3 to +85 V common-mode range.", "hu": "20 bites söntmérő lapkán belüli energia- és töltésösszegzéssel, lapkahőmérséklettel, −0,3…+85 V-os közös módusú tartománnyal." },
+      "application": { "en": "48 V e-bike or home battery: Wh in and out, with counters kept across reboots.", "hu": "48 V-os e-bicikli vagy házi akku: be- és kifolyó Wh, újraindításon átmenő számlálóval." },
+      "caution": { "en": "reset_on_boot defaults to true and clears the counters; set it false to keep them. High-voltage battery wiring needs fusing.", "hu": "A reset_on_boot alapból true, és törli a számlálókat; megtartáshoz állítsd false-ra. Nagyfeszültségű akkus vezetékezéshez biztosíték kell." }
+    },
+    "q": ["current", "voltage", "power", "energy", "temperature"], "roles": ["power-monitor"], "rooms": ["garage", "workshop"], "tasks": ["energy", "battery-node"], "tech": ["shunt"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "p": [{ "k": "max-bus-voltage", "v": 85, "st": "ver" }, { "k": "adc-bits", "v": 20, "st": "ds" }],
+    "es": { "p": ["ina2xx_i2c"], "s": "official", "ver": true }, "diff": 3,
+    "var": [{ "id": "INA228", "name": "INA228 (I²C)" }, { "id": "INA237", "name": "INA237 (I²C)" }, { "id": "INA238", "name": "INA238 (I²C)" }, { "id": "INA229", "name": "INA229 (SPI)" }],
+    "other": { "en": "Below 26 V without energy counting, the INA219 is sufficient.", "hu": "26 V alatt, energiaszámlálás nélkül elég az INA219." },
+    "needs": { "en": "I²C, model, shunt_resistance and max_current in YAML.", "hu": "I²C; a YAML-ban model, shunt_resistance és max_current." },
+    "rel": [{ "t": "successor-of", "id": "M050" }, { "t": "address-conflict", "id": "M049" }],
+    "src": [{ "u": "https://esphome.io/components/sensor/ina2xx/", "t": "ESPHome – INA2xx", "st": "ver", "d": "2026-12-15", "f": ["models", "voltage range", "reset_on_boot"] }]
+  },
+  {
+    "id": "R021", "name": "PCA9685", "names": { "en": "PCA9685 16-channel PWM driver", "hu": "PCA9685 16 csatornás PWM-meghajtó" }, "cat": "measurement-bus", "bus": ["i2c"],
+    "k": "carrier", "chip": "PCA9685", "al": ["servo driver", "szervómeghajtó", "16-channel PWM"],
+    "addr": [{ "v": "0x40", "c": { "en": "A0–A5 open (default)", "hu": "A0–A5 nyitva (alap)" } }, { "v": "0x41–0x7F", "c": { "en": "A0–A5 bridges", "hu": "A0–A5 hidak" } }],
+    "wiring": { "status": "typical", "pins": [{ "b": "3V3", "m": "VCC", "c": { "en": "logic only", "hu": "csak logika" } }, { "b": "GND", "m": "GND" }, { "b": "GPIO21", "m": "SDA" }, { "b": "GPIO22", "m": "SCL" }], "note": { "en": "Feed V+ (servo power) from a separate 5 V supply, never from the DevKit; join the grounds.", "hu": "A V+ (szervótáp) külön 5 V-os tápról menjen, sose a DevKitről; a földeket kösd össze." } },
+    "text": {
+      "description": { "en": "Sixteen 12-bit PWM outputs from 23.84 to 1525.88 Hz on I²C; drives servos, LED channels and fan inputs.", "hu": "Tizenhat 12 bites PWM-kimenet 23,84–1525,88 Hz között I²C-n; szervókat, LED-csatornákat és ventilátorbemeneteket hajt." },
+      "application": { "en": "Motorised vent flaps with SG90 servos, or a multi-channel LED cabinet light.", "hu": "Szervós (SG90) szellőzőcsappantyúk vagy többcsatornás LED-es szekrényvilágítás." },
+      "caution": { "en": "0x40 collides with INA219/INA226. For LEDs set phase_balancer: none to avoid flicker. Outputs need drivers for loads.", "hu": "A 0x40 ütközik az INA219/INA226-tal. LED-hez phase_balancer: none, hogy ne villogjon. Terheléshez meghajtó kell." }
+    },
+    "q": ["pwm-out", "position-output"], "roles": ["bus-expander", "actuator"], "rooms": ["workshop", "living"], "tasks": ["motion-mechanics", "lighting", "ventilation"], "tech": ["pwm-driver"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "p": [{ "k": "channels", "v": 16, "st": "ver" }, { "k": "pwm-freq", "v": [23.84, 1525.88], "st": "ver" }],
+    "es": { "p": ["pca9685"], "s": "official", "ver": true }, "diff": 2,
+    "other": { "en": "For one or two servos the ESP32’s own LEDC outputs are enough.", "hu": "Egy-két szervóhoz elég az ESP32 saját LEDC-kimenete." },
+    "needs": { "en": "I²C, separate servo supply, common ground.", "hu": "I²C, külön szervótáp, közös föld." },
+    "rel": [{ "t": "address-conflict", "id": "M049" }, { "t": "complements", "id": "M064" }],
+    "src": [{ "u": "https://esphome.io/components/output/pca9685/", "t": "ESPHome – PCA9685", "st": "ver", "d": "2026-12-15", "f": ["address", "frequency", "phase_balancer"] }]
+  },
+  {
+    "id": "R022", "name": "MCP3008", "names": { "en": "MCP3008 8-channel 10-bit SPI ADC", "hu": "MCP3008 8 csatornás 10 bites SPI-ADC" }, "cat": "measurement-bus", "bus": ["spi"],
+    "k": "component", "chip": "MCP3008", "al": ["MCP3004", "SPI ADC"],
+    "wiring": { "status": "typical", "pins": [{ "b": "3V3", "m": "VDD+VREF" }, { "b": "GND", "m": "AGND+DGND" }, { "b": "GPIO18", "m": "CLK" }, { "b": "GPIO19", "m": "DOUT" }, { "b": "GPIO23", "m": "DIN" }, { "b": "GPIO27", "m": "CS/SHDN" }] },
+    "text": {
+      "description": { "en": "Eight single-ended analog inputs over SPI; voltage = reference × fraction of VREF.", "hu": "Nyolc egyvégű analóg bemenet SPI-n; feszültség = referencia × a VREF-hez viszonyított hányad." },
+      "application": { "en": "Several soil probes or NTC thermistors when ADC1 pins run out.", "hu": "Több talajszonda vagy NTC termisztor, ha elfogynak az ADC1-es lábak." },
+      "caution": { "en": "Set reference_voltage to the measured VREF (the ESPHome example uses 3.19 V). Inputs must stay within 0…VREF.", "hu": "A reference_voltage legyen a mért VREF (az ESPHome példája 3,19 V). A bemenetek maradjanak 0…VREF között." }
+    },
+    "q": ["analog-input", "voltage"], "roles": ["adc"], "rooms": ["garden", "workshop"], "tasks": ["irrigation"], "tech": ["sar-adc"],
+    "sup": [2.7, 5.5, "ds"], "logic": "3.3", "logicNote": { "en": "Powered from 3V3 its DOUT is 3.3 V.", "hu": "3V3-ról táplálva a DOUT 3,3 V-os." },
+    "p": [{ "k": "adc-bits", "v": 10, "st": "ds" }, { "k": "channels", "v": 8, "st": "ver" }],
+    "es": { "p": ["mcp3008"], "s": "official", "ver": true }, "diff": 2,
+    "other": { "en": "For higher resolution on four channels the ADS1115 (I²C, 16-bit).", "hu": "Négy csatornán nagyobb felbontáshoz az ADS1115 (I²C, 16 bit)." },
+    "needs": { "en": "SPI with MISO and MOSI, one CS pin.", "hu": "SPI MISO-val és MOSI-val, egy CS-láb." },
+    "rel": [{ "t": "alternative", "id": "M051" }],
+    "src": [{ "u": "https://esphome.io/components/sensor/mcp3008/", "t": "ESPHome – MCP3008", "st": "ver", "d": "2026-12-15", "f": ["channels", "reference"] }]
+  },
+  {
+    "id": "R024", "name": "MAX17043", "names": { "en": "MAX17043 LiPo fuel gauge", "hu": "MAX17043 LiPo-töltöttségmérő" }, "cat": "measurement-bus", "bus": ["i2c"],
+    "k": "carrier", "chip": "MAX17043", "al": ["DFRobot DFR0563", "fuel gauge", "MAX17048 (unverified)"],
+    "addr": [{ "v": "0x36", "c": { "en": "fixed", "hu": "fix" } }],
+    "wiring": { "status": "needs-check", "reason": { "en": "The gauge is powered from the cell; battery-side wiring depends on the board (e.g. DFR0563). Follow the board manual, then connect only SDA/SCL/GND to the ESP32.", "hu": "A mérő a cellából kap tápot; az akkuoldali bekötés panelfüggő (pl. DFR0563). Kövesd a panel leírását, és az ESP32-höz csak SDA/SCL/GND menjen." } },
+    "text": {
+      "description": { "en": "Single-cell lithium fuel gauge (ModelGauge) giving battery voltage and state of charge in percent.", "hu": "Egycellás lítium-töltöttségmérő (ModelGauge): akkufeszültség és töltöttség százalékban." },
+      "application": { "en": "Battery climate node that reports a reliable percentage to HA.", "hu": "Akkus klímavégpont, amely megbízható százalékot küld a HA-nak." },
+      "caution": { "en": "Removing power resets the learned state; keep it powered during deep sleep. Call sleep_mode only right before deep sleep. 0x36 collides with the AS5600.", "hu": "A táp megszakítása törli a tanult állapotot; mélyalvás alatt is maradjon táp. A sleep_mode-ot közvetlenül a mélyalvás előtt hívd. A 0x36 ütközik az AS5600-zal." }
+    },
+    "q": ["battery-level", "voltage"], "roles": ["power-monitor"], "rooms": ["outdoor", "garden"], "tasks": ["battery-node"], "tech": ["fuel-gauge"],
+    "sup": null, "logic": "3.3",
+    "es": { "p": ["max17043"], "s": "official", "ver": true }, "diff": 2,
+    "other": { "en": "A voltage divider on an ADC pin gives a rough level at no cost.", "hu": "Egy ADC-lábra kötött osztó költség nélkül ad durva szintet." },
+    "needs": { "en": "I²C and a board wired to the cell.", "hu": "I²C és a cellára kötött panel." },
+    "openq": { "en": "Whether the max17043 platform reads a MAX17048 correctly is not verified.", "hu": "Nem igazolt, hogy a max17043 platform helyesen olvassa-e a MAX17048-at." },
+    "rel": [{ "t": "address-conflict", "id": "R017" }],
+    "src": [{ "u": "https://esphome.io/components/sensor/max17043/", "t": "ESPHome – MAX17043", "st": "ver", "d": "2026-12-15", "f": ["address", "entities", "sleep"] }]
+  },
+  {
+    "id": "R027", "name": "PN532", "names": { "en": "PN532 NFC / RFID reader", "hu": "PN532 NFC/RFID-olvasó" }, "cat": "display-audio-other", "bus": ["i2c", "spi"],
+    "k": "module", "chip": "PN532", "al": ["NFC", "NTAG", "Mifare", "PN532 V3"],
+    "addr": [{ "v": "0x24", "c": { "en": "I²C mode (data sheet; not stated on the ESPHome page)", "hu": "I²C mód (adatlap; az ESPHome-oldal nem írja)" } }],
+    "wiring": { "status": "typical", "pins": [{ "b": "3V3", "m": "VCC" }, { "b": "GND", "m": "GND" }, { "b": "GPIO21", "m": "SDA" }, { "b": "GPIO22", "m": "SCL" }], "note": { "en": "Set the DIP switches to I²C as printed on the board.", "hu": "A DIP-kapcsolókat a panelre nyomtatott táblázat szerint állítsd I²C-re." } },
+    "text": {
+      "description": { "en": "13.56 MHz NFC reader with tag UID binary sensors, on_tag triggers and NDEF read/write.", "hu": "13,56 MHz-es NFC-olvasó címke-UID bináris szenzorokkal, on_tag eseménnyel és NDEF olvasás/írással." },
+      "application": { "en": "Tag-based scenes (‘goodnight’ tag on the bedside table) or workshop tool check-out.", "hu": "Címkealapú jelenetek (éjjeliszekrényen „jó éjt” címke) vagy műhelyi szerszámkölcsönzés." },
+      "caution": { "en": "A UID alone is not secure for access control.", "hu": "Beléptetéshez az UID önmagában nem biztonságos." }
+    },
+    "q": ["rfid"], "roles": ["identification"], "rooms": ["entrance", "bedroom", "workshop"], "tasks": ["security"], "tech": ["rfid-13"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "p": [{ "k": "tag-freq", "v": 13.56, "st": "ds" }],
+    "es": { "p": ["pn532_i2c", "pn532_spi"], "s": "official", "ver": true }, "diff": 2,
+    "other": { "en": "The RC522 is cheaper for simple UID reading over SPI.", "hu": "Egyszerű UID-olvasáshoz SPI-n az RC522 olcsóbb." },
+    "needs": { "en": "I²C or SPI selected with the DIP switches.", "hu": "DIP-kapcsolóval választott I²C vagy SPI." },
+    "rel": [{ "t": "alternative", "id": "M060" }],
+    "src": [{ "u": "https://esphome.io/components/binary_sensor/pn532/", "t": "ESPHome – PN532", "st": "ver", "d": "2026-12-15", "f": ["bus selection", "entities", "NDEF"] }]
+  },
+  {
+    "id": "R028", "name": "DFPlayer Mini", "names": { "en": "DFPlayer Mini MP3 player", "hu": "DFPlayer Mini MP3-lejátszó" }, "cat": "display-audio-other", "bus": ["uart"],
+    "k": "module", "chip": "DFPlayer Mini", "al": ["DFR0299", "YX5200", "MP3 module"],
+    "wiring": { "status": "needs-check", "reason": { "en": "ESPHome confirms UART control and a 5 V / 1 A supply for the built-in amplifier, but not the UART signal level at 5 V supply. Verify the module’s TX level before connecting it directly.", "hu": "Az ESPHome igazolja az UART-vezérlést és a beépített erősítő 5 V / 1 A tápigényét, de az 5 V-os táp melletti UART-jelszintet nem. Közvetlen bekötés előtt mérd meg a modul TX-szintjét." } },
+    "text": {
+      "description": { "en": "Plays MP3 files from microSD with a built-in 3 W amplifier; controlled over UART with play, folder, volume (0–30) and EQ actions.", "hu": "MicroSD-ről játszik MP3-at beépített 3 W-os erősítővel; UART-on vezérelt lejátszás, mappa, hangerő (0–30) és EQ." },
+      "application": { "en": "Doorbell chime, spoken washing-machine-done prompt or a garage warning tone.", "hu": "Csengőhang, „kész a mosás” bemondás vagy garázsfigyelmeztető hang." },
+      "caution": { "en": "After sleep set_device TF_CARD is required. play_mp3 expects an ‘mp3’ folder with four-digit file names.", "hu": "Alvás után set_device TF_CARD kell. A play_mp3 „mp3” mappát és négyjegyű fájlneveket vár." }
+    },
+    "q": ["audio-out"], "roles": ["audio", "actuator"], "rooms": ["entrance", "living", "garage"], "tasks": ["voice-audio"], "tech": ["audio-player"],
+    "sup": [3.2, 5, "ds"], "logic": "unknown",
+    "es": { "p": ["dfplayer"], "s": "official", "ver": true }, "diff": 2,
+    "other": { "en": "For TTS or voice assistant responses use an I²S amplifier such as the MAX98357A.", "hu": "TTS-hez vagy hangasszisztens válaszaihoz I²S erősítő, pl. MAX98357A kell." },
+    "needs": { "en": "UART, 5 V at up to 1 A, microSD, 3 W speaker.", "hu": "UART, 5 V akár 1 A-rel, microSD, 3 W-os hangszóró." },
+    "rel": [{ "t": "alternative", "id": "M062" }],
+    "src": [{ "u": "https://esphome.io/components/dfplayer/", "t": "ESPHome – DFPlayer", "st": "ver", "d": "2026-12-15", "f": ["supply", "actions", "folders"] }]
+  },
+  {
+    "id": "R029", "name": "TM1637", "names": { "en": "TM1637 4-digit LED display", "hu": "TM1637 négyjegyű LED-kijelző" }, "cat": "display-audio-other", "bus": ["gpio"],
+    "k": "module", "chip": "TM1637", "al": ["7-segment", "7 szegmens", "clock display"],
+    "wiring": { "status": "typical", "pins": [{ "b": "3V3", "m": "VCC" }, { "b": "GND", "m": "GND" }, { "b": "GPIO25", "m": "CLK" }, { "b": "GPIO26", "m": "DIO" }] },
+    "text": {
+      "description": { "en": "Four-digit seven-segment LED display on two GPIOs; intensity 0–7, optional key scanning.", "hu": "Négyjegyű, hétszegmenses LED-kijelző két GPIO-n; fényerő 0–7, opcionális billentyűolvasás." },
+      "application": { "en": "Big, readable CO₂ ppm or clock in the workshop.", "hu": "Nagy, jól olvasható CO₂ ppm vagy óra a műhelyben." },
+      "caution": { "en": "Not I²C despite the two wires; it cannot share the I²C bus.", "hu": "Két vezeték ellenére nem I²C; nem osztozhat az I²C-buszon." }
+    },
+    "q": ["display"], "roles": ["display"], "rooms": ["workshop", "living"], "tasks": ["local-display"], "tech": ["led-7seg"],
+    "sup": [3.3, 5, "ver"], "logic": "3.3",
+    "es": { "p": ["tm1637"], "s": "official", "ver": true }, "diff": 1,
+    "other": { "en": "For text and graphs use an SSD1306 OLED.", "hu": "Szöveghez és grafikonhoz SSD1306 OLED." },
+    "needs": { "en": "Two GPIOs.", "hu": "Két GPIO." },
+    "rel": [{ "t": "alternative", "id": "M057" }],
+    "src": [{ "u": "https://esphome.io/components/display/tm1637/", "t": "ESPHome – TM1637", "st": "ver", "d": "2026-12-15", "f": ["supply", "pins", "intensity"] }]
+  },
+  {
+    "id": "R031", "name": "ILI9341 TFT", "names": { "en": "ILI9341 2.4–2.8″ SPI TFT", "hu": "ILI9341 2,4–2,8″-os SPI TFT" }, "cat": "display-audio-other", "bus": ["spi"],
+    "k": "module", "chip": "ILI9341", "al": ["2.8 inch TFT", "320x240", "XPT2046 touch"],
+    "wiring": { "status": "typical", "pins": [{ "b": "3V3", "m": "VCC" }, { "b": "GND", "m": "GND" }, { "b": "GPIO18", "m": "SCK" }, { "b": "GPIO23", "m": "MOSI" }, { "b": "GPIO19", "m": "MISO" }, { "b": "GPIO27", "m": "CS" }, { "b": "GPIO26", "m": "DC" }, { "b": "GPIO25", "m": "RST" }, { "b": "3V3", "m": "LED", "c": { "en": "or a transistor-switched GPIO", "hu": "vagy tranzisztorral kapcsolt GPIO" } }] },
+    "text": {
+      "description": { "en": "320×240 colour TFT driven by the mipi_spi platform (the older ili9xxx platform is deprecated). Touch versions add an XPT2046 controller.", "hu": "320×240-es színes TFT a mipi_spi platformmal (a régebbi ili9xxx platform elavult). Az érintős változaton XPT2046 vezérlő is van." },
+      "application": { "en": "Wall dashboard showing room climate and energy without a tablet.", "hu": "Fali kijelző szobaklímával és energiával, tablet nélkül." },
+      "caution": { "en": "The driver does not control the backlight; 16-bit colour buffers may need PSRAM.", "hu": "A driver nem vezérli a háttérfényt; a 16 bites színpufferhez PSRAM kellhet." }
+    },
+    "q": ["display"], "roles": ["display"], "rooms": ["living", "entrance", "workshop"], "tasks": ["local-display"], "tech": ["tft"],
+    "sup": [3.3, 5, "ds"], "logic": "3.3",
+    "p": [{ "k": "resolution-display", "v": "320×240", "st": "ds" }],
+    "es": { "p": ["mipi_spi"], "s": "official", "ver": true }, "diff": 2,
+    "other": { "en": "The ESP32-2432S028R already integrates this display with touch and an SD slot.", "hu": "Az ESP32-2432S028R ezt a kijelzőt érintéssel és SD-foglalattal együtt tartalmazza." },
+    "needs": { "en": "SPI, CS, DC, RST; preferably an ESP32 with PSRAM.", "hu": "SPI, CS, DC, RST; lehetőleg PSRAM-os ESP32." },
+    "rel": [{ "t": "alternative", "id": "M058" }],
+    "src": [{ "u": "https://esphome.io/components/display/mipi_spi/", "t": "ESPHome – MIPI SPI", "st": "ver", "d": "2026-12-15", "f": ["models", "backlight"] }, { "u": "https://esphome.io/components/display/ili9xxx/", "t": "ESPHome – ILI9xxx (deprecated)", "st": "ver", "d": "2026-12-15", "f": ["deprecation"] }]
+  }
+]

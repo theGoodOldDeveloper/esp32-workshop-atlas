@@ -1,0 +1,1460 @@
+[
+  {
+    "file": "images/original/en/fig000.webp",
+    "id": null,
+    "figure": 0,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig001.webp",
+    "id": null,
+    "figure": 1,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig002.webp",
+    "id": null,
+    "figure": 2,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig003.webp",
+    "id": null,
+    "figure": 3,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig004.webp",
+    "id": null,
+    "figure": 4,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig005.webp",
+    "id": null,
+    "figure": 5,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig006.webp",
+    "id": null,
+    "figure": 6,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig007.webp",
+    "id": "M001",
+    "figure": 7,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig008.webp",
+    "id": "M002",
+    "figure": 8,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig009.webp",
+    "id": "M003",
+    "figure": 9,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig010.webp",
+    "id": "M004",
+    "figure": 10,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig011.webp",
+    "id": "M005",
+    "figure": 11,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig012.webp",
+    "id": "M006",
+    "figure": 12,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig013.webp",
+    "id": "M007",
+    "figure": 13,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig014.webp",
+    "id": "M008",
+    "figure": 14,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig015.webp",
+    "id": "M009",
+    "figure": 15,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig016.webp",
+    "id": "M010",
+    "figure": 16,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig017.webp",
+    "id": "M011",
+    "figure": 17,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig018.webp",
+    "id": "M012",
+    "figure": 18,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig019.webp",
+    "id": "M013",
+    "figure": 19,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig020.webp",
+    "id": "M014",
+    "figure": 20,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig021.webp",
+    "id": "M015",
+    "figure": 21,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig022.webp",
+    "id": "M016",
+    "figure": 22,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig023.webp",
+    "id": "M017",
+    "figure": 23,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig024.webp",
+    "id": "M018",
+    "figure": 24,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig025.webp",
+    "id": "M019",
+    "figure": 25,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig026.webp",
+    "id": "M020",
+    "figure": 26,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig027.webp",
+    "id": "M021",
+    "figure": 27,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig028.webp",
+    "id": "M022",
+    "figure": 28,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig029.webp",
+    "id": "M023",
+    "figure": 29,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig030.webp",
+    "id": "M024",
+    "figure": 30,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig031.webp",
+    "id": "M025",
+    "figure": 31,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig032.webp",
+    "id": "M026",
+    "figure": 32,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig033.webp",
+    "id": "M027",
+    "figure": 33,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig034.webp",
+    "id": "M028",
+    "figure": 34,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig035.webp",
+    "id": "M029",
+    "figure": 35,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig036.webp",
+    "id": "M030",
+    "figure": 36,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig037.webp",
+    "id": "M031",
+    "figure": 37,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig038.webp",
+    "id": "M032",
+    "figure": 38,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig039.webp",
+    "id": "M033",
+    "figure": 39,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig040.webp",
+    "id": "M034",
+    "figure": 40,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig041.webp",
+    "id": "M035",
+    "figure": 41,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig042.webp",
+    "id": "M036",
+    "figure": 42,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig043.webp",
+    "id": "M037",
+    "figure": 43,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig044.webp",
+    "id": "M038",
+    "figure": 44,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig045.webp",
+    "id": "M039",
+    "figure": 45,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig046.webp",
+    "id": "M040",
+    "figure": 46,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig047.webp",
+    "id": "M041",
+    "figure": 47,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig048.webp",
+    "id": "M042",
+    "figure": 48,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig049.webp",
+    "id": "M043",
+    "figure": 49,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig050.webp",
+    "id": "M044",
+    "figure": 50,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig051.webp",
+    "id": "M045",
+    "figure": 51,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig052.webp",
+    "id": "M046",
+    "figure": 52,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig053.webp",
+    "id": "M047",
+    "figure": 53,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig054.webp",
+    "id": "M048",
+    "figure": 54,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig055.webp",
+    "id": "M049",
+    "figure": 55,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig056.webp",
+    "id": "M050",
+    "figure": 56,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig057.webp",
+    "id": "M051",
+    "figure": 57,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig058.webp",
+    "id": "M052",
+    "figure": 58,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig059.webp",
+    "id": "M053",
+    "figure": 59,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig060.webp",
+    "id": "M054",
+    "figure": 60,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig061.webp",
+    "id": "M055",
+    "figure": 61,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig062.webp",
+    "id": "M056",
+    "figure": 62,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig063.webp",
+    "id": "M057",
+    "figure": 63,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig064.webp",
+    "id": "M058",
+    "figure": 64,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig065.webp",
+    "id": "M059",
+    "figure": 65,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig066.webp",
+    "id": "M060",
+    "figure": 66,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig067.webp",
+    "id": "M061",
+    "figure": 67,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig068.webp",
+    "id": "M062",
+    "figure": 68,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig069.webp",
+    "id": "M063",
+    "figure": 69,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig070.webp",
+    "id": "M064",
+    "figure": 70,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig071.webp",
+    "id": "M065",
+    "figure": 71,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig072.webp",
+    "id": "M066",
+    "figure": 72,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig073.webp",
+    "id": "M067",
+    "figure": 73,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig074.webp",
+    "id": "M068",
+    "figure": 74,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig075.webp",
+    "id": "M069",
+    "figure": 75,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/en/fig076.webp",
+    "id": "M070",
+    "figure": 76,
+    "lang": "en",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig000.webp",
+    "id": null,
+    "figure": 0,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig001.webp",
+    "id": null,
+    "figure": 1,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig002.webp",
+    "id": null,
+    "figure": 2,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig003.webp",
+    "id": null,
+    "figure": 3,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig004.webp",
+    "id": null,
+    "figure": 4,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig005.webp",
+    "id": null,
+    "figure": 5,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig006.webp",
+    "id": null,
+    "figure": 6,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig007.webp",
+    "id": "M001",
+    "figure": 7,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig008.webp",
+    "id": "M002",
+    "figure": 8,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig009.webp",
+    "id": "M003",
+    "figure": 9,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig010.webp",
+    "id": "M004",
+    "figure": 10,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig011.webp",
+    "id": "M005",
+    "figure": 11,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig012.webp",
+    "id": "M006",
+    "figure": 12,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig013.webp",
+    "id": "M007",
+    "figure": 13,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig014.webp",
+    "id": "M008",
+    "figure": 14,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig015.webp",
+    "id": "M009",
+    "figure": 15,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig016.webp",
+    "id": "M010",
+    "figure": 16,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig017.webp",
+    "id": "M011",
+    "figure": 17,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig018.webp",
+    "id": "M012",
+    "figure": 18,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig019.webp",
+    "id": "M013",
+    "figure": 19,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig020.webp",
+    "id": "M014",
+    "figure": 20,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig021.webp",
+    "id": "M015",
+    "figure": 21,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig022.webp",
+    "id": "M016",
+    "figure": 22,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig023.webp",
+    "id": "M017",
+    "figure": 23,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig024.webp",
+    "id": "M018",
+    "figure": 24,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig025.webp",
+    "id": "M019",
+    "figure": 25,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig026.webp",
+    "id": "M020",
+    "figure": 26,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig027.webp",
+    "id": "M021",
+    "figure": 27,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig028.webp",
+    "id": "M022",
+    "figure": 28,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig029.webp",
+    "id": "M023",
+    "figure": 29,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig030.webp",
+    "id": "M024",
+    "figure": 30,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig031.webp",
+    "id": "M025",
+    "figure": 31,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig032.webp",
+    "id": "M026",
+    "figure": 32,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig033.webp",
+    "id": "M027",
+    "figure": 33,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig034.webp",
+    "id": "M028",
+    "figure": 34,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig035.webp",
+    "id": "M029",
+    "figure": 35,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig036.webp",
+    "id": "M030",
+    "figure": 36,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig037.webp",
+    "id": "M031",
+    "figure": 37,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig038.webp",
+    "id": "M032",
+    "figure": 38,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig039.webp",
+    "id": "M033",
+    "figure": 39,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig040.webp",
+    "id": "M034",
+    "figure": 40,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig041.webp",
+    "id": "M035",
+    "figure": 41,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig042.webp",
+    "id": "M036",
+    "figure": 42,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig043.webp",
+    "id": "M037",
+    "figure": 43,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig044.webp",
+    "id": "M038",
+    "figure": 44,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig045.webp",
+    "id": "M039",
+    "figure": 45,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig046.webp",
+    "id": "M040",
+    "figure": 46,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig047.webp",
+    "id": "M041",
+    "figure": 47,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig048.webp",
+    "id": "M042",
+    "figure": 48,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig049.webp",
+    "id": "M043",
+    "figure": 49,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig050.webp",
+    "id": "M044",
+    "figure": 50,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig051.webp",
+    "id": "M045",
+    "figure": 51,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig052.webp",
+    "id": "M046",
+    "figure": 52,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig053.webp",
+    "id": "M047",
+    "figure": 53,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig054.webp",
+    "id": "M048",
+    "figure": 54,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig055.webp",
+    "id": "M049",
+    "figure": 55,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig056.webp",
+    "id": "M050",
+    "figure": 56,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig057.webp",
+    "id": "M051",
+    "figure": 57,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig058.webp",
+    "id": "M052",
+    "figure": 58,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig059.webp",
+    "id": "M053",
+    "figure": 59,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig060.webp",
+    "id": "M054",
+    "figure": 60,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig061.webp",
+    "id": "M055",
+    "figure": 61,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig062.webp",
+    "id": "M056",
+    "figure": 62,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig063.webp",
+    "id": "M057",
+    "figure": 63,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig064.webp",
+    "id": "M058",
+    "figure": 64,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig065.webp",
+    "id": "M059",
+    "figure": 65,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig066.webp",
+    "id": "M060",
+    "figure": 66,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig067.webp",
+    "id": "M061",
+    "figure": 67,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig068.webp",
+    "id": "M062",
+    "figure": 68,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig069.webp",
+    "id": "M063",
+    "figure": 69,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig070.webp",
+    "id": "M064",
+    "figure": 70,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig071.webp",
+    "id": "M065",
+    "figure": 71,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig072.webp",
+    "id": "M066",
+    "figure": 72,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig073.webp",
+    "id": "M067",
+    "figure": 73,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig074.webp",
+    "id": "M068",
+    "figure": 74,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig075.webp",
+    "id": "M069",
+    "figure": 75,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/original/hu/fig076.webp",
+    "id": "M070",
+    "figure": 76,
+    "lang": "hu",
+    "kind": "atlas-original"
+  },
+  {
+    "file": "images/D001.svg",
+    "id": "D001",
+    "kind": "interface-mockup"
+  },
+  {
+    "file": "images/D002.svg",
+    "id": "D002",
+    "kind": "interface-mockup"
+  },
+  {
+    "file": "images/D003.svg",
+    "id": "D003",
+    "kind": "interface-mockup"
+  },
+  {
+    "file": "images/D004.svg",
+    "id": "D004",
+    "kind": "interface-mockup"
+  },
+  {
+    "file": "images/D005.svg",
+    "id": "D005",
+    "kind": "interface-mockup"
+  },
+  {
+    "file": "images/D006.svg",
+    "id": "D006",
+    "kind": "interface-mockup"
+  },
+  {
+    "file": "images/D007.svg",
+    "id": "D007",
+    "kind": "interface-mockup"
+  },
+  {
+    "file": "images/D008.svg",
+    "id": "D008",
+    "kind": "interface-mockup"
+  },
+  {
+    "file": "images/D009.svg",
+    "id": "D009",
+    "kind": "interface-mockup"
+  },
+  {
+    "file": "images/D010.svg",
+    "id": "D010",
+    "kind": "interface-mockup"
+  },
+  {
+    "file": "images/D011.svg",
+    "id": "D011",
+    "kind": "interface-mockup"
+  },
+  {
+    "file": "images/D012.svg",
+    "id": "D012",
+    "kind": "interface-mockup"
+  },
+  {
+    "file": "images/D013.svg",
+    "id": "D013",
+    "kind": "interface-mockup"
+  },
+  {
+    "file": "images/D014.svg",
+    "id": "D014",
+    "kind": "interface-mockup"
+  },
+  {
+    "file": "images/D015.svg",
+    "id": "D015",
+    "kind": "interface-mockup"
+  },
+  {
+    "file": "images/D016.svg",
+    "id": "D016",
+    "kind": "interface-mockup"
+  },
+  {
+    "file": "images/D017.svg",
+    "id": "D017",
+    "kind": "interface-mockup"
+  },
+  {
+    "file": "images/D018.svg",
+    "id": "D018",
+    "kind": "interface-mockup"
+  },
+  {
+    "file": "images/D019.svg",
+    "id": "D019",
+    "kind": "interface-mockup"
+  },
+  {
+    "file": "images/D020.svg",
+    "id": "D020",
+    "kind": "interface-mockup"
+  },
+  {
+    "file": "images/D021.svg",
+    "id": "D021",
+    "kind": "interface-mockup"
+  },
+  {
+    "file": "images/D022.svg",
+    "id": "D022",
+    "kind": "interface-mockup"
+  },
+  {
+    "file": "images/D023.svg",
+    "id": "D023",
+    "kind": "interface-mockup"
+  },
+  {
+    "file": "images/D024.svg",
+    "id": "D024",
+    "kind": "interface-mockup"
+  },
+  {
+    "file": "images/ESP32-S3.svg",
+    "id": "D012",
+    "kind": "diagram"
+  },
+  {
+    "file": "images/mounting.svg",
+    "id": null,
+    "kind": "diagram"
+  },
+  {
+    "file": "images/R001.svg",
+    "id": "R001",
+    "kind": "wiring"
+  },
+  {
+    "file": "images/R003.svg",
+    "id": "R003",
+    "kind": "wiring"
+  },
+  {
+    "file": "images/R004.svg",
+    "id": "R004",
+    "kind": "wiring"
+  },
+  {
+    "file": "images/R005.svg",
+    "id": "R005",
+    "kind": "wiring"
+  },
+  {
+    "file": "images/R007.svg",
+    "id": "R007",
+    "kind": "wiring"
+  },
+  {
+    "file": "images/R008.svg",
+    "id": "R008",
+    "kind": "wiring"
+  },
+  {
+    "file": "images/R009.svg",
+    "id": "R009",
+    "kind": "wiring"
+  },
+  {
+    "file": "images/R010.svg",
+    "id": "R010",
+    "kind": "wiring"
+  },
+  {
+    "file": "images/R011.svg",
+    "id": "R011",
+    "kind": "wiring"
+  },
+  {
+    "file": "images/R013.svg",
+    "id": "R013",
+    "kind": "wiring"
+  },
+  {
+    "file": "images/R015.svg",
+    "id": "R015",
+    "kind": "wiring"
+  },
+  {
+    "file": "images/R016.svg",
+    "id": "R016",
+    "kind": "wiring"
+  },
+  {
+    "file": "images/R017.svg",
+    "id": "R017",
+    "kind": "wiring"
+  },
+  {
+    "file": "images/R018.svg",
+    "id": "R018",
+    "kind": "wiring"
+  },
+  {
+    "file": "images/R019.svg",
+    "id": "R019",
+    "kind": "wiring"
+  },
+  {
+    "file": "images/R020.svg",
+    "id": "R020",
+    "kind": "wiring"
+  },
+  {
+    "file": "images/R021.svg",
+    "id": "R021",
+    "kind": "wiring"
+  },
+  {
+    "file": "images/R022.svg",
+    "id": "R022",
+    "kind": "wiring"
+  },
+  {
+    "file": "images/R023.svg",
+    "id": "R023",
+    "kind": "wiring"
+  },
+  {
+    "file": "images/R025.svg",
+    "id": "R025",
+    "kind": "wiring"
+  },
+  {
+    "file": "images/R026.svg",
+    "id": "R026",
+    "kind": "wiring"
+  },
+  {
+    "file": "images/R027.svg",
+    "id": "R027",
+    "kind": "wiring"
+  },
+  {
+    "file": "images/R029.svg",
+    "id": "R029",
+    "kind": "wiring"
+  },
+  {
+    "file": "images/R030.svg",
+    "id": "R030",
+    "kind": "wiring"
+  },
+  {
+    "file": "images/R031.svg",
+    "id": "R031",
+    "kind": "wiring"
+  },
+  {
+    "file": "images/XIAO-S3.svg",
+    "id": "D003",
+    "kind": "diagram"
+  },
+  {
+    "id": "B201",
+    "file": "images/B201.svg",
+    "kind": "signal-map"
+  },
+  {
+    "id": "B202",
+    "file": "images/B202.svg",
+    "kind": "signal-map"
+  },
+  {
+    "id": "B203",
+    "file": "images/B203.svg",
+    "kind": "signal-map"
+  },
+  {
+    "id": "B204",
+    "file": "images/B204.svg",
+    "kind": "signal-map"
+  },
+  {
+    "id": "B205",
+    "file": "images/B205.svg",
+    "kind": "signal-map"
+  },
+  {
+    "id": "B206",
+    "file": "images/B206.svg",
+    "kind": "signal-map"
+  },
+  {
+    "id": "B207",
+    "file": "images/B207.svg",
+    "kind": "signal-map"
+  },
+  {
+    "id": "B208",
+    "file": "images/B208.svg",
+    "kind": "signal-map"
+  },
+  {
+    "id": "B209",
+    "file": "images/B209.svg",
+    "kind": "signal-map"
+  },
+  {
+    "id": "B210",
+    "file": "images/B210.svg",
+    "kind": "signal-map"
+  },
+  {
+    "id": "B211",
+    "file": "images/B211.svg",
+    "kind": "signal-map"
+  },
+  {
+    "id": "B212",
+    "file": "images/B212.svg",
+    "kind": "signal-map"
+  },
+  {
+    "id": "B213",
+    "file": "images/B213.svg",
+    "kind": "signal-map"
+  },
+  {
+    "id": "B214",
+    "file": "images/B214.svg",
+    "kind": "signal-map"
+  },
+  {
+    "id": "B215",
+    "file": "images/B215.svg",
+    "kind": "signal-map"
+  },
+  {
+    "id": "B216",
+    "file": "images/B216.svg",
+    "kind": "signal-map"
+  },
+  {
+    "id": "B217",
+    "file": "images/B217.svg",
+    "kind": "signal-map"
+  },
+  {
+    "id": "B218",
+    "file": "images/B218.svg",
+    "kind": "signal-map"
+  },
+  {
+    "id": "B219",
+    "file": "images/B219.svg",
+    "kind": "signal-map"
+  },
+  {
+    "id": "B220",
+    "file": "images/B220.svg",
+    "kind": "signal-map"
+  },
+  {
+    "id": "B221",
+    "file": "images/B221.svg",
+    "kind": "signal-map"
+  },
+  {
+    "id": "B222",
+    "file": "images/B222.svg",
+    "kind": "signal-map"
+  },
+  {
+    "id": "B223",
+    "file": "images/B223.svg",
+    "kind": "signal-map"
+  },
+  {
+    "id": "B224",
+    "file": "images/B224.svg",
+    "kind": "signal-map"
+  }
+]

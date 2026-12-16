@@ -84,7 +84,7 @@ export function Pinout({ p, lang }: { p: PinoutT; lang: Lang }) {
         opacity={dim ? 0.25 : 1}
         data-pin={key}
       >
-        <rect x={r.side === "left" ? 4 : bx + bw - 4 + 4} y={y - 11} width={r.side === "left" ? bx + 6 : W - bx - bw - 6} height={22} fill={isSel ? "#fbefd2" : "transparent"} rx={4} />
+        <rect x={r.side === "left" ? 4 : bx + bw - 4 + 4} y={y - 11} width={r.side === "left" ? bx + 6 : W - bx - bw - 6} height={22} fill={isSel ? "var(--color-gold-100)" : "transparent"} rx={4} />
         {type === "P" || type === "G" ? (
           <rect x={x - 7} y={y - 7} width={14} height={14} fill={TYPE_FILL[type]} stroke={isSel ? "#e3a635" : "#fff"} strokeWidth={isSel ? 3 : 1.5} />
         ) : type === "I" ? (
@@ -93,7 +93,7 @@ export function Pinout({ p, lang }: { p: PinoutT; lang: Lang }) {
           <circle cx={x} cy={y} r={7} fill={TYPE_FILL[type]} stroke={isSel ? "#e3a635" : "#fff"} strokeWidth={isSel ? 3 : 1.5} />
         )}
         {warnFlag(flags) && <text x={x} y={y + 4} textAnchor="middle" fontSize="10" fill="#fff" fontWeight="bold">!</text>}
-        <text x={tx} y={y + 4} textAnchor={r.side === "left" ? "end" : "start"} fontSize="12" fontFamily="ui-monospace, monospace" fill="#0f2a40" fontWeight={isSel ? 700 : 500}>
+        <text x={tx} y={y + 4} textAnchor={r.side === "left" ? "end" : "start"} fontSize="12" fontFamily="ui-monospace, monospace" fill="var(--color-navy-900)" fontWeight={isSel ? 700 : 500}>
           {name}
         </text>
         <text x={r.side === "left" ? bx + 28 : bx + bw - 28} y={y + 4} textAnchor={r.side === "left" ? "start" : "end"} fontSize="9" fill="#cbd5e1">
@@ -154,10 +154,10 @@ export function Pinout({ p, lang }: { p: PinoutT; lang: Lang }) {
             {p.headers.right.pins.map((x, i) => pinEl({ header: p.headers.right.name, side: "right", pin: x }, i))}
           </svg>
           <ul className="mt-2 flex flex-wrap gap-3 px-2 text-xs text-slate-700" aria-label={t(lang, "pin.legend")}>
-            <li>■ <span style={{ color: TYPE_FILL.P }}>{t(lang, "pin.type.P")}</span></li>
+            <li><span style={{ color: TYPE_FILL.P }}>■</span> {t(lang, "pin.type.P")}</li>
             <li>■ {t(lang, "pin.type.G")}</li>
-            <li>▲ <span style={{ color: TYPE_FILL.I }}>{t(lang, "pin.type.I")}</span></li>
-            <li>● <span style={{ color: TYPE_FILL.IO }}>{t(lang, "pin.type.IO")}</span></li>
+            <li><span style={{ color: TYPE_FILL.I }}>▲</span> {t(lang, "pin.type.I")}</li>
+            <li><span style={{ color: TYPE_FILL.IO }}>●</span> {t(lang, "pin.type.IO")}</li>
             <li>! {t(lang, "flag.strap")} / USB / UART0 / flash</li>
           </ul>
         </div>

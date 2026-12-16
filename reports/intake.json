@@ -1,0 +1,766 @@
+{
+ "date": "2026-12-16",
+ "normalised": [
+  "m5stack-dial: psramMB false → 0",
+  "lilygo-t-display-c5: esphome board/variant incomplete → board null",
+  "lilygo-t-display-p4: esphome board/variant incomplete → board null",
+  "m5stack-basic-v2-7: psramMB false → 0",
+  "m5stack-stickc-plus: psramMB false → 0",
+  "m5stack-stickc-plus-se: psramMB false → 0",
+  "m5stack-stickt2: psramMB false → 0",
+  "m5stack-atoms3: psramMB false → 0",
+  "m5stack-atom-lite: psramMB false → 0",
+  "m5stack-atom-matrix: psramMB false → 0",
+  "m5stack-atoms3-lite: psramMB false → 0",
+  "m5stack-atoms3u: psramMB false → 0",
+  "waveshare-esp32-p4-core: links.schematic is not a URL (/assets/files/ESP32-P4-Core-Schematic-a7) → null"
+ ],
+ "invalid": [],
+ "duplicates": [],
+ "edition1": [],
+ "new": {
+  "boards": [
+   "sunton-esp32-4827s043",
+   "sunton-esp32-8048s050",
+   "sunton-esp32-8048s070",
+   "guition-esp32-s3-4848s040",
+   "wireless-tag-wt32-sc01-plus",
+   "m5stack-dial",
+   "espressif-esp32-c6-devkitm-1",
+   "espressif-esp32-c5-devkitc-1",
+   "espressif-esp32-s3-eye",
+   "espressif-esp32-s3-korvo-2",
+   "espressif-esp32-p4-function-ev-board",
+   "espressif-esp32-p4x-function-ev-board",
+   "espressif-esp32-c61-devkitc-1",
+   "espressif-esp32-c3-devkitc-02",
+   "espressif-esp32-s3-devkitm-1",
+   "espressif-esp32-s2-devkitc-1",
+   "espressif-esp32-devkitm-1",
+   "waveshare-esp32-s3-touch-lcd-4",
+   "waveshare-esp32-s3-touch-lcd-4-3",
+   "waveshare-esp32-s3-touch-lcd-5",
+   "waveshare-esp32-s3-touch-lcd-5b",
+   "waveshare-esp32-s3-touch-lcd-7",
+   "waveshare-esp32-s3-touch-lcd-7b",
+   "waveshare-esp32-s3-touch-lcd-4b",
+   "waveshare-esp32-s3-epaper-1-54g",
+   "waveshare-esp32-s3-eth",
+   "waveshare-esp32-s3-zero",
+   "waveshare-esp32-s3-eth-8di-8ro",
+   "waveshare-esp32-p4-wifi6-touch-lcd-3-4c",
+   "waveshare-esp32-p4-wifi6-touch-lcd-7b"
+  ],
+  "panels": [
+   "nextion-nx8048t070",
+   "dwin-dmg80480c070-06w",
+   "waveshare-8-dsi-touch-a",
+   "waveshare-7-dsi-touch-a",
+   "waveshare-4-dsi-touch-c",
+   "waveshare-7-5inch-e-paper-v2"
+  ],
+  "components": [],
+  "xitems": [
+   "X001",
+   "X002",
+   "X003",
+   "X004",
+   "X005",
+   "X006",
+   "X007",
+   "X008",
+   "X009",
+   "X010",
+   "X011",
+   "X012",
+   "X013",
+   "X014",
+   "X015",
+   "X016",
+   "X017",
+   "X018",
+   "X024",
+   "X025",
+   "X026",
+   "X027",
+   "X028"
+  ]
+ },
+ "changed": {
+  "boards": [
+   {
+    "id": "elecrow-crowpanel-esp32-hmi-2-4",
+    "fields": [
+     "radios"
+    ]
+   },
+   {
+    "id": "elecrow-crowpanel-esp32-hmi-2-8",
+    "fields": [
+     "radios"
+    ]
+   },
+   {
+    "id": "elecrow-crowpanel-esp32-hmi-3-5",
+    "fields": [
+     "radios"
+    ]
+   },
+   {
+    "id": "elecrow-crowpanel-advanced-5-esp32-p4",
+    "fields": [
+     "esphome"
+    ]
+   },
+   {
+    "id": "elecrow-crowpanel-advanced-7-esp32-p4",
+    "fields": [
+     "esphome"
+    ]
+   },
+   {
+    "id": "elecrow-crowpanel-advanced-9-esp32-p4",
+    "fields": [
+     "esphome"
+    ]
+   },
+   {
+    "id": "elecrow-crowpanel-advanced-10-1-esp32-p4",
+    "fields": [
+     "esphome"
+    ]
+   },
+   {
+    "id": "waveshare-esp32-c6-zero",
+    "fields": [
+     "links"
+    ]
+   },
+   {
+    "id": "waveshare-esp32-c6-zero-b",
+    "fields": [
+     "links"
+    ]
+   },
+   {
+    "id": "waveshare-esp32-c6-touch-lcd-1-28",
+    "fields": [
+     "links"
+    ]
+   },
+   {
+    "id": "waveshare-esp32-c6-touch-lcd-1-47",
+    "fields": [
+     "links"
+    ]
+   },
+   {
+    "id": "waveshare-esp32-c6-touch-lcd-1-69",
+    "fields": [
+     "links"
+    ]
+   },
+   {
+    "id": "waveshare-esp32-c6-touch-lcd-1-83",
+    "fields": [
+     "links"
+    ]
+   },
+   {
+    "id": "waveshare-esp32-c6-touch-lcd-2-8",
+    "fields": [
+     "links"
+    ]
+   },
+   {
+    "id": "waveshare-esp32-c6-touch-amoled-1-64",
+    "fields": [
+     "links"
+    ]
+   },
+   {
+    "id": "waveshare-esp32-c6-touch-amoled-1-8",
+    "fields": [
+     "links"
+    ]
+   },
+   {
+    "id": "waveshare-esp32-c6-touch-amoled-2-06",
+    "fields": [
+     "links"
+    ]
+   },
+   {
+    "id": "waveshare-esp32-c6-touch-amoled-2-16",
+    "fields": [
+     "links"
+    ]
+   },
+   {
+    "id": "waveshare-esp32-c6-epaper-1-54",
+    "fields": [
+     "links"
+    ]
+   },
+   {
+    "id": "waveshare-esp32-h2-dev-kit-n4",
+    "fields": [
+     "links"
+    ]
+   },
+   {
+    "id": "waveshare-esp32-h2-zero",
+    "fields": [
+     "links"
+    ]
+   },
+   {
+    "id": "waveshare-esp32-p4-nano",
+    "fields": [
+     "display",
+     "links",
+     "src"
+    ]
+   },
+   {
+    "id": "waveshare-esp32-p4-nano-wifi6-db",
+    "fields": [
+     "links"
+    ]
+   },
+   {
+    "id": "waveshare-esp32-p4-pico",
+    "fields": [
+     "links"
+    ]
+   },
+   {
+    "id": "waveshare-esp32-p4-wifi6",
+    "fields": [
+     "links"
+    ]
+   },
+   {
+    "id": "waveshare-esp32-p4-wifi6-db",
+    "fields": [
+     "links"
+    ]
+   },
+   {
+    "id": "waveshare-esp32-p4-wifi6-dev-kit",
+    "fields": [
+     "links"
+    ]
+   },
+   {
+    "id": "waveshare-esp32-p4-wifi6-poe-eth",
+    "fields": [
+     "links"
+    ]
+   },
+   {
+    "id": "waveshare-esp32-p4-eth",
+    "fields": [
+     "links"
+    ]
+   },
+   {
+    "id": "waveshare-esp32-p4-module",
+    "fields": [
+     "links"
+    ]
+   },
+   {
+    "id": "waveshare-esp32-p4-module-dev-kit",
+    "fields": [
+     "links"
+    ]
+   },
+   {
+    "id": "waveshare-esp32-p4-core",
+    "fields": [
+     "links"
+    ]
+   },
+   {
+    "id": "waveshare-esp32-p4-core-dev-kit",
+    "fields": [
+     "links"
+    ]
+   }
+  ],
+  "panels": [],
+  "components": [],
+  "xitems": []
+ },
+ "removed": {
+  "boards": [],
+  "panels": [],
+  "components": [],
+  "xitems": []
+ },
+ "unchanged": {
+  "boards": 148,
+  "panels": 0,
+  "components": 163,
+  "xitems": 0
+ },
+ "missing": {
+  "photo": [
+   "elecrow-crowpanel-esp32-hmi-2-4",
+   "elecrow-crowpanel-esp32-hmi-2-8",
+   "elecrow-crowpanel-esp32-hmi-3-5",
+   "elecrow-crowpanel-esp32-hmi-4-3",
+   "elecrow-crowpanel-esp32-hmi-5-0",
+   "elecrow-crowpanel-esp32-hmi-7-0",
+   "elecrow-crowpanel-advance-2-4",
+   "elecrow-crowpanel-advance-2-8",
+   "elecrow-crowpanel-advance-3-5",
+   "elecrow-crowpanel-advance-4-3",
+   "elecrow-crowpanel-advance-5-0",
+   "elecrow-crowpanel-advance-7-0",
+   "elecrow-crowpanel-advanced-5-esp32-p4",
+   "elecrow-crowpanel-advanced-7-esp32-p4",
+   "elecrow-crowpanel-advanced-9-esp32-p4",
+   "elecrow-crowpanel-advanced-10-1-esp32-p4",
+   "elecrow-crowpanel-rotary-1-28",
+   "elecrow-crowpanel-rotary-1-46",
+   "elecrow-crowpanel-rotary-2-1",
+   "elecrow-crowpanel-epaper-1-54",
+   "elecrow-crowpanel-epaper-2-13",
+   "elecrow-crowpanel-epaper-2-9",
+   "elecrow-crowpanel-epaper-3-7",
+   "elecrow-crowpanel-epaper-4-2",
+   "elecrow-crowpanel-epaper-5-79",
+   "sunton-esp32-4827s043",
+   "sunton-esp32-8048s050",
+   "sunton-esp32-8048s070",
+   "guition-esp32-s3-4848s040",
+   "wireless-tag-wt32-sc01-plus",
+   "m5stack-dial",
+   "espressif-esp32-s3-eye",
+   "espressif-esp32-s3-korvo-2",
+   "lilygo-t-display",
+   "lilygo-t-display-s3-touch",
+   "lilygo-t-display-s3-amoled",
+   "lilygo-t-display-s3-amoled-touch",
+   "lilygo-t-display-s3-amoled-plus",
+   "lilygo-t-display-s3-amoled-1-43",
+   "lilygo-t-display-s3-amoled-1-64",
+   "lilygo-t-display-s3-amoled-1-75",
+   "lilygo-t-display-amoled-lite",
+   "lilygo-t4-s3",
+   "lilygo-t-display-s3-long",
+   "lilygo-t-display-s3-pro",
+   "lilygo-t-display-s3-pro-lr1121",
+   "lilygo-t-display-bar",
+   "lilygo-t-display-c5",
+   "lilygo-t-display-p4",
+   "lilygo-t-rgb-2-1-half",
+   "lilygo-t-rgb-2-1-full",
+   "lilygo-t-rgb-2-8",
+   "lilygo-t-hmi",
+   "lilygo-t-panel-s3",
+   "lilygo-t-panel-s3-lite",
+   "lilygo-t-qt-pro",
+   "lilygo-t-qt-c6",
+   "lilygo-t-circle-s3",
+   "lilygo-t-track",
+   "lilygo-t-touch-bar",
+   "lilygo-t-encoder-pro",
+   "lilygo-t-glass",
+   "m5stack-tab5",
+   "m5stack-cores3",
+   "m5stack-cores3-se",
+   "m5stack-cores3-lite",
+   "m5stack-cores3-thread-br",
+   "m5stack-core-p4x",
+   "m5stack-corematrix",
+   "m5stack-core2",
+   "m5stack-core2-v1-1",
+   "m5stack-core2-v1-3",
+   "m5stack-core2-for-aws",
+   "m5stack-powerhub",
+   "m5stack-toughc5",
+   "m5stack-tough",
+   "m5stack-basic-v2-7",
+   "m5stack-fire-v2-7",
+   "m5stack-sticks3",
+   "m5stack-stickc-plus2",
+   "m5stack-stickc-plus",
+   "m5stack-stickc-plus-se",
+   "m5stack-stickt2",
+   "m5stack-atoms3",
+   "m5stack-atom-lite",
+   "m5stack-atom-matrix",
+   "m5stack-atoms3-lite",
+   "m5stack-atoms3u",
+   "m5stack-atoms3r",
+   "m5stack-atoms3r-cam",
+   "m5stack-atoms3r-m12",
+   "m5stack-atoms3r-ext",
+   "m5stack-atom-voices3r",
+   "olimex-esp32-poe2",
+   "olimex-esp32-gateway",
+   "olimex-esp32-poe",
+   "olimex-esp32-evb",
+   "olimex-esp32-devkit-lipo",
+   "olimex-esp32-c3-devkit-lipo",
+   "olimex-esp32-s3-devkit-lipo",
+   "olimex-esp32-h2-devkit-lipo",
+   "olimex-esp32-c6-evb",
+   "olimex-esp32-c5-devkit-lipo",
+   "olimex-esp32-c5-evb",
+   "olimex-esp32-c6-devkit-lipo",
+   "olimex-esp32-p4-devkit",
+   "olimex-esp32-p4-pc",
+   "adafruit-funhouse",
+   "adafruit-magtag",
+   "adafruit-feather-esp32-v2",
+   "adafruit-huzzah32-feather",
+   "adafruit-feather-esp32-s3",
+   "adafruit-feather-esp32-s3-tft",
+   "adafruit-feather-esp32-s3-reverse-tft",
+   "adafruit-feather-esp32-s2",
+   "adafruit-feather-esp32-s2-tft",
+   "adafruit-feather-esp32-s2-reverse-tft",
+   "adafruit-feather-esp32-c6",
+   "adafruit-qt-py-esp32-s3",
+   "adafruit-qt-py-esp32-s2",
+   "adafruit-qt-py-esp32-pico",
+   "adafruit-qt-py-esp32-c3",
+   "adafruit-metro-esp32-s3",
+   "adafruit-matrix-portal-s3",
+   "adafruit-qualia-esp32-s3-rgb666",
+   "adafruit-memento",
+   "adafruit-sparkle-motion",
+   "sparkfun-thing-plus-esp32-wroom-usb-c",
+   "sparkfun-thing-plus-esp32-s3",
+   "sparkfun-thing-plus-esp32-c6",
+   "sparkfun-qwiic-pocket-esp32-c6",
+   "sparkfun-esp32-qwiic-pro-mini",
+   "sparkfun-thing-plus-esp32-s2-wroom",
+   "waveshare-esp32-c3-zero",
+   "waveshare-esp32-c3-lcd-0-71",
+   "waveshare-esp32-c3-lcd-1-47",
+   "waveshare-esp32-c5-zero",
+   "waveshare-esp32-c5-pico",
+   "waveshare-esp32-c5-mini-kit",
+   "waveshare-esp32-c5-wifi6-kit",
+   "waveshare-esp32-c5-lcd-1-47",
+   "waveshare-esp32-c5-lcd-2-73",
+   "waveshare-esp32-c5-relay-1ch-u",
+   "waveshare-esp32-c6-zero",
+   "waveshare-esp32-c6-zero-b",
+   "waveshare-esp32-c6-pico",
+   "waveshare-esp32-c6-dev-kit-n8",
+   "waveshare-esp32-c6-geek",
+   "waveshare-esp32-c6-lcd-0-85",
+   "waveshare-esp32-c6-lcd-1-28",
+   "waveshare-esp32-c6-lcd-1-3",
+   "waveshare-esp32-c6-lcd-1-47",
+   "waveshare-esp32-c6-lcd-1-69",
+   "waveshare-esp32-c6-lcd-1-9",
+   "waveshare-esp32-c6-touch-lcd-1-9",
+   "waveshare-esp32-c6-lcd-2-73",
+   "waveshare-esp32-c6-relay-1ch-u",
+   "waveshare-esp32-c5-touch-lcd-1-69",
+   "waveshare-esp32-c5-touch-lcd-2-8",
+   "waveshare-esp32-c5-touch-lcd-3-5",
+   "waveshare-esp32-c6-touch-lcd-1-28",
+   "waveshare-esp32-c6-touch-lcd-1-47",
+   "waveshare-esp32-c6-lcd-1-54",
+   "waveshare-esp32-c6-touch-lcd-1-54",
+   "waveshare-esp32-c6-touch-lcd-1-69",
+   "waveshare-esp32-c6-touch-lcd-1-83",
+   "waveshare-esp32-c6-touch-lcd-2-8",
+   "waveshare-esp32-c6-touch-amoled-1-32",
+   "waveshare-esp32-c6-touch-amoled-1-43",
+   "waveshare-esp32-c6-touch-amoled-1-64",
+   "waveshare-esp32-c6-touch-amoled-1-8",
+   "waveshare-esp32-c6-touch-amoled-2-06",
+   "waveshare-esp32-c6-touch-amoled-2-16",
+   "waveshare-esp32-c6-epaper-1-54",
+   "waveshare-esp32-dev-kit",
+   "waveshare-esp32-h2-dev-kit-n4",
+   "waveshare-esp32-h2-zero",
+   "waveshare-esp32-p4-nano",
+   "waveshare-esp32-p4-nano-wifi6-db",
+   "waveshare-esp32-p4-pico",
+   "waveshare-esp32-p4-wifi6",
+   "waveshare-esp32-p4-wifi6-db",
+   "waveshare-esp32-p4-wifi6-dev-kit",
+   "waveshare-esp32-p4-wifi6-poe-eth",
+   "waveshare-esp32-p4-eth",
+   "waveshare-esp32-p4-module",
+   "waveshare-esp32-p4-module-dev-kit",
+   "waveshare-esp32-p4-core",
+   "waveshare-esp32-p4-core-dev-kit",
+   "waveshare-esp32-s3-touch-lcd-4",
+   "waveshare-esp32-s3-touch-lcd-4-3",
+   "waveshare-esp32-s3-touch-lcd-5",
+   "waveshare-esp32-s3-touch-lcd-5b",
+   "waveshare-esp32-s3-touch-lcd-7",
+   "waveshare-esp32-s3-touch-lcd-7b",
+   "waveshare-esp32-s3-touch-lcd-4b",
+   "waveshare-esp32-s3-epaper-1-54g",
+   "waveshare-esp32-s3-eth",
+   "waveshare-esp32-s3-zero",
+   "waveshare-esp32-s3-eth-8di-8ro",
+   "waveshare-esp32-p4-wifi6-touch-lcd-3-4c",
+   "waveshare-esp32-p4-wifi6-touch-lcd-7b"
+  ],
+  "docs": [],
+  "schematic": [
+   "elecrow-crowpanel-advance-2-4",
+   "elecrow-crowpanel-advance-2-8",
+   "elecrow-crowpanel-advance-3-5",
+   "elecrow-crowpanel-advance-4-3",
+   "elecrow-crowpanel-advance-5-0",
+   "elecrow-crowpanel-advance-7-0",
+   "elecrow-crowpanel-advanced-5-esp32-p4",
+   "elecrow-crowpanel-advanced-7-esp32-p4",
+   "elecrow-crowpanel-advanced-9-esp32-p4",
+   "elecrow-crowpanel-advanced-10-1-esp32-p4",
+   "elecrow-crowpanel-rotary-1-28",
+   "elecrow-crowpanel-rotary-1-46",
+   "elecrow-crowpanel-rotary-2-1",
+   "sunton-esp32-4827s043",
+   "sunton-esp32-8048s050",
+   "sunton-esp32-8048s070",
+   "guition-esp32-s3-4848s040",
+   "wireless-tag-wt32-sc01-plus",
+   "m5stack-dial",
+   "espressif-esp32-s3-eye",
+   "espressif-esp32-s3-korvo-2",
+   "espressif-esp32-p4-function-ev-board",
+   "espressif-esp32-p4x-function-ev-board",
+   "espressif-esp32-c3-devkitc-02",
+   "espressif-esp32-s3-devkitm-1",
+   "espressif-esp32-devkitm-1",
+   "lilygo-t-display-s3-long",
+   "lilygo-t-display-s3-pro-lr1121",
+   "lilygo-t-display-p4",
+   "lilygo-t-rgb-2-1-half",
+   "lilygo-t-rgb-2-1-full",
+   "lilygo-t-rgb-2-8",
+   "lilygo-t-hmi",
+   "lilygo-t-qt-pro",
+   "lilygo-t-qt-c6",
+   "lilygo-t-track",
+   "lilygo-t-touch-bar",
+   "lilygo-t-encoder-pro",
+   "m5stack-stickt2",
+   "m5stack-atom-lite",
+   "m5stack-atom-matrix",
+   "olimex-esp32-devkit-lipo",
+   "olimex-esp32-h2-devkit-lipo",
+   "olimex-esp32-c5-devkit-lipo",
+   "adafruit-funhouse",
+   "adafruit-magtag",
+   "adafruit-feather-esp32-v2",
+   "adafruit-huzzah32-feather",
+   "adafruit-feather-esp32-s3",
+   "adafruit-feather-esp32-s3-tft",
+   "adafruit-feather-esp32-s3-reverse-tft",
+   "adafruit-feather-esp32-s2",
+   "adafruit-feather-esp32-s2-tft",
+   "adafruit-feather-esp32-s2-reverse-tft",
+   "adafruit-feather-esp32-c6",
+   "adafruit-qt-py-esp32-s3",
+   "adafruit-qt-py-esp32-s2",
+   "adafruit-qt-py-esp32-pico",
+   "adafruit-qt-py-esp32-c3",
+   "adafruit-metro-esp32-s3",
+   "adafruit-matrix-portal-s3",
+   "adafruit-qualia-esp32-s3-rgb666",
+   "adafruit-memento",
+   "adafruit-sparkle-motion",
+   "waveshare-esp32-c3-zero",
+   "waveshare-esp32-c3-lcd-1-47",
+   "waveshare-esp32-c5-zero",
+   "waveshare-esp32-c5-pico",
+   "waveshare-esp32-c5-relay-1ch-u",
+   "waveshare-esp32-c6-zero",
+   "waveshare-esp32-c6-zero-b",
+   "waveshare-esp32-c6-pico",
+   "waveshare-esp32-c6-geek",
+   "waveshare-esp32-c6-lcd-0-85",
+   "waveshare-esp32-c6-lcd-1-3",
+   "waveshare-esp32-c6-lcd-2-73",
+   "waveshare-esp32-c6-relay-1ch-u",
+   "waveshare-esp32-c6-touch-lcd-1-83",
+   "waveshare-esp32-c6-touch-amoled-1-43",
+   "waveshare-esp32-c6-touch-amoled-1-64",
+   "waveshare-esp32-c6-touch-amoled-2-06",
+   "waveshare-esp32-c6-epaper-1-54",
+   "waveshare-esp32-dev-kit",
+   "waveshare-esp32-h2-dev-kit-n4",
+   "waveshare-esp32-p4-pico",
+   "waveshare-esp32-p4-wifi6",
+   "waveshare-esp32-p4-wifi6-db",
+   "waveshare-esp32-p4-wifi6-dev-kit",
+   "waveshare-esp32-p4-eth",
+   "waveshare-esp32-p4-module",
+   "waveshare-esp32-p4-module-dev-kit",
+   "waveshare-esp32-p4-core",
+   "waveshare-esp32-p4-core-dev-kit",
+   "waveshare-esp32-s3-touch-lcd-4b",
+   "waveshare-esp32-s3-eth-8di-8ro",
+   "waveshare-esp32-p4-wifi6-touch-lcd-7b"
+  ],
+  "dims": [
+   "elecrow-crowpanel-epaper-1-54",
+   "elecrow-crowpanel-epaper-2-13",
+   "elecrow-crowpanel-epaper-2-9",
+   "elecrow-crowpanel-epaper-3-7",
+   "elecrow-crowpanel-epaper-4-2",
+   "elecrow-crowpanel-epaper-5-79",
+   "sunton-esp32-4827s043",
+   "sunton-esp32-8048s050",
+   "sunton-esp32-8048s070",
+   "guition-esp32-s3-4848s040",
+   "espressif-esp32-c6-devkitm-1",
+   "espressif-esp32-c5-devkitc-1",
+   "espressif-esp32-s3-eye",
+   "espressif-esp32-s3-korvo-2",
+   "espressif-esp32-p4-function-ev-board",
+   "espressif-esp32-p4x-function-ev-board",
+   "espressif-esp32-c61-devkitc-1",
+   "espressif-esp32-c3-devkitc-02",
+   "espressif-esp32-s3-devkitm-1",
+   "espressif-esp32-s2-devkitc-1",
+   "espressif-esp32-devkitm-1",
+   "lilygo-t-display",
+   "lilygo-t-display-s3-touch",
+   "lilygo-t-display-s3-amoled",
+   "lilygo-t-display-s3-amoled-touch",
+   "lilygo-t-display-s3-amoled-plus",
+   "lilygo-t-display-amoled-lite",
+   "lilygo-t4-s3",
+   "lilygo-t-display-s3-long",
+   "lilygo-t-display-s3-pro-lr1121",
+   "lilygo-t-display-p4",
+   "lilygo-t-rgb-2-1-half",
+   "lilygo-t-rgb-2-1-full",
+   "lilygo-t-rgb-2-8",
+   "lilygo-t-hmi",
+   "lilygo-t-panel-s3",
+   "lilygo-t-panel-s3-lite",
+   "lilygo-t-qt-pro",
+   "lilygo-t-track",
+   "lilygo-t-touch-bar",
+   "lilygo-t-glass",
+   "adafruit-feather-esp32-s3-reverse-tft",
+   "adafruit-feather-esp32-c6",
+   "adafruit-metro-esp32-s3",
+   "sparkfun-esp32-qwiic-pro-mini",
+   "waveshare-esp32-c3-zero",
+   "waveshare-esp32-c3-lcd-0-71",
+   "waveshare-esp32-c3-lcd-1-47",
+   "waveshare-esp32-c5-zero",
+   "waveshare-esp32-c5-pico",
+   "waveshare-esp32-c5-mini-kit",
+   "waveshare-esp32-c5-wifi6-kit",
+   "waveshare-esp32-c5-lcd-1-47",
+   "waveshare-esp32-c5-lcd-2-73",
+   "waveshare-esp32-c6-zero",
+   "waveshare-esp32-c6-zero-b",
+   "waveshare-esp32-c6-pico",
+   "waveshare-esp32-c6-dev-kit-n8",
+   "waveshare-esp32-c6-lcd-0-85",
+   "waveshare-esp32-c6-lcd-1-28",
+   "waveshare-esp32-c6-lcd-1-3",
+   "waveshare-esp32-c6-lcd-1-47",
+   "waveshare-esp32-c6-lcd-1-69",
+   "waveshare-esp32-c6-lcd-1-9",
+   "waveshare-esp32-c6-touch-lcd-1-9",
+   "waveshare-esp32-c6-lcd-2-73",
+   "waveshare-esp32-c5-touch-lcd-1-69",
+   "waveshare-esp32-c5-touch-lcd-2-8",
+   "waveshare-esp32-c5-touch-lcd-3-5",
+   "waveshare-esp32-c6-touch-lcd-1-28",
+   "waveshare-esp32-c6-touch-lcd-1-47",
+   "waveshare-esp32-c6-lcd-1-54",
+   "waveshare-esp32-c6-touch-lcd-1-54",
+   "waveshare-esp32-c6-touch-lcd-1-69",
+   "waveshare-esp32-c6-touch-lcd-1-83",
+   "waveshare-esp32-c6-touch-lcd-2-8",
+   "waveshare-esp32-c6-touch-amoled-1-32",
+   "waveshare-esp32-c6-touch-amoled-1-43",
+   "waveshare-esp32-c6-touch-amoled-1-64",
+   "waveshare-esp32-c6-touch-amoled-1-8",
+   "waveshare-esp32-c6-touch-amoled-2-06",
+   "waveshare-esp32-c6-touch-amoled-2-16",
+   "waveshare-esp32-c6-epaper-1-54",
+   "waveshare-esp32-dev-kit",
+   "waveshare-esp32-h2-dev-kit-n4",
+   "waveshare-esp32-h2-zero",
+   "waveshare-esp32-p4-nano",
+   "waveshare-esp32-p4-nano-wifi6-db",
+   "waveshare-esp32-p4-pico",
+   "waveshare-esp32-p4-wifi6",
+   "waveshare-esp32-p4-wifi6-db",
+   "waveshare-esp32-p4-wifi6-dev-kit",
+   "waveshare-esp32-p4-wifi6-poe-eth",
+   "waveshare-esp32-p4-eth",
+   "waveshare-esp32-p4-module",
+   "waveshare-esp32-p4-module-dev-kit",
+   "waveshare-esp32-p4-core-dev-kit",
+   "waveshare-esp32-s3-touch-lcd-4",
+   "waveshare-esp32-s3-touch-lcd-4b",
+   "waveshare-esp32-s3-epaper-1-54g",
+   "waveshare-esp32-s3-eth",
+   "waveshare-esp32-s3-zero",
+   "waveshare-esp32-p4-wifi6-touch-lcd-3-4c",
+   "waveshare-esp32-p4-wifi6-touch-lcd-7b"
+  ],
+  "mech": [
+   "sunton-esp32-4827s043",
+   "sunton-esp32-8048s050",
+   "sunton-esp32-8048s070",
+   "guition-esp32-s3-4848s040",
+   "espressif-esp32-s3-eye",
+   "espressif-esp32-s3-korvo-2",
+   "espressif-esp32-p4-function-ev-board",
+   "espressif-esp32-p4x-function-ev-board",
+   "lilygo-t-glass",
+   "m5stack-cores3-thread-br",
+   "adafruit-funhouse",
+   "adafruit-magtag",
+   "adafruit-feather-esp32-s3-tft",
+   "adafruit-feather-esp32-s3-reverse-tft",
+   "adafruit-feather-esp32-s2-tft",
+   "adafruit-feather-esp32-s2-reverse-tft",
+   "adafruit-memento",
+   "waveshare-esp32-p4-nano"
+  ],
+  "esphome": [
+   "elecrow-crowpanel-advanced-5-esp32-p4",
+   "elecrow-crowpanel-advanced-7-esp32-p4",
+   "elecrow-crowpanel-advanced-9-esp32-p4",
+   "elecrow-crowpanel-advanced-10-1-esp32-p4",
+   "m5stack-cores3-thread-br",
+   "m5stack-core-p4x",
+   "m5stack-corematrix",
+   "m5stack-stickt2",
+   "olimex-esp32-poe2",
+   "olimex-esp32-c5-devkit-lipo",
+   "olimex-esp32-c5-evb",
+   "olimex-esp32-p4-devkit",
+   "olimex-esp32-p4-pc",
+   "adafruit-sparkle-motion",
+   "sparkfun-esp32-qwiic-pro-mini"
+  ]
+ },
+ "links": {
+  "checked": 0,
+  "broken": []
+ },
+ "approved": {
+  "boards": 211,
+  "panels": 6,
+  "components": 163,
+  "xitems": 23
+ }
+}

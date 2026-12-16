@@ -47,7 +47,7 @@ Részletes leírás a repóban: `docs/TELEPITES.md`.
    docker compose ps                       # várd meg: STATUS = healthy (kb. 20–30 s)
    docker compose exec esp32-atlas wget -qO- http://127.0.0.1:3000/api/health
    ```
-   A build 3–6 percig tart: az adatimport, a validálás és a 445 oldal előállítása itt fut le. Ha a build adat- vagy validálási hibával áll le, ne javítsd kézzel, hanem jelezd vissza a hibaüzenetet.
+   A build 5–10 percig tart: az adatimport, a validálás és kb. 1700 oldal előállítása itt fut le. Ha a build adat- vagy validálási hibával áll le, ne javítsd kézzel, hanem jelezd vissza a hibaüzenetet.
 5. **Nginx Proxy Manager → Proxy Hosts → Add Proxy Host**
    - **Domain Names:** `esp32.thegoodolddeveloper.cloud`.
    - **Scheme:** `http`.
@@ -95,3 +95,26 @@ cd /opt/esp32-atlas && git pull && docker compose up -d --build && docker image 
 - A `docker compose ps` sorát.
 - A használt NPM-hálózat nevét.
 - Ha valami eltért ettől a leírástól: mit és miért.
+
+## Frissítés a v2.0.0 kiadásra (második kiadás)
+
+Új környezeti változó, kötet és port nem kell. A build hosszabb (kb. 1700 statikus oldal), és a memóriaigénye is nagyobb, ezért legalább 2 GB szabad RAM kell hozzá.
+
+```bash
+cd /opt/esp32-atlas && git fetch --tags && git checkout main && git pull && docker compose up -d --build && docker image prune -f
+docker compose ps                                                    # STATUS = healthy
+curl -s https://esp32.thegoodolddeveloper.cloud/api/health           # "dataVersion":"2026.12.16-…", "modules":285
+```
+
+Böngészőben ellenőrizd ezeket az oldalakat:
+
+- `/hu/displays`
+- `/hu/choose`
+- `/hu/mounting`
+- `/hu/guide/130`
+
+**Visszaállítás, ha baj van:**
+
+```bash
+cd /opt/esp32-atlas && git checkout v1.0.0 && docker compose up -d --build
+```

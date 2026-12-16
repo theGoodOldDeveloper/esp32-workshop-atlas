@@ -56,7 +56,7 @@
     { "en": ["thermocouple", "type k", "k-type"], "hu": ["homeroelem", "termoelem", "k-tipus"] },
     { "en": ["servo", "servo motor"], "hu": ["szervo", "szervomotor"] },
     { "en": ["led strip", "addressable led", "neopixel"], "hu": ["ledszalag", "cimezheto led", "neopixel"] },
-    { "en": ["rotary encoder", "encoder", "knob"], "hu": ["forgo jeladó", "forgo jelado", "enkoder", "tekergeto"] },
+    { "en": ["rotary encoder", "encoder", "knob"], "hu": ["forgo jeladó", "forgo jelado", "enkoder", "tekergeto", "forgogomb", "forgatogomb", "tekerogomb"] },
     { "en": ["level shifter", "logic level"], "hu": ["szintillesztő", "szintilleszto", "logikai szint"] },
     { "en": ["pull-up", "pullup"], "hu": ["felhuzo", "felhuzas", "felhuzo ellenallas"] },
     { "en": ["fingerprint"], "hu": ["ujjlenyomat"] },

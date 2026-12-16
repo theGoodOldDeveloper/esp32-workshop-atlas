@@ -20,6 +20,8 @@ export default defineConfig({
     baseURL: `http://localhost:${PORT}`,
     ...(channel ? { channel } : {}),
     trace: "retain-on-failure",
+    // the service worker warms ~1700 pages in the background; only the offline test needs it
+    serviceWorkers: "block",
   },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"], ...(channel ? { channel } : {}), viewport: { width: 1280, height: 800 } } },

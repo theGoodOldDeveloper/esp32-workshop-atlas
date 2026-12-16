@@ -59,6 +59,18 @@
   }
  },
  "buses": {
+  "wifi": {
+   "en": "Wi-Fi (ready device)",
+   "hu": "Wi-Fi (kész eszköz)"
+  },
+  "zigbee": {
+   "en": "Zigbee",
+   "hu": "Zigbee"
+  },
+  "nfc": {
+   "en": "NFC tag",
+   "hu": "NFC-címke"
+  },
   "i2c": {
    "en": "I²C",
    "hu": "I²C",
@@ -452,6 +464,14 @@
   }
  },
  "kinds": {
+  "soc": {
+   "en": "SoC (chip)",
+   "hu": "SoC (lapka)"
+  },
+  "ha-device": {
+   "en": "Ready Home Assistant device",
+   "hu": "Kész Home Assistant-eszköz"
+  },
   "sensor-ic": {
    "en": "Sensor IC",
    "hu": "Érzékelő IC"

@@ -1,0 +1,35 @@
+{
+  "refs": {
+    "seeed": "https://wiki.seeedstudio.com/display_gadgets/",
+    "xiao": "https://wiki.seeedstudio.com/getting_started_1.47_inch_touch_display_esp32s3/",
+    "rgb": "https://esphome.io/components/display/mipi_rgb/",
+    "dsi": "https://esphome.io/components/display/mipi_dsi/",
+    "w5": "https://docs.waveshare.com/ESP32-S3-Touch-LCD-5",
+    "w7": "https://docs.waveshare.com/ESP32-S3-Touch-LCD-7",
+    "w7b": "https://docs.waveshare.com/ESP32-S3-Touch-LCD-7B",
+    "p4": "https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-7B",
+    "dial": "https://docs.m5stack.com/en/core/M5Dial",
+    "lily": "https://lilygo.cc/en-us/products/t-display-s3-amoled",
+    "paper": "https://esphome.io/components/display/waveshare_epaper/",
+    "nextion": "https://cdn.nextion.tech/wp-content/uploads/2022/03/NX8048T070_dimension.pdf",
+    "dwin": "https://en.dwin-global.com/7-inch-hmi-tft-lcd-touch-display-modeldmg80480c070_06wcommercial-grade-product/",
+    "esp": "https://www.espboards.dev/sensors/",
+    "tavir": "https://www.tavir.hu/quicksearch/",
+    "selector": "https://products.espressif.com/",
+    "wio": "https://docs.waveshare.com/ESP32-S3-ETH-8DI-8RO",
+    "tag": "https://www.home-assistant.io/integrations/tag/",
+    "ds1307": "https://esphome.io/components/time/ds1307/",
+    "lvgl": "https://esphome.io/components/lvgl/",
+    "hmi": "https://esphome.io/components/display/nextion/",
+    "s3": "https://www.espressif.com/en/dev-board-category/esp32-s3-series",
+    "c5": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c5/esp32-c5-devkitc-1/",
+    "sonoff": "https://support.sonoff.tech/snzb-06p-usermanual/",
+    "fp2": "https://cdn.aqara.com/cdn/website/mainland/static/docs/Presence-Sensor-FP2_User-Manual.pdf"
+  },
+  "photoLeads": [
+    "https://cdn.espboards.net/sensors/pn532/cover-381.webp?v=11f2f40e",
+    "https://cdn.espboards.net/sensors/gp2y1010au0f/cover-400.webp?v=c9ee68c2",
+    "https://cdn.espboards.net/sensors/ld2450/cover-400.webp?v=6db6f922",
+    "https://cdn.espboards.net/sensors/sim900/cover-262.webp?v=4352da3e"
+  ]
+}

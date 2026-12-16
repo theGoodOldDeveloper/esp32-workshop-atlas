@@ -7,8 +7,8 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { buildCatalog, diffCatalogs, ImportError } from "../src/lib/build/catalog";
-import { buildGuide, buildSearchDocs } from "../src/lib/build/guide";
+import { buildCatalog, diffCatalogs, ImportError, ed2Report } from "../src/lib/build/catalog";
+import { buildGuide, buildSearchDocs, mergeEd2Pages } from "../src/lib/build/guide";
 import { loadGuideInputs, loadInputs, ROOT } from "../src/lib/build/load";
 import type { Catalog } from "../src/lib/types";
 import { toClientCatalog } from "../src/lib/client-catalog";
@@ -36,7 +36,15 @@ function main() {
   const catalogPath = out("src", "generated", "catalog.json");
   const prev: Catalog | null = fs.existsSync(catalogPath) ? JSON.parse(fs.readFileSync(catalogPath, "utf8")) : null;
   const g = loadGuideInputs();
-  const guide = buildGuide(loadInputs().chapters, g.figures, g.index, catalog);
+  const ed2Pages = (["en", "hu"] as const).every((l) => fs.existsSync(path.join(ROOT, "data", "source", `pages-ed2.${l}.json`)))
+    ? { en: JSON.parse(fs.readFileSync(path.join(ROOT, "data", "source", "pages-ed2.en.json"), "utf8")), hu: JSON.parse(fs.readFileSync(path.join(ROOT, "data", "source", "pages-ed2.hu.json"), "utf8")) }
+    : null;
+  const ed2Index = (l: "en" | "hu") => {
+    const f = path.join(ROOT, "data", "edition2", `index-${l}.json`);
+    return fs.existsSync(f) ? Object.entries(JSON.parse(fs.readFileSync(f, "utf8")) as Record<string, number>).map(([term, page]) => ({ term, page })).sort((a, b) => a.term.localeCompare(b.term, l)) : null;
+  };
+  const index = { en: ed2Index("en") ?? g.index.en, hu: ed2Index("hu") ?? g.index.hu };
+  const guide = buildGuide(mergeEd2Pages(loadInputs().chapters, ed2Pages), g.figures, index, catalog);
   const docs = buildSearchDocs(guide, catalog);
 
   const results = {
@@ -73,6 +81,21 @@ function main() {
     "",
   ].join("\n");
   fs.writeFileSync(out("reports", "import-diff.md"), md);
+  if (ed2Report) {
+    const sec = (title: string, xs: string[]) => [`## ${title} (${xs.length})`, ...xs.map((x) => `- ${x}`), ""];
+    fs.writeFileSync(
+      out("reports", "edition2-merge.md"),
+      [
+        "# Edition 2 merge",
+        "",
+        `Boards ${catalog.meta.counts.boards}, displays ${catalog.meta.counts.displays}, brief modules ${catalog.meta.counts.briefModules}.`,
+        "",
+        ...sec("Merged (publication code ← research record, duplicates)", ed2Report.merged),
+        ...sec("Incomplete (publication data only)", ed2Report.incomplete),
+        ...sec("Excluded or trimmed", ed2Report.excluded),
+      ].join(String.fromCharCode(10)),
+    );
+  }
   console.log(`import ok · ${catalog.meta.dataVersion} · modules ${catalog.meta.counts.modules} (${catalog.meta.counts.publicationModules} + ${catalog.meta.counts.researchModules}) · boards ${catalog.meta.counts.boards} · docs ${docs.length}`);
   console.log(`diff: +${diff.added.length} −${diff.removed.length} ~${diff.changed.length}`);
   for (const [k, v] of Object.entries(results)) console.log(`  ${k}: ${(v.bytes / 1024).toFixed(0)} KiB${v.changed ? "" : " (unchanged)"}`);

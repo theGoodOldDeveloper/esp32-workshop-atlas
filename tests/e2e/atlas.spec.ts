@@ -161,8 +161,9 @@ test.describe("pages", () => {
   });
 
   test("main pages render at this viewport without overflow, both languages", async ({ page }) => {
+    test.setTimeout(240_000);
     for (const lang of ["en", "hu"])
-      for (const p of ["", "/tasks", "/boards", "/modules", "/planner", "/esphome", "/troubleshooting", "/guide/19", "/about", "/projects/P02"]) {
+      for (const p of ["", "/tasks", "/boards", "/displays", "/displays/waveshare-esp32-s3-touch-lcd-7", "/mounting", "/choose?q=filament", "/modules", "/planner", "/esphome", "/troubleshooting", "/guide/19", "/guide/80", "/guide/130", "/about", "/projects/P02"]) {
         await page.goto(`/${lang}${p}`);
         await noHorizontalOverflow(page);
         await noMissingKeys(page);
@@ -172,7 +173,7 @@ test.describe("pages", () => {
 
 test.describe("offline", () => {
   test("after the first sync: language switch, selection and page-19 link work offline; reopening works", async ({ browser }) => {
-    const ctx = await browser.newContext();
+    const ctx = await browser.newContext({ serviceWorkers: "allow" });
     const page = await ctx.newPage();
     await page.goto("/hu/modules/M005");
     await page.getByTestId("fav-toggle").click();
@@ -216,5 +217,67 @@ test.describe("offline", () => {
     await again.goto("/");
     await expect(again).toHaveURL(/\/(en|hu)$/);
     await ctx.close();
+  });
+});
+
+test.describe("edition 2", () => {
+  test("theme: dark by default, the switch persists the light theme", async ({ browser }) => {
+    const ctx = await browser.newContext();
+    const page = await ctx.newPage();
+    await page.goto("/en");
+    await expect(page.getByTestId("theme-switch")).toHaveAttribute("data-theme-current", "dark");
+    await page.getByTestId("theme-switch").click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    await page.reload();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    await ctx.close();
+  });
+
+  test("boards explorer: code search, filters in the URL survive the language switch", async ({ page }) => {
+    await page.goto("/en/boards?q=POE2");
+    await expect(page.getByTestId("hw-item").first()).toHaveAttribute("data-id", /poe2/);
+    await page.goto("/en/boards?fam=esp32-c6&q=xiao");
+    await expect(page.getByTestId("hw-item").first()).toBeVisible();
+    await page.getByTestId("lang-switch").click();
+    await expect(page).toHaveURL(/\/hu\/boards\?.*fam=esp32-c6/);
+    await expect(page.getByTestId("hw-item").first()).toBeVisible();
+  });
+
+  test("displays: '5 col 1024x600' finds only D010; compare shows only differences", async ({ page }) => {
+    await page.goto("/hu/displays?q=" + encodeURIComponent("5 col 1024x600"));
+    await expect(page.getByTestId("hw-item")).toHaveCount(1);
+    await page.goto("/en/displays?cmp=waveshare-esp32-s3-touch-lcd-7,waveshare-esp32-s3-touch-lcd-7b");
+    await expect(page.getByTestId("hw-compare")).toBeVisible();
+    await expect(page.getByTestId("hw-compare").locator("thead th")).toHaveCount(3);
+  });
+
+  test("mounting: default D012 pocket is 193.56 × 111.36 and labelled as a test piece", async ({ page }) => {
+    await page.goto("/hu/mounting");
+    await expect(page.getByTestId("mount-pocket")).toContainText(/193[.,]56/);
+    await expect(page.getByTestId("mount-pocket")).toContainText(/111[.,]36/);
+    await expect(page.getByTestId("doomester")).toHaveCount(4);
+  });
+
+  test("chooser: the six questions answer in both languages with validated YAML", async ({ page }) => {
+    for (const [lang, q, id] of [
+      ["hu", "7 colos érintős fali panel", "A1"],
+      ["en", "battery powered sensor", "A2"],
+      ["hu", "tartály vízszint", "A3"],
+      ["en", "ethernet poe", "A4"],
+      ["hu", "helyi hangasszisztens", "A5"],
+      ["en", "filament humidity", "A6"],
+    ] as const) {
+      await page.goto(`/${lang}/choose?q=${encodeURIComponent(q)}`);
+      const card = page.locator(`[data-testid="answer"][data-id="${id}"]`).first();
+      await expect(card).toBeVisible();
+      await expect(card.locator("pre")).toContainText("esphome:");
+    }
+  });
+
+  test("guide: edition-2 page links its atlas codes", async ({ page }) => {
+    await page.goto("/en/guide/80");
+    await expect(page.getByTestId("guide-page")).toContainText("80");
+    await page.goto("/hu/guide/67");
+    await expect(page.getByTestId("guide-refs").getByRole("link", { name: "D001" })).toBeVisible();
   });
 });

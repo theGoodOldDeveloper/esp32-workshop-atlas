@@ -1,19 +1,22 @@
 {
- "dataVersion": "2026.12.15-8e4d7079d5",
- "previousVersion": "2026.12.15-8e4d7079d5",
+ "dataVersion": "2026.12.16-cfb38a2fc3",
+ "previousVersion": "2026.12.16-cfb38a2fc3",
  "counts": {
-  "modules": 101,
+  "modules": 285,
   "publicationModules": 70,
-  "researchModules": 31,
-  "boards": 19,
-  "researchBoards": 8,
+  "researchModules": 215,
+  "boards": 235,
+  "researchBoards": 224,
+  "briefModules": 184,
+  "displays": 145,
   "pinouts": 5,
   "families": 11,
   "tasks": 14,
   "projects": 8,
   "examples": 15,
   "corrections": 5,
-  "openQuestions": 3
+  "openQuestions": 3,
+  "answers": 6
  },
  "diff": {
   "added": [],
@@ -22,23 +25,23 @@
  },
  "files": {
   "catalog": {
-   "bytes": 514614,
+   "bytes": 1726027,
    "changed": false
   },
   "guide": {
-   "bytes": 274020,
+   "bytes": 553352,
    "changed": false
   },
   "client": {
-   "bytes": 400671,
+   "bytes": 1473501,
    "changed": false
   },
   "docs": {
-   "bytes": 144195,
+   "bytes": 466851,
    "changed": false
   },
   "version": {
-   "bytes": 264,
+   "bytes": 314,
    "changed": false
   }
  }

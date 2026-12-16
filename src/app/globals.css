@@ -18,8 +18,50 @@
   --color-warn-50: #fff5e0;
   --color-err-700: #a3271f;
   --color-err-50: #fdecea;
+  /* theme-stable tokens: surfaces, the dark chrome (header/hero) and the primary button */
+  --color-surface: #ffffff;
+  --color-surface-2: #f8fafc;
+  --color-deep-950: #071521;
+  --color-deep-900: #0f2a40;
+  --color-deep-800: #163a55;
+  --color-brand-600: #1f6f82;
+  --color-brand-500: #2b8a9e;
   --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+}
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* Dark theme (default). The light palette is remapped, so components need no per-class dark: variants. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-surface: #122131;
+  --color-surface-2: #0f1c2a;
+  --color-deep-950: #050f18;
+  --color-deep-900: #0b1c2b;
+  --color-deep-800: #12304a;
+  --color-slate-50: #0a1520;
+  --color-slate-100: #172839;
+  --color-slate-200: #23384c;
+  --color-slate-300: #31495f;
+  --color-slate-400: #6f869b;
+  --color-slate-500: #93a7b9;
+  --color-slate-600: #a9bccc;
+  --color-slate-700: #c2d0dc;
+  --color-slate-800: #d8e2ea;
+  --color-slate-900: #edf3f8;
+  --color-navy-900: #e6f0f7;
+  --color-teal-600: #56c5d8;
+  --color-teal-500: #3fb2c7;
+  --color-teal-100: #bfe6ee;
+  --color-teal-50: #0f2f39;
+  --color-gold-100: #3a2c0e;
+  --color-ok-600: #63d494;
+  --color-ok-50: #0f2c1d;
+  --color-warn-700: #f3b858;
+  --color-warn-50: #33250b;
+  --color-err-700: #ff8f85;
+  --color-err-50: #3a1513;
 }
 
 @layer base {
@@ -47,25 +89,25 @@ a {
 }
 
 input[type="search"], input[type="text"], select, textarea {
-  @apply rounded-lg border border-slate-300 bg-white px-3 py-2 text-base text-slate-900 shadow-sm focus:border-teal-500;
+  @apply rounded-lg border border-slate-300 bg-surface px-3 py-2 text-base text-slate-900 shadow-sm focus:border-teal-500;
 }
 
 }
 
 @layer components {
 .skip-link {
-  @apply sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:text-navy-900 focus:shadow;
+  @apply sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-surface focus:px-3 focus:py-2 focus:text-navy-900 focus:shadow;
 }
 
 .card {
-  @apply rounded-xl border border-slate-200 bg-white shadow-sm;
+  @apply rounded-xl border border-slate-200 bg-surface shadow-sm;
 }
 
 .btn {
-  @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-800 no-underline shadow-sm transition hover:border-teal-500 hover:bg-teal-50 hover:no-underline disabled:cursor-not-allowed disabled:opacity-50;
+  @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-slate-300 bg-surface px-3 py-2 text-sm font-medium text-slate-800 no-underline shadow-sm transition hover:border-teal-500 hover:bg-teal-50 hover:no-underline disabled:cursor-not-allowed disabled:opacity-50;
 }
 .btn-primary {
-  @apply border-teal-600 bg-teal-600 text-white hover:bg-teal-500 hover:text-white;
+  @apply border-brand-600 bg-brand-600 text-white hover:bg-brand-500 hover:text-white;
 }
 .btn-gold {
   @apply border-gold-500 bg-gold-500 text-navy-950 hover:bg-gold-400;
@@ -96,7 +138,7 @@ input[type="search"], input[type="text"], select, textarea {
 }
 
 pre.code {
-  @apply overflow-x-auto rounded-lg bg-navy-950 p-3 text-[13px] leading-relaxed text-slate-100;
+  @apply overflow-x-auto rounded-lg bg-deep-950 p-3 text-[13px] leading-relaxed text-white/90;
   tab-size: 2;
 }
 
@@ -105,6 +147,9 @@ pre.code {
 }
 
 }
+
+html[data-theme="dark"] .card { box-shadow: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 1px 2px rgb(0 0 0 / 0.4); }
+html[data-theme="dark"] img.figure-img, html[data-theme="dark"] .figure-frame { background: #f8fafc; }
 
 @media print {
   header, footer, nav, .no-print { display: none !important; }

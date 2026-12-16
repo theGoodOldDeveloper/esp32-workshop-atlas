@@ -10,10 +10,21 @@ Production: **https://esp32.thegoodolddeveloper.cloud**
 
 ## What is inside
 
-- **Catalog:** 101 modules and sensors.
+Second edition (v2): the 138-page publication, its 24 displays (D001–D024), 24 additional boards (B201–B224), 23 X records and the research catalogue are merged into one database.
+
+- **Catalog:** 285 modules and sensors.
   - 70 publication cards `M001–M070`, imported unchanged.
-  - 31 research extensions `R001–R031`.
-- **Boards:** 19 boards and 11 chip families. Five boards have verified, interactive SVG + table pinouts (ESP32-DevKitC V4, C3-DevKitM-1, S3-DevKitC-1 v1.1, C6-DevKitC-1 v1.2, H2-DevKitM-1).
+  - 31 research extensions `R001–R031`, X records `X001–X027` and brief component sheets `E…`.
+  - Each brief sheet lists the Home Assistant integrations separately (ESPHome, ZHA, Zigbee2MQTT, MQTT, Matter, HomeKit); an unverified one is shown as such.
+- **Boards:** 235 boards in 11 chip families. They are searchable by code (`B216`, `POE2`), name or spec and have facet filters in the URL. Five boards have verified, interactive SVG + table pinouts (ESP32-DevKitC V4, C3-DevKitM-1, S3-DevKitC-1 v1.1, C6-DevKitC-1 v1.2, H2-DevKitM-1).
+- **Displays:** 145 displays and touch panels.
+  - Filter by size, resolution, aspect, touch, interface, chip, PSRAM, network, PoE and measured outline, with an "include unknown" toggle.
+  - Compare 2–4 displays with "only differences".
+  - An unknown display profile is shown as *not identified*, and touch is never marked as tested.
+  - The XIAO D001–D003 come as two SKUs each with the same D code; the nRF52840 version is not an ESP32.
+- **Mounting:** the four outer dimensions, a gap calculator for a printed test piece (192.96 × 110.76 + 0.30 mm per side → 193.56 × 111.36), a measurement sheet, FreeCAD steps and the DOOMester sample project.
+- **Task chooser (`/choose`):** worked answers to six questions, each with rationale, compatible devices, accessories, wiring, limits, a check step and an ESPHome YAML validated with `esphome config`. The six questions: a 7" touch wall panel, a battery node, a tank level sensor, Ethernet/PoE, a voice satellite and a filament humidity monitor.
+- **Images:** 76 sanitised edition-2 SVG illustrations, plus ESPBoards pinouts embedded from their site with a CC BY-NC 4.0 credit. Product photos are only linked, never re-hosted.
 - **Tasks and projects:** 14 task guides and 8 end-to-end Home Assistant projects.
 - **ESPHome examples:** 15 examples (7 publication snippets and 8 project files). All were validated with `esphome config` using the pinned ESPHome **2026.11.3**. They are not compiled and not hardware-tested.
 - **Offline bilingual search:**
@@ -57,7 +68,11 @@ Production: **https://esp32.thegoodolddeveloper.cloud**
 | `npm run build` | Data + Next.js production build + offline precache manifest (`public/precache.json`, `public/sw.js`) |
 | `npm start` | Run the standalone production server (`PORT`, default 3000) |
 | `npm run test:e2e` | Browser tests (Playwright, local Chrome) against the production build on port 3100. Run `npm run build` first |
-| `python -I scripts/validate_esphome.py` | Validate all ESPHome examples with the pinned ESPHome version. Writes `data/examples/validation.json` |
+| `python -I scripts/validate_esphome.py` | Validate all ESPHome examples (publication, projects, worked answers) with the pinned ESPHome version. Writes `data/examples/validation.json` |
+| `npm run intake [-- --links] [-- --approve all\|id,…]` | Bulk import of research records. Normalises, validates, dedupes by id/code/name, reports new/changed/removed records, missing images/docs and (with `--links`) broken links. Only approved records reach the site (`data/catalog/approved/`). Report: `reports/intake.md` |
+| `npm run extract:edition2` | Re-extract the edition-2 hand-over (pages 65–138, index, SVG illustrations) into `data/edition2`, `data/source/pages-ed2.*.json` and `public/figures/ed2` |
+| `npm run pdf [-- --lang hu]` | Database PDF in HU and EN (`out/pdf/`, gitignored): clickable contents with page numbers, answers with YAML, boards, displays, modules with wiring tables and sketches, alphabetical index |
+| `npm run report` | Device statistics and missing-data list (`docs/STATISZTIKA-ES-HIANYOK.md`) |
 
 `npm run check` runs data, typecheck, lint and unit tests in one go.
 
@@ -75,7 +90,10 @@ The query string is kept. Offline, the service worker uses the saved choice and 
 |---|---|
 | `/{lang}` | Home: search, tasks, what's new, PDF section |
 | `/{lang}/tasks`, `/{lang}/tasks/{id}` | Task guides with ranked modules |
-| `/{lang}/boards`, `/{lang}/boards/{id}` | Boards, families, interactive pinouts (`?pin=J3-9&hl=adc1`) |
+| `/{lang}/boards`, `/{lang}/boards/{id}` | Board explorer (`?q=…&fam=esp32-c6&feat=poe&unk=1`), families, interactive pinouts (`?pin=J3-9&hl=adc1`) |
+| `/{lang}/displays`, `/{lang}/displays/{id}` | Display explorer and compare (`?q=7%20col&touch=capacitive&cmp=a,b`) |
+| `/{lang}/mounting` | Dimensions, gap calculator (`?w=192.96&h=110.76&gap=0.3`), measurement sheet, DOOMester |
+| `/{lang}/choose` | Task chooser with worked answers (`?q=…`) |
 | `/{lang}/modules` | Search + filters + cards/table (`?q=…&bus=i2c&meas=humidity&view=table&sort=name`) |
 | `/{lang}/modules/{id}` | Module page: decision summary → parameters → wiring → example → troubleshooting → alternatives → sources |
 | `/{lang}/planner` | Wiring planner (`?board=…`, `?add=M005`, `?project=P02`) |
@@ -95,7 +113,7 @@ The main inputs are in `data/`. Originals are copied to `data/source/` and are n
 2. `data/curated/publication-enrichment-*.json` adds typed fields to the publication cards:
    - parameters with units and a status per value (`ver`, `pub`, `ds`, `unknown`, `na`, `unsupported`),
    - supply and logic level, address options, relations, troubleshooting and fixes.
-3. `data/research/*.json` holds the research extensions, each with sources.
+3. `data/research/*.json` holds the research extensions, each with sources. `data/boards/catalog/*.json` holds board and display candidates, and `data/catalog/approved/` holds the records approved by `npm run intake`. `data/edition2/` holds the edition-2 hand-over, and `data/answers/` the worked answers with their YAML.
 4. `data/boards/`, `data/tasks.json`, `data/projects/`, `data/synonyms.json`, `data/taxonomy.json` and `data/params.json` hold boards, tasks, projects, the EN–HU synonym dictionary and labels.
 5. `scripts/import.ts` runs Zod validation and builds a deterministic catalog. Records are sorted by id and the data version is a hash. It also writes a machine-readable diff to `reports/import-diff.md` and `reports/import-report.json`.
 6. `scripts/validate.ts` checks:

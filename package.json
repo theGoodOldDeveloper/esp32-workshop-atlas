@@ -1,6 +1,6 @@
 {
   "name": "esp32-ha-workshop-atlas",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "description": "ESP32 + Home Assistant Workshop Atlas / Műhelyatlasz – bilingual (EN/HU) catalog, wiring planner and ESPHome examples",
   "scripts": {
@@ -9,6 +9,8 @@
     "start": "node .next/standalone/server.js",
     "data": "tsx scripts/import.ts && tsx scripts/validate.ts",
     "import": "tsx scripts/import.ts",
+    "intake": "tsx scripts/intake.ts",
+    "extract:edition2": "python -I scripts/extract_edition2.py",
     "validate": "tsx scripts/validate.ts",
     "extract:source": "python -I scripts/extract_source.py",
     "check:links": "tsx scripts/check-links.ts",
@@ -17,7 +19,9 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "check": "npm run data && npm run typecheck && npm run lint && npm run test"
+    "check": "npm run data && npm run typecheck && npm run lint && npm run test",
+    "pdf": "tsx scripts/pdf/build.ts",
+    "report": "tsx scripts/report.ts"
   },
   "dependencies": {
     "minisearch": "7.2.0",
@@ -35,6 +39,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9.39.5",
     "eslint-plugin-react-hooks": "^5.2.0",
+    "pdf-lib": "^1.17.1",
     "tailwindcss": "4.3.5",
     "tsx": "4.23.16",
     "typescript": "^5.7",

@@ -1,0 +1,3665 @@
+{
+ "group": "makers",
+ "checked": "2026-12-16",
+ "boards": [
+  {
+   "id": "olimex-esp32-poe2",
+   "code": "B216",
+   "name": "Olimex ESP32-POE2",
+   "vendor": "Olimex",
+   "family": "esp32",
+   "coprocessor": null,
+   "module": "ESP32-WROVER-E-N4R8",
+   "form": "ethernet",
+   "status": "active",
+   "flashMB": 4,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "bt-classic",
+    "ble"
+   ],
+   "usb": "usb-uart",
+   "usbConnector": "USB-C",
+   "ethernet": {
+    "phy": null,
+    "poe": true,
+    "poeStd": "IEEE 802.3at (Class 4) + legacy",
+    "isolated": false,
+    "notes": {
+     "en": "Vendor: no galvanic isolation from the Ethernet power supply; PoE controller TPS2378.",
+     "hu": "A gyártó szerint nincs galvanikus leválasztás az Ethernet tápja felé; PoE-vezérlő: TPS2378."
+    }
+   },
+   "battery": {
+    "charger": true,
+    "connector": null,
+    "notes": {
+     "en": "LiPo charger; battery level readable on an ADC pin.",
+     "hu": "LiPo-töltő; az akkumulátorfeszültség ADC-lábon mérhető."
+    }
+   },
+   "display": false,
+   "camera": false,
+   "audio": false,
+   "sd": true,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    90,
+    59,
+    null
+   ],
+   "power": {
+    "en": "PoE (802.3at, ≥37 V) or USB-C or LiPo; outputs 12/24 V (jumper), 5 V 1.5 A, 3.3 V 1 A",
+    "hu": "PoE (802.3at, ≥37 V), USB-C vagy LiPo; kimenetek: 12/24 V (jumper), 5 V 1,5 A, 3,3 V 1 A"
+   },
+   "esphome": null,
+   "text": {
+    "summary": {
+     "en": "ESP32-WROVER-E board with 100 Mbit Ethernet and 802.3at PoE (up to Class 4), which can also feed 5 V, 3.3 V and 12/24 V to external loads – a strong fit for wired Home Assistant nodes that power their own sensors or LED strips.",
+     "hu": "ESP32-WROVER-E panel 100 Mbit-es Ethernettel és 802.3at PoE-vel (Class 4-ig), amely 5 V, 3,3 V és 12/24 V tápot is ad külső terhelésnek – ideális vezetékes Home Assistant csomópontnak, amely maga táplálja a szenzorait vagy LED-szalagjait."
+    },
+    "limits": {
+     "en": "Not galvanically isolated from the PoE supply: Olimex advises unplugging the Ethernet cable (or using a USB isolator) while programming over USB; PoE needs at least 37 V DC. The PHY part number is not named on the product page.",
+     "hu": "Nincs galvanikus leválasztás a PoE-táp felé: az Olimex szerint USB-s programozáskor húzd ki az Ethernet-kábelt (vagy használj USB-leválasztót); a PoE legalább 37 V DC-t igényel. A PHY típusát a termékoldal nem nevezi meg."
+    }
+   },
+   "links": {
+    "product": "https://www.olimex.com/Products/IoT/ESP32/ESP32-POE2/open-source-hardware",
+    "docs": "https://github.com/OLIMEX/ESP32-POE2/blob/main/DOCUMENTS/ESP32-POE2-user-manual.pdf",
+    "schematic": "https://github.com/OLIMEX/ESP32-POE2/blob/main/HARDWARE/ESP32-PoE2_Rev_B/ESP32-PoE2_Rev_B.pdf",
+    "pinoutImage": null,
+    "cad": "https://github.com/OLIMEX/ESP32-POE2"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.olimex.com/Products/IoT/ESP32/ESP32-POE2/open-source-hardware",
+     "t": "Olimex – ESP32-POE2 product page",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": "B",
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "usbConnector",
+      "ethernet",
+      "battery",
+      "sd",
+      "dimsMm",
+      "power"
+     ]
+    },
+    {
+     "u": "https://github.com/OLIMEX/ESP32-POE2",
+     "t": "Olimex GitHub – ESP32-POE2 (KiCad, manual, ESPHome examples)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "links"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "olimex-esp32-gateway",
+   "code": "B217",
+   "name": "Olimex ESP32-GATEWAY",
+   "vendor": "Olimex",
+   "family": "esp32",
+   "coprocessor": null,
+   "module": "ESP32-WROOM-32E / ESP32-WROOM-32UE (-EA)",
+   "form": "ethernet",
+   "status": "active",
+   "flashMB": null,
+   "psramMB": null,
+   "radios": [
+    "wifi4",
+    "bt-classic",
+    "ble"
+   ],
+   "usb": "usb-uart",
+   "usbConnector": "USB-C",
+   "ethernet": {
+    "phy": "LAN8720 (ESPHome driver type)",
+    "poe": false
+   },
+   "battery": false,
+   "display": false,
+   "camera": false,
+   "audio": false,
+   "sd": true,
+   "ioExpander": null,
+   "rs485": null,
+   "can": null,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    62,
+    50,
+    null
+   ],
+   "power": {
+    "en": "5 V via USB-C",
+    "hu": "5 V USB-C-n"
+   },
+   "esphome": {
+    "board": "esp32-gateway",
+    "variant": "esp32",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "Compact ESP32-WROOM-32E board with 100 Mbit Ethernet and a microSD slot, powered from USB-C – a classic wired Bluetooth proxy or ESPHome gateway. -EA variants have a U.FL antenna, -IND variants are rated −40…+85 °C.",
+     "hu": "Kompakt ESP32-WROOM-32E panel 100 Mbit-es Ethernettel és microSD-foglalattal, USB-C-ről táplálva – klasszikus vezetékes Bluetooth-proxy vagy ESPHome-átjáró. Az -EA változat U.FL antennacsatlakozós, az -IND −40…+85 °C-ra minősített."
+    },
+    "limits": {
+     "en": "No PoE and no battery input. Pinout changed at hardware revision F (Rev A–E use a different GPIO map), so check the revision before reusing older configs.",
+     "hu": "Nincs PoE és akkumulátor-bemenet. A lábkiosztás az F hardver-revíziónál megváltozott (A–E revízió eltér), ezért régi konfiguráció átvétele előtt ellenőrizd a revíziót."
+    }
+   },
+   "links": {
+    "product": "https://www.olimex.com/Products/IoT/ESP32/ESP32-GATEWAY/open-source-hardware",
+    "docs": "https://github.com/OLIMEX/ESP32-GATEWAY/blob/master/DOCS/ESP32-GATEWAY-user-manual.pdf",
+    "schematic": "https://github.com/OLIMEX/ESP32-GATEWAY/blob/master/HARDWARE/Hardware%20revision%20G/ESP32-GATEWAY_Rev_G.pdf",
+    "pinoutImage": null,
+    "cad": "https://github.com/OLIMEX/ESP32-GATEWAY/tree/master/HARDWARE"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.olimex.com/Products/IoT/ESP32/ESP32-GATEWAY/open-source-hardware",
+     "t": "Olimex – ESP32-GATEWAY product page",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": "G",
+     "f": [
+      "module",
+      "usb",
+      "usbConnector",
+      "sd",
+      "dimsMm",
+      "power"
+     ]
+    },
+    {
+     "u": "https://esphome.io/components/ethernet/",
+     "t": "ESPHome – Ethernet component (Olimex ESP32-GATEWAY example)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "ethernet"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "olimex-esp32-poe",
+   "code": null,
+   "name": "Olimex ESP32-POE",
+   "vendor": "Olimex",
+   "family": "esp32",
+   "coprocessor": null,
+   "module": "ESP32-WROOM-32E/32UE or ESP32-WROVER-E/IE (variant-dependent)",
+   "form": "ethernet",
+   "status": "active",
+   "flashMB": null,
+   "psramMB": null,
+   "radios": [
+    "wifi4",
+    "bt-classic",
+    "ble"
+   ],
+   "usb": "usb-uart",
+   "usbConnector": "micro-USB",
+   "ethernet": {
+    "phy": "LAN8720 (ESPHome driver type)",
+    "poe": true,
+    "poeStd": "IEEE 802.3af + legacy",
+    "isolated": false,
+    "notes": {
+     "en": "Vendor: no galvanic isolation from the Ethernet power supply (see ESP32-POE-ISO).",
+     "hu": "A gyártó szerint nincs galvanikus leválasztás (lásd ESP32-POE-ISO)."
+    }
+   },
+   "battery": {
+    "charger": true,
+    "connector": null,
+    "notes": {
+     "en": "LiPo charger and battery connector.",
+     "hu": "LiPo-töltő és akkumulátor-csatlakozó."
+    }
+   },
+   "display": false,
+   "camera": false,
+   "audio": false,
+   "sd": true,
+   "ioExpander": null,
+   "rs485": null,
+   "can": null,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    80,
+    28,
+    null
+   ],
+   "power": {
+    "en": "PoE (≥37 V), micro-USB 5 V or LiPo",
+    "hu": "PoE (≥37 V), micro-USB 5 V vagy LiPo"
+   },
+   "esphome": {
+    "board": "esp32-poe",
+    "variant": "esp32",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "Slim ESP32 board with 100 Mbit Ethernet, 802.3af PoE, LiPo charger, microSD and UEXT; the WROVER variants add 8 MB PSRAM. A low-cost, widely used wired node for ESPHome and Bluetooth proxies.",
+     "hu": "Keskeny ESP32 panel 100 Mbit-es Ethernettel, 802.3af PoE-vel, LiPo-töltővel, microSD-vel és UEXT-tel; a WROVER-változat 8 MB PSRAM-ot ad. Olcsó, elterjedt vezetékes csomópont ESPHome-hoz és Bluetooth-proxyhoz."
+    },
+    "limits": {
+     "en": "Not galvanically isolated (unlike ESP32-POE-ISO): never connect a grounded PC over USB while it is powered from PoE. Micro-USB only; PHY part number not given on the product page.",
+     "hu": "Nincs galvanikus leválasztás (az ESP32-POE-ISO-val ellentétben): PoE-ről táplálva ne csatlakoztass földelt PC-t USB-n. Csak micro-USB; a PHY típusát a termékoldal nem adja meg."
+    }
+   },
+   "links": {
+    "product": "https://www.olimex.com/Products/IoT/ESP32/ESP32-POE/open-source-hardware",
+    "docs": "https://github.com/OLIMEX/ESP32-POE/blob/master/DOCUMENTS/ESP32-POE-user-manual.pdf",
+    "schematic": "https://github.com/OLIMEX/ESP32-POE/blob/master/HARDWARE/ESP32-PoE-hardware-revision-M1/ESP32-PoE_Rev_M1.pdf",
+    "pinoutImage": null,
+    "cad": "https://github.com/OLIMEX/ESP32-POE"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.olimex.com/Products/IoT/ESP32/ESP32-POE/open-source-hardware",
+     "t": "Olimex – ESP32-POE product page",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": "M1",
+     "f": [
+      "module",
+      "usbConnector",
+      "ethernet",
+      "battery",
+      "sd",
+      "dimsMm",
+      "power"
+     ]
+    },
+    {
+     "u": "https://esphome.io/components/ethernet/",
+     "t": "ESPHome – Ethernet component (Olimex ESP32-POE example)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "ethernet"
+     ]
+    }
+   ],
+   "variants": [
+    "ESP32-POE",
+    "-16MB",
+    "-EA",
+    "-EA-16MB",
+    "-IND",
+    "-EA-IND",
+    "-WROVER (4 MB flash / 8 MB PSRAM)",
+    "-WROVER-EA"
+   ]
+  },
+  {
+   "id": "olimex-esp32-evb",
+   "code": null,
+   "name": "Olimex ESP32-EVB",
+   "vendor": "Olimex",
+   "family": "esp32",
+   "coprocessor": null,
+   "module": "ESP32-WROOM-32E / ESP32-WROOM-32UE (-EA)",
+   "form": "ethernet",
+   "status": "active",
+   "flashMB": null,
+   "psramMB": null,
+   "radios": [
+    "wifi4",
+    "bt-classic",
+    "ble"
+   ],
+   "usb": "usb-uart",
+   "usbConnector": "micro-USB",
+   "ethernet": {
+    "phy": "LAN8720 (ESPHome driver type)",
+    "poe": false
+   },
+   "battery": {
+    "charger": true,
+    "connector": null,
+    "notes": {
+     "en": "LiPo charger; no step-up, relays/CAN inactive on battery.",
+     "hu": "LiPo-töltő; nincs feszültségnövelő, akkumulátorról a relék és a CAN nem működnek."
+    }
+   },
+   "display": false,
+   "camera": false,
+   "audio": false,
+   "sd": true,
+   "ioExpander": null,
+   "rs485": false,
+   "can": true,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    75,
+    75,
+    null
+   ],
+   "power": {
+    "en": "5 V DC jack or micro-USB; LiPo backup",
+    "hu": "5 V DC jack vagy micro-USB; LiPo tartalék"
+   },
+   "esphome": {
+    "board": "esp32-evb",
+    "variant": "esp32",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "ESP32 evaluation board with 100 Mbit Ethernet, two 10 A relays, CAN, IR transmitter/receiver, microSD, UEXT and a LiPo charger – a ready-made wired relay controller for Home Assistant.",
+     "hu": "ESP32 fejlesztőpanel 100 Mbit-es Ethernettel, két 10 A-es relével, CAN-nel, IR adó-vevővel, microSD-vel, UEXT-tel és LiPo-töltővel – kész vezetékes relévezérlő Home Assistanthez."
+    },
+    "limits": {
+     "en": "5 V supply only (jack or micro-USB); on battery there is no step-up, so relays, CAN and USB power do not work. No PoE.",
+     "hu": "Csak 5 V-os táp (jack vagy micro-USB); akkumulátorról nincs feszültségnövelő, így a relék, a CAN és az USB-táp nem működik. Nincs PoE."
+    }
+   },
+   "links": {
+    "product": "https://www.olimex.com/Products/IoT/ESP32/ESP32-EVB/open-source-hardware",
+    "docs": "https://github.com/OLIMEX/ESP32-EVB/blob/master/DOCS/ESP32-EVB-user-manual.pdf",
+    "schematic": "https://github.com/OLIMEX/ESP32-EVB/blob/master/HARDWARE/REV-L/ESP32-EVB_Rev_L.pdf",
+    "pinoutImage": null,
+    "cad": "https://github.com/OLIMEX/ESP32-EVB"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.olimex.com/Products/IoT/ESP32/ESP32-EVB/open-source-hardware",
+     "t": "Olimex – ESP32-EVB product page",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": "L",
+     "f": [
+      "module",
+      "usb",
+      "usbConnector",
+      "can",
+      "battery",
+      "sd",
+      "dimsMm",
+      "power"
+     ]
+    },
+    {
+     "u": "https://esphome.io/components/ethernet/",
+     "t": "ESPHome – Ethernet component (Olimex ESP32-EVB example)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "ethernet"
+     ]
+    }
+   ],
+   "variants": [
+    "ESP32-EVB",
+    "-EA",
+    "-IND",
+    "-EA-IND"
+   ]
+  },
+  {
+   "id": "olimex-esp32-devkit-lipo",
+   "code": null,
+   "name": "Olimex ESP32-DevKit-LiPo",
+   "vendor": "Olimex",
+   "family": "esp32",
+   "coprocessor": null,
+   "module": "ESP32-WROOM-32E / -32UE / ESP32-WROVER-E (variant)",
+   "form": "devkit",
+   "status": "active",
+   "flashMB": null,
+   "psramMB": null,
+   "radios": [
+    "wifi4",
+    "bt-classic",
+    "ble"
+   ],
+   "usb": "usb-uart",
+   "usbConnector": "micro-USB",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": null,
+    "notes": {
+     "en": "LiPo charger with battery and external-power sense.",
+     "hu": "LiPo-töltő akkumulátor- és külső táp-érzékeléssel."
+    }
+   },
+   "display": false,
+   "camera": false,
+   "audio": false,
+   "sd": false,
+   "ioExpander": null,
+   "rs485": null,
+   "can": null,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    48,
+    28,
+    null
+   ],
+   "power": {
+    "en": "Micro-USB 5 V or LiPo",
+    "hu": "Micro-USB 5 V vagy LiPo"
+   },
+   "esphome": {
+    "board": "esp32-devkitlipo",
+    "variant": "esp32",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "DevKitC-pin-compatible ESP32 board with a built-in LiPo charger, battery and external-power sensing – a cheap way to build battery-backed ESPHome sensors.",
+     "hu": "ESP32-DevKitC-vel lábkompatibilis panel beépített LiPo-töltővel, akkumulátor- és külső táp-érzékeléssel – olcsó alap akkumulátoros ESPHome-szenzorokhoz."
+    },
+    "limits": {
+     "en": "Micro-USB with a CH340-family USB-UART (per the driver links); flash/PSRAM only stated for the WROVER variant (4 MB / 8 MB).",
+     "hu": "Micro-USB, CH340-családú USB-UART (a meghajtólinkek alapján); flash/PSRAM méret csak a WROVER-változatnál van megadva (4 MB / 8 MB)."
+    }
+   },
+   "links": {
+    "product": "https://www.olimex.com/Products/IoT/ESP32/ESP32-DevKit-LiPo/open-source-hardware",
+    "docs": "https://github.com/OLIMEX/ESP32-DevKit-LiPo",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": "https://github.com/OLIMEX/ESP32-DevKit-LiPo"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.olimex.com/Products/IoT/ESP32/ESP32-DevKit-LiPo/open-source-hardware",
+     "t": "Olimex – ESP32-DevKit-LiPo product page",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": "D",
+     "f": [
+      "module",
+      "usbConnector",
+      "battery",
+      "dimsMm"
+     ]
+    }
+   ],
+   "variants": [
+    "ESP32-DevKit-Lipo",
+    "-EA",
+    "ESP32-WROVER-DevKit-Lipo"
+   ]
+  },
+  {
+   "id": "olimex-esp32-c3-devkit-lipo",
+   "code": null,
+   "name": "Olimex ESP32-C3-DevKit-Lipo",
+   "vendor": "Olimex",
+   "family": "esp32-c3",
+   "coprocessor": null,
+   "module": "ESP32-C3-MINI-1-N4",
+   "form": "devkit",
+   "status": "active",
+   "flashMB": 4,
+   "psramMB": 0,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": null,
+    "notes": {
+     "en": "LiPo charger with status LED, battery measurement.",
+     "hu": "LiPo-töltő állapot-LED-del, akkumulátormérés."
+    }
+   },
+   "display": false,
+   "camera": false,
+   "audio": false,
+   "sd": false,
+   "ioExpander": null,
+   "rs485": null,
+   "can": null,
+   "lora": null,
+   "gpioFree": 15,
+   "dimsMm": [
+    38,
+    28,
+    null
+   ],
+   "power": {
+    "en": "USB-C 5 V or LiPo",
+    "hu": "USB-C 5 V vagy LiPo"
+   },
+   "esphome": {
+    "board": "esp32c3-devkitlipo",
+    "variant": "esp32c3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "Small RISC-V ESP32-C3-MINI-1 board with USB-C (power, programming, JTAG) and a LiPo charger with battery measurement – a low-cost battery-friendly ESPHome node.",
+     "hu": "Kis RISC-V ESP32-C3-MINI-1 panel USB-C-vel (táp, programozás, JTAG) és akkumulátormérésre is képes LiPo-töltővel – olcsó, akkumulátorbarát ESPHome-csomópont."
+    },
+    "limits": {
+     "en": "Only 15 GPIO and 4 MB flash, no PSRAM; single-core C3 is fine for sensors but not for heavy displays or Bluetooth proxy plus many components.",
+     "hu": "Csak 15 GPIO és 4 MB flash, PSRAM nincs; az egymagos C3 szenzorokra jó, nagy kijelzőkre vagy sok komponens melletti Bluetooth-proxyra kevésbé."
+    }
+   },
+   "links": {
+    "product": "https://www.olimex.com/Products/IoT/ESP32-C3/ESP32-C3-DevKit-Lipo/open-source-hardware",
+    "docs": "https://github.com/OLIMEX/ESP32-C3-DevKit-Lipo/blob/main/DOCS/ESP32-C3-Devkit-Lipo-user-manual-revision-C.pdf",
+    "schematic": "https://github.com/OLIMEX/ESP32-C3-DevKit-Lipo/blob/main/HARDWARE/ESP32-C3-DevKit-Lipo_Rev_C/ESP32-C3-DevKit-Lipo_Rev_C.pdf",
+    "pinoutImage": null,
+    "cad": "https://github.com/OLIMEX/ESP32-C3-DevKit-Lipo"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.olimex.com/Products/IoT/ESP32-C3/ESP32-C3-DevKit-Lipo/open-source-hardware",
+     "t": "Olimex – ESP32-C3-DevKit-Lipo product page",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": "C",
+     "f": [
+      "module",
+      "flashMB",
+      "usbConnector",
+      "battery",
+      "gpioFree",
+      "dimsMm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "olimex-esp32-s3-devkit-lipo",
+   "code": null,
+   "name": "Olimex ESP32-S3-DevKit-Lipo",
+   "vendor": "Olimex",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3-WROOM-1-N8R8",
+   "form": "devkit",
+   "status": "active",
+   "flashMB": 8,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "usb-uart+native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": null,
+    "notes": {
+     "en": "LiPo charger, battery measurement, automatic USB/LiPo switch-over.",
+     "hu": "LiPo-töltő, akkumulátormérés, automatikus USB/LiPo átkapcsolás."
+    }
+   },
+   "display": false,
+   "camera": false,
+   "audio": false,
+   "sd": false,
+   "ioExpander": null,
+   "rs485": null,
+   "can": null,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    55.88,
+    27.94,
+    null
+   ],
+   "power": {
+    "en": "USB-C (either port) or LiPo",
+    "hu": "USB-C (bármelyik port) vagy LiPo"
+   },
+   "esphome": {
+    "board": "esp32s3-devkitlipo",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "ESP32-S3-WROOM-1-N8R8 board (8 MB flash, 8 MB PSRAM) with two USB-C ports (native USB/JTAG and CH340X UART) and a LiPo charger – a roomy, battery-capable ESPHome or voice-satellite base.",
+     "hu": "ESP32-S3-WROOM-1-N8R8 panel (8 MB flash, 8 MB PSRAM) két USB-C porttal (natív USB/JTAG és CH340X UART) és LiPo-töltővel – bőséges, akkumulátorról is működő ESPHome- vagy hangasszisztens-alap."
+    },
+    "limits": {
+     "en": "Octal PSRAM on the N8R8 module occupies GPIO35–37, so those pins are not free. Wider than DevKitC (55.9 mm long, 27.9 mm wide).",
+     "hu": "Az N8R8 modul oktális PSRAM-ja a GPIO35–37 lábakat foglalja, ezek nem szabadok. Hosszabb, mint a DevKitC (55,9 × 27,9 mm)."
+    }
+   },
+   "links": {
+    "product": "https://www.olimex.com/Products/IoT/ESP32-S3/ESP32-S3-DevKit-Lipo/open-source-hardware",
+    "docs": "https://github.com/OLIMEX/ESP32-S3-DevKit-LiPo/blob/main/DOCUMENTS/ESP32-S3-DevKit-LiPo.pdf",
+    "schematic": "https://github.com/OLIMEX/ESP32-S3-DevKit-LiPo/blob/main/HARDWARE/ESP32-S3-DevKit-LiPo_Rev_B/ESP32-S3-DevKit-LiPo_Rev_B.pdf",
+    "pinoutImage": null,
+    "cad": "https://github.com/OLIMEX/ESP32-S3-DevKit-LiPo"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.olimex.com/Products/IoT/ESP32-S3/ESP32-S3-DevKit-Lipo/open-source-hardware",
+     "t": "Olimex – ESP32-S3-DevKit-Lipo product page",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": "B",
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "usb",
+      "usbConnector",
+      "battery",
+      "dimsMm"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf",
+     "t": "Espressif – ESP32-S3-WROOM-1 datasheet (octal PSRAM pins)",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "text"
+     ]
+    }
+   ],
+   "variants": [
+    "ESP32-S3-DevKit-Lipo",
+    "-EA (U.FL)"
+   ]
+  },
+  {
+   "id": "olimex-esp32-h2-devkit-lipo",
+   "code": null,
+   "name": "Olimex ESP32-H2-DevKit-Lipo",
+   "vendor": "Olimex",
+   "family": "esp32-h2",
+   "coprocessor": null,
+   "module": "ESP32-H2-MINI-1-N4",
+   "form": "devkit",
+   "status": "active",
+   "flashMB": null,
+   "psramMB": null,
+   "radios": [
+    "ble",
+    "802154"
+   ],
+   "usb": "usb-uart+native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": null,
+    "notes": {
+     "en": "LiPo charger; optional battery and power sense.",
+     "hu": "LiPo-töltő; opcionális akkumulátor- és tápérzékelés."
+    }
+   },
+   "display": false,
+   "camera": false,
+   "audio": false,
+   "sd": false,
+   "ioExpander": null,
+   "rs485": null,
+   "can": null,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    48,
+    25,
+    null
+   ],
+   "power": {
+    "en": "USB-C or LiPo",
+    "hu": "USB-C vagy LiPo"
+   },
+   "esphome": {
+    "board": "esp32-h2-devkitm-1",
+    "variant": "esp32h2",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "ESP32-H2-MINI-1 board (BLE + 802.15.4) pin-compatible with Espressif's ESP32-H2-DevKitM-1, with a LiPo charger and two USB-C ports – for Thread/Zigbee end devices and experiments.",
+     "hu": "ESP32-H2-MINI-1 panel (BLE + 802.15.4), lábkompatibilis az Espressif ESP32-H2-DevKitM-1-gyel, LiPo-töltővel és két USB-C porttal – Thread/Zigbee végeszközökhöz és kísérletezéshez."
+    },
+    "limits": {
+     "en": "No Wi-Fi at all, so it cannot run a normal ESPHome API node; it needs Thread/Zigbee firmware or a Wi-Fi companion.",
+     "hu": "Egyáltalán nincs Wi-Fi, így hagyományos ESPHome API-csomópontként nem használható; Thread/Zigbee firmware vagy Wi-Fi-s társ kell hozzá."
+    }
+   },
+   "links": {
+    "product": "https://www.olimex.com/Products/IoT/ESP32-H2/ESP32-H2-DevKit-LiPo/open-source-hardware",
+    "docs": "https://github.com/OLIMEX/ESP32-H2-DevKit-Lipo",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": "https://github.com/OLIMEX/ESP32-H2-DevKit-Lipo"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.olimex.com/Products/IoT/ESP32-H2/ESP32-H2-DevKit-LiPo/open-source-hardware",
+     "t": "Olimex – ESP32-H2-DevKit-LiPo product page",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": "A",
+     "f": [
+      "module",
+      "radios",
+      "usb",
+      "usbConnector",
+      "battery",
+      "dimsMm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "olimex-esp32-c6-evb",
+   "code": null,
+   "name": "Olimex ESP32-C6-EVB",
+   "vendor": "Olimex",
+   "family": "esp32-c6",
+   "coprocessor": null,
+   "module": "ESP32-C6-WROOM-1-N4",
+   "form": "industrial",
+   "status": "active",
+   "flashMB": 4,
+   "psramMB": 0,
+   "radios": [
+    "wifi6",
+    "ble",
+    "802154"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": null,
+   "display": false,
+   "camera": false,
+   "audio": false,
+   "sd": null,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    100,
+    70,
+    null
+   ],
+   "power": {
+    "en": "USB-C or 8–50 V DC jack",
+    "hu": "USB-C vagy 8–50 V DC jack"
+   },
+   "esphome": {
+    "board": "esp32c6-evb",
+    "variant": "esp32c6",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "ESP32-C6-WROOM-1 board with four 10 A relays, four opto-isolated 5–30 V inputs and an 8–50 V DC input – a DIN-friendly Wi-Fi 6/Thread relay controller for Home Assistant.",
+     "hu": "ESP32-C6-WROOM-1 panel négy 10 A-es relével, négy optocsatolt 5–30 V-os bemenettel és 8–50 V DC tápbemenettel – Wi-Fi 6/Thread relévezérlő Home Assistanthez."
+    },
+    "limits": {
+     "en": "No Ethernet and no USB-UART chip: serial output needs USB CDC enabled. 4 MB flash, no PSRAM.",
+     "hu": "Nincs Ethernet és USB-UART chip: a soros kimenethez az USB CDC-t engedélyezni kell. 4 MB flash, PSRAM nincs."
+    }
+   },
+   "links": {
+    "product": "https://www.olimex.com/Products/IoT/ESP32-C6/ESP32-C6-EVB/open-source-hardware",
+    "docs": "https://github.com/OLIMEX/ESP32-C6-EVB/blob/main/DOCUMENTS/ESP32-C6-EVB-user-manual.pdf",
+    "schematic": "https://github.com/OLIMEX/ESP32-C6-EVB/blob/main/HARDWARE/Hardware-revision-A/ESP32-C6-EVB_Rev_A.pdf",
+    "pinoutImage": null,
+    "cad": "https://github.com/OLIMEX/ESP32-C6-EVB/tree/main/HARDWARE"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.olimex.com/Products/IoT/ESP32-C6/ESP32-C6-EVB/open-source-hardware",
+     "t": "Olimex – ESP32-C6-EVB product page",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": "A",
+     "f": [
+      "module",
+      "flashMB",
+      "radios",
+      "usb",
+      "usbConnector",
+      "dimsMm",
+      "power"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "olimex-esp32-c5-devkit-lipo",
+   "code": null,
+   "name": "Olimex ESP32-C5-DevKit-Lipo",
+   "vendor": "Olimex",
+   "family": "esp32-c5",
+   "coprocessor": null,
+   "module": "ESP32-C5-WROOM-N8R4",
+   "form": "devkit",
+   "status": "active",
+   "flashMB": 8,
+   "psramMB": 4,
+   "radios": [
+    "wifi6",
+    "wifi-5ghz",
+    "ble",
+    "802154"
+   ],
+   "usb": "usb-uart+native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": null,
+    "notes": {
+     "en": "LiPo UPS charger with status LED and battery measurement.",
+     "hu": "LiPo (UPS) töltő állapot-LED-del és akkumulátorméréssel."
+    }
+   },
+   "display": false,
+   "camera": false,
+   "audio": false,
+   "sd": false,
+   "ioExpander": null,
+   "rs485": null,
+   "can": null,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    53,
+    25,
+    null
+   ],
+   "power": {
+    "en": "USB-C or LiPo",
+    "hu": "USB-C vagy LiPo"
+   },
+   "esphome": null,
+   "text": {
+    "summary": {
+     "en": "ESP32-C5-WROOM (8 MB flash, 4 MB PSRAM) board with dual-band 2.4/5 GHz Wi-Fi 6, BLE and 802.15.4, two USB-C ports and a LiPo charger – useful where the 2.4 GHz band is crowded.",
+     "hu": "ESP32-C5-WROOM panel (8 MB flash, 4 MB PSRAM) kétsávos, 2,4/5 GHz-es Wi-Fi 6-tal, BLE-vel és 802.15.4-gyel, két USB-C porttal és LiPo-töltővel – jól jön, ha a 2,4 GHz-es sáv zsúfolt."
+    },
+    "limits": {
+     "en": "ESP32-C5 support in ESPHome/Arduino is newer than for older chips; check component compatibility. GPIO count not stated by the vendor.",
+     "hu": "Az ESP32-C5 támogatása az ESPHome-ban/Arduinóban újabb, mint a régebbi chipeké; ellenőrizd a komponensek kompatibilitását. A GPIO-számot a gyártó nem adja meg."
+    }
+   },
+   "links": {
+    "product": "https://www.olimex.com/Products/IoT/ESP32-C5/ESP32-C5-DevKit-Lipo/",
+    "docs": "https://github.com/OLIMEX/ESP32-C5-DevKit-Lipo",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": "https://github.com/OLIMEX/ESP32-C5-DevKit-Lipo"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.olimex.com/Products/IoT/ESP32-C5/ESP32-C5-DevKit-Lipo/",
+     "t": "Olimex – ESP32-C5-DevKit-Lipo product page",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": "A",
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "radios",
+      "usb",
+      "usbConnector",
+      "battery",
+      "dimsMm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "olimex-esp32-c5-evb",
+   "code": null,
+   "name": "Olimex ESP32-C5-EVB",
+   "vendor": "Olimex",
+   "family": "esp32-c5",
+   "coprocessor": null,
+   "module": "ESP32-C5-WROOM-N8R4",
+   "form": "industrial",
+   "status": "active",
+   "flashMB": 8,
+   "psramMB": 4,
+   "radios": [
+    "wifi6",
+    "wifi-5ghz",
+    "ble",
+    "802154"
+   ],
+   "usb": "usb-uart+native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": null,
+    "notes": {
+     "en": "LiPo UPS with 5 V step-up; relays keep working on battery.",
+     "hu": "LiPo UPS 5 V-os feszültségnövelővel; a relék akkumulátorról is működnek."
+    }
+   },
+   "display": false,
+   "camera": false,
+   "audio": false,
+   "sd": null,
+   "ioExpander": null,
+   "rs485": null,
+   "can": null,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    80,
+    70,
+    null
+   ],
+   "power": {
+    "en": "USB-C; LiPo UPS backup",
+    "hu": "USB-C; LiPo szünetmentes tartalék"
+   },
+   "esphome": null,
+   "text": {
+    "summary": {
+     "en": "Dual-band ESP32-C5 board with two 10 A relays, two opto-isolated 110–240 VAC inputs, a LiPo UPS and UEXT – a mains-sensing relay controller with 5 GHz Wi-Fi.",
+     "hu": "Kétsávos ESP32-C5 panel két 10 A-es relével, két optocsatolt 110–240 VAC bemenettel, LiPo szünetmentes táppal és UEXT-tel – hálózati feszültséget érzékelő relévezérlő 5 GHz-es Wi-Fi-vel."
+    },
+    "limits": {
+     "en": "Mains-voltage inputs require proper enclosure and wiring; power comes only via USB-C (plus battery).",
+     "hu": "A hálózati feszültségű bemenetek szakszerű dobozolást és bekötést igényelnek; táp csak USB-C-ről (és akkumulátorról)."
+    }
+   },
+   "links": {
+    "product": "https://www.olimex.com/Products/IoT/ESP32-C5/ESP32-C5-EVB/",
+    "docs": "https://github.com/OLIMEX/ESP32-C5-EVB/blob/main/DOCUMENTS/ESP32-C5-EVB-user-manual.pdf",
+    "schematic": "https://github.com/OLIMEX/ESP32-C5-EVB/blob/main/HARDWARE/ESP32-C5-EVB-Rev.A/ESP32-C5-EVB_Rev_A.pdf",
+    "pinoutImage": null,
+    "cad": "https://github.com/OLIMEX/ESP32-C5-EVB"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.olimex.com/Products/IoT/ESP32-C5/ESP32-C5-EVB/",
+     "t": "Olimex – ESP32-C5-EVB product page",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": "A",
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "radios",
+      "usb",
+      "usbConnector",
+      "battery",
+      "dimsMm",
+      "power"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "olimex-esp32-c6-devkit-lipo",
+   "code": null,
+   "name": "Olimex ESP32-C6-DevKit-Lipo",
+   "vendor": "Olimex",
+   "family": "esp32-c6",
+   "coprocessor": null,
+   "module": "ESP32-C6-MINI-1-N4",
+   "form": "devkit",
+   "status": "active",
+   "flashMB": 4,
+   "psramMB": 0,
+   "radios": [
+    "wifi6",
+    "ble",
+    "802154"
+   ],
+   "usb": "usb-uart+native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": null,
+    "notes": {
+     "en": "LiPo charger, battery voltage measurement.",
+     "hu": "LiPo-töltő, akkumulátorfeszültség-mérés."
+    }
+   },
+   "display": false,
+   "camera": false,
+   "audio": false,
+   "sd": false,
+   "ioExpander": null,
+   "rs485": null,
+   "can": null,
+   "lora": null,
+   "gpioFree": 18,
+   "dimsMm": [
+    45,
+    25.4,
+    null
+   ],
+   "power": {
+    "en": "USB-C or LiPo",
+    "hu": "USB-C vagy LiPo"
+   },
+   "esphome": {
+    "board": "esp32-c6-devkitc-1",
+    "variant": "esp32c6",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "Breadboard-friendly ESP32-C6-MINI-1 board (Wi-Fi 6, BLE, Thread/Zigbee) with 18 GPIO, two USB-C ports and a LiPo charger.",
+     "hu": "Dugaszolós próbapanelbe illő ESP32-C6-MINI-1 panel (Wi-Fi 6, BLE, Thread/Zigbee) 18 GPIO-val, két USB-C porttal és LiPo-töltővel."
+    },
+    "limits": {
+     "en": "4 MB flash, no PSRAM; battery connector type not specified on the product page.",
+     "hu": "4 MB flash, PSRAM nincs; az akkumulátor-csatlakozó típusát a termékoldal nem adja meg."
+    }
+   },
+   "links": {
+    "product": "https://www.olimex.com/Products/IoT/ESP32-C6/ESP32-C6-DevKit-Lipo/",
+    "docs": "https://github.com/OLIMEX/ESP32-C6-DevKit-Lipo/blob/main/DOCUMENTS/ESP32-C6-DevKit-Lipo-user-manual.pdf",
+    "schematic": "https://github.com/OLIMEX/ESP32-C6-DevKit-Lipo/blob/main/HARDWARE/ESP32-C6-DevKit-Lipo.Rev.B/ESP32-C6-DevKit-Lipo_Rev_B.pdf",
+    "pinoutImage": null,
+    "cad": "https://github.com/OLIMEX/ESP32-C6-DevKit-Lipo"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.olimex.com/Products/IoT/ESP32-C6/ESP32-C6-DevKit-Lipo/",
+     "t": "Olimex – ESP32-C6-DevKit-Lipo product page",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": "B",
+     "f": [
+      "module",
+      "flashMB",
+      "radios",
+      "usb",
+      "usbConnector",
+      "battery",
+      "gpioFree",
+      "dimsMm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "olimex-esp32-p4-devkit",
+   "code": null,
+   "name": "Olimex ESP32-P4-DevKit",
+   "vendor": "Olimex",
+   "family": "esp32-p4",
+   "coprocessor": null,
+   "module": "ESP32-P4NRW32",
+   "form": "devkit",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 32,
+   "radios": [],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": {
+    "phy": null,
+    "poe": false,
+    "notes": {
+     "en": "PoE only with the separate POEv3 module.",
+     "hu": "PoE csak a külön POEv3 modullal."
+    }
+   },
+   "battery": null,
+   "display": false,
+   "camera": false,
+   "audio": false,
+   "sd": true,
+   "ioExpander": null,
+   "rs485": null,
+   "can": null,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    72,
+    30,
+    null
+   ],
+   "power": {
+    "en": "5 V via USB-C",
+    "hu": "5 V USB-C-n"
+   },
+   "esphome": null,
+   "text": {
+    "summary": {
+     "en": "ESP32-P4 (400 MHz dual-core RISC-V, 32 MB PSRAM, 16 MB flash) board with Ethernet, MIPI-CSI camera and MIPI-DSI display connectors and microSD; PoE via the optional POEv3 add-on.",
+     "hu": "ESP32-P4 panel (400 MHz-es kétmagos RISC-V, 32 MB PSRAM, 16 MB flash) Ethernettel, MIPI-CSI kamera- és MIPI-DSI kijelzőcsatlakozóval, microSD-vel; PoE az opcionális POEv3 bővítővel."
+    },
+    "limits": {
+     "en": "ESP32-P4 has no Wi-Fi or Bluetooth and this board has no radio coprocessor: Home Assistant connection must go over Ethernet.",
+     "hu": "Az ESP32-P4-ben nincs Wi-Fi és Bluetooth, és a panelen nincs rádiós társprocesszor: a Home Assistant-kapcsolat csak Etherneten mehet."
+    }
+   },
+   "links": {
+    "product": "https://www.olimex.com/Products/IoT/ESP32-P4/ESP32-P4-DevKit/",
+    "docs": "https://github.com/OLIMEX/ESP32-P4-DevKit/blob/main/DOCUMENTS/ESP32-P4-DevKit-user-manual.pdf",
+    "schematic": "https://github.com/OLIMEX/ESP32-P4-DevKit/blob/main/HARDWARE/ESP32-P4-DevKit-Rev.F/ESP32-P4-DevKit_Rev_F.pdf",
+    "pinoutImage": null,
+    "cad": "https://github.com/OLIMEX/ESP32-P4-DevKit"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.olimex.com/Products/IoT/ESP32-P4/ESP32-P4-DevKit/",
+     "t": "Olimex – ESP32-P4-DevKit product page",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": "F",
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "radios",
+      "usbConnector",
+      "ethernet",
+      "sd",
+      "dimsMm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "olimex-esp32-p4-pc",
+   "code": null,
+   "name": "Olimex ESP32-P4-PC",
+   "vendor": "Olimex",
+   "family": "esp32-p4",
+   "coprocessor": null,
+   "module": "ESP32-P4NRW32",
+   "form": "other",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 32,
+   "radios": [],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": {
+    "phy": null,
+    "poe": false,
+    "notes": {
+     "en": "PoE only with the separate POEv3 module.",
+     "hu": "PoE csak a külön POEv3 modullal."
+    }
+   },
+   "battery": {
+    "charger": true,
+    "connector": null,
+    "notes": {
+     "en": "LiPo UPS with step-up and battery sense.",
+     "hu": "LiPo UPS feszültségnövelővel és akkumulátor-érzékeléssel."
+    }
+   },
+   "display": false,
+   "camera": false,
+   "audio": {
+    "mic": null,
+    "codec": null,
+    "speaker": false,
+    "notes": {
+     "en": "3.5 mm line/headphone output.",
+     "hu": "3,5 mm-es kimenet."
+    }
+   },
+   "sd": true,
+   "ioExpander": null,
+   "rs485": null,
+   "can": null,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    90,
+    60,
+    null
+   ],
+   "power": {
+    "en": "USB-C; LiPo UPS",
+    "hu": "USB-C; LiPo UPS"
+   },
+   "esphome": null,
+   "text": {
+    "summary": {
+     "en": "ESP32-P4 mini-computer board: four USB host ports, Ethernet, HDMI output (via converter), MIPI-DSI/CSI, 3.5 mm audio out, microSD and a LiPo UPS – more a retro-computer/multimedia platform than a sensor node.",
+     "hu": "ESP32-P4 alapú mini számítógép-panel: négy USB host port, Ethernet, HDMI-kimenet (átalakítón át), MIPI-DSI/CSI, 3,5 mm-es audiokimenet, microSD és LiPo szünetmentes táp – inkább retró-számítógép/multimédiás platform, mint szenzorcsomópont."
+    },
+    "limits": {
+     "en": "No Wi-Fi/Bluetooth on the ESP32-P4 and no radio coprocessor; PoE needs the separate POEv3 module.",
+     "hu": "Az ESP32-P4-ben nincs Wi-Fi/Bluetooth, és rádiós társprocesszor sincs; PoE-hez külön POEv3 modul kell."
+    }
+   },
+   "links": {
+    "product": "https://www.olimex.com/Products/IoT/ESP32-P4/ESP32-P4-PC/",
+    "docs": "https://github.com/OLIMEX/ESP32-P4-PC/blob/main/DOCUMENTS/ESP32-P4-PC-user-manual.pdf",
+    "schematic": "https://github.com/OLIMEX/ESP32-P4-PC/blob/main/HARDWARE/ESP32-P4-PC-Rev.C/ESP32-P4-PC_Rev_C.pdf",
+    "pinoutImage": null,
+    "cad": "https://github.com/OLIMEX/ESP32-P4-PC"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.olimex.com/Products/IoT/ESP32-P4/ESP32-P4-PC/",
+     "t": "Olimex – ESP32-P4-PC product page",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": "C",
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "radios",
+      "ethernet",
+      "audio",
+      "sd",
+      "battery",
+      "dimsMm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adafruit-funhouse",
+   "code": "B224",
+   "name": "Adafruit FunHouse",
+   "vendor": "Adafruit",
+   "family": "esp32-s2",
+   "coprocessor": null,
+   "module": "ESP32-S2-WROVER",
+   "form": "display",
+   "status": "active",
+   "flashMB": 4,
+   "psramMB": 2,
+   "radios": [
+    "wifi4"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": false,
+   "display": {
+    "inch": 1.54,
+    "px": [
+     240,
+     240
+    ],
+    "tech": "IPS",
+    "iface": "SPI",
+    "touch": "none",
+    "touchIc": null,
+    "driver": "ST7789"
+   },
+   "camera": false,
+   "audio": {
+    "mic": null,
+    "codec": null,
+    "speaker": true,
+    "notes": {
+     "en": "Buzzer via class-D amp on GPIO42 (DAC).",
+     "hu": "Hangjelző class-D erősítővel a GPIO42-n (DAC)."
+    }
+   },
+   "sd": false,
+   "ioExpander": null,
+   "rs485": null,
+   "can": null,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    85,
+    56,
+    10.8
+   ],
+   "power": {
+    "en": "5 V via USB-C, on/off switch",
+    "hu": "5 V USB-C-n, be/ki kapcsoló"
+   },
+   "esphome": {
+    "board": "adafruit_funhouse_esp32s2",
+    "variant": "esp32s2",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "Home-automation dev board: ESP32-S2-WROVER with a 1.54\" 240×240 TFT, DPS310 pressure, AHT20 humidity/temperature and light sensors, PIR socket, capacitive pads/slider, five DotStar LEDs and a buzzer – designed as a wall-mounted Home Assistant sensor/control panel.",
+     "hu": "Otthonautomatizálásra szánt fejlesztőpanel: ESP32-S2-WROVER, 1,54\"-es 240×240-es TFT, DPS310 légnyomás-, AHT20 pára/hőmérséklet- és fényérzékelő, PIR-foglalat, kapacitív gombok/csúszka, öt DotStar LED és hangjelző – falra szerelhető Home Assistant szenzor- és vezérlőpanelnek tervezve."
+    },
+    "limits": {
+     "en": "ESP32-S2 has no Bluetooth; no battery charger. The display backlight and board heat skew the light and temperature readings.",
+     "hu": "Az ESP32-S2-ben nincs Bluetooth; akkumulátortöltő nincs. A kijelző háttérvilágítása és a panel melegedése torzítja a fény- és hőmérsékletmérést."
+    }
+   },
+   "links": {
+    "product": "https://www.adafruit.com/product/4985",
+    "docs": "https://learn.adafruit.com/adafruit-funhouse",
+    "schematic": null,
+    "pinoutImage": "https://github.com/adafruit/Adafruit-FunHouse-PCB",
+    "cad": "https://github.com/adafruit/Adafruit-FunHouse-PCB"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.adafruit.com/product/4985",
+     "t": "Adafruit – FunHouse (product 4985)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "usb",
+      "usbConnector",
+      "display",
+      "dimsMm"
+     ]
+    },
+    {
+     "u": "https://learn.adafruit.com/adafruit-funhouse/pinouts",
+     "t": "Adafruit Learn – FunHouse pinouts",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "display",
+      "audio",
+      "battery",
+      "power"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adafruit-magtag",
+   "code": null,
+   "name": "Adafruit MagTag 2.9\" E-Ink",
+   "vendor": "Adafruit",
+   "family": "esp32-s2",
+   "coprocessor": null,
+   "module": "ESP32-S2-WROVER",
+   "form": "epaper",
+   "status": "active",
+   "flashMB": 4,
+   "psramMB": 2,
+   "radios": [
+    "wifi4"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": null,
+    "notes": {
+     "en": "Space for a 350/420 mAh LiPo; charging over USB-C.",
+     "hu": "Hely 350/420 mAh-s LiPo-nak; töltés USB-C-ről."
+    }
+   },
+   "display": {
+    "inch": 2.9,
+    "px": [
+     296,
+     128
+    ],
+    "tech": "ePaper",
+    "iface": "SPI",
+    "touch": "none",
+    "touchIc": null,
+    "driver": "SSD1680",
+    "grey": 4
+   },
+   "camera": false,
+   "audio": {
+    "mic": null,
+    "codec": null,
+    "speaker": true,
+    "notes": {
+     "en": "Speaker/buzzer via class-D amp on DAC A0.",
+     "hu": "Hangszóró class-D erősítővel a DAC A0-n."
+    }
+   },
+   "sd": false,
+   "ioExpander": null,
+   "rs485": null,
+   "can": null,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    80.0,
+    53.5,
+    12.0
+   ],
+   "power": {
+    "en": "USB-C or LiPo, on/off switch",
+    "hu": "USB-C vagy LiPo, be/ki kapcsoló"
+   },
+   "esphome": {
+    "board": "adafruit_magtag29_esp32s2",
+    "variant": "esp32s2",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "2.9\" 296×128 four-grey e-paper display on an ESP32-S2-WROVER board with four buttons, four NeoPixels, accelerometer, light sensor, speaker and LiPo charger – a low-power fridge/door dashboard for Home Assistant values.",
+     "hu": "2,9\"-es, 296×128-as, négy szürkeárnyalatú e-papír kijelző ESP32-S2-WROVER panelen négy gombbal, négy NeoPixellel, gyorsulásmérővel, fényérzékelővel, hangszóróval és LiPo-töltővel – alacsony fogyasztású hűtő- vagy ajtókijelző Home Assistant-adatokhoz."
+    },
+    "limits": {
+     "en": "E-paper refresh is slow (seconds) and should not be updated too often; no Bluetooth. The 2025 edition uses the SSD1680 driver – older units used a different panel driver.",
+     "hu": "Az e-papír frissítése lassú (másodpercek), és nem érdemes túl gyakran frissíteni; Bluetooth nincs. A 2025-ös kiadás SSD1680 vezérlőt használ – a régebbi példányok más kijelzővezérlőt."
+    }
+   },
+   "links": {
+    "product": "https://www.adafruit.com/product/4800",
+    "docs": "https://learn.adafruit.com/adafruit-magtag",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.adafruit.com/product/4800",
+     "t": "Adafruit – MagTag 2025 Edition (product 4800)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "usb",
+      "usbConnector",
+      "display",
+      "battery",
+      "dimsMm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adafruit-feather-esp32-v2",
+   "code": null,
+   "name": "Adafruit ESP32 Feather V2",
+   "vendor": "Adafruit",
+   "family": "esp32",
+   "coprocessor": null,
+   "module": "ESP32-PICO-MINI-02",
+   "form": "feather",
+   "status": "active",
+   "flashMB": 8,
+   "psramMB": 2,
+   "radios": [
+    "wifi4",
+    "bt-classic",
+    "ble"
+   ],
+   "usb": "usb-uart",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "JST-PH 2",
+    "notes": {
+     "en": "LiPo charging over USB-C.",
+     "hu": "LiPo-töltés USB-C-ről."
+    }
+   },
+   "display": false,
+   "camera": false,
+   "audio": false,
+   "sd": false,
+   "ioExpander": null,
+   "rs485": null,
+   "can": null,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    52.3,
+    22.8,
+    7.2
+   ],
+   "power": {
+    "en": "USB-C 5 V or LiPo",
+    "hu": "USB-C 5 V vagy LiPo"
+   },
+   "esphome": {
+    "board": "adafruit_feather_esp32_v2",
+    "variant": "esp32",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "Feather-format classic ESP32 (PICO-MINI-02, 8 MB flash, 2 MB PSRAM) with USB-C, LiPo charger and switchable STEMMA QT – a good Bluetooth-proxy or sensor node that keeps Bluetooth Classic.",
+     "hu": "Feather formátumú klasszikus ESP32 (PICO-MINI-02, 8 MB flash, 2 MB PSRAM) USB-C-vel, LiPo-töltővel és kapcsolható STEMMA QT-vel – jó Bluetooth-proxy vagy szenzorcsomópont, a klasszikus Bluetooth is megmarad."
+    },
+    "limits": {
+     "en": "USB goes through a USB-UART bridge (CH9102F since 2022), so no native USB. A w.FL-antenna version is a separate product (5438).",
+     "hu": "Az USB USB-UART hídon megy át (2022 óta CH9102F), natív USB nincs. A w.FL antennás változat külön termék (5438)."
+    }
+   },
+   "links": {
+    "product": "https://www.adafruit.com/product/5400",
+    "docs": "https://learn.adafruit.com/adafruit-esp32-feather-v2",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.adafruit.com/product/5400",
+     "t": "Adafruit – ESP32 Feather V2 (product 5400)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "usb",
+      "usbConnector",
+      "battery",
+      "dimsMm"
+     ]
+    }
+   ],
+   "variants": [
+    "5400 PCB antenna",
+    "5438 w.FL antenna"
+   ]
+  },
+  {
+   "id": "adafruit-huzzah32-feather",
+   "code": null,
+   "name": "Adafruit HUZZAH32 – ESP32 Feather",
+   "vendor": "Adafruit",
+   "family": "esp32",
+   "coprocessor": null,
+   "module": "ESP32-WROOM-32",
+   "form": "feather",
+   "status": "active",
+   "flashMB": 4,
+   "psramMB": null,
+   "radios": [
+    "wifi4",
+    "bt-classic",
+    "ble"
+   ],
+   "usb": "usb-uart",
+   "usbConnector": null,
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": null,
+    "notes": {
+     "en": "Built-in LiPo charger.",
+     "hu": "Beépített LiPo-töltő."
+    }
+   },
+   "display": false,
+   "camera": false,
+   "audio": false,
+   "sd": false,
+   "ioExpander": null,
+   "rs485": null,
+   "can": null,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    51.0,
+    22.7,
+    7.3
+   ],
+   "power": {
+    "en": "USB 5 V or LiPo",
+    "hu": "USB 5 V vagy LiPo"
+   },
+   "esphome": {
+    "board": "featheresp32",
+    "variant": "esp32",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "The original ESP32-WROOM-32 Feather with 4 MB flash, USB-serial bridge and LiPo charger; still sold and widely supported.",
+     "hu": "Az eredeti ESP32-WROOM-32-es Feather 4 MB flash-sel, USB-soros híddal és LiPo-töltővel; még kapható és széles körben támogatott."
+    },
+    "limits": {
+     "en": "No PSRAM listed; no STEMMA QT. Newer projects are better served by the ESP32 Feather V2.",
+     "hu": "PSRAM nincs megadva; STEMMA QT nincs. Új projektekhez az ESP32 Feather V2 jobb választás."
+    }
+   },
+   "links": {
+    "product": "https://www.adafruit.com/product/3405",
+    "docs": "https://learn.adafruit.com/adafruit-huzzah32-esp32-feather",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.adafruit.com/product/3405",
+     "t": "Adafruit – HUZZAH32 ESP32 Feather (product 3405)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "usb",
+      "battery",
+      "dimsMm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adafruit-feather-esp32-s3",
+   "code": null,
+   "name": "Adafruit ESP32-S3 Feather",
+   "vendor": "Adafruit",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3 mini module",
+   "form": "feather",
+   "status": "active",
+   "flashMB": 4,
+   "psramMB": 2,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": null,
+    "notes": {
+     "en": "LiPo charging over USB; MAX17048 fuel gauge on I²C.",
+     "hu": "LiPo-töltés USB-ről; MAX17048 akkumulátor-monitor I²C-n."
+    }
+   },
+   "display": false,
+   "camera": false,
+   "audio": false,
+   "sd": false,
+   "ioExpander": null,
+   "rs485": null,
+   "can": null,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    52.3,
+    22.7,
+    7.2
+   ],
+   "power": {
+    "en": "USB-C 5 V or LiPo",
+    "hu": "USB-C 5 V vagy LiPo"
+   },
+   "esphome": {
+    "board": "adafruit_feather_esp32s3",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "ESP32-S3 Feather with native USB-C, LiPo charger with MAX17048 fuel gauge, NeoPixel and switchable STEMMA QT. Sold as 4 MB flash + 2 MB PSRAM (5477) or 8 MB flash without PSRAM (5323).",
+     "hu": "ESP32-S3 Feather natív USB-C-vel, LiPo-töltővel és MAX17048 akkumulátor-monitorral, NeoPixellel és kapcsolható STEMMA QT-vel. Kapható 4 MB flash + 2 MB PSRAM (5477) vagy 8 MB flash PSRAM nélkül (5323) kivitelben."
+    },
+    "limits": {
+     "en": "Choose the right ESPHome board/PSRAM setting for your SKU; the 8 MB version has no PSRAM, which limits display/camera use.",
+     "hu": "A változatnak megfelelő ESPHome-board/PSRAM beállítást válaszd; a 8 MB-os változatban nincs PSRAM, ami korlátozza a kijelzős/kamerás használatot."
+    }
+   },
+   "links": {
+    "product": "https://www.adafruit.com/product/5477",
+    "docs": "https://learn.adafruit.com/adafruit-esp32-s3-feather",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.adafruit.com/product/5477",
+     "t": "Adafruit – ESP32-S3 Feather 4MB/2MB PSRAM (product 5477)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "flashMB",
+      "psramMB",
+      "usb",
+      "usbConnector",
+      "battery",
+      "dimsMm"
+     ]
+    }
+   ],
+   "variants": [
+    "5477: 4 MB flash / 2 MB PSRAM",
+    "5323: 8 MB flash / no PSRAM (ESPHome board adafruit_feather_esp32s3_nopsram)",
+    "5885: 8 MB, w.FL antenna"
+   ]
+  },
+  {
+   "id": "adafruit-feather-esp32-s3-tft",
+   "code": null,
+   "name": "Adafruit ESP32-S3 TFT Feather",
+   "vendor": "Adafruit",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3 mini module",
+   "form": "display",
+   "status": "active",
+   "flashMB": 4,
+   "psramMB": 2,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": null,
+    "notes": {
+     "en": "LiPo charging over USB; MAX17048 fuel gauge on I²C.",
+     "hu": "LiPo-töltés USB-ről; MAX17048 akkumulátor-monitor I²C-n."
+    }
+   },
+   "display": {
+    "inch": 1.14,
+    "px": [
+     240,
+     135
+    ],
+    "tech": "IPS",
+    "iface": "SPI",
+    "touch": "none",
+    "touchIc": null,
+    "driver": "ST7789"
+   },
+   "camera": false,
+   "audio": false,
+   "sd": false,
+   "ioExpander": null,
+   "rs485": null,
+   "can": null,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    52.5,
+    22.8,
+    9.5
+   ],
+   "power": {
+    "en": "USB-C 5 V or LiPo",
+    "hu": "USB-C 5 V vagy LiPo"
+   },
+   "esphome": {
+    "board": "adafruit_feather_esp32s3_tft",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "ESP32-S3 Feather (4 MB flash, 2 MB PSRAM) with a built-in 1.14\" 240×135 ST7789 IPS screen, LiPo charger with MAX17048 and STEMMA QT – a tiny status display for Home Assistant values.",
+     "hu": "ESP32-S3 Feather (4 MB flash, 2 MB PSRAM) beépített 1,14\"-es 240×135-ös ST7789 IPS kijelzővel, LiPo-töltővel, MAX17048-cal és STEMMA QT-vel – apró állapotkijelző Home Assistant-értékekhez."
+    },
+    "limits": {
+     "en": "Small screen with no touch; the display and its backlight use several GPIOs, so fewer Feather pins are free.",
+     "hu": "Kicsi, nem érintős kijelző; a kijelző és háttérvilágítása több GPIO-t foglal, így kevesebb Feather-láb szabad."
+    }
+   },
+   "links": {
+    "product": "https://www.adafruit.com/product/5483",
+    "docs": "https://learn.adafruit.com/adafruit-esp32-s3-tft-feather",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.adafruit.com/product/5483",
+     "t": "Adafruit – ESP32-S3 TFT Feather (product 5483)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "flashMB",
+      "psramMB",
+      "usb",
+      "usbConnector",
+      "display",
+      "battery",
+      "dimsMm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adafruit-feather-esp32-s3-reverse-tft",
+   "code": null,
+   "name": "Adafruit ESP32-S3 Reverse TFT Feather",
+   "vendor": "Adafruit",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3 mini module",
+   "form": "display",
+   "status": "active",
+   "flashMB": 4,
+   "psramMB": 2,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": null,
+    "notes": {
+     "en": "LiPo charging over USB; MAX17048 fuel gauge on I²C.",
+     "hu": "LiPo-töltés USB-ről; MAX17048 akkumulátor-monitor I²C-n."
+    }
+   },
+   "display": {
+    "inch": 1.14,
+    "px": [
+     240,
+     135
+    ],
+    "tech": "IPS",
+    "iface": "SPI",
+    "touch": "none",
+    "touchIc": null,
+    "driver": "ST7789"
+   },
+   "camera": false,
+   "audio": false,
+   "sd": false,
+   "ioExpander": null,
+   "rs485": null,
+   "can": null,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": null,
+   "power": {
+    "en": "USB-C 5 V or LiPo",
+    "hu": "USB-C 5 V vagy LiPo"
+   },
+   "esphome": {
+    "board": "adafruit_feather_esp32s3_reversetft",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "Like the ESP32-S3 TFT Feather but with the 1.14\" 240×135 screen on the back and three user buttons, so it can be mounted screen-out on headers – handy as a small button + display controller.",
+     "hu": "Olyan, mint az ESP32-S3 TFT Feather, de az 1,14\"-es 240×135-ös kijelző a hátoldalon van, három felhasználói gombbal, így tüskesorra szerelve kifelé néz – jó kis gombos-kijelzős vezérlő."
+    },
+    "limits": {
+     "en": "Dimensions not listed on the product page; PCB-antenna version was out of stock at check time (w.FL version is product 6303).",
+     "hu": "A méreteket a termékoldal nem adja meg; a PCB-antennás változat ellenőrzéskor nem volt raktáron (a w.FL-es a 6303)."
+    }
+   },
+   "links": {
+    "product": "https://www.adafruit.com/product/5691",
+    "docs": "https://learn.adafruit.com/esp32-s3-reverse-tft-feather",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.adafruit.com/product/5691",
+     "t": "Adafruit – ESP32-S3 Reverse TFT Feather (product 5691)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "flashMB",
+      "psramMB",
+      "usb",
+      "usbConnector",
+      "display",
+      "battery"
+     ]
+    }
+   ],
+   "variants": [
+    "5691 PCB antenna",
+    "6303 w.FL antenna"
+   ]
+  },
+  {
+   "id": "adafruit-feather-esp32-s2",
+   "code": null,
+   "name": "Adafruit ESP32-S2 Feather",
+   "vendor": "Adafruit",
+   "family": "esp32-s2",
+   "coprocessor": null,
+   "module": "ESP32-S2-MINI-2",
+   "form": "feather",
+   "status": "active",
+   "flashMB": 4,
+   "psramMB": 2,
+   "radios": [
+    "wifi4"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "JST-PH",
+    "notes": {
+     "en": "LiPo charging over USB; MAX17048 fuel gauge on I²C.",
+     "hu": "LiPo-töltés USB-ről; MAX17048 akkumulátor-monitor I²C-n."
+    }
+   },
+   "display": false,
+   "camera": false,
+   "audio": false,
+   "sd": false,
+   "ioExpander": null,
+   "rs485": null,
+   "can": null,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    52.4,
+    22.8,
+    7.2
+   ],
+   "power": {
+    "en": "USB-C 5 V or LiPo",
+    "hu": "USB-C 5 V vagy LiPo"
+   },
+   "esphome": {
+    "board": "adafruit_feather_esp32s2",
+    "variant": "esp32s2",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "Single-core ESP32-S2 Feather (ESP32-S2-MINI-2, 4 MB flash, 2 MB PSRAM) with native USB-C, JST-PH LiPo charger, fuel gauge and STEMMA QT; one variant adds a BME280 sensor.",
+     "hu": "Egymagos ESP32-S2 Feather (ESP32-S2-MINI-2, 4 MB flash, 2 MB PSRAM) natív USB-C-vel, JST-PH LiPo-töltővel, akkumulátor-monitorral és STEMMA QT-vel; az egyik változat BME280 szenzort is kap."
+    },
+    "limits": {
+     "en": "No Bluetooth on ESP32-S2, so it cannot be a Bluetooth proxy. Fuel gauge changed from LC709203 to MAX17048 in 2023.",
+     "hu": "Az ESP32-S2-ben nincs Bluetooth, így Bluetooth-proxynak nem jó. Az akkumulátor-monitor 2023-ban LC709203-ról MAX17048-ra változott."
+    }
+   },
+   "links": {
+    "product": "https://www.adafruit.com/product/5000",
+    "docs": "https://learn.adafruit.com/adafruit-esp32-s2-feather",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.adafruit.com/product/5000",
+     "t": "Adafruit – ESP32-S2 Feather (product 5000)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "usb",
+      "usbConnector",
+      "battery",
+      "dimsMm"
+     ]
+    }
+   ],
+   "variants": [
+    "5000 PCB antenna",
+    "5303 with BME280",
+    "6282 w.FL antenna"
+   ]
+  },
+  {
+   "id": "adafruit-feather-esp32-s2-tft",
+   "code": null,
+   "name": "Adafruit ESP32-S2 TFT Feather",
+   "vendor": "Adafruit",
+   "family": "esp32-s2",
+   "coprocessor": null,
+   "module": "ESP32-S2-MINI-2",
+   "form": "display",
+   "status": "active",
+   "flashMB": 4,
+   "psramMB": 2,
+   "radios": [
+    "wifi4"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": null,
+    "notes": {
+     "en": "LiPo charging over USB; MAX17048 fuel gauge on I²C.",
+     "hu": "LiPo-töltés USB-ről; MAX17048 akkumulátor-monitor I²C-n."
+    }
+   },
+   "display": {
+    "inch": 1.14,
+    "px": [
+     240,
+     135
+    ],
+    "tech": "IPS",
+    "iface": "SPI",
+    "touch": "none",
+    "touchIc": null,
+    "driver": "ST7789"
+   },
+   "camera": false,
+   "audio": false,
+   "sd": false,
+   "ioExpander": null,
+   "rs485": null,
+   "can": null,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    52.4,
+    22.8,
+    7.2
+   ],
+   "power": {
+    "en": "USB-C 5 V or LiPo",
+    "hu": "USB-C 5 V vagy LiPo"
+   },
+   "esphome": {
+    "board": "adafruit_feather_esp32s2_tft",
+    "variant": "esp32s2",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "ESP32-S2 Feather with a 1.14\" 240×135 ST7789 IPS screen, LiPo charger with MAX17048 and STEMMA QT – a Wi-Fi-only mini status display.",
+     "hu": "ESP32-S2 Feather 1,14\"-es 240×135-ös ST7789 IPS kijelzővel, LiPo-töltővel, MAX17048-cal és STEMMA QT-vel – csak Wi-Fi-s mini állapotkijelző."
+    },
+    "limits": {
+     "en": "No Bluetooth; single core. Module changed to ESP32-S2-MINI-2 in 2026.",
+     "hu": "Nincs Bluetooth; egymagos. A modul 2026-ban ESP32-S2-MINI-2-re változott."
+    }
+   },
+   "links": {
+    "product": "https://www.adafruit.com/product/5300",
+    "docs": "https://learn.adafruit.com/adafruit-esp32-s2-tft-feather",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.adafruit.com/product/5300",
+     "t": "Adafruit – ESP32-S2 TFT Feather (product 5300)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "usb",
+      "usbConnector",
+      "display",
+      "battery",
+      "dimsMm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adafruit-feather-esp32-s2-reverse-tft",
+   "code": null,
+   "name": "Adafruit ESP32-S2 Reverse TFT Feather",
+   "vendor": "Adafruit",
+   "family": "esp32-s2",
+   "coprocessor": null,
+   "module": "ESP32-S2-MINI-2",
+   "form": "display",
+   "status": "active",
+   "flashMB": 4,
+   "psramMB": 2,
+   "radios": [
+    "wifi4"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": null,
+    "notes": {
+     "en": "LiPo charging over USB; MAX17048 fuel gauge on I²C.",
+     "hu": "LiPo-töltés USB-ről; MAX17048 akkumulátor-monitor I²C-n."
+    }
+   },
+   "display": {
+    "inch": 1.14,
+    "px": [
+     240,
+     135
+    ],
+    "tech": "IPS",
+    "iface": "SPI",
+    "touch": "none",
+    "touchIc": null,
+    "driver": "ST7789"
+   },
+   "camera": false,
+   "audio": false,
+   "sd": false,
+   "ioExpander": null,
+   "rs485": null,
+   "can": null,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    52.0,
+    23.0,
+    9.7
+   ],
+   "power": {
+    "en": "USB-C 5 V or LiPo",
+    "hu": "USB-C 5 V vagy LiPo"
+   },
+   "esphome": {
+    "board": "adafruit_feather_esp32s2_reversetft",
+    "variant": "esp32s2",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "ESP32-S2 Feather with the 1.14\" 240×135 ST7789 screen on the back plus three user buttons, LiPo charger and STEMMA QT.",
+     "hu": "ESP32-S2 Feather a hátoldalon 1,14\"-es 240×135-ös ST7789 kijelzővel, három felhasználói gombbal, LiPo-töltővel és STEMMA QT-vel."
+    },
+    "limits": {
+     "en": "No Bluetooth; single core; no touch.",
+     "hu": "Nincs Bluetooth; egymagos; nem érintős."
+    }
+   },
+   "links": {
+    "product": "https://www.adafruit.com/product/5345",
+    "docs": "https://learn.adafruit.com/esp32-s2-reverse-tft-feather",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.adafruit.com/product/5345",
+     "t": "Adafruit – ESP32-S2 Reverse TFT Feather (product 5345)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "usb",
+      "usbConnector",
+      "display",
+      "battery",
+      "dimsMm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adafruit-feather-esp32-c6",
+   "code": null,
+   "name": "Adafruit ESP32-C6 Feather",
+   "vendor": "Adafruit",
+   "family": "esp32-c6",
+   "coprocessor": null,
+   "module": "ESP32-C6 (SoC)",
+   "form": "feather",
+   "status": "active",
+   "flashMB": 4,
+   "psramMB": 0,
+   "radios": [
+    "wifi6",
+    "ble",
+    "802154"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": null,
+    "notes": {
+     "en": "LiPo charging over USB; MAX17048 fuel gauge on I²C.",
+     "hu": "LiPo-töltés USB-ről; MAX17048 akkumulátor-monitor I²C-n."
+    }
+   },
+   "display": false,
+   "camera": false,
+   "audio": false,
+   "sd": false,
+   "ioExpander": null,
+   "rs485": null,
+   "can": null,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": null,
+   "power": {
+    "en": "USB-C 5 V or LiPo",
+    "hu": "USB-C 5 V vagy LiPo"
+   },
+   "esphome": {
+    "board": "adafruit_feather_esp32c6",
+    "variant": "esp32c6",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "ESP32-C6 Feather (4 MB flash) with Wi-Fi 6, BLE and 802.15.4, USB-C, LiPo charger with MAX17048 and STEMMA QT; deep sleep down to about 17 µA – suited to battery Thread/Zigbee or Wi-Fi sensors.",
+     "hu": "ESP32-C6 Feather (4 MB flash) Wi-Fi 6-tal, BLE-vel és 802.15.4-gyel, USB-C-vel, LiPo-töltővel, MAX17048-cal és STEMMA QT-vel; mélyalvásban kb. 17 µA – akkumulátoros Thread/Zigbee vagy Wi-Fi szenzorokhoz."
+    },
+    "limits": {
+     "en": "USB is only the built-in USB-Serial/JTAG (no HID/mass storage, no UF2). No PSRAM (the C6 has no PSRAM interface).",
+     "hu": "Az USB csak a beépített USB-Serial/JTAG (nincs HID/háttértár, UF2 sem). PSRAM nincs (a C6-nak nincs PSRAM-interfésze)."
+    }
+   },
+   "links": {
+    "product": "https://www.adafruit.com/product/5933",
+    "docs": "https://learn.adafruit.com/adafruit-esp32-c6-feather",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.adafruit.com/product/5933",
+     "t": "Adafruit – ESP32-C6 Feather (product 5933)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios",
+      "usb",
+      "usbConnector",
+      "battery"
+     ]
+    },
+    {
+     "u": "https://learn.adafruit.com/adafruit-esp32-c6-feather/overview",
+     "t": "Adafruit Learn – ESP32-C6 Feather overview",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "flashMB",
+      "usb"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adafruit-qt-py-esp32-s3",
+   "code": null,
+   "name": "Adafruit QT Py ESP32-S3",
+   "vendor": "Adafruit",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3",
+   "form": "mini",
+   "status": "active",
+   "flashMB": 4,
+   "psramMB": 2,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": false,
+    "connector": "pads",
+    "notes": {
+     "en": "Battery input pads (up to 6 V), no charger.",
+     "hu": "Akkumulátor-bemeneti forrpadok (max. 6 V), töltő nincs."
+    }
+   },
+   "display": false,
+   "camera": false,
+   "audio": false,
+   "sd": false,
+   "ioExpander": null,
+   "rs485": null,
+   "can": null,
+   "lora": null,
+   "gpioFree": 13,
+   "dimsMm": [
+    21.7,
+    17.8,
+    5.7
+   ],
+   "power": {
+    "en": "USB-C 5 V; 3.3 V regulator 600 mA peak",
+    "hu": "USB-C 5 V; 3,3 V-os stabilizátor, 600 mA csúcs"
+   },
+   "esphome": {
+    "board": "adafruit_qtpy_esp32s3_n4r2",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "XIAO-sized ESP32-S3 board with native USB-C, STEMMA QT and a NeoPixel; 13 GPIO (11 on pads, 2 on STEMMA QT). Available with 4 MB flash + 2 MB PSRAM (5700) or 8 MB flash without PSRAM (5426).",
+     "hu": "XIAO méretű ESP32-S3 panel natív USB-C-vel, STEMMA QT-vel és NeoPixellel; 13 GPIO (11 forrpadon, 2 a STEMMA QT-n). Kapható 4 MB flash + 2 MB PSRAM (5700) vagy 8 MB flash PSRAM nélkül (5426) kivitelben."
+    },
+    "limits": {
+     "en": "Only 13 GPIO; battery input pads exist but there is no charger.",
+     "hu": "Csak 13 GPIO; van akkumulátor-bemeneti forrpad, de töltő nincs."
+    }
+   },
+   "links": {
+    "product": "https://www.adafruit.com/product/5700",
+    "docs": "https://learn.adafruit.com/adafruit-qt-py-esp32-s3",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.adafruit.com/product/5700",
+     "t": "Adafruit – QT Py ESP32-S3 2MB PSRAM (product 5700)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "flashMB",
+      "psramMB",
+      "usb",
+      "usbConnector",
+      "gpioFree",
+      "dimsMm",
+      "power"
+     ]
+    }
+   ],
+   "variants": [
+    "5700: 4 MB flash / 2 MB PSRAM",
+    "5426: 8 MB flash / no PSRAM (adafruit_qtpy_esp32s3_nopsram)"
+   ]
+  },
+  {
+   "id": "adafruit-qt-py-esp32-s2",
+   "code": null,
+   "name": "Adafruit QT Py ESP32-S2",
+   "vendor": "Adafruit",
+   "family": "esp32-s2",
+   "coprocessor": null,
+   "module": "ESP32-S2 mini module",
+   "form": "mini",
+   "status": "active",
+   "flashMB": 4,
+   "psramMB": 2,
+   "radios": [
+    "wifi4"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": false,
+   "display": false,
+   "camera": false,
+   "audio": false,
+   "sd": false,
+   "ioExpander": null,
+   "rs485": null,
+   "can": null,
+   "lora": null,
+   "gpioFree": 13,
+   "dimsMm": [
+    21.8,
+    17.9,
+    5.7
+   ],
+   "power": {
+    "en": "USB-C 5 V",
+    "hu": "USB-C 5 V"
+   },
+   "esphome": {
+    "board": "adafruit_qtpy_esp32s2",
+    "variant": "esp32s2",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "XIAO-sized ESP32-S2 board (4 MB flash, 2 MB PSRAM) with native USB-C and STEMMA QT – a tiny Wi-Fi sensor node; a u.FL antenna version is product 5348.",
+     "hu": "XIAO méretű ESP32-S2 panel (4 MB flash, 2 MB PSRAM) natív USB-C-vel és STEMMA QT-vel – apró Wi-Fi-s szenzorcsomópont; a u.FL antennás változat az 5348."
+    },
+    "limits": {
+     "en": "No Bluetooth; 13 GPIO; no battery charger.",
+     "hu": "Nincs Bluetooth; 13 GPIO; akkumulátortöltő nincs."
+    }
+   },
+   "links": {
+    "product": "https://www.adafruit.com/product/5325",
+    "docs": "https://learn.adafruit.com/adafruit-qt-py-esp32-s2",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.adafruit.com/product/5325",
+     "t": "Adafruit – QT Py ESP32-S2 (product 5325)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "flashMB",
+      "psramMB",
+      "usb",
+      "usbConnector",
+      "gpioFree",
+      "dimsMm"
+     ]
+    }
+   ],
+   "variants": [
+    "5325 PCB antenna",
+    "5348 u.FL"
+   ]
+  },
+  {
+   "id": "adafruit-qt-py-esp32-pico",
+   "code": null,
+   "name": "Adafruit QT Py ESP32 Pico",
+   "vendor": "Adafruit",
+   "family": "esp32",
+   "coprocessor": null,
+   "module": "ESP32-PICO-V3-02",
+   "form": "mini",
+   "status": "active",
+   "flashMB": 8,
+   "psramMB": 2,
+   "radios": [
+    "wifi4",
+    "bt-classic",
+    "ble"
+   ],
+   "usb": "usb-uart",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": false,
+   "display": false,
+   "camera": false,
+   "audio": false,
+   "sd": false,
+   "ioExpander": null,
+   "rs485": null,
+   "can": null,
+   "lora": null,
+   "gpioFree": 13,
+   "dimsMm": [
+    22.0,
+    17.9,
+    5.9
+   ],
+   "power": {
+    "en": "USB-C 5 V",
+    "hu": "USB-C 5 V"
+   },
+   "esphome": {
+    "board": "adafruit_qtpy_esp32",
+    "variant": "esp32",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "XIAO-sized classic ESP32 (ESP32-PICO-V3-02, 8 MB flash, 2 MB PSRAM) with USB-C via a CH9102F bridge and STEMMA QT – keeps Bluetooth Classic in a tiny footprint.",
+     "hu": "XIAO méretű klasszikus ESP32 (ESP32-PICO-V3-02, 8 MB flash, 2 MB PSRAM) USB-C-vel (CH9102F híd) és STEMMA QT-vel – apró méretben is megvan a klasszikus Bluetooth."
+    },
+    "limits": {
+     "en": "USB-UART bridge only (no native USB); 13 GPIO; no charger.",
+     "hu": "Csak USB-UART híd (nincs natív USB); 13 GPIO; töltő nincs."
+    }
+   },
+   "links": {
+    "product": "https://www.adafruit.com/product/5395",
+    "docs": "https://learn.adafruit.com/adafruit-qt-py-esp32-pico",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.adafruit.com/product/5395",
+     "t": "Adafruit – QT Py ESP32 Pico (product 5395)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "usb",
+      "usbConnector",
+      "gpioFree",
+      "dimsMm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adafruit-qt-py-esp32-c3",
+   "code": null,
+   "name": "Adafruit QT Py ESP32-C3",
+   "vendor": "Adafruit",
+   "family": "esp32-c3",
+   "coprocessor": null,
+   "module": "ESP32-C3FN4",
+   "form": "mini",
+   "status": "active",
+   "flashMB": 4,
+   "psramMB": 0,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": false,
+   "display": false,
+   "camera": false,
+   "audio": false,
+   "sd": false,
+   "ioExpander": null,
+   "rs485": null,
+   "can": null,
+   "lora": null,
+   "gpioFree": 13,
+   "dimsMm": [
+    22.0,
+    17.8,
+    5.7
+   ],
+   "power": {
+    "en": "USB-C 5 V",
+    "hu": "USB-C 5 V"
+   },
+   "esphome": {
+    "board": "adafruit_qtpy_esp32c3",
+    "variant": "esp32c3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "XIAO-sized ESP32-C3FN4 board (4 MB flash) with USB-C (built-in USB-Serial/JTAG) and STEMMA QT – cheap Wi-Fi + BLE sensor or Bluetooth-proxy node.",
+     "hu": "XIAO méretű ESP32-C3FN4 panel (4 MB flash) USB-C-vel (beépített USB-Serial/JTAG) és STEMMA QT-vel – olcsó Wi-Fi + BLE szenzor- vagy Bluetooth-proxy csomópont."
+    },
+    "limits": {
+     "en": "USB is serial/JTAG only (no HID/mass storage); no PSRAM; 13 GPIO.",
+     "hu": "Az USB csak soros/JTAG (nincs HID/háttértár); PSRAM nincs; 13 GPIO."
+    }
+   },
+   "links": {
+    "product": "https://www.adafruit.com/product/5405",
+    "docs": "https://learn.adafruit.com/adafruit-qt-py-esp32-c3-wifi-dev-board",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.adafruit.com/product/5405",
+     "t": "Adafruit – QT Py ESP32-C3 (product 5405)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "usb",
+      "usbConnector",
+      "gpioFree",
+      "dimsMm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adafruit-metro-esp32-s3",
+   "code": null,
+   "name": "Adafruit Metro ESP32-S3",
+   "vendor": "Adafruit",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3 module",
+   "form": "devkit",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "JST-PH 2",
+    "notes": {
+     "en": "LiPo charging over USB; MAX17048 fuel gauge on I²C.",
+     "hu": "LiPo-töltés USB-ről; MAX17048 akkumulátor-monitor I²C-n."
+    }
+   },
+   "display": false,
+   "camera": false,
+   "audio": false,
+   "sd": true,
+   "ioExpander": null,
+   "rs485": null,
+   "can": null,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": null,
+   "power": {
+    "en": "USB-C 5 V, 5.5/2.1 mm jack ~6–12 V centre-positive, or LiPo",
+    "hu": "USB-C 5 V, 5,5/2,1 mm-es jack kb. 6–12 V (közép pozitív) vagy LiPo"
+   },
+   "esphome": {
+    "board": "adafruit_metro_esp32s3",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "Arduino-shield-shaped ESP32-S3 board with 16 MB flash, 8 MB octal PSRAM, native USB-C, 6–12 V barrel jack, JST-PH LiPo charger with MAX17048, microSD and STEMMA QT.",
+     "hu": "Arduino-shield formájú ESP32-S3 panel 16 MB flash-sel, 8 MB oktális PSRAM-mal, natív USB-C-vel, 6–12 V-os DC jackkel, JST-PH LiPo-töltővel és MAX17048-cal, microSD-vel és STEMMA QT-vel."
+    },
+    "limits": {
+     "en": "3.3 V logic: 5 V Arduino shields may need level shifting. Board dimensions are not listed on the product page.",
+     "hu": "3,3 V-os logika: az 5 V-os Arduino shieldekhez szintillesztés kellhet. A panel méreteit a termékoldal nem adja meg."
+    }
+   },
+   "links": {
+    "product": "https://www.adafruit.com/product/5500",
+    "docs": "https://learn.adafruit.com/adafruit-metro-esp32-s3",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.adafruit.com/product/5500",
+     "t": "Adafruit – Metro ESP32-S3 (product 5500)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": "B",
+     "f": [
+      "flashMB",
+      "psramMB",
+      "usb",
+      "usbConnector"
+     ]
+    },
+    {
+     "u": "https://learn.adafruit.com/adafruit-metro-esp32-s3/pinouts",
+     "t": "Adafruit Learn – Metro ESP32-S3 pinouts",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "sd",
+      "battery",
+      "power"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adafruit-matrix-portal-s3",
+   "code": null,
+   "name": "Adafruit Matrix Portal S3",
+   "vendor": "Adafruit",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3",
+   "form": "display",
+   "status": "active",
+   "flashMB": 8,
+   "psramMB": 2,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": false,
+   "display": false,
+   "camera": false,
+   "audio": false,
+   "sd": false,
+   "ioExpander": null,
+   "rs485": null,
+   "can": null,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    63.6,
+    44.3,
+    20.0
+   ],
+   "power": {
+    "en": "USB-C 5 V or external 5 V via screw terminals",
+    "hu": "USB-C 5 V vagy külső 5 V csavaros sorkapcson"
+   },
+   "esphome": {
+    "board": "adafruit_matrixportal_esp32s3",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "ESP32-S3 controller (8 MB flash, 2 MB PSRAM) that plugs straight onto a HUB75 RGB LED matrix, with LIS3DH accelerometer, STEMMA QT and screw terminals for 5 V – for LED-matrix clocks and Home Assistant info boards.",
+     "hu": "ESP32-S3 vezérlő (8 MB flash, 2 MB PSRAM), amely közvetlenül HUB75 RGB LED-mátrixra dugható; LIS3DH gyorsulásmérővel, STEMMA QT-vel és 5 V-os csavaros sorkapoccsal – LED-mátrixos órákhoz és Home Assistant infótáblákhoz."
+    },
+    "limits": {
+     "en": "Large matrices need a separate 5 V supply via the screw terminals; USB-C alone is not enough. No display of its own – the panel is separate.",
+     "hu": "Nagy mátrixhoz külön 5 V-os táp kell a csavaros sorkapcson; az USB-C önmagában nem elég. Saját kijelzője nincs – a panel külön tétel."
+    }
+   },
+   "links": {
+    "product": "https://www.adafruit.com/product/5778",
+    "docs": "https://learn.adafruit.com/adafruit-matrixportal-s3",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.adafruit.com/product/5778",
+     "t": "Adafruit – Matrix Portal S3 (product 5778)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "flashMB",
+      "psramMB",
+      "usbConnector",
+      "power",
+      "dimsMm"
+     ]
+    }
+   ],
+   "variants": [
+    "5778 PCB antenna",
+    "6475 u.FL"
+   ]
+  },
+  {
+   "id": "adafruit-qualia-esp32-s3-rgb666",
+   "code": null,
+   "name": "Adafruit Qualia ESP32-S3 for RGB-666 Displays",
+   "vendor": "Adafruit",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3 module",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": null,
+   "display": false,
+   "camera": false,
+   "audio": false,
+   "sd": null,
+   "ioExpander": "PCA9554",
+   "rs485": null,
+   "can": null,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    57.3,
+    44.4,
+    7.1
+   ],
+   "power": {
+    "en": "5 V via USB-C",
+    "hu": "5 V USB-C-n"
+   },
+   "esphome": {
+    "board": "adafruit_qualia_s3_rgb666",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "ESP32-S3 driver board (16 MB flash, 8 MB octal PSRAM) with a 40-pin TTL RGB-666 connector for Adafruit's round/square/bar panels (2.1\" 480×480 to 4\" 720×720), touch I²C on the same connector, PCA9554 expander and STEMMA QT.",
+     "hu": "ESP32-S3 vezérlőpanel (16 MB flash, 8 MB oktális PSRAM) 40 tűs TTL RGB-666 csatlakozóval az Adafruit kerek/négyzetes/csík kijelzőihez (2,1\" 480×480-tól 4\" 720×720-ig), érintő-I²C ugyanazon a csatlakozón, PCA9554 bővítővel és STEMMA QT-vel."
+    },
+    "limits": {
+     "en": "Display not included; each panel needs its own init sequence and timing. Few spare GPIO because the RGB bus uses most of them.",
+     "hu": "A kijelző nem tartozék; minden panelhez saját inicializálás és időzítés kell. Kevés a szabad GPIO, mert az RGB-busz a legtöbbet lefoglalja."
+    }
+   },
+   "links": {
+    "product": "https://www.adafruit.com/product/5800",
+    "docs": "https://learn.adafruit.com/adafruit-qualia-esp32-s3-for-rgb666-displays",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.adafruit.com/product/5800",
+     "t": "Adafruit – Qualia ESP32-S3 (product 5800)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "flashMB",
+      "psramMB",
+      "usb",
+      "usbConnector",
+      "ioExpander",
+      "dimsMm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adafruit-memento",
+   "code": null,
+   "name": "Adafruit MEMENTO Camera Board",
+   "vendor": "Adafruit",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3 module",
+   "form": "camera",
+   "status": "active",
+   "flashMB": 8,
+   "psramMB": 2,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": null,
+    "notes": {
+     "en": "LiPo charging; 350/420 mAh cell recommended.",
+     "hu": "LiPo-töltés; 350/420 mAh-s cella ajánlott."
+    }
+   },
+   "display": {
+    "inch": 1.54,
+    "px": [
+     240,
+     240
+    ],
+    "tech": null,
+    "iface": "SPI",
+    "touch": "none",
+    "touchIc": null
+   },
+   "camera": "OV5640",
+   "audio": {
+    "mic": "analog",
+    "codec": null,
+    "speaker": true,
+    "notes": {
+     "en": "Buzzer only.",
+     "hu": "Csak hangjelző."
+    }
+   },
+   "sd": true,
+   "ioExpander": "yes (model not stated)",
+   "rs485": null,
+   "can": null,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    63.6,
+    63.3,
+    13.0
+   ],
+   "power": {
+    "en": "USB-C or LiPo, on/off switch",
+    "hu": "USB-C vagy LiPo, be/ki kapcsoló"
+   },
+   "esphome": {
+    "board": "adafruit_camera_esp32s3",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "Programmable camera: ESP32-S3 (8 MB flash, 2 MB PSRAM) with a 5 MP OV5640 autofocus camera, 1.54\" 240×240 TFT, microSD, six buttons via expander, LIS3DH, buzzer, analog mic and LiPo charging.",
+     "hu": "Programozható kamera: ESP32-S3 (8 MB flash, 2 MB PSRAM) 5 MP-es OV5640 autofókuszos kamerával, 1,54\"-es 240×240-es TFT-vel, microSD-vel, bővítőn át hat gombbal, LIS3DH-val, hangjelzővel, analóg mikrofonnal és LiPo-töltéssel."
+    },
+    "limits": {
+     "en": "Only 2 MB PSRAM limits resolution/frame rate for streaming; the mic is for loudness detection, not audio recording. TFT driver not stated on the product page.",
+     "hu": "A mindössze 2 MB PSRAM korlátozza a streamelés felbontását és képkockasebességét; a mikrofon hangerő-érzékelésre való, nem hangfelvételre. A TFT vezérlőjét a termékoldal nem adja meg."
+    }
+   },
+   "links": {
+    "product": "https://www.adafruit.com/product/5420",
+    "docs": "https://learn.adafruit.com/adafruit-memento-camera-board",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.adafruit.com/product/5420",
+     "t": "Adafruit – MEMENTO bare board (product 5420)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "flashMB",
+      "psramMB",
+      "camera",
+      "display",
+      "sd",
+      "battery",
+      "audio",
+      "usbConnector",
+      "dimsMm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adafruit-sparkle-motion",
+   "code": null,
+   "name": "Adafruit Sparkle Motion",
+   "vendor": "Adafruit",
+   "family": "esp32",
+   "coprocessor": null,
+   "module": "ESP32 mini module",
+   "form": "other",
+   "status": "active",
+   "flashMB": 4,
+   "psramMB": null,
+   "radios": [
+    "wifi4",
+    "bt-classic",
+    "ble"
+   ],
+   "usb": "usb-uart",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": false,
+   "display": false,
+   "camera": false,
+   "audio": {
+    "mic": "I2S MEMS",
+    "codec": null,
+    "speaker": false
+   },
+   "sd": false,
+   "ioExpander": null,
+   "rs485": null,
+   "can": null,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    45,
+    33,
+    null
+   ],
+   "power": {
+    "en": "USB-C PD (5/12/20 V switch) or 2.1 mm DC jack, up to 5 A",
+    "hu": "USB-C PD (5/12/20 V kapcsoló) vagy 2,1 mm-es DC jack, max. 5 A"
+   },
+   "esphome": null,
+   "text": {
+    "summary": {
+     "en": "All-in-one WLED/xLights controller: ESP32 mini module (4 MB flash), USB-C PD (5/12/20 V selectable) or barrel-jack input with 5 A fuse, three 5 V level-shifted LED outputs on terminal blocks, I²S mic, IR receiver and STEMMA QT.",
+     "hu": "Mindenben kész WLED/xLights vezérlő: ESP32 mini modul (4 MB flash), USB-C PD (5/12/20 V választható) vagy DC jack bemenet 5 A-es biztosítékkal, három 5 V-ra szintillesztett LED-kimenet sorkapcson, I²S mikrofon, IR-vevő és STEMMA QT."
+    },
+    "limits": {
+     "en": "Total current limited to 5 A by the fuse; the barrel-jack voltage range is not stated on the product page; PSRAM not listed.",
+     "hu": "Az összáram a biztosíték miatt 5 A-re korlátozott; a DC jack feszültségtartományát a termékoldal nem adja meg; PSRAM nincs feltüntetve."
+    }
+   },
+   "links": {
+    "product": "https://www.adafruit.com/product/6100",
+    "docs": "https://learn.adafruit.com/adafruit-sparkle-motion",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.adafruit.com/product/6100",
+     "t": "Adafruit – Sparkle Motion (product 6100)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "usb",
+      "usbConnector",
+      "audio",
+      "power",
+      "dimsMm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sparkfun-thing-plus-esp32-wroom-usb-c",
+   "code": null,
+   "name": "SparkFun Thing Plus – ESP32 WROOM (USB-C)",
+   "vendor": "SparkFun",
+   "family": "esp32",
+   "coprocessor": null,
+   "module": "ESP32-WROOM-32E",
+   "form": "feather",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": null,
+   "radios": [
+    "wifi4",
+    "bt-classic",
+    "ble"
+   ],
+   "usb": "usb-uart",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "JST 2-pin",
+    "notes": {
+     "en": "MCP73831 LiPo charger; MAX17048 fuel gauge.",
+     "hu": "MCP73831 LiPo-töltő; MAX17048 akkumulátor-monitor."
+    }
+   },
+   "display": false,
+   "camera": false,
+   "audio": false,
+   "sd": true,
+   "ioExpander": null,
+   "rs485": null,
+   "can": null,
+   "lora": null,
+   "gpioFree": 21,
+   "dimsMm": [
+    64.8,
+    22.9,
+    null
+   ],
+   "power": {
+    "en": "USB-C 5 V or LiPo",
+    "hu": "USB-C 5 V vagy LiPo"
+   },
+   "esphome": {
+    "board": "esp32thing_plus",
+    "variant": "esp32",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "Feather-footprint ESP32-WROOM-32E board with 16 MB flash, USB-C, LiPo charger with MAX17048 fuel gauge, Qwiic and microSD – a solid battery-capable ESPHome or Bluetooth-proxy node.",
+     "hu": "Feather-méretű ESP32-WROOM-32E panel 16 MB flash-sel, USB-C-vel, LiPo-töltővel, MAX17048 akkumulátor-monitorral, Qwiic-kel és microSD-vel – megbízható, akkumulátorról is futó ESPHome- vagy Bluetooth-proxy csomópont."
+    },
+    "limits": {
+     "en": "No PSRAM listed; USB-UART bridge (CH340 per SparkFun driver links). 21 GPIO.",
+     "hu": "PSRAM nincs megadva; USB-UART híd (a SparkFun meghajtólinkjei szerint CH340). 21 GPIO."
+    }
+   },
+   "links": {
+    "product": "https://www.sparkfun.com/sparkfun-thing-plus-esp32-wroom-usb-c.html",
+    "docs": "https://learn.sparkfun.com/tutorials/2353",
+    "schematic": "https://cdn.sparkfun.com/assets/5/9/7/4/1/SparkFun_Thing_Plus_ESP32-WROOM_C_schematic2.pdf",
+    "pinoutImage": null,
+    "cad": "https://github.com/sparkfun/SparkFun_Thing_Plus_ESP32_WROOM_C"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.sparkfun.com/sparkfun-thing-plus-esp32-wroom-usb-c.html",
+     "t": "SparkFun – Thing Plus ESP32 WROOM USB-C (WRL-20168)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "usbConnector",
+      "battery",
+      "sd",
+      "gpioFree",
+      "dimsMm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sparkfun-thing-plus-esp32-s3",
+   "code": null,
+   "name": "SparkFun Thing Plus – ESP32-S3",
+   "vendor": "SparkFun",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3-MINI-1",
+   "form": "feather",
+   "status": "active",
+   "flashMB": 4,
+   "psramMB": 2,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "JST 2-pin",
+    "notes": {
+     "en": "MCP73831 LiPo charger; MAX17048 fuel gauge.",
+     "hu": "MCP73831 LiPo-töltő; MAX17048 akkumulátor-monitor."
+    }
+   },
+   "display": false,
+   "camera": false,
+   "audio": false,
+   "sd": true,
+   "ioExpander": null,
+   "rs485": null,
+   "can": null,
+   "lora": null,
+   "gpioFree": 21,
+   "dimsMm": [
+    64.8,
+    22.9,
+    null
+   ],
+   "power": {
+    "en": "USB-C 5 V or LiPo",
+    "hu": "USB-C 5 V vagy LiPo"
+   },
+   "esphome": {
+    "board": "sparkfun_esp32s3_thing_plus",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "ESP32-S3-MINI-1 Thing Plus (4 MB flash, 2 MB PSRAM) with native USB-C, LiPo charger + MAX17048, Qwiic and microSD; 21 GPIO on Feather headers.",
+     "hu": "ESP32-S3-MINI-1 alapú Thing Plus (4 MB flash, 2 MB PSRAM) natív USB-C-vel, LiPo-töltővel + MAX17048-cal, Qwiic-kel és microSD-vel; 21 GPIO Feather-tüskesoron."
+    },
+    "limits": {
+     "en": "Only 2 MB PSRAM (quad), enough for small displays but tight for camera or large LVGL UIs.",
+     "hu": "Csak 2 MB (quad) PSRAM: kis kijelzőkhöz elég, kamerához vagy nagy LVGL felülethez szűkös."
+    }
+   },
+   "links": {
+    "product": "https://www.sparkfun.com/sparkfun-thing-plus-esp32-s3.html",
+    "docs": "https://docs.sparkfun.com/SparkFun_Thing_Plus_ESP32-S3/",
+    "schematic": "https://cdn.sparkfun.com/assets/5/e/6/5/0/SparkFun_Thing_Plus_ESP32-S3.pdf",
+    "pinoutImage": null,
+    "cad": "https://github.com/sparkfun/SparkFun_Thing_Plus_ESP32-S3"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.sparkfun.com/sparkfun-thing-plus-esp32-s3.html",
+     "t": "SparkFun – Thing Plus ESP32-S3 (WRL-24408)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "usb",
+      "usbConnector",
+      "battery",
+      "sd",
+      "gpioFree",
+      "dimsMm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sparkfun-thing-plus-esp32-c6",
+   "code": null,
+   "name": "SparkFun Thing Plus – ESP32-C6",
+   "vendor": "SparkFun",
+   "family": "esp32-c6",
+   "coprocessor": null,
+   "module": "ESP32-C6-WROOM-1-N16",
+   "form": "feather",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 0,
+   "radios": [
+    "wifi6",
+    "ble",
+    "802154"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "JST 2-pin",
+    "notes": {
+     "en": "MCP73831 LiPo charger; MAX17048 fuel gauge.",
+     "hu": "MCP73831 LiPo-töltő; MAX17048 akkumulátor-monitor."
+    }
+   },
+   "display": false,
+   "camera": false,
+   "audio": false,
+   "sd": true,
+   "ioExpander": null,
+   "rs485": null,
+   "can": null,
+   "lora": null,
+   "gpioFree": 23,
+   "dimsMm": [
+    64.8,
+    22.9,
+    null
+   ],
+   "power": {
+    "en": "USB-C 5 V or LiPo",
+    "hu": "USB-C 5 V vagy LiPo"
+   },
+   "esphome": {
+    "board": "esp32-c6-devkitc-1",
+    "variant": "esp32c6",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "ESP32-C6-WROOM-1-N16 Thing Plus (16 MB flash) with Wi-Fi 6, BLE and 802.15.4, native USB-C, LiPo charger + MAX17048, Qwiic and microSD.",
+     "hu": "ESP32-C6-WROOM-1-N16 alapú Thing Plus (16 MB flash) Wi-Fi 6-tal, BLE-vel és 802.15.4-gyel, natív USB-C-vel, LiPo-töltővel + MAX17048-cal, Qwiic-kel és microSD-vel."
+    },
+    "limits": {
+     "en": "Single-core RISC-V without PSRAM; fine for sensors/Thread, not for large displays.",
+     "hu": "Egymagos RISC-V PSRAM nélkül; szenzorokhoz/Threadhez jó, nagy kijelzőhöz nem."
+    }
+   },
+   "links": {
+    "product": "https://www.sparkfun.com/sparkfun-thing-plus-esp32-c6.html",
+    "docs": "https://sparkfun.github.io/SparkFun_Thing_Plus_ESP32_C6",
+    "schematic": "https://cdn.sparkfun.com/assets/e/0/9/3/3/Thing_Plus_ESP32_C6.pdf",
+    "pinoutImage": null,
+    "cad": "https://github.com/sparkfun/SparkFun_Thing_Plus_ESP32_C6"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.sparkfun.com/sparkfun-thing-plus-esp32-c6.html",
+     "t": "SparkFun – Thing Plus ESP32-C6 (DEV-22924)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "usb",
+      "usbConnector",
+      "battery",
+      "sd",
+      "gpioFree",
+      "dimsMm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sparkfun-qwiic-pocket-esp32-c6",
+   "code": null,
+   "name": "SparkFun Qwiic Pocket Development Board – ESP32-C6",
+   "vendor": "SparkFun",
+   "family": "esp32-c6",
+   "coprocessor": null,
+   "module": "ESP32-C6-MINI-1",
+   "form": "mini",
+   "status": "active",
+   "flashMB": 4,
+   "psramMB": 0,
+   "radios": [
+    "wifi6",
+    "ble",
+    "802154"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "JST 2-pin",
+    "notes": {
+     "en": "MCP73831 LiPo charger.",
+     "hu": "MCP73831 LiPo-töltő."
+    }
+   },
+   "display": false,
+   "camera": false,
+   "audio": false,
+   "sd": false,
+   "ioExpander": null,
+   "rs485": null,
+   "can": null,
+   "lora": null,
+   "gpioFree": 8,
+   "dimsMm": [
+    25.4,
+    25.4,
+    null
+   ],
+   "power": {
+    "en": "USB-C 5 V or LiPo",
+    "hu": "USB-C 5 V vagy LiPo"
+   },
+   "esphome": {
+    "board": "esp32-c6-devkitm-1",
+    "variant": "esp32c6",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "1×1 inch ESP32-C6-MINI-1 board with USB-C, LiPo charger and a Qwiic connector – a tiny Wi-Fi 6/Thread sensor node (≈14 µA deep sleep per SparkFun).",
+     "hu": "1×1 hüvelykes ESP32-C6-MINI-1 panel USB-C-vel, LiPo-töltővel és Qwiic-csatlakozóval – apró Wi-Fi 6/Thread szenzorcsomópont (a SparkFun szerint kb. 14 µA mélyalvásban)."
+    },
+    "limits": {
+     "en": "Only eight GPIO broken out; 4 MB flash, no PSRAM, no fuel gauge.",
+     "hu": "Csak nyolc GPIO van kivezetve; 4 MB flash, PSRAM és akkumulátor-monitor nincs."
+    }
+   },
+   "links": {
+    "product": "https://www.sparkfun.com/sparkfun-qwiic-pocket-development-board-esp32-c6.html",
+    "docs": "https://sparkfun.github.io/SparkFun_Qwiic_Pocket_Dev_Board_ESP32_C6",
+    "schematic": "https://cdn.sparkfun.com/assets/d/4/0/a/9/Qwiic_Pocket_Dev_ESP32_C6.pdf",
+    "pinoutImage": null,
+    "cad": "https://github.com/sparkfun/SparkFun_Qwiic_Pocket_Dev_Board_ESP32_C6"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.sparkfun.com/sparkfun-qwiic-pocket-development-board-esp32-c6.html",
+     "t": "SparkFun – Qwiic Pocket Dev Board ESP32-C6 (DEV-22925)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "usbConnector",
+      "battery",
+      "gpioFree",
+      "dimsMm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sparkfun-esp32-qwiic-pro-mini",
+   "code": null,
+   "name": "SparkFun ESP32 Qwiic Pro Mini",
+   "vendor": "SparkFun",
+   "family": "esp32",
+   "coprocessor": null,
+   "module": "ESP32-PICO-MINI-02-N8R2",
+   "form": "mini",
+   "status": "active",
+   "flashMB": 8,
+   "psramMB": 2,
+   "radios": [
+    "wifi4",
+    "bt-classic",
+    "ble"
+   ],
+   "usb": null,
+   "usbConnector": null,
+   "ethernet": false,
+   "battery": null,
+   "display": false,
+   "camera": false,
+   "audio": false,
+   "sd": false,
+   "ioExpander": null,
+   "rs485": null,
+   "can": null,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": null,
+   "power": {
+    "en": "3.3 V via VCC or up to 6 V on RAW (AP2112K)",
+    "hu": "3,3 V a VCC-n vagy max. 6 V a RAW-on (AP2112K)"
+   },
+   "esphome": null,
+   "text": {
+    "summary": {
+     "en": "Arduino Pro Mini-sized ESP32-PICO-MINI-02-N8R2 board (8 MB flash, 2 MB PSRAM) with a vertical Qwiic connector – for compact, permanently wired sensor builds.",
+     "hu": "Arduino Pro Mini méretű ESP32-PICO-MINI-02-N8R2 panel (8 MB flash, 2 MB PSRAM) álló Qwiic-csatlakozóval – kompakt, véglegesen beépített szenzorokhoz."
+    },
+    "limits": {
+     "en": "No USB on board: programming needs an external FTDI-style USB-serial adapter and manual BOOT+reset. AP2112K regulator: RAW input max 6 V.",
+     "hu": "A panelen nincs USB: programozáshoz külső FTDI-típusú USB-soros átalakító és kézi BOOT+reset kell. AP2112K stabilizátor: a RAW bemenet legfeljebb 6 V."
+    }
+   },
+   "links": {
+    "product": "https://www.sparkfun.com/sparkfun-esp32-qwiic-pro-mini.html",
+    "docs": "https://docs.sparkfun.com/SparkFun_ESP32_Qwiic_Pro_Mini/",
+    "schematic": "https://cdn.sparkfun.com/assets/1/7/6/4/d/SparkFun_ESP32_Qwiic_Pro_Mini_SchematicV12.pdf",
+    "pinoutImage": null,
+    "cad": "https://github.com/sparkfun/SparkFun_ESP32_Qwiic_Pro_Mini"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.sparkfun.com/sparkfun-esp32-qwiic-pro-mini.html",
+     "t": "SparkFun – ESP32 Qwiic Pro Mini (DEV-23386)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB"
+     ]
+    },
+    {
+     "u": "https://docs.sparkfun.com/SparkFun_ESP32_Qwiic_Pro_Mini/hardware_overview/",
+     "t": "SparkFun docs – ESP32 Qwiic Pro Mini hardware overview",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "usb",
+      "power"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sparkfun-thing-plus-esp32-s2-wroom",
+   "code": null,
+   "name": "SparkFun Thing Plus – ESP32-S2 WROOM",
+   "vendor": "SparkFun",
+   "family": "esp32-s2",
+   "coprocessor": null,
+   "module": "ESP32-S2-WROOM",
+   "form": "feather",
+   "status": "active",
+   "flashMB": 4,
+   "psramMB": null,
+   "radios": [
+    "wifi4"
+   ],
+   "usb": null,
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "JST 2-pin",
+    "notes": {
+     "en": "MCP73831 LiPo charger.",
+     "hu": "MCP73831 LiPo-töltő."
+    }
+   },
+   "display": false,
+   "camera": false,
+   "audio": false,
+   "sd": null,
+   "ioExpander": null,
+   "rs485": null,
+   "can": null,
+   "lora": null,
+   "gpioFree": 21,
+   "dimsMm": [
+    64.8,
+    22.9,
+    null
+   ],
+   "power": {
+    "en": "USB-C 5 V or LiPo",
+    "hu": "USB-C 5 V vagy LiPo"
+   },
+   "esphome": {
+    "board": "sparkfun_esp32s2_thing_plus",
+    "variant": "esp32s2",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "Feather-footprint ESP32-S2-WROOM board (4 MB flash) with USB-C, LiPo charger and Qwiic; 21 GPIO.",
+     "hu": "Feather-méretű ESP32-S2-WROOM panel (4 MB flash) USB-C-vel, LiPo-töltővel és Qwiic-kel; 21 GPIO."
+    },
+    "limits": {
+     "en": "No Bluetooth and no PSRAM listed; USB type (native vs. bridge) not stated on the product page.",
+     "hu": "Nincs Bluetooth, PSRAM nincs megadva; a termékoldal nem írja, hogy natív vagy hidas az USB."
+    }
+   },
+   "links": {
+    "product": "https://www.sparkfun.com/sparkfun-thing-plus-esp32-s2-wroom.html",
+    "docs": "https://learn.sparkfun.com/tutorials/1660",
+    "schematic": "https://cdn.sparkfun.com/assets/a/d/0/6/d/ESP32-S2_thing_plus_schematic_2.pdf",
+    "pinoutImage": null,
+    "cad": "https://github.com/sparkfun/ESP32-S2_Thing_Plus"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.sparkfun.com/sparkfun-thing-plus-esp32-s2-wroom.html",
+     "t": "SparkFun – Thing Plus ESP32-S2 WROOM (WRL-17743)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "usbConnector",
+      "battery",
+      "gpioFree"
+     ]
+    }
+   ]
+  }
+ ]
+}

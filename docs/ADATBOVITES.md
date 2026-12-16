@@ -128,3 +128,32 @@ A felületi szövegek az `src/i18n/en.json` és `src/i18n/hu.json` fájlokban va
 - A kulcskészletnek azonosnak kell lennie; ezt teszt ellenőrzi.
 - A helyőrzőknek (`{n}`) is egyezniük kell.
 - A felhasználó saját jegyzeteit sosem fordítjuk.
+
+## Tömeges import: panelek, kijelzők, komponensek (2. kiadás)
+
+A kutatási jelöltek a `data/boards/catalog/*.json`, a `data/research/esphome-components.json` és a `data/research/edition2-x.json` fájlokban vannak. A weboldalra csak a jóváhagyott rekordok kerülnek (`data/catalog/approved/*.json`).
+
+```bash
+npm run intake                      # normalizálás, séma, duplikátumszűrés, változásjelentés → reports/intake.md
+npm run intake -- --links           # ugyanez élő linkellenőrzéssel (HEAD, majd GET)
+npm run intake -- --approve all     # vagy: --approve id1,id2 – csak ezek kerülnek a jóváhagyott fájlba
+npm run import                      # összefésülés a 2. kiadás adataival → reports/edition2-merge.md
+```
+
+- **Duplikátum:** azonos azonosító, B/D/X-kód vagy normalizált név. A gazdagabb rekord marad. Az 1. kiadásban már szereplő panel nem kerül be másodszor.
+- **Változás:** a jelentés mezőnként sorolja fel, mi változott egy már jóváhagyott rekordhoz képest. Változott rekord csak újbóli `--approve` után jut ki.
+- **Hiányzó adat:** fotó, dokumentáció, kapcsolási rajz, méret, mechanika, ESPHome-board. Az összesítés a `npm run report` paranccsal frissíthető (`docs/STATISZTIKA-ES-HIANYOK.md`).
+- **Kódok:** a B/D/X-kódok stabilak, a meglévő slugokat (`id`) ne nevezd át. A D001–D003 két SKU-ra bomlik, de mindkettő megtartja a D-kódot.
+- **Képek:**
+  - Szabad licencű fotó a `photo` mezőbe kerülhet, `license` és `credit` megadásával.
+  - Nem igazolt licencű képet csak linkelj a forrásoldalra; ne töltsd fel.
+  - Az ESPBoards-lábkiosztást csak beágyazzuk, CC BY-NC 4.0 jelöléssel. Az ESPBoards oldalait ne scrape-eld (ÁSZF); csak a szerző által átadott `data/edition2/external-links.json` URL-jeit használd.
+
+## Kidolgozott válaszok (feladat szerinti választó)
+
+A `/choose` oldal válaszai a `data/answers/answers.json` fájlban vannak, a YAML-ek a `data/answers/yaml/` mappában. Egy új válasz így készül:
+
+1. Vegyél fel egy `A7` rekordot: kérdés, kulcsszavak ékezet nélkül mindkét nyelven, indoklás, `picks` (meglévő board/display/module/project azonosítók), kiegészítők, bekötés, korlátok, ellenőrzés.
+2. Írd meg a teljes YAML-t `A7-….yaml` néven. A titkok `!secret` hivatkozással szerepeljenek.
+3. Futtasd a `python -I scripts/validate_esphome.py` parancsot: a válasz csak `esphome config` átmenet után kap „validálva” jelölést.
+4. Az `npm run import` leáll, ha egy `picks` azonosító nem létezik.

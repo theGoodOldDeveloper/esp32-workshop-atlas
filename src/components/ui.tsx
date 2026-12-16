@@ -7,6 +7,7 @@ const STATUS_STYLE: Record<ValueStatus, [string, string]> = {
   ver: ["badge-ok", "✓"],
   pub: ["badge-info", "📘"],
   ds: ["badge-warn", "≈"],
+  community: ["badge-muted", "◌"],
   unknown: ["badge-muted", "?"],
   na: ["badge-muted", "–"],
   unsupported: ["badge-err", "✕"],

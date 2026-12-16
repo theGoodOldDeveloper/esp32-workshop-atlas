@@ -1,7 +1,23 @@
 import Link from "next/link";
 import type { Block, Lang, Page } from "@/lib/types";
 import { t } from "@/lib/i18n";
-import { guide, moduleById } from "@/lib/data";
+import { catalog, guide, moduleById } from "@/lib/data";
+
+/** Atlas code on a publication page → its page in the web atlas (null when the code has no record). */
+function refHref(lang: Lang, id: string): { href: string; name: string } | null {
+  if (/^[MRX]\d{3}$/.test(id)) {
+    const m = moduleById(id);
+    return m ? { href: `/${lang}/modules/${id}`, name: m.names[lang] } : null;
+  }
+  if (/^P\d{2}$/.test(id)) {
+    const p = catalog.projects.find((x) => x.id === id);
+    return p ? { href: `/${lang}/projects/${id}`, name: p.title[lang] } : null;
+  }
+  const d = catalog.displays.find((x) => x.code === id);
+  if (d) return { href: `/${lang}/displays/${d.id}`, name: d.name };
+  const b = catalog.boards.find((x) => x.code === id);
+  return b ? { href: `/${lang}/boards/${b.id}`, name: b.name } : null;
+}
 import { ZoomImage } from "./client/ZoomImage";
 import { CopyButton } from "./client/CopyButton";
 
@@ -86,7 +102,7 @@ function BlockView({ b, lang }: { b: Block; lang: Lang }) {
           </div>
           <ol className="flex gap-1 font-mono text-xs">
             {pins.map((p, i) => (
-              <li key={i} className="rounded border border-slate-300 bg-white px-1.5 py-0.5 whitespace-nowrap">
+              <li key={i} className="rounded border border-slate-300 bg-surface px-1.5 py-0.5 whitespace-nowrap">
                 {p}
               </li>
             ))}
@@ -100,6 +116,20 @@ function BlockView({ b, lang }: { b: Block; lang: Lang }) {
           <span className="badge badge-info">{String(b.bus)}</span> <span className="text-slate-600">{String(b.board)}</span>
         </p>
       );
+    case "refs": {
+      const refs = (b.ids as string[]).map((id) => ({ id, r: refHref(lang, id) })).filter((x) => x.r);
+      if (!refs.length) return null;
+      return (
+        <p className="my-3 flex flex-wrap gap-1.5 text-sm" data-testid="guide-refs">
+          <span className="text-slate-600">{lang === "hu" ? "Az atlaszban:" : "In the atlas:"}</span>
+          {refs.map(({ id, r }) => (
+            <Link key={id} href={r!.href} className="chip" title={r!.name}>
+              {id}
+            </Link>
+          ))}
+        </p>
+      );
+    }
     case "index":
       return (
         <li>

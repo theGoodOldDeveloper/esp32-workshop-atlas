@@ -1,0 +1,1022 @@
+{
+  "group": "espressif",
+  "checked": "2026-12-16",
+  "boards": [
+    {
+      "id": "espressif-esp32-c6-devkitm-1",
+      "code": "B222",
+      "name": "Espressif ESP32-C6-DevKitM-1",
+      "vendor": "Espressif",
+      "family": "esp32-c6",
+      "coprocessor": null,
+      "module": "ESP32-C6-MINI-1",
+      "form": "devkit",
+      "status": "active",
+      "flashMB": 4,
+      "psramMB": 0,
+      "radios": [
+        "wifi6",
+        "ble",
+        "802154"
+      ],
+      "usb": "usb-uart+native",
+      "usbConnector": "USB-C",
+      "ethernet": false,
+      "battery": false,
+      "display": false,
+      "camera": false,
+      "audio": false,
+      "sd": false,
+      "ioExpander": null,
+      "rs485": false,
+      "can": false,
+      "lora": false,
+      "gpioFree": null,
+      "dimsMm": null,
+      "power": {
+        "en": "5 V via either USB-C port (USB-UART or native USB); on-board 5 V to 3.3 V LDO",
+        "hu": "5 V bármelyik USB-C porton (USB-UART vagy natív USB); a panelen 5 V → 3,3 V LDO"
+      },
+      "esphome": {
+        "board": "esp32-c6-devkitm-1",
+        "variant": "esp32c6",
+        "st": "ds"
+      },
+      "text": {
+        "summary": {
+          "en": "Compact breadboard-friendly ESP32-C6 board on the MINI-1 module with Wi-Fi 6, Bluetooth LE and 802.15.4 (Thread/Zigbee); a good base for Thread or Zigbee nodes and small ESPHome sensors.",
+          "hu": "Kompakt, próbapanelbe dugható ESP32-C6 panel MINI-1 modullal: Wi-Fi 6, Bluetooth LE és 802.15.4 (Thread/Zigbee). Jó alap Thread- vagy Zigbee-csomópontokhoz és kisebb ESPHome-szenzorokhoz."
+        },
+        "limits": {
+          "en": "Only 4 MB flash and no PSRAM; the addressable RGB LED sits on GPIO8 and GPIO12/13 double as the native USB D-/D+ lines.",
+          "hu": "Csak 4 MB flash, PSRAM nincs; a címezhető RGB LED a GPIO8-on ül, a GPIO12/13 pedig egyben a natív USB D-/D+ vonala."
+        }
+      },
+      "links": {
+        "product": "https://www.espressif.com/en/products/devkits",
+        "docs": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c6/esp32-c6-devkitm-1/user_guide.html",
+        "schematic": "https://dl.espressif.com/dl/schematics/esp32-c6-devkitm-1-schematics.pdf",
+        "pinoutImage": "https://raw.githubusercontent.com/espressif/esp-dev-kits/master/docs/_static/esp32-c6-devkitm-1/esp32-c6-devkitm-1-pin-layout.png",
+        "cad": "https://dl.espressif.com/dl/schematics/esp32-c6-devkitm-1-dimensions.dxf"
+      },
+      "photo": {
+        "url": "https://raw.githubusercontent.com/espressif/esp-dev-kits/master/docs/_static/esp32-c6-devkitm-1/esp32-c6-devkitm-1-isometric.png",
+        "license": "Apache-2.0",
+        "author": "Espressif Systems",
+        "page": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c6/esp32-c6-devkitm-1/user_guide.html",
+        "view": "angle"
+      },
+      "src": [
+        {
+          "u": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c6/esp32-c6-devkitm-1/user_guide.html",
+          "t": "esp-dev-kits – ESP32-C6-DevKitM-1 user guide",
+          "st": "ver",
+          "d": "2026-12-16",
+          "rev": "v1",
+          "f": [
+            "module",
+            "flashMB",
+            "psramMB",
+            "radios",
+            "usb",
+            "usbConnector",
+            "power"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "espressif-esp32-c5-devkitc-1",
+      "code": "X020",
+      "name": "Espressif ESP32-C5-DevKitC-1",
+      "vendor": "Espressif",
+      "family": "esp32-c5",
+      "coprocessor": null,
+      "module": "ESP32-C5-WROOM-1-N8R8",
+      "form": "devkit",
+      "status": "active",
+      "flashMB": 8,
+      "psramMB": 8,
+      "radios": [
+        "wifi6",
+        "wifi-5ghz",
+        "ble",
+        "802154"
+      ],
+      "usb": "usb-uart+native",
+      "usbConnector": "USB-C",
+      "ethernet": false,
+      "battery": false,
+      "display": false,
+      "camera": false,
+      "audio": false,
+      "sd": false,
+      "ioExpander": null,
+      "rs485": false,
+      "can": false,
+      "lora": false,
+      "gpioFree": null,
+      "dimsMm": null,
+      "power": {
+        "en": "5 V via either USB-C port; on-board 5 V to 3.3 V DC/DC converter",
+        "hu": "5 V bármelyik USB-C porton; a panelen 5 V → 3,3 V DC/DC átalakító"
+      },
+      "esphome": {
+        "board": "esp32-c5-devkitc-1",
+        "variant": "esp32c5",
+        "st": "ds"
+      },
+      "text": {
+        "summary": {
+          "en": "Entry-level ESP32-C5 board with dual-band (2.4 and 5 GHz) Wi-Fi 6, Bluetooth LE and 802.15.4, plus 8 MB flash and 8 MB PSRAM; useful where the 2.4 GHz band is crowded or for Thread devices.",
+          "hu": "Belépő szintű ESP32-C5 panel kétsávos (2,4 és 5 GHz-es) Wi-Fi 6-tal, Bluetooth LE-vel és 802.15.4-gyel, 8 MB flash és 8 MB PSRAM mellett; hasznos zsúfolt 2,4 GHz-es környezetben vagy Thread-eszközökhöz."
+        },
+        "limits": {
+          "en": "The ESP32-C5 is a new chip, so ESPHome/ESP-IDF support is still maturing; check the board revision (v1.1 vs v1.2) because the pin layout image differs.",
+          "hu": "Az ESP32-C5 új chip, így az ESPHome/ESP-IDF támogatása még érik; figyeld a panel revízióját (v1.1 vagy v1.2), mert a lábkiosztás eltér."
+        }
+      },
+      "links": {
+        "product": "https://www.espressif.com/en/products/devkits",
+        "docs": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c5/esp32-c5-devkitc-1/user_guide.html",
+        "schematic": "https://dl.espressif.com/dl/schematics/SCH_ESP32-C5-DevkitC-1_V1.2_20250211.pdf",
+        "pinoutImage": "https://raw.githubusercontent.com/espressif/esp-dev-kits/master/docs/_static/esp32-c5-devkitc-1/esp32-c5-devkitc-1-pin-layout_v1.2.png",
+        "cad": "https://dl.espressif.com/dl/schematics/Dimension_esp32-c5-devkitc-1_v1.2_20250509.dxf"
+      },
+      "photo": {
+        "url": "https://raw.githubusercontent.com/espressif/esp-dev-kits/master/docs/_static/esp32-c5-devkitc-1/esp32-c5-devkitc-1-isometric_v1.1.png",
+        "license": "Apache-2.0",
+        "author": "Espressif Systems",
+        "page": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c5/esp32-c5-devkitc-1/user_guide.html",
+        "view": "angle"
+      },
+      "src": [
+        {
+          "u": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c5/esp32-c5-devkitc-1/user_guide.html",
+          "t": "esp-dev-kits – ESP32-C5-DevKitC-1 user guide (incl. ordering information)",
+          "st": "ver",
+          "d": "2026-12-16",
+          "rev": "v1.2",
+          "f": [
+            "module",
+            "flashMB",
+            "psramMB",
+            "radios",
+            "usb",
+            "usbConnector",
+            "power"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "espressif-esp32-s3-eye",
+      "code": "X021",
+      "name": "Espressif ESP32-S3-EYE",
+      "vendor": "Espressif",
+      "family": "esp32-s3",
+      "coprocessor": null,
+      "module": "ESP32-S3-WROOM-1 (ESP32-S3R8)",
+      "form": "camera",
+      "status": "discontinued",
+      "flashMB": 8,
+      "psramMB": 8,
+      "radios": [
+        "wifi4",
+        "ble"
+      ],
+      "usb": "native",
+      "usbConnector": "micro-USB",
+      "ethernet": false,
+      "battery": {
+        "charger": true,
+        "connector": "solder points",
+        "notes": {
+          "en": "ME4054 linear Li-ion charger; battery socket must be soldered on by the user",
+          "hu": "ME4054 lineáris Li-ion töltő; az akkumulátor-csatlakozót a felhasználónak kell beforrasztania"
+        }
+      },
+      "display": {
+        "inch": 1.3,
+        "px": null,
+        "tech": "LCD",
+        "iface": "SPI",
+        "touch": "none",
+        "touchIc": null
+      },
+      "camera": "OV2640",
+      "audio": {
+        "mic": "I2S MEMS digital microphone",
+        "codec": null,
+        "speaker": false
+      },
+      "sd": true,
+      "ioExpander": null,
+      "rs485": false,
+      "can": false,
+      "lora": false,
+      "gpioFree": null,
+      "dimsMm": null,
+      "power": {
+        "en": "5 V via micro-USB, or an optional Li-ion battery",
+        "hu": "5 V micro-USB-n, vagy opcionális Li-ion akkumulátorról"
+      },
+      "esphome": {
+        "board": "esp32-s3-devkitc-1",
+        "variant": "esp32s3",
+        "st": "ds"
+      },
+      "text": {
+        "summary": {
+          "en": "Small AI camera board: ESP32-S3 with 8 MB PSRAM, 2 MP OV2640 camera, 1.3-inch LCD, digital microphone, accelerometer (QMA7981) and microSD; usable as an ESPHome camera or voice/vision experiment platform.",
+          "hu": "Kis méretű AI-kamera panel: ESP32-S3 8 MB PSRAM-mal, 2 MP-es OV2640 kamera, 1,3 hüvelykes LCD, digitális mikrofon, gyorsulásmérő (QMA7981) és microSD; ESPHome-kameraként vagy hang/kép kísérletekhez használható."
+        },
+        "limits": {
+          "en": "Espressif marks it End of Life; there is no USB-UART bridge (flashing goes through the native USB Serial/JTAG) and nearly all GPIOs are taken by the camera, LCD and buttons.",
+          "hu": "Az Espressif szerint életciklusa végén jár (EOL); nincs USB-UART híd (a flashelés a natív USB Serial/JTAG-on megy), és szinte minden GPIO-t lefoglal a kamera, az LCD és a gombok."
+        }
+      },
+      "links": {
+        "product": "https://www.espressif.com/en/products/devkits",
+        "docs": "https://github.com/espressif/esp-who/blob/master/docs/en/get-started/ESP32-S3-EYE_Getting_Started_Guide.md",
+        "schematic": null,
+        "pinoutImage": null,
+        "cad": null
+      },
+      "photo": null,
+      "src": [
+        {
+          "u": "https://github.com/espressif/esp-who/blob/master/docs/en/get-started/ESP32-S3-EYE_Getting_Started_Guide.md",
+          "t": "esp-who – ESP32-S3-EYE Getting Started Guide",
+          "st": "ver",
+          "d": "2026-12-16",
+          "rev": "v2.2",
+          "f": [
+            "module",
+            "flashMB",
+            "psramMB",
+            "usb",
+            "usbConnector",
+            "battery",
+            "display",
+            "camera",
+            "audio",
+            "sd",
+            "status"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "espressif-esp32-s3-korvo-2",
+      "code": "X022",
+      "name": "Espressif ESP32-S3-Korvo-2",
+      "vendor": "Espressif",
+      "family": "esp32-s3",
+      "coprocessor": null,
+      "module": "ESP32-S3-WROOM-1",
+      "form": "audio",
+      "status": "active",
+      "flashMB": null,
+      "psramMB": null,
+      "radios": [
+        "wifi4",
+        "ble"
+      ],
+      "usb": "usb-uart",
+      "usbConnector": "micro-USB",
+      "ethernet": false,
+      "battery": {
+        "charger": true,
+        "connector": "2-pin socket",
+        "notes": {
+          "en": "AP5056 single-cell Li-ion charger, charged from USB",
+          "hu": "AP5056 egycellás Li-ion töltő, USB-ről tölt"
+        }
+      },
+      "display": {
+        "inch": 2.4,
+        "px": [
+          320,
+          240
+        ],
+        "tech": "LCD",
+        "iface": "SPI",
+        "touch": "capacitive",
+        "touchIc": null
+      },
+      "camera": null,
+      "audio": {
+        "mic": "ES7210",
+        "codec": "ES8311",
+        "speaker": true
+      },
+      "sd": true,
+      "ioExpander": null,
+      "rs485": false,
+      "can": false,
+      "lora": false,
+      "gpioFree": null,
+      "dimsMm": null,
+      "power": {
+        "en": "5 V via the USB power port (5 V/2 A recommended) or a Li-ion battery",
+        "hu": "5 V az USB-tápporton (5 V/2 A ajánlott) vagy Li-ion akkumulátorról"
+      },
+      "esphome": {
+        "board": "esp32-s3-devkitc-1",
+        "variant": "esp32s3",
+        "st": "ds"
+      },
+      "text": {
+        "summary": {
+          "en": "ESP32-S3 multimedia board with a two-microphone array (ES7210 ADC), ES8311 codec, 3 W speaker amplifier, microSD and camera/LCD connectors; a reference platform for voice-assistant and audio projects (the display is the optional Korvo-2-LCD board).",
+          "hu": "ESP32-S3 multimédiás panel kétmikrofonos tömbbel (ES7210 ADC), ES8311 kodekkel, 3 W-os hangszóró-erősítővel, microSD-vel, kamera- és LCD-csatlakozóval; hangasszisztens- és audioprojektek referenciaplatformja (a kijelző az opcionális Korvo-2-LCD kártya)."
+        },
+        "limits": {
+          "en": "The 2.4-inch touch LCD and the camera are separately ordered accessories; several peripherals sit behind an I2C IO expander, and module memory size is not stated in the guide.",
+          "hu": "A 2,4 hüvelykes érintőkijelző és a kamera külön rendelhető tartozék; több periféria egy I2C-s IO-bővítő mögött van, a modul memóriamérete pedig nincs megadva a leírásban."
+        }
+      },
+      "links": {
+        "product": "https://www.espressif.com/en/products/devkits",
+        "docs": "https://docs.espressif.com/projects/esp-adf/en/latest/multimedia-boards/dev-boards/user-guide-esp32-s3-korvo-2.html",
+        "schematic": null,
+        "pinoutImage": null,
+        "cad": null
+      },
+      "photo": null,
+      "src": [
+        {
+          "u": "https://docs.espressif.com/projects/esp-adf/en/latest/multimedia-boards/dev-boards/user-guide-esp32-s3-korvo-2.html",
+          "t": "ESP-ADF – ESP32-S3-Korvo-2 V3.1 user guide",
+          "st": "ver",
+          "d": "2026-12-16",
+          "rev": "V3.1",
+          "f": [
+            "module",
+            "usb",
+            "usbConnector",
+            "battery",
+            "audio",
+            "sd",
+            "power"
+          ]
+        },
+        {
+          "u": "https://docs.espressif.com/projects/esp-adf/en/latest/multimedia-boards/dev-boards/user-guide-esp32-s3-korvo-2-lcd.html",
+          "t": "ESP-ADF – ESP32-S3-Korvo-2-LCD V1.0 user guide",
+          "st": "ver",
+          "d": "2026-12-16",
+          "rev": "V1.0",
+          "f": [
+            "display"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "espressif-esp32-p4-function-ev-board",
+      "code": "X023",
+      "name": "Espressif ESP32-P4-Function-EV-Board",
+      "vendor": "Espressif",
+      "family": "esp32-p4",
+      "coprocessor": {
+        "chip": "esp32-c6",
+        "role": {
+          "en": "ESP32-C6-MINI-1 module provides Wi-Fi 6 and Bluetooth LE for the radio-less ESP32-P4",
+          "hu": "az ESP32-C6-MINI-1 modul adja a Wi-Fi 6-ot és a Bluetooth LE-t a rádió nélküli ESP32-P4-nek"
+        }
+      },
+      "module": "ESP32-P4 (chip on board) + ESP32-C6-MINI-1",
+      "form": "display",
+      "status": "discontinued",
+      "flashMB": 16,
+      "psramMB": 32,
+      "radios": [
+        "wifi6",
+        "ble"
+      ],
+      "usb": "native",
+      "usbConnector": "USB-C",
+      "ethernet": {
+        "phy": "IP101GR",
+        "poe": false
+      },
+      "battery": false,
+      "display": {
+        "inch": 7,
+        "px": [
+          1024,
+          600
+        ],
+        "tech": "LCD",
+        "iface": "DSI",
+        "touch": "capacitive",
+        "touchIc": null
+      },
+      "camera": "2 MP MIPI-CSI (optional accessory)",
+      "audio": {
+        "mic": "ES8311",
+        "codec": "ES8311",
+        "speaker": true
+      },
+      "sd": true,
+      "ioExpander": null,
+      "rs485": false,
+      "can": false,
+      "lora": false,
+      "gpioFree": null,
+      "dimsMm": null,
+      "power": {
+        "en": "5 V via any of the USB-C ports; power switch on board",
+        "hu": "5 V bármelyik USB-C porton; főkapcsoló a panelen"
+      },
+      "esphome": {
+        "board": "esp32-p4-evboard",
+        "variant": "esp32p4",
+        "st": "ds"
+      },
+      "text": {
+        "summary": {
+          "en": "ESP32-P4 multimedia board with 32 MB PSRAM, 10/100 Ethernet (IP101GR), USB 2.0 high-speed OTG, MIPI-DSI/CSI, ES8311 audio and microSD; an ESP32-C6 co-processor supplies Wi-Fi 6/BLE. Suits HA wall panels and camera projects with the optional 7-inch touch LCD.",
+          "hu": "ESP32-P4 multimédiás panel 32 MB PSRAM-mal, 10/100-as Ethernettel (IP101GR), USB 2.0 nagysebességű OTG-vel, MIPI-DSI/CSI-vel, ES8311 hanggal és microSD-vel; a Wi-Fi 6/BLE-t egy ESP32-C6 társprocesszor adja. Az opcionális 7 hüvelykes érintőkijelzővel HA-falipanelnek és kameraprojektekhez való."
+        },
+        "limits": {
+          "en": "The ESP32-P4 itself has no radio: Wi-Fi/BLE run on the ESP32-C6 (ESP-Hosted), which needs its own firmware. This version carries an early ESP32-P4 revision (v1.x) and is listed as EOL; the display and camera are optional accessories.",
+          "hu": "Maga az ESP32-P4 nem tartalmaz rádiót: a Wi-Fi/BLE az ESP32-C6-on fut (ESP-Hosted), amelynek saját firmware kell. Ez a változat korai (v1.x) ESP32-P4 revíziót tartalmaz, és EOL-ként szerepel; a kijelző és a kamera opcionális tartozék."
+        }
+      },
+      "links": {
+        "product": "https://www.espressif.com/en/products/devkits",
+        "docs": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4-function-ev-board/user_guide.html",
+        "schematic": null,
+        "pinoutImage": null,
+        "cad": null
+      },
+      "photo": {
+        "url": "https://raw.githubusercontent.com/espressif/esp-dev-kits/master/docs/_static/esp32-p4-function-ev-board/esp32-p4-function-ev-board-isometric_v1.5.2.png",
+        "license": "Apache-2.0",
+        "author": "Espressif Systems",
+        "page": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4-function-ev-board/user_guide.html",
+        "view": "angle"
+      },
+      "src": [
+        {
+          "u": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4-function-ev-board/user_guide.html",
+          "t": "esp-dev-kits – ESP32-P4-Function-EV-Board user guide",
+          "st": "ver",
+          "d": "2026-12-16",
+          "rev": "v1.5.2",
+          "f": [
+            "module",
+            "coprocessor",
+            "flashMB",
+            "psramMB",
+            "radios",
+            "usb",
+            "usbConnector",
+            "ethernet",
+            "display",
+            "camera",
+            "audio",
+            "sd",
+            "power",
+            "status"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "espressif-esp32-p4x-function-ev-board",
+      "code": null,
+      "name": "Espressif ESP32-P4X-Function-EV-Board",
+      "vendor": "Espressif",
+      "family": "esp32-p4",
+      "coprocessor": {
+        "chip": "esp32-c6",
+        "role": {
+          "en": "ESP32-C6-MINI-1 module provides Wi-Fi 6 and Bluetooth LE for the radio-less ESP32-P4",
+          "hu": "az ESP32-C6-MINI-1 modul adja a Wi-Fi 6-ot és a Bluetooth LE-t a rádió nélküli ESP32-P4-nek"
+        }
+      },
+      "module": "ESP32-P4 (chip on board) + ESP32-C6-MINI-1",
+      "form": "display",
+      "status": "active",
+      "flashMB": 16,
+      "psramMB": 32,
+      "radios": [
+        "wifi6",
+        "ble"
+      ],
+      "usb": "native",
+      "usbConnector": "USB-C",
+      "ethernet": {
+        "phy": "IP101GR",
+        "poe": false
+      },
+      "battery": false,
+      "display": {
+        "inch": 7,
+        "px": [
+          1024,
+          600
+        ],
+        "tech": "LCD",
+        "iface": "DSI",
+        "touch": "capacitive",
+        "touchIc": null
+      },
+      "camera": "2 MP MIPI-CSI (optional accessory)",
+      "audio": {
+        "mic": "ES8311",
+        "codec": "ES8311",
+        "speaker": true
+      },
+      "sd": true,
+      "ioExpander": null,
+      "rs485": false,
+      "can": false,
+      "lora": false,
+      "gpioFree": null,
+      "dimsMm": null,
+      "power": {
+        "en": "5 V via any of the USB-C ports; power switch on board",
+        "hu": "5 V bármelyik USB-C porton; főkapcsoló a panelen"
+      },
+      "esphome": {
+        "board": "esp32-p4_r3-evboard",
+        "variant": "esp32p4",
+        "st": "ds"
+      },
+      "text": {
+        "summary": {
+          "en": "ESP32-P4 multimedia board with 32 MB PSRAM, 10/100 Ethernet (IP101GR), USB 2.0 high-speed OTG, MIPI-DSI/CSI, ES8311 audio and microSD; an ESP32-C6 co-processor supplies Wi-Fi 6/BLE. Suits HA wall panels and camera projects with the optional 7-inch touch LCD.",
+          "hu": "ESP32-P4 multimédiás panel 32 MB PSRAM-mal, 10/100-as Ethernettel (IP101GR), USB 2.0 nagysebességű OTG-vel, MIPI-DSI/CSI-vel, ES8311 hanggal és microSD-vel; a Wi-Fi 6/BLE-t egy ESP32-C6 társprocesszor adja. Az opcionális 7 hüvelykes érintőkijelzővel HA-falipanelnek és kameraprojektekhez való."
+        },
+        "limits": {
+          "en": "The ESP32-P4 itself has no radio: Wi-Fi/BLE run on the ESP32-C6 (ESP-Hosted), which needs its own firmware. It uses ESP32-P4 chip revision v3.1+, so firmware must be built for that revision; Secure Download mode must not be enabled (errata ROM-770). Display and camera are optional.",
+          "hu": "Maga az ESP32-P4 nem tartalmaz rádiót: a Wi-Fi/BLE az ESP32-C6-on fut (ESP-Hosted), amelynek saját firmware kell. ESP32-P4 v3.1+ chiprevíziót használ, ezért a firmware-t erre a revízióra kell fordítani; a Secure Download módot nem szabad bekapcsolni (ROM-770 errata). A kijelző és a kamera opcionális."
+        }
+      },
+      "links": {
+        "product": "https://www.espressif.com/en/products/devkits",
+        "docs": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4x-function-ev-board/user_guide.html",
+        "schematic": null,
+        "pinoutImage": null,
+        "cad": null
+      },
+      "photo": {
+        "url": "https://raw.githubusercontent.com/espressif/esp-dev-kits/master/docs/_static/esp32-p4x-function-ev-board/esp32-p4x-function-ev-board-isometric_v1.6.png",
+        "license": "Apache-2.0",
+        "author": "Espressif Systems",
+        "page": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4x-function-ev-board/user_guide.html",
+        "view": "angle"
+      },
+      "src": [
+        {
+          "u": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4x-function-ev-board/user_guide.html",
+          "t": "esp-dev-kits – ESP32-P4X-Function-EV-Board user guide",
+          "st": "ver",
+          "d": "2026-12-16",
+          "rev": "v1.6",
+          "f": [
+            "module",
+            "coprocessor",
+            "flashMB",
+            "psramMB",
+            "radios",
+            "usb",
+            "usbConnector",
+            "ethernet",
+            "display",
+            "camera",
+            "audio",
+            "sd",
+            "power"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "espressif-esp32-c61-devkitc-1",
+      "code": null,
+      "name": "Espressif ESP32-C61-DevKitC-1",
+      "vendor": "Espressif",
+      "family": "esp32-c61",
+      "coprocessor": null,
+      "module": "ESP32-C61-WROOM-1",
+      "form": "devkit",
+      "status": "active",
+      "flashMB": 8,
+      "psramMB": 2,
+      "radios": [
+        "wifi6",
+        "ble"
+      ],
+      "usb": "usb-uart+native",
+      "usbConnector": "USB-C",
+      "ethernet": false,
+      "battery": false,
+      "display": false,
+      "camera": false,
+      "audio": false,
+      "sd": false,
+      "ioExpander": null,
+      "rs485": false,
+      "can": false,
+      "lora": false,
+      "gpioFree": null,
+      "dimsMm": null,
+      "power": {
+        "en": "5 V via either USB-C port; on-board 5 V to 3.3 V LDO",
+        "hu": "5 V bármelyik USB-C porton; a panelen 5 V → 3,3 V LDO"
+      },
+      "esphome": {
+        "board": "esp32-c61-devkitc1-n8r2",
+        "variant": "esp32c61",
+        "st": "ds"
+      },
+      "text": {
+        "summary": {
+          "en": "Entry-level ESP32-C61 board (Wi-Fi 6 + Bluetooth LE) with 8 MB flash and 2 MB PSRAM; a low-cost Wi-Fi 6 option for ESPHome sensors and controllers.",
+          "hu": "Belépő szintű ESP32-C61 panel (Wi-Fi 6 + Bluetooth LE) 8 MB flash-sel és 2 MB PSRAM-mal; olcsó Wi-Fi 6-os lehetőség ESPHome-szenzorokhoz és vezérlőkhöz."
+        },
+        "limits": {
+          "en": "No 802.15.4 radio (no Thread/Zigbee) unlike the C6; the chip is new, so check ESPHome/ESP-IDF support before committing.",
+          "hu": "A C6-tal ellentétben nincs 802.15.4-es rádió (se Thread, se Zigbee); a chip új, ezért előbb ellenőrizd az ESPHome/ESP-IDF támogatást."
+        }
+      },
+      "links": {
+        "product": "https://www.espressif.com/en/products/devkits",
+        "docs": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c61/esp32-c61-devkitc-1/user_guide.html",
+        "schematic": "https://dl.espressif.com/dl/schematics/esp32-c61-devkitc-1-schematics_v2.0.pdf",
+        "pinoutImage": "https://raw.githubusercontent.com/espressif/esp-dev-kits/master/docs/_static/esp32-c61-devkitc-1/esp32-c61-devkitc-1-pin-layout-v2.png",
+        "cad": "https://dl.espressif.com/dl/schematics/ESP32-C61-DevKitC-1-dimensions_v2.0.dxf"
+      },
+      "photo": {
+        "url": "https://raw.githubusercontent.com/espressif/esp-dev-kits/master/docs/_static/esp32-c61-devkitc-1/esp32-c61-devkitc-1-isometric.png",
+        "license": "Apache-2.0",
+        "author": "Espressif Systems",
+        "page": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c61/esp32-c61-devkitc-1/user_guide.html",
+        "view": "angle"
+      },
+      "src": [
+        {
+          "u": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c61/esp32-c61-devkitc-1/user_guide.html",
+          "t": "esp-dev-kits – ESP32-C61-DevKitC-1 user guide (incl. ordering information)",
+          "st": "ver",
+          "d": "2026-12-16",
+          "rev": "v2.0",
+          "f": [
+            "module",
+            "flashMB",
+            "psramMB",
+            "radios",
+            "usb",
+            "usbConnector",
+            "power"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "espressif-esp32-c3-devkitc-02",
+      "code": null,
+      "name": "Espressif ESP32-C3-DevKitC-02",
+      "vendor": "Espressif",
+      "family": "esp32-c3",
+      "coprocessor": null,
+      "module": "ESP32-C3-WROOM-02",
+      "form": "devkit",
+      "status": "discontinued",
+      "flashMB": 4,
+      "psramMB": 0,
+      "radios": [
+        "wifi4",
+        "ble"
+      ],
+      "usb": "usb-uart",
+      "usbConnector": "micro-USB",
+      "ethernet": false,
+      "battery": false,
+      "display": false,
+      "camera": false,
+      "audio": false,
+      "sd": false,
+      "ioExpander": null,
+      "rs485": false,
+      "can": false,
+      "lora": false,
+      "gpioFree": null,
+      "dimsMm": null,
+      "power": {
+        "en": "5 V via micro-USB; on-board 5 V to 3.3 V LDO",
+        "hu": "5 V micro-USB-n; a panelen 5 V → 3,3 V LDO"
+      },
+      "esphome": {
+        "board": "esp32-c3-devkitc-02",
+        "variant": "esp32c3",
+        "st": "ds"
+      },
+      "text": {
+        "summary": {
+          "en": "Basic ESP32-C3 board on the larger WROOM-02 module (PCB antenna or U.FL on the -02U), with USB-UART bridge and addressable RGB LED; fine for simple ESPHome nodes.",
+          "hu": "Egyszerű ESP32-C3 panel a nagyobb WROOM-02 modulon (NYÁK-antenna, illetve U.FL a -02U változaton), USB-UART híddal és címezhető RGB LED-del; egyszerű ESPHome-csomópontokhoz megfelel."
+        },
+        "limits": {
+          "en": "Marked EOL in the ordering table; only 4 MB flash, no PSRAM, micro-USB only and no native USB port broken out to a connector.",
+          "hu": "A rendelési táblázat EOL-ként jelöli; csak 4 MB flash, PSRAM nincs, csak micro-USB, natív USB-csatlakozó nincs kivezetve."
+        }
+      },
+      "links": {
+        "product": "https://www.espressif.com/en/products/devkits",
+        "docs": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c3/esp32-c3-devkitc-02/user_guide.html",
+        "schematic": null,
+        "pinoutImage": "https://raw.githubusercontent.com/espressif/esp-dev-kits/master/docs/_static/esp32-c3-devkitc-02/esp32-c3-devkitc-02-v1-pinout.png",
+        "cad": null
+      },
+      "photo": {
+        "url": "https://raw.githubusercontent.com/espressif/esp-dev-kits/master/docs/_static/esp32-c3-devkitc-02/esp32-c3-devkitc-02-v1-isometric.png",
+        "license": "Apache-2.0",
+        "author": "Espressif Systems",
+        "page": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c3/esp32-c3-devkitc-02/user_guide.html",
+        "view": "angle"
+      },
+      "src": [
+        {
+          "u": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c3/esp32-c3-devkitc-02/user_guide.html",
+          "t": "esp-dev-kits – ESP32-C3-DevKitC-02 user guide (incl. ordering information)",
+          "st": "ver",
+          "d": "2026-12-16",
+          "rev": "v1",
+          "f": [
+            "module",
+            "flashMB",
+            "psramMB",
+            "radios",
+            "usb",
+            "usbConnector",
+            "power",
+            "status"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "espressif-esp32-s3-devkitm-1",
+      "code": null,
+      "name": "Espressif ESP32-S3-DevKitM-1",
+      "vendor": "Espressif",
+      "family": "esp32-s3",
+      "coprocessor": null,
+      "module": "ESP32-S3-MINI-1 (ESP32-S3FN8)",
+      "form": "devkit",
+      "status": "discontinued",
+      "flashMB": 8,
+      "psramMB": 0,
+      "radios": [
+        "wifi4",
+        "ble"
+      ],
+      "usb": "usb-uart+native",
+      "usbConnector": "micro-USB",
+      "ethernet": false,
+      "battery": false,
+      "display": false,
+      "camera": false,
+      "audio": false,
+      "sd": false,
+      "ioExpander": null,
+      "rs485": false,
+      "can": false,
+      "lora": false,
+      "gpioFree": null,
+      "dimsMm": null,
+      "power": {
+        "en": "5 V via either micro-USB port; on-board 5 V to 3.3 V LDO",
+        "hu": "5 V bármelyik micro-USB porton; a panelen 5 V → 3,3 V LDO"
+      },
+      "esphome": {
+        "board": "esp32-s3-devkitm-1",
+        "variant": "esp32s3",
+        "st": "ds"
+      },
+      "text": {
+        "summary": {
+          "en": "Small ESP32-S3 board on the MINI-1 module with both a USB-UART port and the native USB OTG port, plus an addressable RGB LED (GPIO48); a compact S3 for ESPHome builds that need no PSRAM.",
+          "hu": "Kis ESP32-S3 panel MINI-1 modullal, USB-UART porttal és natív USB OTG porttal, valamint címezhető RGB LED-del (GPIO48); kompakt S3 olyan ESPHome-projektekhez, amelyekhez nem kell PSRAM."
+        },
+        "limits": {
+          "en": "Listed among EOL boards; 8 MB flash with no PSRAM rules out camera/large-display use, and it still uses micro-USB connectors.",
+          "hu": "Az EOL panelek között szerepel; 8 MB flash, PSRAM nélkül – kamerához, nagy kijelzőhöz nem való –, és még micro-USB csatlakozós."
+        }
+      },
+      "links": {
+        "product": "https://www.espressif.com/en/products/devkits",
+        "docs": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitm-1/user_guide.html",
+        "schematic": null,
+        "pinoutImage": "https://raw.githubusercontent.com/espressif/esp-dev-kits/master/docs/_static/esp32-s3-devkitm-1/ESP32-S3_DevKitM-1_pinlayout.jpg",
+        "cad": null
+      },
+      "photo": {
+        "url": "https://raw.githubusercontent.com/espressif/esp-dev-kits/master/docs/_static/esp32-s3-devkitm-1/esp32-s3-devkitm-1-v1-isometric.png",
+        "license": "Apache-2.0",
+        "author": "Espressif Systems",
+        "page": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitm-1/user_guide.html",
+        "view": "angle"
+      },
+      "src": [
+        {
+          "u": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitm-1/user_guide.html",
+          "t": "esp-dev-kits – ESP32-S3-DevKitM-1 user guide",
+          "st": "ver",
+          "d": "2026-12-16",
+          "rev": "v1",
+          "f": [
+            "module",
+            "flashMB",
+            "psramMB",
+            "radios",
+            "usb",
+            "usbConnector",
+            "power"
+          ]
+        },
+        {
+          "u": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/eol/eol-boards.html",
+          "t": "esp-dev-kits – EOL boards list",
+          "st": "ver",
+          "d": "2026-12-16",
+          "rev": null,
+          "f": [
+            "status"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "espressif-esp32-s2-devkitc-1",
+      "code": null,
+      "name": "Espressif ESP32-S2-DevKitC-1",
+      "vendor": "Espressif",
+      "family": "esp32-s2",
+      "coprocessor": null,
+      "module": "ESP32-S2-SOLO-2",
+      "form": "devkit",
+      "status": "active",
+      "flashMB": 8,
+      "psramMB": 2,
+      "radios": [
+        "wifi4"
+      ],
+      "usb": "usb-uart+native",
+      "usbConnector": "micro-USB",
+      "ethernet": false,
+      "battery": false,
+      "display": false,
+      "camera": false,
+      "audio": false,
+      "sd": false,
+      "ioExpander": null,
+      "rs485": false,
+      "can": false,
+      "lora": false,
+      "gpioFree": null,
+      "dimsMm": null,
+      "power": {
+        "en": "5 V via the micro-USB ports; on-board 5 V to 3.3 V LDO",
+        "hu": "5 V a micro-USB portokon; a panelen 5 V → 3,3 V LDO"
+      },
+      "esphome": {
+        "board": "esp32-s2-saola-1",
+        "variant": "esp32s2",
+        "st": "ds"
+      },
+      "text": {
+        "summary": {
+          "en": "ESP32-S2 board on the SOLO-2 module (8 MB flash, 2 MB PSRAM) with USB-UART and native USB OTG ports; useful for Wi-Fi-only ESPHome devices and USB device experiments.",
+          "hu": "ESP32-S2 panel SOLO-2 modullal (8 MB flash, 2 MB PSRAM), USB-UART és natív USB OTG porttal; csak Wi-Fi-s ESPHome-eszközökhöz és USB-eszköz kísérletekhez hasznos."
+        },
+        "limits": {
+          "en": "Single-core chip with Wi-Fi only – no Bluetooth, so it cannot act as an ESPHome Bluetooth proxy. Older -1R/-1RU variants with the SOLO module are EOL.",
+          "hu": "Egymagos, csak Wi-Fi-s chip – Bluetooth nincs, így ESPHome Bluetooth-proxyként nem használható. A régebbi, SOLO modulos -1R/-1RU változatok EOL-ok."
+        }
+      },
+      "links": {
+        "product": "https://www.espressif.com/en/products/devkits",
+        "docs": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s2/esp32-s2-devkitc-1/user_guide.html",
+        "schematic": "https://dl.espressif.com/dl/schematics/esp-idf/SCH_ESP32-S2-DEVKITC-1_V1_20220817.pdf",
+        "pinoutImage": "https://raw.githubusercontent.com/espressif/esp-dev-kits/master/docs/_static/esp32-s2-devkitc-1/esp32-s2-devkitc-1-v1-pinout.png",
+        "cad": null
+      },
+      "photo": {
+        "url": "https://raw.githubusercontent.com/espressif/esp-dev-kits/master/docs/_static/esp32-s2-devkitc-1/esp32-s2-devkitc-1-v1-isometric.png",
+        "license": "Apache-2.0",
+        "author": "Espressif Systems",
+        "page": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s2/esp32-s2-devkitc-1/user_guide.html",
+        "view": "angle"
+      },
+      "src": [
+        {
+          "u": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s2/esp32-s2-devkitc-1/user_guide.html",
+          "t": "esp-dev-kits – ESP32-S2-DevKitC-1 user guide (incl. ordering information)",
+          "st": "ver",
+          "d": "2026-12-16",
+          "rev": "v1",
+          "f": [
+            "module",
+            "flashMB",
+            "psramMB",
+            "radios",
+            "usb",
+            "usbConnector",
+            "power"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "espressif-esp32-devkitm-1",
+      "code": null,
+      "name": "Espressif ESP32-DevKitM-1",
+      "vendor": "Espressif",
+      "family": "esp32",
+      "coprocessor": null,
+      "module": "ESP32-MINI-1",
+      "form": "devkit",
+      "status": "active",
+      "flashMB": 4,
+      "psramMB": 0,
+      "radios": [
+        "wifi4",
+        "bt-classic",
+        "ble"
+      ],
+      "usb": "usb-uart",
+      "usbConnector": "micro-USB",
+      "ethernet": false,
+      "battery": false,
+      "display": false,
+      "camera": false,
+      "audio": false,
+      "sd": false,
+      "ioExpander": null,
+      "rs485": false,
+      "can": false,
+      "lora": false,
+      "gpioFree": null,
+      "dimsMm": null,
+      "power": {
+        "en": "5 V via micro-USB; on-board 5 V to 3.3 V LDO",
+        "hu": "5 V micro-USB-n; a panelen 5 V → 3,3 V LDO"
+      },
+      "esphome": {
+        "board": "esp32dev",
+        "variant": "esp32",
+        "st": "ds"
+      },
+      "text": {
+        "summary": {
+          "en": "Compact classic-ESP32 board on the MINI-1/1U module (4 MB in-package flash) with a USB-UART bridge; a smaller alternative to the DevKitC for ESPHome nodes and Bluetooth proxies.",
+          "hu": "Kompakt, klasszikus ESP32-es panel MINI-1/1U modullal (4 MB tokozott flash) és USB-UART híddal; a DevKitC kisebb alternatívája ESPHome-csomópontokhoz és Bluetooth-proxyhoz."
+        },
+        "limits": {
+          "en": "No PSRAM and micro-USB only; GPIO34–39 are input-only as on every ESP32.",
+          "hu": "PSRAM nincs, csak micro-USB; a GPIO34–39 – mint minden ESP32-n – csak bemenet."
+        }
+      },
+      "links": {
+        "product": "https://www.espressif.com/en/products/devkits",
+        "docs": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitm-1/user_guide.html",
+        "schematic": null,
+        "pinoutImage": "https://raw.githubusercontent.com/espressif/esp-dev-kits/master/docs/_static/esp32-devkitm-1/ESP32_DevKitM-1_pinlayout.png",
+        "cad": null
+      },
+      "photo": {
+        "url": "https://raw.githubusercontent.com/espressif/esp-dev-kits/master/docs/_static/esp32-devkitm-1/esp32-DevKitM-1-isometric.png",
+        "license": "Apache-2.0",
+        "author": "Espressif Systems",
+        "page": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitm-1/user_guide.html",
+        "view": "angle"
+      },
+      "src": [
+        {
+          "u": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitm-1/user_guide.html",
+          "t": "esp-dev-kits – ESP32-DevKitM-1 user guide (incl. ordering information)",
+          "st": "ver",
+          "d": "2026-12-16",
+          "rev": "v1",
+          "f": [
+            "module",
+            "flashMB",
+            "psramMB",
+            "radios",
+            "usb",
+            "usbConnector",
+            "power"
+          ]
+        }
+      ]
+    }
+  ]
+}

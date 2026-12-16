@@ -5,16 +5,18 @@
 import { createHash } from "node:crypto";
 import { z } from "zod";
 import type {
-  AddressOption, Board, Catalog, Correction, Example, ExampleValidation, Family, L10n, Module, Page, Pinout, Project, Source, Task, Taxonomy, WiringPin,
+  Answer, AddressOption, Board, Catalog, Correction, Display, Example, ExampleValidation, Family, L10n, Module, Page, Pinout, Project, Source, Task, Taxonomy, WiringPin,
 } from "../types";
 import {
   BoardsFileZ, CorrectionsZ, EnrichmentZ, PinoutZ, ProjectsFileZ, ResearchZ, SourceRecordZ, SynonymsZ, TasksFileZ, ValidationFileZ,
   type Enrichment, type Research, type SourceRecord,
 } from "./schemas";
+import { buildEdition2, type Ed2Raw } from "./edition2";
+import { AnswersFileZ } from "./schemas2";
 
 export const REFERENCE_BOARD = "esp32-devkitc-v4";
 export const ESPHOME_PINNED = "2026.11.3";
-export const DATA_DATE = "2026-12-15";
+export const DATA_DATE = "2026-12-16";
 
 export interface RawInputs {
   sourceEn: unknown[];
@@ -32,6 +34,9 @@ export interface RawInputs {
   corrections: unknown;
   validation: unknown | null;
   chapters: { en: Page[]; hu: Page[] };
+  ed2?: Ed2Raw | null;
+  answers?: unknown;
+  answerYaml?: Record<string, string>;
   sourceHashes: Record<string, string>;
 }
 
@@ -280,6 +285,8 @@ export function stableHash(value: unknown): string {
   return createHash("sha256").update(JSON.stringify(value)).digest("hex");
 }
 
+export let ed2Report: import("./edition2").Ed2Report | null = null;
+
 export function buildCatalog(raw: RawInputs): Catalog {
   const tax = raw.taxonomy;
   const en = raw.sourceEn.map((r, i) => parse(SourceRecordZ, r, `ESP32-modules-EN.json[${i}]`)).sort(byId);
@@ -327,6 +334,25 @@ export function buildCatalog(raw: RawInputs): Catalog {
   for (const b of boards) if (b.pinout && !pinouts[b.pinout]) throw new ImportError(`board ${b.id}: pinout ${b.pinout} missing`);
   const families = [...boardsFile.families].sort(byId) as Family[];
 
+  /* ---- edition 2: extra boards, displays, brief modules, page map ---- */
+  let displays: Display[] = [];
+  let pages: Record<string, number> = {};
+  if (raw.ed2) {
+    const ed2 = buildEdition2(raw.ed2, { boards, modules, taxonomy: tax });
+    boards.push(...ed2.boards);
+    boards.sort(byId);
+    modules.push(...ed2.modules);
+    modules.sort(byId);
+    dupe(modules, "modules");
+    displays = ed2.displays;
+    pages = ed2.pages;
+    for (const m of modules) {
+      if (m.page == null && pages[m.id] != null) m.page = pages[m.id];
+      if (/^R\d{3}$/.test(m.id) && raw.ed2.illustrations.includes(`${m.id}.svg`)) m.drawing = `/figures/ed2/${m.id}.svg`;
+    }
+    ed2Report = ed2.report;
+  }
+
   const tasks = parse(TasksFileZ, raw.tasks, "tasks.json").tasks.slice().sort(byId) as Task[];
   const validation = raw.validation ? parse(ValidationFileZ, raw.validation, "examples/validation.json") : null;
   const projects: Project[] = parse(ProjectsFileZ, raw.projects, "projects.json").projects.slice().sort(byId).map((p) => {
@@ -353,12 +379,27 @@ export function buildCatalog(raw: RawInputs): Catalog {
 
   const examples = buildExamples(raw.chapters, validation, projects);
 
+  const answers: Answer[] = raw.answers
+    ? parse(AnswersFileZ, raw.answers, "answers.json").answers.map((a) => {
+        const text = raw.answerYaml?.[a.yaml];
+        if (text === undefined) throw new ImportError(`answer ${a.id}: YAML ${a.yaml} missing`);
+        for (const p of a.picks) {
+          const ok = p.type === "board" ? boards.some((b) => b.id === p.id) : p.type === "display" ? displays.some((d) => d.id === p.id) : p.type === "module" ? modules.some((m) => m.id === p.id) : projects.some((x) => x.id === p.id);
+          if (!ok) throw new ImportError(`answer ${a.id}: ${p.type} ${p.id} does not exist`);
+        }
+        const r = validation?.results.find((x) => x.id === a.id);
+        return { ...a, yamlText: text, validation: r && validation ? { status: r.ok ? "validated" : "snippet", esphome: validation.esphome, date: validation.date, method: validation.method, ok: r.ok } : null } as Answer;
+      })
+    : [];
+
   const counts = {
     modules: modules.length,
     publicationModules: modules.filter((m) => m.origin === "publication").length,
     researchModules: modules.filter((m) => m.origin === "research").length,
     boards: boards.length,
     researchBoards: boards.filter((b) => b.origin === "research").length,
+    briefModules: modules.filter((m) => m.depth === "brief").length,
+    displays: displays.length,
     pinouts: Object.keys(pinouts).length,
     families: families.length,
     tasks: tasks.length,
@@ -366,10 +407,11 @@ export function buildCatalog(raw: RawInputs): Catalog {
     examples: examples.length,
     corrections: corrections.length,
     openQuestions: openQuestions.length,
+    answers: answers.length,
   };
   const body = {
     modules, boards, families, radios: boardsFile.radios, pinouts, tasks, projects, examples,
-    taxonomy: tax, params: raw.params, synonyms, corrections, openQuestions,
+    taxonomy: tax, params: raw.params, synonyms, corrections, openQuestions, displays, pages, answers,
   };
   const hash = stableHash(body).slice(0, 10);
   return {

@@ -1,0 +1,35 @@
+<svg width="520" height="235" preserveAspectRatio="xMinYMin meet" viewBox="0 0 520 235" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	
+	
+	<clipPath id="clip">
+		<rect x="0" y="0" width="520" height="235"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-235)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="6" y="8" width="325" height="216" rx="5" ry="5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(6%,16%,25%); fill-rule: evenodd;"/>
+			<rect x="20" y="21" width="297" height="190" rx="5" ry="5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,41%,47%); fill-rule: evenodd;"/>
+			<rect x="35" y="34" width="267" height="164" rx="5" ry="5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,81%,54%); fill-rule: evenodd;"/>
+			<rect x="46" y="45" width="245" height="142" rx="5" ry="5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,43%,43%); fill-rule: evenodd;"/>
+			<circle cx="14" cy="16" r="3" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<circle cx="14" cy="216" r="3" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<circle cx="323" cy="16" r="3" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<circle cx="323" cy="216" r="3" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="12" y="203" width="333" height="1" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<circle cx="12" cy="203" r="3" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="336" y="203" width="16" height="1" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(6%,16%,25%); fill-rule: evenodd;"/>
+			<text x="385.662" y="200" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(6%,16%,25%); stroke:none;" transform="translate(0,400) scale(1,-1)">A    OUTLINE</text>
+			<rect x="27" y="164" width="318" height="1" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<circle cx="27" cy="164" r="3" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="336" y="164" width="16" height="1" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,41%,47%); fill-rule: evenodd;"/>
+			<text x="386.994" y="161" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(32%,41%,47%); stroke:none;" transform="translate(0,322) scale(1,-1)">B    POCKET</text>
+			<rect x="42" y="122" width="303" height="1" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<circle cx="42" cy="122" r="3" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="336" y="122" width="16" height="1" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(59%,37%,7%); fill-rule: evenodd;"/>
+			<text x="385.668" y="119" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(59%,37%,7%); stroke:none;" transform="translate(0,238) scale(1,-1)">C    WINDOW</text>
+			<rect x="168" y="81" width="177" height="1" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<circle cx="168" cy="81" r="3" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="336" y="81" width="16" height="1" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,43%,43%); fill-rule: evenodd;"/>
+			<text x="389.994" y="78" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(0%,43%,43%); stroke:none;" transform="translate(0,156) scale(1,-1)">D    ACTIVE</text>
+		</g>
+	</g>
+</svg>

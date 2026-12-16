@@ -1,0 +1,51 @@
+# Tank water level – A02YYUW waterproof ultrasonic sensor (R015) on the reference ESP32-DevKitC
+substitutions:
+  name: tank-level
+  friendly_name: Tank level
+  empty_mm: "1500"   # sensor to the bottom of the empty tank
+  full_mm: "250"     # sensor to the water surface of a full tank (keep above the dead zone)
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+
+esp32:
+  variant: esp32
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  encryption:
+    key: !secret api_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+uart:
+  rx_pin: GPIO16
+  baud_rate: 9600
+
+sensor:
+  - platform: a02yyuw
+    id: tank_distance
+    name: "Distance to water"
+    filters:
+      - median:
+          window_size: 7
+          send_every: 5
+  - platform: template
+    name: "Tank level"
+    unit_of_measurement: "%"
+    accuracy_decimals: 0
+    update_interval: 30s
+    lambda: |-
+      if (isnan(id(tank_distance).state)) return NAN;
+      float pct = (${empty_mm} - id(tank_distance).state) / (${empty_mm} - ${full_mm}) * 100.0f;
+      return clamp(pct, 0.0f, 100.0f);

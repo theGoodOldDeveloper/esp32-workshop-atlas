@@ -1,5 +1,5 @@
 /** Publication pages, figures and the full-text document index (chapters, figures, tables, examples, troubleshooting). */
-import type { Catalog, L10n, Page } from "../types";
+import type { Block, Catalog, L10n, Page } from "../types";
 
 export interface FigureMeta {
   img: number;
@@ -92,7 +92,7 @@ function blocksText(blocks: Page["sections"][number]["blocks"]): string {
 export function buildSearchDocs(guide: Guide, catalog: Catalog): SearchDoc[] {
   const docs: SearchDoc[] = [];
   for (const pe of guide.pages.en) {
-    if (pe.page >= 65 || isModulePage(pe)) continue; // index pages; module cards are indexed as modules
+    if (pe.sections.some((s) => s.blocks.some((b) => b.type === "index")) || isModulePage(pe)) continue; // index pages; module cards are indexed as modules
     const ph = guide.pages.hu.find((p) => p.page === pe.page)!;
     pe.sections.forEach((se, i) => {
       const sh = ph.sections[i];
@@ -130,4 +130,45 @@ export function buildSearchDocs(guide: Guide, catalog: Catalog): SearchDoc[] {
     docs.push({ id: `k-${t.id}`, kind: "task", page: null, href: `/tasks/${t.id}`, title: t.title, text: { en: t.why.en, hu: t.why.hu } });
   }
   return docs.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+}
+
+/** Second-edition pages (65–138) extracted from the PDF (scripts/extract_edition2.py). */
+export interface Ed2Pages {
+  first: number;
+  pages: number;
+  items: Record<string, { section: string; title: string; paras: string[]; ids: string[] }>;
+}
+
+/** Internal check markers of the hand-over ("C-P8-UART / board:…") are not publication text. */
+const INTERNAL = /^C-[A-Z0-9-]+ \/ \S+$/;
+const INDEX_LINE = /^(.+?)\s+(\d{1,3})$/;
+
+/**
+ * Edition 1 pages before `first` stay; from `first` on the second-edition pages replace them
+ * (its own index starts at p. 130). Index pages become `index` blocks, the other pages paragraphs plus
+ * a `refs` block with the atlas codes mentioned on the page.
+ */
+export function mergeEd2Pages(chapters: { en: Page[]; hu: Page[] }, ed2: { en: Ed2Pages; hu: Ed2Pages } | null): { en: Page[]; hu: Page[] } {
+  if (!ed2) return chapters;
+  const out = { en: [] as Page[], hu: [] as Page[] };
+  for (const lang of ["en", "hu"] as const) {
+    const src = ed2[lang];
+    out[lang] = chapters[lang].filter((p) => p.page < src.first);
+    for (let n = src.first; n <= src.pages; n++) {
+      const it = src.items[String(n)];
+      if (!it) continue;
+      const title = it.title.replace(/\s+\/\s+/g, " / ");
+      const paras = it.paras.filter((p) => !INTERNAL.test(p.trim()));
+      const isIndex = /mutató|index/i.test(it.title) && paras.filter((p) => INDEX_LINE.test(p)).length > paras.length * 0.8;
+      const blocks: Block[] = isIndex
+        ? paras.flatMap((p) => {
+            const m = p.match(INDEX_LINE);
+            return m ? [{ type: "index", term: m[1], page: Number(m[2]) }] : [];
+          })
+        : paras.map((p) => ({ type: "para", text: p }));
+      if (!isIndex && it.ids.length) blocks.push({ type: "refs", ids: it.ids });
+      out[lang].push({ page: n, title, sections: [{ heading: it.section && !isIndex ? it.section : null, blocks }] });
+    }
+  }
+  return out;
 }

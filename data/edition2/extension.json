@@ -1,0 +1,1473 @@
+{
+  "version": "2026.12.16.2",
+  "boardsExtra": [
+    {
+      "id": "B201",
+      "name": "M5Stack Tab5",
+      "family": "ESP32-P4",
+      "spec": "5″ IPS • 1280×720 • C6 • RS485",
+      "signals": [
+        {
+          "role": "SDA",
+          "gpio": 31
+        },
+        {
+          "role": "SCL",
+          "gpio": 32
+        }
+      ],
+      "note": {
+        "hu": "Hordozható gépészeti kezelő. A belső I²C-n az érintő és az óra is osztozik. Az RS485 buszt külön vizsgáld.",
+        "en": "Portable plant-room console. Touch and clock share the internal I²C bus. Test RS485 separately."
+      },
+      "source": "https://www.espboards.dev/esp32/m5stack-tab5/",
+      "image": "https://cdn.espboards.net/boards/m5stack-tab5/cover-759.png?v=a656c585",
+      "pinout": "https://cdn.espboards.net/boards/m5stack-tab5/downloads/pinout-high-resolution.png?v=2c6a156d",
+      "illustration": "images/B201.svg",
+      "status": "catalog-reference",
+      "tested": false
+    },
+    {
+      "id": "B202",
+      "name": "Elecrow CrowPanel Advance 5.0 P4",
+      "family": "ESP32-P4",
+      "spec": "5″ • 800×480 • 32 MB PSRAM",
+      "signals": [
+        {
+          "role": "SDA",
+          "gpio": 45
+        },
+        {
+          "role": "SCL",
+          "gpio": 46
+        }
+      ],
+      "note": {
+        "hu": "Szobapanel grafikonokkal. A rádiós bővítőhely önmagában nem ad Zigbee-t. A Crowtail buszon ellenőrizd a címeket.",
+        "en": "Room panel with charts. A radio socket alone does not provide Zigbee. Check addresses on the Crowtail bus."
+      },
+      "source": "https://www.espboards.dev/esp32/elecrow-crowpanel-advance-5-esp32-p4/",
+      "image": "https://cdn.espboards.net/boards/elecrow-crowpanel-advance-5-esp32-p4/cover-1400.png",
+      "pinout": null,
+      "illustration": "images/B202.svg",
+      "status": "catalog-reference",
+      "tested": false
+    },
+    {
+      "id": "B203",
+      "name": "Waveshare ESP32-S3-Touch-LCD-4B",
+      "family": "ESP32-S3",
+      "spec": "4″ IPS • 480×480 • N16R8",
+      "signals": [
+        {
+          "role": "SDA",
+          "gpio": 47
+        },
+        {
+          "role": "SCL",
+          "gpio": 48
+        }
+      ],
+      "note": {
+        "hu": "Hangos szobavezérlő két mikrofonnal. A 86-os kerethez mérd meg a helyi dobozt. A D006 és a 4B külön modell.",
+        "en": "Room controller with two microphones. Measure the wall box before fitting the 86 frame. D006 and 4B differ."
+      },
+      "source": "https://www.espboards.dev/esp32/waveshare-esp32-s3-touch-lcd-4b/",
+      "image": "https://cdn.espboards.net/boards/waveshare-esp32-s3-touch-lcd-4b/cover-800.png?v=8280fe24",
+      "pinout": "https://cdn.espboards.net/boards/waveshare-esp32-s3-touch-lcd-4b/downloads/pinout-high-resolution.png?v=4ede6460",
+      "illustration": "images/B203.svg",
+      "status": "catalog-reference",
+      "tested": false
+    },
+    {
+      "id": "B204",
+      "name": "Wireless-Tag WT32-SC01 Plus",
+      "family": "ESP32-S3",
+      "spec": "3.5″ • 480×320 • FT6336U • RS485",
+      "signals": [
+        {
+          "role": "TX",
+          "gpio": 43
+        },
+        {
+          "role": "RX",
+          "gpio": 44
+        }
+      ],
+      "note": {
+        "hu": "Kazánházi állapotkijelző. A rajzon az UART0 látható, az RS485 külön illesztőn fut. A nyolcbites LCD sok lábat lefoglal.",
+        "en": "Plant-room status panel. Pins shown are UART0. RS485 uses its own transceiver. Reserve the eight-bit LCD bus."
+      },
+      "source": "https://www.espboards.dev/esp32/wt32-sc01-plus/",
+      "image": "https://cdn.espboards.net/boards/wt32-sc01-plus/cover-1400.png?v=c16e254b",
+      "pinout": null,
+      "illustration": "images/B204.svg",
+      "status": "catalog-reference",
+      "tested": false
+    },
+    {
+      "id": "B205",
+      "name": "Elecrow CrowPanel Rotary 2.1",
+      "family": "ESP32-S3",
+      "spec": "2.1″ • 480×480 • CST816",
+      "signals": [
+        {
+          "role": "SDA",
+          "gpio": 38
+        },
+        {
+          "role": "SCL",
+          "gpio": 39
+        }
+      ],
+      "note": {
+        "hu": "Kör alakú termosztát. A forgatás állítsa a célértéket, az érintés váltson módot. A keret hagyja szabadon a forgórészt.",
+        "en": "Round thermostat. Turn to adjust the target and tap to change mode. Leave clearance for the rotating rim."
+      },
+      "source": "https://www.espboards.dev/esp32/elecrow-crowpanel-rotary-2-1/",
+      "image": "https://cdn.espboards.net/boards/elecrow-crowpanel-rotary-2-1/cover-1200.jpg",
+      "pinout": null,
+      "illustration": "images/B205.svg",
+      "status": "catalog-reference",
+      "tested": false
+    },
+    {
+      "id": "B206",
+      "name": "M5Stack CoreS3",
+      "family": "ESP32-S3",
+      "spec": "Touch • I²S • IMU • microSD",
+      "signals": [
+        {
+          "role": "SDA",
+          "gpio": 2
+        },
+        {
+          "role": "SCL",
+          "gpio": 1
+        }
+      ],
+      "note": {
+        "hu": "Asztali hangvezérlő. A rajz a Port A kiosztása. A mikrofon és hangszóró egyidejű használatát a végleges házban próbáld.",
+        "en": "Desk voice controller. The diagram shows Port A. Test the microphone and speaker together in the final enclosure."
+      },
+      "source": "https://www.espboards.dev/esp32/m5stack-cores3/",
+      "image": "https://cdn.espboards.net/boards/m5stack-cores3/cover-1200.png?v=c2a62b18",
+      "pinout": null,
+      "illustration": "images/B206.svg",
+      "status": "catalog-reference",
+      "tested": false
+    },
+    {
+      "id": "B207",
+      "name": "M5Stack ATOMS3",
+      "family": "ESP32-S3",
+      "spec": "USB • I²C • BLE",
+      "signals": [
+        {
+          "role": "SDA",
+          "gpio": 38
+        },
+        {
+          "role": "SCL",
+          "gpio": 39
+        }
+      ],
+      "note": {
+        "hu": "Mini állapotjelző a 3D nyomtató mellé. Először csak egy százalékos értéket frissíts. Ellenőrizd a pontos ATOM-változatot.",
+        "en": "Mini 3D printer monitor. Start by refreshing a single percentage value. Identify the exact ATOM variant."
+      },
+      "source": "https://www.espboards.dev/esp32/m5stack-atoms3/",
+      "image": "https://cdn.espboards.net/boards/m5stack-atoms3/cover-788.png?v=d78fdb77",
+      "pinout": null,
+      "illustration": "images/B207.svg",
+      "status": "catalog-reference",
+      "tested": false
+    },
+    {
+      "id": "B208",
+      "name": "LILYGO T-Display-S3 Touch",
+      "family": "ESP32-S3",
+      "spec": "1.9″ LCD • CST816",
+      "signals": [
+        {
+          "role": "SDA",
+          "gpio": 18
+        },
+        {
+          "role": "SCL",
+          "gpio": 17
+        }
+      ],
+      "note": {
+        "hu": "Keskeny jelenetválasztó. Az érintőbusz már foglalt. A D020 AMOLED és a sima LCD konfigurációját ne vedd át.",
+        "en": "Narrow scene selector. Touch already occupies this bus. Avoid reusing D020 AMOLED or plain LCD settings."
+      },
+      "source": "https://www.espboards.dev/esp32/lilygo-t-display-s3-touch/",
+      "image": "https://cdn.espboards.net/boards/lilygo-t-display-s3-touch/cover-600.png?v=94780e57",
+      "pinout": null,
+      "illustration": "images/B208.svg",
+      "status": "catalog-reference",
+      "tested": false
+    },
+    {
+      "id": "B209",
+      "name": "Sunton CYD ESP32-4827S043",
+      "family": "ESP32-S3",
+      "spec": "4.3″ RGB • 480×272",
+      "signals": [
+        {
+          "role": "TX",
+          "gpio": 43
+        },
+        {
+          "role": "RX",
+          "gpio": 44
+        }
+      ],
+      "note": {
+        "hu": "Redőnypanel nagy gombokkal. A rajz az UART0-t mutatja. Az R és C érintésváltozat között a vezérlő és a bekötés is eltér.",
+        "en": "Blind panel with large buttons. UART0 is shown. Touch controller and wiring differ between R and C variants."
+      },
+      "source": "https://www.espboards.dev/esp32/cyd-esp32-4827s043/",
+      "image": "https://cdn.espboards.net/boards/cyd-esp32-4827s043/cover-600.png?v=4f329438",
+      "pinout": null,
+      "illustration": "images/B209.svg",
+      "status": "catalog-reference",
+      "tested": false
+    },
+    {
+      "id": "B210",
+      "name": "Elecrow CrowPanel E-Paper 4.2",
+      "family": "ESP32-S3",
+      "spec": "4.2″ • 400×300 • N8R8",
+      "signals": [
+        {
+          "role": "MOSI",
+          "gpio": 11
+        },
+        {
+          "role": "CLK",
+          "gpio": 12
+        }
+      ],
+      "note": {
+        "hu": "Napi fogyasztás forgókapcsolós lapozással. A két panelváltozat miatt azonosítsd a kijelzővezérlőt a demó kiválasztása előtt.",
+        "en": "Browse daily consumption with the rotary switch. Identify the controller before choosing a demo for the two panel variants."
+      },
+      "source": "https://www.espboards.dev/esp32/elecrow-crowpanel-epaper-4-2/",
+      "image": "https://cdn.espboards.net/boards/elecrow-crowpanel-epaper-4-2/cover-900.png?v=8ae8edf8",
+      "pinout": "https://cdn.espboards.net/boards/elecrow-crowpanel-epaper-4-2/downloads/pinout-high-resolution.png?v=4abbf3f6",
+      "illustration": "images/B210.svg",
+      "status": "catalog-reference",
+      "tested": false
+    },
+    {
+      "id": "B211",
+      "name": "Elecrow CrowPanel E-Paper 5.79",
+      "family": "ESP32-S3",
+      "spec": "5.79″ • 792×272 • N8R8",
+      "signals": [
+        {
+          "role": "MOSI",
+          "gpio": 11
+        },
+        {
+          "role": "CLK",
+          "gpio": 12
+        }
+      ],
+      "note": {
+        "hu": "Keskeny heti naptár. A BUSY jel a GPIO48-on van. Az első teljes frissítést várd meg, mielőtt alvó módba kapcsolsz.",
+        "en": "Wide weekly calendar. BUSY uses GPIO48. Wait for the first full refresh to complete before sleeping."
+      },
+      "source": "https://www.espboards.dev/esp32/elecrow-crowpanel-epaper-5-79/",
+      "image": "https://cdn.espboards.net/boards/elecrow-crowpanel-epaper-5-79/cover-888.jpg",
+      "pinout": null,
+      "illustration": "images/B211.svg",
+      "status": "catalog-reference",
+      "tested": false
+    },
+    {
+      "id": "B212",
+      "name": "Seeed reTerminal E1001",
+      "family": "ESP32-S3",
+      "spec": "7.5″ • 800×480 • SHT40",
+      "signals": [
+        {
+          "role": "SDA",
+          "gpio": 19
+        },
+        {
+          "role": "SCL",
+          "gpio": 20
+        }
+      ],
+      "note": {
+        "hu": "Elemes szobai információs tábla. A beépített SHT40-et hasonlítsd össze külső mérővel. A kiírás kapjon időbélyeget.",
+        "en": "Battery room dashboard. Compare the internal SHT40 with an external reference. Include an update timestamp."
+      },
+      "source": "https://www.espboards.dev/esp32/reterminal-e1001/",
+      "image": "https://cdn.espboards.net/boards/reterminal-e1001/cover-1400.png?v=59afc57d",
+      "pinout": "https://cdn.espboards.net/boards/reterminal-e1001/downloads/pinout-high-resolution.png?v=8c744c95",
+      "illustration": "images/B212.svg",
+      "status": "catalog-reference",
+      "tested": false
+    },
+    {
+      "id": "B213",
+      "name": "Seeed reTerminal E1002",
+      "family": "ESP32-S3",
+      "spec": "7.3″ • Spectra 6 • 8 MB PSRAM",
+      "signals": [
+        {
+          "role": "SDA",
+          "gpio": 19
+        },
+        {
+          "role": "SCL",
+          "gpio": 20
+        }
+      ],
+      "note": {
+        "hu": "Színes szemétszállítási naptár. A kategóriát ikonnal is jelöld. A frissítési időt külön mérd az E1001-hez képest.",
+        "en": "Colour waste calendar. Pair category colours with icons. Measure refresh time independently of the E1001."
+      },
+      "source": "https://www.espboards.dev/esp32/reterminal-e1002/",
+      "image": "https://cdn.espboards.net/boards/reterminal-e1002/cover-1400.png?v=5b42dce8",
+      "pinout": "https://cdn.espboards.net/boards/reterminal-e1002/downloads/pinout-high-resolution.png?v=4eeb58c5",
+      "illustration": "images/B213.svg",
+      "status": "catalog-reference",
+      "tested": false
+    },
+    {
+      "id": "B214",
+      "name": "Waveshare ESP32-S3 ePaper 1.54G",
+      "family": "ESP32-S3",
+      "spec": "1.54″ • SHTC3 • RTC • microSD",
+      "signals": [
+        {
+          "role": "SDA",
+          "gpio": 47
+        },
+        {
+          "role": "SCL",
+          "gpio": 48
+        }
+      ],
+      "note": {
+        "hu": "Négyszínű páratartalom-jelző. Az RTC és az érzékelő közös buszt használ. A határértékekhez adj hiszterézist.",
+        "en": "Four-colour humidity indicator. RTC and sensor share a bus. Add hysteresis to alert thresholds."
+      },
+      "source": "https://www.espboards.dev/esp32/waveshare-esp32-s3-epaper-1-54g/",
+      "image": "https://cdn.espboards.net/boards/waveshare-esp32-s3-epaper-1-54g/cover-1200.png?v=d68a8dab",
+      "pinout": "https://cdn.espboards.net/boards/waveshare-esp32-s3-epaper-1-54g/downloads/pinout-high-resolution.png?v=52bebebf",
+      "illustration": "images/B214.svg",
+      "status": "catalog-reference",
+      "tested": false
+    },
+    {
+      "id": "B215",
+      "name": "Waveshare ESP32-S3-ETH",
+      "family": "ESP32-S3",
+      "spec": "W5500 • SPI • DVP",
+      "signals": [
+        {
+          "role": "MOSI",
+          "gpio": 11
+        },
+        {
+          "role": "CLK",
+          "gpio": 13
+        }
+      ],
+      "note": {
+        "hu": "Vezetékes adatgyűjtő. A W5500 belső jelei nem érhetők el a tüskesoron. A PoE külön modul, a modell eltér az X019-től.",
+        "en": "Wired logger. Internal W5500 lines are absent from the header. PoE needs an add-on. Distinguish this board from X019."
+      },
+      "source": "https://www.espboards.dev/esp32/waveshare-esp32-s3-eth/",
+      "image": "https://cdn.espboards.net/boards/waveshare-esp32-s3-eth/cover-1600.png?v=d9f3fe81",
+      "pinout": "https://cdn.espboards.net/boards/waveshare-esp32-s3-eth/downloads/pinout-high-resolution.png?v=8e1de083",
+      "illustration": "images/B215.svg",
+      "status": "catalog-reference",
+      "tested": false
+    },
+    {
+      "id": "B216",
+      "name": "Olimex ESP32-POE2",
+      "family": "ESP32",
+      "spec": "WROVER-E • 100 Mbit/s • 802.3at",
+      "signals": [
+        {
+          "role": "SDA",
+          "gpio": 13
+        },
+        {
+          "role": "SCL",
+          "gpio": 33
+        }
+      ],
+      "note": {
+        "hu": "Egykábeles mérőpont. Az EXT1 busz előtt ellenőrizd a panelrevíziót és a tápkeretet. Ne használd a POE-ISO rajzát.",
+        "en": "Single-cable station. Check revision and power budget before adding EXT1 peripherals. Avoid using the POE-ISO drawing."
+      },
+      "source": "https://www.espboards.dev/esp32/olimex-esp32-poe2/",
+      "image": "https://cdn.espboards.net/boards/olimex-esp32-poe2/cover-540.png",
+      "pinout": "https://cdn.espboards.net/boards/olimex-esp32-poe2/downloads/pinout-high-resolution.1febff22.png",
+      "illustration": "images/B216.svg",
+      "status": "catalog-reference",
+      "tested": false
+    },
+    {
+      "id": "B217",
+      "name": "Olimex ESP32-GATEWAY",
+      "family": "ESP32",
+      "spec": "100 Mbit/s • microSD",
+      "signals": [
+        {
+          "role": "SDA",
+          "gpio": 32
+        },
+        {
+          "role": "SCL",
+          "gpio": 16
+        }
+      ],
+      "note": {
+        "hu": "Helyi eseménynaplózó. Az I²C pár szoftveres alapérték. Kártyaírás közben is próbáld ki az Ethernet újracsatlakozását.",
+        "en": "Local event logger. This I²C pair is a software default. Test Ethernet recovery during card writes."
+      },
+      "source": "https://www.espboards.dev/esp32/esp32-gateway/",
+      "image": "https://cdn.espboards.net/boards/esp32-gateway/cover-688.png",
+      "pinout": null,
+      "illustration": "images/B217.svg",
+      "status": "catalog-reference",
+      "tested": false
+    },
+    {
+      "id": "B218",
+      "name": "Heltec WiFi LoRa 32 V3",
+      "family": "ESP32-S3",
+      "spec": "SX1262 • OLED 0.96″",
+      "signals": [
+        {
+          "role": "MOSI",
+          "gpio": 10
+        },
+        {
+          "role": "CLK",
+          "gpio": 9
+        }
+      ],
+      "note": {
+        "hu": "Távoli kerti mérőpont. A rajz a rádió SPI-je. A HA felé válassz megfelelő vevőt és átjárót, a LoRa és a LoRaWAN külön réteg.",
+        "en": "Remote garden node. The pins carry radio SPI. Choose a matching receiver and gateway for HA. LoRa and LoRaWAN are distinct layers."
+      },
+      "source": "https://www.espboards.dev/esp32/heltec-wifi-lora-32-v3/",
+      "image": "https://cdn.espboards.net/boards/heltec-wifi-lora-32-v3/cover-798.png?v=ab374888",
+      "pinout": "https://cdn.espboards.net/boards/heltec-wifi-lora-32-v3/downloads/pinout-high-resolution.png?v=977a0554",
+      "illustration": "images/B218.svg",
+      "status": "catalog-reference",
+      "tested": false
+    },
+    {
+      "id": "B219",
+      "name": "Seeed XIAO ESP32S3 Wio-SX1262 Kit",
+      "family": "ESP32-S3",
+      "spec": "SX1262 • B2B • I²C",
+      "signals": [
+        {
+          "role": "SDA",
+          "gpio": 5
+        },
+        {
+          "role": "SCL",
+          "gpio": 6
+        }
+      ],
+      "note": {
+        "hu": "Kompakt távoli hőmérő. A rajz a D4 és D5 I²C párja. A bővítő csatlakozójával és az antennával együtt mérj házméretet.",
+        "en": "Compact remote thermometer. D4 and D5 form the I²C pair shown. Include the stacked connector and antenna in the case layout."
+      },
+      "source": "https://www.espboards.dev/esp32/seeed-xiao-esp32s3-wio-sx1262-kit/",
+      "image": "https://cdn.espboards.net/boards/seeed-xiao-esp32s3-wio-sx1262-kit/cover-1400.png?v=54d600b1",
+      "pinout": "https://cdn.espboards.net/boards/wio-sx1262-for-xiao/downloads/pinout-high-resolution.png?v=31bbe3f7",
+      "illustration": "images/B219.svg",
+      "status": "catalog-reference",
+      "tested": false
+    },
+    {
+      "id": "B220",
+      "name": "Seeed XIAO ESP32C5",
+      "family": "ESP32-C5",
+      "spec": "2.4 / 5 GHz • Wi-Fi 6 • BLE",
+      "signals": [
+        {
+          "role": "SDA",
+          "gpio": 23
+        },
+        {
+          "role": "SCL",
+          "gpio": 24
+        }
+      ],
+      "note": {
+        "hu": "Kétsávos szenzor. Próbáld ki mindkét sávot a beépítés helyén. A D4 és D5 GPIO-száma eltér az S3-étól.",
+        "en": "Dual-band sensor. Test both bands at the installation point. D4 and D5 map to different GPIOs than on the S3."
+      },
+      "source": "https://www.espboards.dev/esp32/xiao-esp32c5/",
+      "image": "https://cdn.espboards.net/boards/xiao-esp32c5/cover-1050.png?v=1337f35e",
+      "pinout": "https://cdn.espboards.net/boards/xiao-esp32c5/downloads/pinout-high-resolution.png?v=3f65fbaa",
+      "illustration": "images/B220.svg",
+      "status": "catalog-reference",
+      "tested": false
+    },
+    {
+      "id": "B221",
+      "name": "Waveshare ESP32-C5-WIFI6-KIT",
+      "family": "ESP32-C5",
+      "spec": "Wi-Fi 6 • 802.15.4 • 2 × USB-C",
+      "signals": [
+        {
+          "role": "RGB",
+          "gpio": 27
+        }
+      ],
+      "note": {
+        "hu": "Rádiós próbapad. A GPIO27 a fedélzeti RGB LED jele és indításkor is számít. A Zigbee-funkciót firmware szerint vizsgáld.",
+        "en": "Radio test bench. GPIO27 drives the onboard RGB LED and affects boot. Verify Zigbee support for the chosen firmware."
+      },
+      "source": "https://www.espboards.dev/esp32/waveshare-esp32-c5-wifi6-kit/",
+      "image": "https://cdn.espboards.net/boards/waveshare-esp32-c5-wifi6-kit/cover-1200.png?v=6a9e0967",
+      "pinout": "https://cdn.espboards.net/boards/waveshare-esp32-c5-wifi6-kit/downloads/pinout-high-resolution.png?v=343202ce",
+      "illustration": "images/B221.svg",
+      "status": "catalog-reference",
+      "tested": false
+    },
+    {
+      "id": "B222",
+      "name": "Espressif ESP32-C6-DevKitM-1",
+      "family": "ESP32-C6",
+      "spec": "Wi-Fi 6 • BLE • Thread",
+      "signals": [
+        {
+          "role": "TX",
+          "gpio": 16
+        },
+        {
+          "role": "RX",
+          "gpio": 17
+        }
+      ],
+      "note": {
+        "hu": "Thread-végpont fejlesztése. A rajz az UART0. A DevKitC változathoz készült házat csak méretellenőrzés után használd.",
+        "en": "Develop a Thread endpoint. UART0 is shown. Verify dimensions before reusing a DevKitC enclosure."
+      },
+      "source": "https://www.espboards.dev/esp32/esp32-c6-devkitm-1/",
+      "image": "https://cdn.espboards.net/boards/esp32-c6-devkitm-1/cover-800.png?v=e1d30831",
+      "pinout": "https://cdn.espboards.net/boards/esp32-c6-devkitm-1/downloads/pinout-high-resolution.png?v=6cb9915a",
+      "illustration": "images/B222.svg",
+      "status": "catalog-reference",
+      "tested": false
+    },
+    {
+      "id": "B223",
+      "name": "Waveshare ESP32-S3-Zero",
+      "family": "ESP32-S3",
+      "spec": "USB • BLE • Wi-Fi",
+      "signals": [
+        {
+          "role": "RGB",
+          "gpio": 21
+        }
+      ],
+      "note": {
+        "hu": "Kompakt hálózati állapotjelző. Első próbához használd a fedélzeti címezhető LED-et. A GPIO21 így már foglalt.",
+        "en": "Compact network status indicator. Start with the onboard addressable LED. GPIO21 is therefore reserved."
+      },
+      "source": "https://www.espboards.dev/esp32/esp32-s3-zero/",
+      "image": "https://cdn.espboards.net/boards/esp32-s3-zero/cover-800.png?v=44d6ba75",
+      "pinout": "https://cdn.espboards.net/boards/esp32-s3-zero/downloads/pinout-high-resolution.png?v=997e78d7",
+      "illustration": "images/B223.svg",
+      "status": "catalog-reference",
+      "tested": false
+    },
+    {
+      "id": "B224",
+      "name": "Adafruit FunHouse",
+      "family": "ESP32-S2",
+      "spec": "240 MHz • 4 MB flash • Wi-Fi",
+      "signals": [
+        {
+          "role": "SDA",
+          "gpio": 34
+        },
+        {
+          "role": "SCL",
+          "gpio": 33
+        }
+      ],
+      "note": {
+        "hu": "Szobai mérőállomás gombokkal és kijelzővel. Wi-Fi-n kapcsolódjon a HA-hoz. Az S2 nem használható BLE-proxyként.",
+        "en": "Room station with buttons and screen. Connect to HA over Wi-Fi. The S2 cannot serve as a BLE proxy."
+      },
+      "source": "https://www.espboards.dev/esp32/adafruit-funhouse-esp32s2/",
+      "image": null,
+      "pinout": null,
+      "illustration": "images/B224.svg",
+      "status": "catalog-reference",
+      "tested": false
+    }
+  ],
+  "catalog": "2026.12.15-8e4d7079d5",
+  "displays": [
+    {
+      "id": "D001",
+      "name": "Seeed XIAO 0.96-inch IPS Display",
+      "inch": 0.96,
+      "pixels": [
+        80,
+        160
+      ],
+      "interface": "SPI ST7789",
+      "displayProfile": null,
+      "touchTested": false,
+      "outline_mm": [
+        18.8,
+        43.6,
+        10.6
+      ],
+      "cutout_mm": null,
+      "source": "https://wiki.seeedstudio.com/display_gadgets/",
+      "profileReference": null,
+      "note": {
+        "hu": "Két gomb, érintés nélkül. Nyomtatási százalék és hátralévő idő váltogatásához. Hagyd szabadon a nyomógombok útját.",
+        "en": "Two buttons, no touch. Alternate between print progress and time remaining. Leave travel for the buttons."
+      },
+      "illustration": "images/D001.svg"
+    },
+    {
+      "id": "D002",
+      "name": "Seeed XIAO 1.14-inch IPS Display",
+      "inch": 1.14,
+      "pixels": [
+        135,
+        240
+      ],
+      "interface": "SPI ST7789",
+      "displayProfile": null,
+      "touchTested": false,
+      "outline_mm": [
+        26.0,
+        48.0,
+        10.6
+      ],
+      "cutout_mm": null,
+      "source": "https://wiki.seeedstudio.com/display_gadgets/",
+      "profileReference": null,
+      "note": {
+        "hu": "Három gomb és Grove I²C. Asztali páramérőhöz vezesd ki a szenzort a kijelző meleg légáramából. Nincs érintés.",
+        "en": "Three buttons and Grove I²C. For a desk humidity monitor, route the probe away from display heat. No touch input."
+      },
+      "illustration": "images/D002.svg"
+    },
+    {
+      "id": "D003",
+      "name": "Seeed XIAO 1.47-inch IPS Touch Display",
+      "inch": 1.47,
+      "pixels": [
+        172,
+        320
+      ],
+      "interface": "SPI JD9853A",
+      "displayProfile": null,
+      "touchTested": false,
+      "outline_mm": [
+        26.4,
+        51.4,
+        12.6
+      ],
+      "cutout_mm": null,
+      "source": "https://wiki.seeedstudio.com/getting_started_1.47_inch_touch_display_esp32s3/",
+      "profileReference": null,
+      "note": {
+        "hu": "Kapacitív érintés és microSD. Két nagy gombbal válts jelenetet. Ellenőrizd a JD9853A inicializálását és az érintőchipet, a kártyának hagyj kihúzási helyet.",
+        "en": "Capacitive touch and microSD. Use two large scene buttons. Verify JD9853A initialisation and the touch IC. Allow room to remove the card."
+      },
+      "illustration": "images/D003.svg"
+    },
+    {
+      "id": "D004",
+      "name": "Waveshare ESP32-P4-WIFI6-Touch-LCD-3.4C",
+      "inch": 3.4,
+      "pixels": [
+        800,
+        800
+      ],
+      "interface": "DSI",
+      "displayProfile": "WAVESHARE-ESP32-P4-WIFI6-TOUCH-LCD-3.4C",
+      "touchTested": false,
+      "outline_mm": null,
+      "cutout_mm": null,
+      "source": "https://esphome.io/components/display/mipi_dsi/",
+      "profileReference": "https://esphome.io/components/display/mipi_dsi/",
+      "note": {
+        "hu": "Kör alakú klímakezelő. A célértéket középre tedd, a szabályzót ívre. A sarkok kívül esnek a látható területen.",
+        "en": "Round climate control. Centre the set point and place the slider on an arc. The corners are outside the visible area."
+      },
+      "illustration": "images/D004.svg"
+    },
+    {
+      "id": "D005",
+      "name": "Guition ESP32-S3-4848S040",
+      "inch": 4.0,
+      "pixels": [
+        480,
+        480
+      ],
+      "interface": "RGB",
+      "displayProfile": "GUITION-4848S040",
+      "touchTested": false,
+      "outline_mm": null,
+      "cutout_mm": null,
+      "source": "https://esphome.io/components/display/mipi_rgb/",
+      "profileReference": "https://esphome.io/components/display/mipi_rgb/",
+      "note": {
+        "hu": "Négyzetes termosztát. A szobahőmérsékletet külső érzékelő adja. A relék és a fényerő lábait egyeztesd a panelverzióval.",
+        "en": "Square thermostat. Read room temperature from a separate probe. Check relay and brightness pins against the board revision."
+      },
+      "illustration": "images/D005.svg"
+    },
+    {
+      "id": "D006",
+      "name": "Waveshare ESP32-S3-Touch-LCD-4",
+      "inch": 4.0,
+      "pixels": [
+        480,
+        480
+      ],
+      "interface": "RGB",
+      "displayProfile": "WAVESHARE-4-480X480",
+      "touchTested": false,
+      "outline_mm": null,
+      "cutout_mm": null,
+      "source": "https://esphome.io/components/display/mipi_rgb/",
+      "profileReference": "https://esphome.io/components/display/mipi_rgb/",
+      "note": {
+        "hu": "Négy világítási jelenet 2×2 mezőben. Teszteld a sarkokat a végleges kerettel is, mert a perem akadályozhatja az érintést.",
+        "en": "Four lighting scenes in a 2×2 grid. Retest the corners with the bezel fitted, as its lip may obstruct touch."
+      },
+      "illustration": "images/D006.svg"
+    },
+    {
+      "id": "D007",
+      "name": "Waveshare ESP32-S3-Touch-LCD-4.3",
+      "inch": 4.3,
+      "pixels": [
+        800,
+        480
+      ],
+      "interface": "RGB",
+      "displayProfile": "ESP32-S3-TOUCH-LCD-4.3",
+      "touchTested": false,
+      "outline_mm": null,
+      "cutout_mm": null,
+      "source": "https://esphome.io/components/display/mipi_rgb/",
+      "profileReference": "https://esphome.io/components/display/mipi_rgb/",
+      "note": {
+        "hu": "Redőnyvezérlő. Külön STOP mező, a pozíció a HA visszajelzése alapján frissüljön. A 4,3B lábkiosztását külön kezeld.",
+        "en": "Blind control with a separate STOP button. Show the position reported by HA. Check the 4.3B pinout separately."
+      },
+      "illustration": "images/D007.svg"
+    },
+    {
+      "id": "D008",
+      "name": "Sunton ESP32-8048S050",
+      "inch": 5.0,
+      "pixels": [
+        800,
+        480
+      ],
+      "interface": "RGB",
+      "displayProfile": "ESP32-8048S050",
+      "touchTested": false,
+      "outline_mm": null,
+      "cutout_mm": null,
+      "source": "https://esphome.io/components/display/mipi_rgb/",
+      "profileReference": "https://esphome.io/components/display/mipi_rgb/",
+      "note": {
+        "hu": "Szobapanel világításhoz és klímához. Az utótagot is írd fel, mert az érintőréteg változhat. Indításkor teszteld a háttérfényt.",
+        "en": "Room lighting and climate panel. Record the suffix because the touch layer can vary. Test the backlight at boot."
+      },
+      "illustration": "images/D008.svg"
+    },
+    {
+      "id": "D009",
+      "name": "Waveshare ESP32-S3-Touch-LCD-5",
+      "inch": 5.0,
+      "pixels": [
+        800,
+        480
+      ],
+      "interface": "RGB",
+      "displayProfile": null,
+      "touchTested": false,
+      "outline_mm": [
+        112.4,
+        75.1
+      ],
+      "cutout_mm": null,
+      "source": "https://docs.waveshare.com/ESP32-S3-Touch-LCD-5",
+      "profileReference": null,
+      "note": {
+        "hu": "Ötpontos kapacitív érintés I²C-n. A normál változat mérete látható, a tokozott 116,3×79 mm. Az 1024-es időzítés hibás ehhez.",
+        "en": "Five-point capacitive I²C touch. Dimensions refer to the standard unit. The cased unit is 116.3×79 mm. Do not use 1024-wide timing."
+      },
+      "illustration": "images/D009.svg"
+    },
+    {
+      "id": "D010",
+      "name": "Waveshare ESP32-S3-Touch-LCD-5B",
+      "inch": 5.0,
+      "pixels": [
+        1024,
+        600
+      ],
+      "interface": "RGB",
+      "displayProfile": "WAVESHARE-5-1024X600",
+      "touchTested": false,
+      "outline_mm": null,
+      "cutout_mm": null,
+      "source": "https://docs.waveshare.com/ESP32-S3-Touch-LCD-5",
+      "profileReference": "https://esphome.io/components/display/mipi_rgb/",
+      "note": {
+        "hu": "Sűrűbb grafikonokhoz. A profil felbontása egyezik, a konkrét NYÁK lábait még vesd össze a kapcsolási rajzzal. A sima LCD-5B érintés nélküli.",
+        "en": "Useful for denser charts. The profile matches the resolution. Compare PCB pins against the schematic before use. LCD-5B without Touch lacks touch input."
+      },
+      "illustration": "images/D010.svg"
+    },
+    {
+      "id": "D011",
+      "name": "Sunton ESP32-8048S070",
+      "inch": 7.0,
+      "pixels": [
+        800,
+        480
+      ],
+      "interface": "RGB",
+      "displayProfile": "ESP32-8048S070",
+      "touchTested": false,
+      "outline_mm": null,
+      "cutout_mm": null,
+      "source": "https://esphome.io/components/display/mipi_rgb/",
+      "profileReference": "https://esphome.io/components/display/mipi_rgb/",
+      "note": {
+        "hu": "Nappali áttekintő. Próbáld ki oldalról és álló helyzetből a kontrasztot. Az 5″-os testvér azonos pixelszáma eltérő fizikai gombméretet ad.",
+        "en": "Living room overview. Check contrast from the side and while standing. Buttons with the same pixel count are larger than on the 5″ sibling."
+      },
+      "illustration": "images/D011.svg"
+    },
+    {
+      "id": "D012",
+      "name": "Waveshare ESP32-S3-Touch-LCD-7",
+      "inch": 7.0,
+      "pixels": [
+        800,
+        480
+      ],
+      "interface": "RGB",
+      "displayProfile": "ESP32-S3-TOUCH-LCD-7-800X480",
+      "touchTested": false,
+      "outline_mm": [
+        192.96,
+        110.76
+      ],
+      "cutout_mm": null,
+      "source": "https://docs.waveshare.com/ESP32-S3-Touch-LCD-7",
+      "profileReference": "https://esphome.io/components/display/mipi_rgb/",
+      "note": {
+        "hu": "USB-C 5 V. A 164×97 mm csak az érintés nélküli kiadásra igaz. A takarókeret előtt mérd meg az üveg és a hátlap eltolását.",
+        "en": "USB-C 5 V. The 164×97 mm outline belongs to the non-touch unit. Measure glass offset from the back before designing the trim."
+      },
+      "illustration": "images/D012.svg"
+    },
+    {
+      "id": "D013",
+      "name": "Waveshare ESP32-S3-Touch-LCD-7B",
+      "inch": 7.0,
+      "pixels": [
+        1024,
+        600
+      ],
+      "interface": "RGB",
+      "displayProfile": null,
+      "touchTested": false,
+      "outline_mm": [
+        192.96,
+        110.76
+      ],
+      "cutout_mm": null,
+      "source": "https://docs.waveshare.com/ESP32-S3-Touch-LCD-7B",
+      "profileReference": null,
+      "note": {
+        "hu": "Energiaáttekintőhöz. A 7-es azonos külmérete ellenére más a felbontás. A P4-7B DSI-profilja nem használható az S3-on.",
+        "en": "Energy overview. Same outline as the 7 but a different resolution. The P4-7B DSI profile cannot drive this S3."
+      },
+      "illustration": "images/D013.svg"
+    },
+    {
+      "id": "D014",
+      "name": "Elecrow CrowPanel Advance 7 (ESP32-S3)",
+      "inch": 7.0,
+      "pixels": [
+        800,
+        480
+      ],
+      "interface": "RGB",
+      "displayProfile": "CROWPANEL-ADVANCE-7",
+      "touchTested": false,
+      "outline_mm": null,
+      "cutout_mm": null,
+      "source": "https://esphome.io/components/display/mipi_rgb/",
+      "profileReference": "https://esphome.io/components/display/mipi_rgb/",
+      "note": {
+        "hu": "GT911 érintés. Ellenőrizd a revíziót, az I²C címet és a reset sorrendjét. A P4-es Advance külön hardver.",
+        "en": "GT911 touch. Check revision, I²C address and reset order. The P4 Advance is a different board."
+      },
+      "illustration": "images/D014.svg"
+    },
+    {
+      "id": "D015",
+      "name": "Waveshare ESP32-P4-WIFI6-Touch-LCD-7B",
+      "inch": 7.0,
+      "pixels": [
+        1024,
+        600
+      ],
+      "interface": "DSI",
+      "displayProfile": "WAVESHARE-ESP32-P4-WIFI6-TOUCH-LCD-7B",
+      "touchTested": false,
+      "outline_mm": null,
+      "cutout_mm": null,
+      "source": "https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-7B",
+      "profileReference": "https://esphome.io/components/display/mipi_dsi/",
+      "note": {
+        "hu": "Többoldalas vezérlő. Külön próbáld ki a rádiós társmodult és a kijelzőt. A P4 önmagában nem tartalmaz Wi-Fi-rádiót.",
+        "en": "Multi-page control. Test the companion radio and display independently. The P4 itself has no integrated Wi-Fi."
+      },
+      "illustration": "images/D015.svg"
+    },
+    {
+      "id": "D016",
+      "name": "Waveshare ESP32-P4-NANO + 10.1 DSI Touch A",
+      "inch": 10.1,
+      "pixels": [
+        800,
+        1280
+      ],
+      "interface": "DSI",
+      "displayProfile": "WAVESHARE-P4-NANO-10.1",
+      "touchTested": false,
+      "outline_mm": null,
+      "cutout_mm": null,
+      "source": "https://esphome.io/components/display/mipi_dsi/",
+      "profileReference": "https://esphome.io/components/display/mipi_dsi/",
+      "note": {
+        "hu": "Lakásáttekintő. A szalagkábel irányát és hosszát még a keret előtt rögzítsd. Fekvő módban az érintés koordinátáit is forgasd.",
+        "en": "Home overview. Plan flex cable orientation and length before the frame. Rotate touch mapping as well as the image for landscape mode."
+      },
+      "illustration": "images/D016.svg"
+    },
+    {
+      "id": "D017",
+      "name": "Waveshare 8-DSI-TOUCH-A",
+      "inch": 8.0,
+      "pixels": [
+        800,
+        1280
+      ],
+      "interface": "DSI",
+      "displayProfile": "WAVESHARE-8-DSI-TOUCH-A",
+      "touchTested": false,
+      "outline_mm": null,
+      "cutout_mm": null,
+      "source": "https://esphome.io/components/display/mipi_dsi/",
+      "profileReference": "https://esphome.io/components/display/mipi_dsi/",
+      "note": {
+        "hu": "Külön kijelző. Kell hozzá kompatibilis DSI-gazda és kábel. A modellnév csak a kijelzőt azonosítja.",
+        "en": "Separate screen requiring a compatible DSI host and cable. The profile identifies only the display."
+      },
+      "illustration": "images/D017.svg"
+    },
+    {
+      "id": "D018",
+      "name": "Waveshare 7-DSI-TOUCH-A",
+      "inch": 7.0,
+      "pixels": [
+        720,
+        1280
+      ],
+      "interface": "DSI",
+      "displayProfile": "WAVESHARE-7-DSI-TOUCH-A",
+      "touchTested": false,
+      "outline_mm": null,
+      "cutout_mm": null,
+      "source": "https://esphome.io/components/display/mipi_dsi/",
+      "profileReference": "https://esphome.io/components/display/mipi_dsi/",
+      "note": {
+        "hu": "Keskeny álló előszobai kezelőhöz. Azonos átló mellett sem csereszabatos az RGB-kijelzőkkel.",
+        "en": "Tall hallway panel. Equal diagonals do not make DSI and RGB screens interchangeable."
+      },
+      "illustration": "images/D018.svg"
+    },
+    {
+      "id": "D019",
+      "name": "M5Stack Dial",
+      "inch": 1.28,
+      "pixels": [
+        240,
+        240
+      ],
+      "interface": "SPI + encoder",
+      "displayProfile": null,
+      "touchTested": false,
+      "outline_mm": null,
+      "cutout_mm": null,
+      "source": "https://docs.m5stack.com/en/core/M5Dial",
+      "profileReference": null,
+      "note": {
+        "hu": "Kör alakú érintőkijelző és forgógomb. Forgatással válassz fényerőt, nyomással erősítsd meg. Hagyj helyet az ujjaknak a perem körül.",
+        "en": "Round touch screen and encoder. Turn to select brightness and press to commit. Allow finger clearance around the rim."
+      },
+      "illustration": "images/D019.svg"
+    },
+    {
+      "id": "D020",
+      "name": "LILYGO T-Display-S3 AMOLED",
+      "inch": 1.91,
+      "pixels": [
+        536,
+        240
+      ],
+      "interface": "QSPI RM67162",
+      "displayProfile": null,
+      "touchTested": false,
+      "outline_mm": null,
+      "cutout_mm": null,
+      "source": "https://lilygo.cc/en-us/products/t-display-s3-amoled",
+      "profileReference": null,
+      "note": {
+        "hu": "Keskeny állapotjelző. Használj időzített elsötétítést. Az LCD-s T-Display bekötése itt nem vehető át.",
+        "en": "Slim status strip. Add a screen timeout. Do not reuse the LCD T-Display pin map."
+      },
+      "illustration": "images/D020.svg"
+    },
+    {
+      "id": "D021",
+      "name": "Waveshare e-Paper 7.5 V2",
+      "inch": 7.5,
+      "pixels": [
+        800,
+        480
+      ],
+      "interface": "SPI",
+      "displayProfile": null,
+      "touchTested": false,
+      "outline_mm": null,
+      "cutout_mm": null,
+      "source": "https://esphome.io/components/display/waveshare_epaper/",
+      "profileReference": null,
+      "note": {
+        "hu": "Naptárhoz, fogyasztási összesítőhöz. Ellenőrizd a pontos V2 modellt és a BUSY jelet. Írd ki az utolsó frissítés idejét.",
+        "en": "Calendar or energy summary. Verify the V2 variant and BUSY pin. Include the last update time on screen."
+      },
+      "illustration": "images/D021.svg"
+    },
+    {
+      "id": "D022",
+      "name": "Nextion NX8048T070",
+      "inch": 7.0,
+      "pixels": [
+        800,
+        480
+      ],
+      "interface": "UART HMI",
+      "displayProfile": null,
+      "touchTested": false,
+      "outline_mm": null,
+      "cutout_mm": null,
+      "source": "https://cdn.nextion.tech/wp-content/uploads/2022/03/NX8048T070_dimension.pdf",
+      "profileReference": null,
+      "note": {
+        "hu": "A felület a HMI-n fut. Oldal- és komponensazonosítókat küldj az ESP-nek. A jelszintet és a külön tápot a pontos adatlap alapján válaszd.",
+        "en": "The UI runs on the HMI. Send page and component IDs to the ESP. Check signal levels and separate power requirements against the exact datasheet."
+      },
+      "illustration": "images/D022.svg"
+    },
+    {
+      "id": "D023",
+      "name": "DWIN DMG80480C070_06W",
+      "inch": 7.0,
+      "pixels": [
+        800,
+        480
+      ],
+      "interface": "UART DGUS",
+      "displayProfile": null,
+      "touchTested": false,
+      "outline_mm": null,
+      "cutout_mm": null,
+      "source": "https://en.dwin-global.com/7-inch-hmi-tft-lcd-touch-display-modeldmg80480c070_06wcommercial-grade-product/",
+      "profileReference": null,
+      "note": {
+        "hu": "Készíts VP-címtáblát a célértékekhez. A soros illesztés módját és az érintőréteg típusát a teljes cikkszám alapján azonosítsd.",
+        "en": "Map set points to VP addresses. Identify the serial electrical interface and touch variant from the full order code."
+      },
+      "illustration": "images/D023.svg"
+    },
+    {
+      "id": "D024",
+      "name": "Waveshare 4-DSI-TOUCH-C",
+      "inch": 4.0,
+      "pixels": [
+        720,
+        720
+      ],
+      "interface": "DSI",
+      "displayProfile": "WAVESHARE-4-DSI-TOUCH-C",
+      "touchTested": false,
+      "outline_mm": null,
+      "cutout_mm": null,
+      "source": "https://esphome.io/components/display/mipi_dsi/",
+      "profileReference": "https://esphome.io/components/display/mipi_dsi/",
+      "note": {
+        "hu": "Kerek műszer energiaáramláshoz. A kijelzőprofil mellé válassz DSI-gazdát, és ellenőrizd az érintés csatlakozóját.",
+        "en": "Round power-flow gauge. Pair this display profile with a DSI host and check the touch connector."
+      },
+      "illustration": "images/D024.svg"
+    }
+  ],
+  "devices": [
+    {
+      "id": "X001",
+      "name": "AHT10",
+      "interface": "I²C",
+      "category": "component",
+      "source": "https://esphome.io/components/sensor/aht10/",
+      "note": {
+        "hu": "Páratartalom a kamrában. A 0x38 címen egyszerre egy eszközzel kezdd, a mérést hasonlítsd össze az AHT20-éval.",
+        "en": "Pantry humidity. Start with one device at 0x38 and compare readings with an AHT20."
+      },
+      "discovery": "https://www.espboards.dev/sensors/"
+    },
+    {
+      "id": "X002",
+      "name": "HTU21D / Si7021 / SHT21",
+      "interface": "I²C",
+      "category": "component",
+      "source": "https://esphome.io/components/sensor/htu21d/",
+      "note": {
+        "hu": "Fürdőszobai páraemelkedés. A közös komponensben válaszd ki a tényleges modellt. Védd a közvetlen vízpermettől.",
+        "en": "Bathroom humidity rise. Select the actual model in the shared component. Shield it from spray."
+      }
+    },
+    {
+      "id": "X003",
+      "name": "HDC1080",
+      "interface": "I²C",
+      "category": "component",
+      "source": "https://esphome.io/components/sensor/hdc1080/",
+      "note": {
+        "hu": "Szobai hőfok és pára. A panelt külön légkamrába tedd, majd zárt házban hasonlítsd össze a nyitott méréssel.",
+        "en": "Indoor temperature and humidity. Use a vented compartment and compare open and closed case readings."
+      }
+    },
+    {
+      "id": "X004",
+      "name": "DHT12",
+      "interface": "I²C",
+      "category": "component",
+      "source": "https://esphome.io/components/sensor/dht12/",
+      "note": {
+        "hu": "Egyszerű klímanapló. A DHT11 egyvezetékes mintája helyett ellenőrizd az I²C üzemmódot és a 0x5C címet.",
+        "en": "Basic climate logging. Check I²C mode and address 0x5C before trying a DHT11 single-wire example."
+      },
+      "discovery": "https://www.tavir.hu/quicksearch/"
+    },
+    {
+      "id": "X005",
+      "name": "MS5611",
+      "interface": "I²C",
+      "category": "component",
+      "source": "https://esphome.io/components/sensor/ms5611/",
+      "note": {
+        "hu": "Légnyomástrend. A 0x77 alapcímet vesd össze a buszkereséssel. A helyi és tengerszinti nyomást külön tárold.",
+        "en": "Barometric trend. Compare default 0x77 with a bus scan. Keep station and sea-level pressure separate."
+      }
+    },
+    {
+      "id": "X006",
+      "name": "BMP085",
+      "interface": "I²C",
+      "category": "component",
+      "source": "https://esphome.io/components/sensor/bmp085/",
+      "note": {
+        "hu": "Régi időjárás-állomás újrahasznosítása. Páratartalmat nem mér. A BMP280-hoz másik komponenst válassz.",
+        "en": "Reuse a weather station. It lacks humidity sensing. A BMP280 requires a different component."
+      }
+    },
+    {
+      "id": "X007",
+      "name": "SDP3x / SDP800",
+      "interface": "I²C",
+      "category": "component",
+      "source": "https://esphome.io/components/sensor/sdp3x/",
+      "note": {
+        "hu": "Szűrő előtti és utáni nyomáskülönbség. Azonos ventilátorfokozaton vegyél fel tiszta szűrős alapértéket. Ellenőrizd a csövek sorrendjét.",
+        "en": "Pressure drop across a filter. Take a clean-filter baseline at fixed fan speed. Check tube polarity."
+      }
+    },
+    {
+      "id": "X008",
+      "name": "SDS011",
+      "interface": "UART",
+      "category": "component",
+      "source": "https://esphome.io/components/sensor/sds011/",
+      "note": {
+        "hu": "PM2.5 és PM10 trend. A ventilátornak külön belépő és kilépő légút kell. Naplózd a bemelegedést és a mérési ciklust.",
+        "en": "PM2.5 and PM10 trends. Separate fan inlet and outlet. Log warm-up and measurement intervals."
+      }
+    },
+    {
+      "id": "X009",
+      "name": "Sharp GP2Y1010AU0F",
+      "interface": "ADC + LED",
+      "category": "component",
+      "source": "https://www.espboards.dev/sensors/",
+      "note": {
+        "hu": "Analóg porérzékelő. A LED impulzusához időzített mintavétel kell. Ellenőrizd a kimeneti tartományt az ADC előtt. Kalibrálás nélkül csak trendként kezeld.",
+        "en": "Optical dust probe. Time sampling to the LED pulse. Check output range before the ADC. Treat uncalibrated data as a trend."
+      },
+      "discovery": "https://www.espboards.dev/sensors/"
+    },
+    {
+      "id": "X010",
+      "name": "MAX44009",
+      "interface": "I²C",
+      "category": "component",
+      "source": "https://esphome.io/components/sensor/max44009/",
+      "note": {
+        "hu": "Környezeti fény mérése automatikus háttérfényhez. Fordítsd el a kijelzőtől, lassítsd a változást hiszterézissel.",
+        "en": "Ambient light for automatic dimming. Face it away from the screen and add hysteresis to prevent oscillation."
+      }
+    },
+    {
+      "id": "X011",
+      "name": "TSL2561",
+      "interface": "I²C",
+      "category": "component",
+      "source": "https://esphome.io/components/sensor/tsl2561/",
+      "note": {
+        "hu": "Alkonykapcsoló. A végleges fedél alatt állítsd be az erősítést. Napsütésben ellenőrizd a telítést is.",
+        "en": "Dusk control. Set gain with the cover installed. Check for saturation in sunlight."
+      }
+    },
+    {
+      "id": "X012",
+      "name": "MPU6886",
+      "interface": "I²C",
+      "category": "component",
+      "source": "https://esphome.io/components/sensor/mpu6886/",
+      "note": {
+        "hu": "Asztali kezelő dőlésérzékelése. Ments nyugalmi referenciát, és csak tartós helyzetváltáskor forgasd a képet.",
+        "en": "Desk panel tilt sensing. Store a rest reference and rotate only after a sustained change."
+      }
+    },
+    {
+      "id": "X013",
+      "name": "JSN-SR04T",
+      "interface": "TRIG/ECHO / UART",
+      "category": "component",
+      "source": "https://www.espboards.dev/sensors/",
+      "note": {
+        "hu": "Tartályszint. Azonosítsd a panel módját, mérd ki a holtteret és védd a bemenetet az 5 V-os visszhangtól. A jeladó és az elektronika védettsége eltérhet.",
+        "en": "Tank depth. Identify mode, measure the blind zone and protect inputs from 5 V echo. Probe and electronics may have different sealing."
+      },
+      "discovery": "https://www.espboards.dev/sensors/"
+    },
+    {
+      "id": "X014",
+      "name": "DS1302",
+      "interface": "CE / I/O / SCLK",
+      "category": "component",
+      "source": "https://www.tavir.hu/quicksearch/",
+      "note": {
+        "hu": "Tartalék óra hálózat nélküli naplózóhoz. Háromvezetékes protokoll, a DS1307 I²C konfigurációja nem illik rá. Indításkor ellenőrizd az évszámot.",
+        "en": "Offline logger clock. Its three-wire protocol differs from DS1307 I²C. Check the year at boot."
+      },
+      "discovery": "https://www.tavir.hu/quicksearch/"
+    },
+    {
+      "id": "X015",
+      "name": "DS1307",
+      "interface": "I²C",
+      "category": "component",
+      "source": "https://esphome.io/components/time/ds1307/",
+      "note": {
+        "hu": "RTC hálózatkimaradáshoz. Vizsgáld meg a modul felhúzóinak feszültségét és az elem típusát. HA-időszinkron után írd vissza az órát.",
+        "en": "RTC for network outages. Inspect pull-up voltage and cell type. Write the clock after HA time sync."
+      },
+      "discovery": "https://www.tavir.hu/quicksearch/"
+    },
+    {
+      "id": "X016",
+      "name": "L9110S",
+      "interface": "GPIO / PWM",
+      "category": "component",
+      "source": "https://www.tavir.hu/quicksearch/",
+      "note": {
+        "hu": "Kis egyenáramú motor próbapadon. Ellenőrizd az indulóáramot és a tápot, a motort ne GPIO-ról tápláld. Induláskor legyen tiltott a hajtás.",
+        "en": "Small DC motor on a bench. Check starting current and supply. Never power the motor from a GPIO. Keep the drive off at boot."
+      },
+      "discovery": "https://www.tavir.hu/quicksearch/"
+    },
+    {
+      "id": "X017",
+      "name": "SIM900 / SIM900A",
+      "interface": "UART / 2G",
+      "category": "component",
+      "source": "https://www.espboards.dev/sensors/",
+      "note": {
+        "hu": "Régi SMS-értesítő. Helyben ellenőrizd a 2G szolgáltatást és a tápcsúcsokat. Új telepítésnél nézd meg az LTE változatokat is.",
+        "en": "Legacy SMS notifier. Check local 2G service and supply peaks. Evaluate LTE alternatives for new installations."
+      },
+      "discovery": "https://www.espboards.dev/sensors/"
+    },
+    {
+      "id": "X018",
+      "name": "A7670",
+      "interface": "UART / LTE Cat 1",
+      "category": "component",
+      "source": "https://www.espboards.dev/sensors/",
+      "note": {
+        "hu": "Kapcsolatkiesés jelzése. Egyeztesd a régiós sávokat, a SIM-et, az antennát és a fejlesztőpanel logikai szintjét. Próbálj ki hálózatvesztést.",
+        "en": "Outage notification. Match regional bands, SIM, antenna and board logic voltage. Test loss of service."
+      },
+      "discovery": "https://www.espboards.dev/sensors/"
+    },
+    {
+      "id": "X019",
+      "name": "Waveshare ESP32-S3-ETH-8DI-8RO",
+      "interface": "Ethernet / RS485",
+      "category": "board",
+      "source": "https://docs.waveshare.com/ESP32-S3-ETH-8DI-8RO",
+      "note": {
+        "hu": "Nyolc bemenet és nyolc relé. Készíts csatornatérképet. Terhelés nélkül ellenőrizd az alapállapotokat újraindítás és kapcsolatvesztés után.",
+        "en": "Eight inputs and eight relays. Map channels. With loads disconnected, check defaults on reboot and link loss."
+      }
+    },
+    {
+      "id": "X020",
+      "name": "ESP32-C5-DevKitC-1",
+      "interface": "Wi-Fi 6 / BLE",
+      "category": "board",
+      "source": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c5/esp32-c5-devkitc-1/",
+      "note": {
+        "hu": "Kétsávos Wi-Fi próba. Ugyanott mérd a 2,4 és az 5 GHz késleltetését. A választott keretrendszer rádiótámogatását ellenőrizd.",
+        "en": "Dual-band Wi-Fi trial. Compare 2.4 and 5 GHz latency at the same spot. Check radio support in your chosen framework."
+      },
+      "discovery": "https://products.espressif.com/"
+    },
+    {
+      "id": "X021",
+      "name": "ESP32-S3-EYE",
+      "interface": "Camera",
+      "category": "board",
+      "source": "https://www.espressif.com/en/dev-board-category/esp32-s3-series",
+      "note": {
+        "hu": "Helyi képfeldolgozás. Kisebb képmérettel kezdd, mérd a szabad PSRAM-ot. Az ESP32-CAM kiosztása itt nem használható.",
+        "en": "Local vision. Start at low resolution and measure free PSRAM. Do not copy the ESP32-CAM pinout."
+      },
+      "discovery": "https://products.espressif.com/"
+    },
+    {
+      "id": "X022",
+      "name": "ESP32-S3-Korvo-2",
+      "interface": "Audio / I²S",
+      "category": "board",
+      "source": "https://www.espressif.com/en/dev-board-category/esp32-s3-series",
+      "note": {
+        "hu": "Hangvezérlés próbapadja. Először a mikrofont és a hangszórót külön mérd, majd visszhangos helyiségben próbálj ébresztőszót.",
+        "en": "Voice test bench. Check mic and speaker separately, then test wake words in a reflective room."
+      },
+      "discovery": "https://products.espressif.com/"
+    },
+    {
+      "id": "X023",
+      "name": "ESP32-P4-Function-EV-Board",
+      "interface": "DSI / CSI",
+      "category": "board",
+      "source": "https://products.espressif.com/",
+      "note": {
+        "hu": "Kamera és kezelőpanel együtt. Ellenőrizd a társrádiót, a kábelek kiosztását és a két képpuffer együttes memóriaigényét.",
+        "en": "Camera and panel together. Verify companion radio, cable pinout and combined memory use for both frame buffers."
+      },
+      "discovery": "https://products.espressif.com/"
+    },
+    {
+      "id": "X024",
+      "name": "ESP32-C61",
+      "interface": "SoC / Wi-Fi",
+      "category": "soc",
+      "source": "https://products.espressif.com/",
+      "note": {
+        "hu": "Új rádiós csomópont tervezéséhez. A chip után válassz konkrét modult és fejlesztőpanelt. A C6 lábkiosztását ne örökítsd át.",
+        "en": "Plan a wireless node. Select a module and board after the SoC. Do not inherit a C6 pin map."
+      },
+      "discovery": "https://products.espressif.com/"
+    },
+    {
+      "id": "X025",
+      "name": "SONOFF SNZB-06P",
+      "interface": "Zigbee",
+      "category": "ha",
+      "source": "https://support.sonoff.tech/snzb-06p-usermanual/",
+      "note": {
+        "hu": "Kész jelenlétérzékelő. HA-ban külön próbáld ki ülő emberrel és üres szobával. Figyeld meg a ventilátor hatását is.",
+        "en": "Finished presence sensor. Test seated occupancy and an empty room in HA. Check for fan interference."
+      }
+    },
+    {
+      "id": "X026",
+      "name": "Aqara Presence Sensor FP2",
+      "interface": "Wi-Fi",
+      "category": "ha",
+      "source": "https://cdn.aqara.com/cdn/website/mainland/static/docs/Presence-Sensor-FP2_User-Manual.pdf",
+      "note": {
+        "hu": "Zónás jelenlét. Rajzold fel a szoba határát, zárd ki a mozgó függönyt. Ellenőrizd, mely zónák látszanak HA-ban.",
+        "en": "Zoned presence. Map the room, exclude moving curtains and check which zones appear in HA."
+      }
+    },
+    {
+      "id": "X027",
+      "name": "NTAG213 / NTAG216",
+      "interface": "NFC",
+      "category": "ha",
+      "source": "https://www.home-assistant.io/integrations/tag/",
+      "note": {
+        "hu": "Telefonnal beolvasott címke indítson jelenetet. Ellenőrizd a tag azonosítóját a HA eseményben. Az azonosító másolható, ne legyen belépési jogosultság.",
+        "en": "Scan a tag with a phone to start a scene. Inspect the ID in the HA event. IDs can be copied and should not grant access."
+      }
+    },
+    {
+      "id": "X028",
+      "name": "SONOFF ZBDongle-E",
+      "interface": "USB / Zigbee",
+      "category": "ha",
+      "source": "https://www.home-assistant.io/integrations/zha/",
+      "note": {
+        "hu": "ZHA koordinátor. Használj USB-hosszabbítót a zavarok csökkentéséhez. Csere előtt mentsd a hálózatot. A P és E verzió firmware-e eltér.",
+        "en": "ZHA coordinator. Use USB extension to reduce interference. Back up the network before migration. P and E firmware differ."
+      }
+    }
+  ]
+}

@@ -76,3 +76,24 @@ A forrás-PDF 6–9. oldalán szereplő sorrend mind a négy panelnél egyezik a
 ## Forráslinkek élő-ellenőrzése (2026-12-15)
 
 A két JSON és az ESP32-HA.md összes egyedi http(s) hivatkozása (138 db) HTTP 200-at adott (curl, átirányítás követésével; az esphome.io gyors egymás utáni kérésekre időtúllépést adott, lassított újrapróbával mind 200). Újrafuttatható: `npm run check:links`.
+
+## Második kiadás összefésülése (2026-12-16)
+
+**Források.** A szerző átadása (`edition2/`, a `data/edition2/` másolat), valamint a gyártói oldalak: Espressif, Waveshare, LilyGO, M5Stack, Seeed, Elecrow, Olimex, Adafruit és SparkFun. A modulokhoz az ESPHome komponensoldalai (esphome.io), a kész eszközökhöz a devices.esphome.io szolgált forrásul. Az ESPBoards-adatokat nem gyűjtöttük automatikusan (ÁSZF). Csak a szerző által átadott URL-eket használjuk: a lábkiosztást beágyazzuk, a termékoldalt linkeljük. A részletes, gyártónkénti naplók: `boards-espressif.md`, `boards-waveshare.md`, `boards-displays.md`, `edition2-x.md`.
+
+**Összefésült (kód ← kutatási rekord).** 39 rekord: B201–B211, B214–B217, B221–B224, D004–D016, D019, D020 és X019. A teljes lista a `reports/edition2-merge.md` fájlban van. Ahol a kiadvány kódja és egy kutatási rekord ugyanazt az eszközt jelöli, a kutatási slug marad, és a kód mellé kerül.
+
+**Hiányos: csak kiadványadat, nincs ellenőrzött gyártói rekord.**
+- B212 reTerminal E1001 és B213 reTerminal E1002: két külön eszköz.
+- B218 Heltec WiFi LoRa 32 V3.
+- B219 XIAO ESP32S3 Wio-SX1262 Kit.
+- B220 XIAO ESP32C5.
+- D001–D003 XIAO kijelzők: SKU-kra bontva. Az nRF52840 Plus nem ESP32.
+
+**Kizárt.** Duplikátumként kimaradt az E013 BME688 és az E079 MAX7219, mert már szerepelnek az atlaszban. A taxonómián kívüli mennyiségeket és buszokat a jelentés sorolja fel.
+
+**Validálás.** A hat kidolgozott válasz YAML-je, a nyolc projekt és a hat kiadványrészlet 20/20 arányban átment az `esphome config` ellenőrzésen ESPHome 2026.11.3-mal.
+- Nincs lefordítva, hardveren nincs tesztelve.
+- Az érintést egy kijelzőn sem teszteltük.
+
+**Hiányzó adatok.** Lásd: `docs/STATISZTIKA-ES-HIANYOK.md` (`npm run report`).

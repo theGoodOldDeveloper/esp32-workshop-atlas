@@ -5,7 +5,7 @@ export const LANGS: Lang[] = ["en", "hu"];
 export type L10n = { en: string; hu: string };
 
 /** Certainty of a single value. ver = fetched and checked; pub = as stated in the atlas; ds = typical datasheet value not re-checked. */
-export type ValueStatus = "ver" | "pub" | "ds" | "unknown" | "na" | "unsupported";
+export type ValueStatus = "ver" | "pub" | "ds" | "community" | "unknown" | "na" | "unsupported";
 
 export type ParamValue = number | [number, number] | string | boolean | null;
 export interface Param {
@@ -108,6 +108,97 @@ export interface Module {
   resolves?: string;
   sources: Source[];
   certainty: "verified" | "publication" | "needs-check";
+  /** full = complete atlas sheet; brief = short research record (edition 2 X series, ESPHome component catalogue) */
+  depth?: "full" | "brief";
+  /** E### records come from the ESPHome component catalogue; X### from the edition 2 hand-over */
+  integration?: Integration;
+  haExample?: L10n;
+  check?: L10n;
+  related?: string[];
+  /** local illustration (public/figures/...) such as the edition 2 wiring diagrams */
+  drawing?: string;
+  esphomeDoc?: string;
+}
+
+/** How a device reaches Home Assistant. null = not verified. */
+export interface Integration {
+  esphome: boolean | null;
+  zha: boolean | null;
+  z2m: boolean | null;
+  mqtt: boolean | null;
+  matter: boolean | null;
+  homekit: boolean | null;
+  vendorApp: string | null;
+  notes?: L10n;
+}
+
+export interface Photo {
+  url: string; // local /figures/... or an openly licensed remote file
+  license: string;
+  author: string;
+  page: string; // source page
+  view?: "front" | "back" | "angle";
+}
+
+export interface Mech {
+  bodyMm: (number | null)[] | null;
+  activeMm: (number | null)[] | null;
+  glassMm: (number | null)[] | null;
+  holes: { x: number; y: number; d: number }[];
+  drawing: string | null;
+}
+
+export interface DisplaySpec {
+  inch: number | null;
+  px: [number, number] | null;
+  tech: string | null;
+  iface: string | null;
+  touch: string | null;
+  touchIc: string | null;
+  driverIc?: string | null;
+}
+
+export type DisplayKind = "complete" | "bare-display" | "expansion-display" | "uart-hmi" | "epaper-panel";
+
+/** One entry of the displays view. Complete controllers share the id of their board record. */
+export interface Display extends DisplaySpec {
+  id: string;
+  code: string | null; // D001… publication code (several SKUs can share one)
+  name: string;
+  vendor: string | null;
+  kind: DisplayKind;
+  board: string | null; // board id for complete controllers
+  family: string | null;
+  psramMB: number | null;
+  driverIc: string | null;
+  round: boolean;
+  aspect: string | null; // "16:9", "1:1"…
+  buttons: boolean | null;
+  encoder: boolean | null;
+  sd: boolean | null;
+  network: string[]; // wifi, ethernet, 802154
+  poe: boolean | null;
+  displayProfile: string | null; // ESPHome model, only when identified
+  profileReference: string | null;
+  touchTested: false;
+  hostRequired: L10n | null;
+  esphome: { platform: string | null; model: string | null; st: string } | null;
+  outlineMm: (number | null)[] | null;
+  mech: Mech | null;
+  text: { summary: L10n; limits: L10n | null };
+  note: L10n | null;
+  links: Links;
+  page: number | null;
+  illustration: string | null;
+  src: Source[];
+}
+
+export interface Links {
+  product?: string | null;
+  docs?: string | null;
+  schematic?: string | null;
+  pinoutImage?: string | null;
+  cad?: string | null;
 }
 
 export type PinTuple = [number, string, number | null, "P" | "G" | "I" | "IO" | "NC", string, string[]];
@@ -157,10 +248,41 @@ export interface Board {
   psram?: string | boolean;
   radios?: string[];
   status?: string;
-  esphome: { board: string; variant: string; st: string };
+  esphome: { board: string | null; variant: string; st: string } | null;
   keyPins?: [string, number][];
   text: { summary: L10n; example?: L10n; limits: L10n };
   src: Source[];
+  /* ---- edition 2 / research catalogue fields (all optional; null = unknown, false = verified absent) ---- */
+  code?: string; // B201…, D012…, X019…
+  vendor?: string;
+  depth?: "full" | "sheet" | "catalog";
+  module?: string | null;
+  coprocessor?: { chip: string; role: L10n } | null;
+  flashMB?: number | null;
+  psramMB?: number | null;
+  usbConnector?: string | null;
+  ethernet?: false | null | { phy: string | null; poe: boolean | null };
+  battery?: false | null | { charger: boolean | null; connector?: string | null; notes?: L10n };
+  display?: false | null | DisplaySpec;
+  camera?: string | false | null;
+  audio?: false | null | { mic?: string | null; codec?: string | null; speaker?: boolean | string | null };
+  sd?: boolean | null;
+  ioExpander?: string | null;
+  rs485?: boolean | null;
+  can?: boolean | null;
+  lora?: string | false | null;
+  gpioFree?: number | null;
+  dimsMm?: (number | null)[] | null;
+  power?: L10n | null;
+  links?: Links;
+  photo?: Photo | null;
+  mech?: Mech | null;
+  signals?: { role: string; gpio: number }[];
+  illustration?: string | null;
+  /** ESPboards pinout drawing (CC BY-NC 4.0, embedded from their CDN with credit) and the photo source page (link only) */
+  espboards?: { page: string; pinout: string | null; photoPage: string | null };
+  note?: L10n | null;
+  tested?: boolean;
 }
 
 export interface Task {
@@ -309,4 +431,29 @@ export interface Catalog {
   synonyms: Synonyms;
   corrections: Correction[];
   openQuestions: { scope: string; q: L10n }[];
+  displays: Display[];
+  answers: Answer[];
+  /** publication page of every record id (M, R, B, D, X, P) in edition 2 */
+  pages: Record<string, number>;
 }
+
+/** Curated answer of the task chooser (data/answers). */
+export interface Answer {
+  id: string;
+  task: string | null;
+  q: L10n;
+  keys: { en: string[]; hu: string[] };
+  why: L10n;
+  picks: { type: "board" | "display" | "module" | "project"; id: string; role: L10n }[];
+  accessories: { en: string[]; hu: string[] };
+  wiring: { en: string[]; hu: string[] };
+  limits: L10n;
+  check: L10n;
+  yaml: string;
+  yamlText: string;
+  validation: ExampleValidation | null;
+}
+
+/** Board and display as shipped to the browser (no research source list). */
+export type BoardLite = Omit<Board, "src">;
+export type DisplayLite = Omit<Display, "src">;

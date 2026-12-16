@@ -1,0 +1,26 @@
+<svg width="150" height="144" preserveAspectRatio="xMinYMin meet" viewBox="0 0 150 144" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	
+	
+	<clipPath id="clip">
+		<rect x="0" y="0" width="150" height="144"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-144)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="3.5" y="28.03515625" width="143.0" height="87.9296875" rx="5" ry="5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(6%,16%,25%); fill-rule: evenodd;"/>
+			<rect x="8.5" y="33.03515625" width="133.0" height="77.9296875" rx="2" ry="2" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,23%,32%); fill-rule: evenodd;"/>
+			<rect x="20.47" y="95.37890625" width="46.55" height="3.896484375" rx="2" ry="2" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,43%,43%); fill-rule: evenodd;"/>
+			<circle cx="126.87" cy="97.716796875" r="2" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(83%,31%,13%); fill-rule: evenodd;"/>
+			<text x="53.7688359375" y="68.8828125" style="font-family: Helvetica-Bold; font-size: 21.820312500000004px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,137) scale(1,-1)">21.5</text>
+			<rect x="20.47" y="39.26953125" width="7.98" height="4.67578125" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,43%,43%); fill-rule: evenodd;"/>
+			<rect x="31.642" y="39.26953125" width="7.98" height="9.3515625" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,43%,43%); fill-rule: evenodd;"/>
+			<rect x="42.814" y="39.26953125" width="7.979999999999997" height="7.013671875" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,43%,43%); fill-rule: evenodd;"/>
+			<rect x="53.986" y="39.26953125" width="7.979999999999997" height="14.02734375" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,43%,43%); fill-rule: evenodd;"/>
+			<rect x="65.15800000000002" y="39.26953125" width="7.980000000000004" height="11.689453125" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,43%,43%); fill-rule: evenodd;"/>
+			<rect x="76.33" y="39.26953125" width="7.980000000000004" height="9.3515625" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,43%,43%); fill-rule: evenodd;"/>
+			<rect x="87.502" y="39.26953125" width="7.980000000000004" height="14.02734375" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,43%,43%); fill-rule: evenodd;"/>
+			<rect x="98.674" y="39.26953125" width="7.980000000000004" height="18.703125" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,43%,43%); fill-rule: evenodd;"/>
+			<rect x="109.846" y="39.26953125" width="7.980000000000004" height="16.365234375" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(83%,31%,13%); fill-rule: evenodd;"/>
+			<rect x="121.018" y="39.26953125" width="7.97999999999999" height="21.041015625" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(83%,31%,13%); fill-rule: evenodd;"/>
+		</g>
+	</g>
+</svg>

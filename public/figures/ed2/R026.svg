@@ -1,0 +1,39 @@
+<svg width="485" height="105" preserveAspectRatio="xMinYMin meet" viewBox="0 0 485 105" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	
+	
+	<clipPath id="clip">
+		<rect x="0" y="0" width="485" height="105"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-105)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="73" width="76" height="26" rx="2" ry="2" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(6%,16%,25%); fill-rule: evenodd;"/>
+			<rect x="93" y="73" width="67" height="26" rx="2" ry="2" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,43%,43%); fill-rule: evenodd;"/>
+			<rect x="76" y="85" width="17" height="2" rx="2" ry="2" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(83%,31%,13%); fill-rule: evenodd;"/>
+			<circle cx="77" cy="86" r="2" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,81%,54%); fill-rule: evenodd;"/>
+			<circle cx="92" cy="86" r="2" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,81%,54%); fill-rule: evenodd;"/>
+			<text x="29.665" y="83" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,166) scale(1,-1)">VIN</text>
+			<text x="117.105" y="83" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,166) scale(1,-1)">3V3</text>
+			<rect x="162" y="73" width="76" height="26" rx="2" ry="2" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(6%,16%,25%); fill-rule: evenodd;"/>
+			<rect x="255" y="73" width="67" height="26" rx="2" ry="2" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,43%,43%); fill-rule: evenodd;"/>
+			<rect x="238" y="85" width="17" height="2" rx="2" ry="2" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(83%,31%,13%); fill-rule: evenodd;"/>
+			<circle cx="239" cy="86" r="2" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,81%,54%); fill-rule: evenodd;"/>
+			<circle cx="254" cy="86" r="2" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,81%,54%); fill-rule: evenodd;"/>
+			<text x="188.89" y="83" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,166) scale(1,-1)">GND</text>
+			<text x="276.89" y="83" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,166) scale(1,-1)">GND</text>
+			<rect x="324" y="73" width="76" height="26" rx="2" ry="2" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(6%,16%,25%); fill-rule: evenodd;"/>
+			<rect x="417" y="73" width="67" height="26" rx="2" ry="2" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,43%,43%); fill-rule: evenodd;"/>
+			<rect x="400" y="85" width="17" height="2" rx="2" ry="2" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(83%,31%,13%); fill-rule: evenodd;"/>
+			<circle cx="401" cy="86" r="2" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,81%,54%); fill-rule: evenodd;"/>
+			<circle cx="416" cy="86" r="2" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,81%,54%); fill-rule: evenodd;"/>
+			<text x="351.445" y="83" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,166) scale(1,-1)">SDA</text>
+			<text x="431.935" y="83" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,166) scale(1,-1)">GPIO21</text>
+			<rect x="0" y="39" width="76" height="26" rx="2" ry="2" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(6%,16%,25%); fill-rule: evenodd;"/>
+			<rect x="93" y="39" width="67" height="26" rx="2" ry="2" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,43%,43%); fill-rule: evenodd;"/>
+			<rect x="76" y="51" width="17" height="2" rx="2" ry="2" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(83%,31%,13%); fill-rule: evenodd;"/>
+			<circle cx="77" cy="52" r="2" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,81%,54%); fill-rule: evenodd;"/>
+			<circle cx="92" cy="52" r="2" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,81%,54%); fill-rule: evenodd;"/>
+			<text x="28.0" y="49" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,98) scale(1,-1)">SCL</text>
+			<text x="107.935" y="49" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,98) scale(1,-1)">GPIO22</text>
+		</g>
+	</g>
+</svg>

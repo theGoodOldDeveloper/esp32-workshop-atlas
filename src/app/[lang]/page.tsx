@@ -25,7 +25,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
   const c = catalog.meta.counts;
   return (
     <>
-      <section className="-mx-3 -mt-5 bg-gradient-to-b from-navy-900 to-navy-800 px-4 pt-8 pb-10 text-white sm:-mx-4 sm:-mt-8 sm:rounded-b-3xl sm:px-8">
+      <section className="-mx-3 -mt-5 bg-gradient-to-b from-deep-900 to-deep-800 px-4 pt-8 pb-10 text-white sm:-mx-4 sm:-mt-8 sm:rounded-b-3xl sm:px-8">
         <p className="text-xs font-semibold tracking-widest text-gold-400 uppercase">{t(lang, "site.short")}</p>
         <h1 className="mt-2 text-3xl font-bold sm:text-4xl">{t(lang, "site.name")}</h1>
         <p className="mt-2 max-w-2xl text-teal-100">{t(lang, "site.tagline")}</p>
@@ -34,7 +34,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
           <Suspense>
             <SearchBox lang={lang} big placeholder={t(lang, "search.placeholder")} label={t(lang, "search.label")} button={t(lang, "search.button")} />
           </Suspense>
-          <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-slate-200">
+          <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-white/85">
             <span>{t(lang, "search.examples")}:</span>
             {EXAMPLES[lang].map((q) => (
               <Link key={q} href={`/${lang}/modules?q=${encodeURIComponent(q)}`} className="rounded-full bg-white/10 px-2.5 py-1 text-white no-underline hover:bg-white/20">
@@ -43,7 +43,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
             ))}
           </p>
         </div>
-        <p className="mt-6 text-sm text-slate-300">{t(lang, "home.stats", { m: c.modules, b: c.boards, p: c.projects, e: c.examples })}</p>
+        <p className="mt-6 text-sm text-white/70">{t(lang, "home.stats", { m: c.modules, b: c.boards, p: c.projects, e: c.examples })}</p>
       </section>
 
       <nav className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3" aria-label={t(lang, "home.browse")}>

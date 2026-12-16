@@ -40,7 +40,8 @@ self.addEventListener("activate", (event) => {
 
 let warming = false;
 async function warm() {
-  if (warming) return;
+  // respect the data saver: pages are then cached only as they are visited
+  if (warming || self.navigator.connection?.saveData) return;
   warming = true;
   try {
     const m = await manifest();

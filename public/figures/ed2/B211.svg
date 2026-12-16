@@ -1,0 +1,23 @@
+<svg width="153" height="107" preserveAspectRatio="xMinYMin meet" viewBox="0 0 153 107" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	
+	
+	<clipPath id="clip">
+		<rect x="0" y="0" width="153" height="107"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-107)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="1" y="1" width="151" height="105" rx="8" ry="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(6%,16%,25%); fill-rule: evenodd;"/>
+			<text x="47.986" y="84" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,168) scale(1,-1)">ESP32-S3</text>
+			<rect x="9" y="43" width="55" height="26" rx="4" ry="4" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,43%,43%); fill-rule: evenodd;"/>
+			<text x="23.22" y="52" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,104) scale(1,-1)">MOSI</text>
+			<rect x="64" y="55" width="21" height="2" rx="2" ry="2" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,81%,54%); fill-rule: evenodd;"/>
+			<rect x="85" y="43" width="58" height="26" rx="4" ry="4" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(91%,95%,95%); fill-rule: evenodd;"/>
+			<text x="102.076" y="52" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(6%,16%,25%); stroke:none;" transform="translate(0,104) scale(1,-1)">IO11</text>
+			<rect x="9" y="10" width="55" height="26" rx="4" ry="4" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,43%,43%); fill-rule: evenodd;"/>
+			<text x="25.725" y="19" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,38) scale(1,-1)">CLK</text>
+			<rect x="64" y="22" width="21" height="2" rx="2" ry="2" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,81%,54%); fill-rule: evenodd;"/>
+			<rect x="85" y="10" width="58" height="26" rx="4" ry="4" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(91%,95%,95%); fill-rule: evenodd;"/>
+			<text x="102.076" y="19" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(6%,16%,25%); stroke:none;" transform="translate(0,38) scale(1,-1)">IO12</text>
+		</g>
+	</g>
+</svg>

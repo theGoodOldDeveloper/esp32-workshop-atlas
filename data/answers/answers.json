@@ -1,0 +1,560 @@
+{
+ "$comment": "Curated Q&A answers of the task chooser. keys: normalised keywords (no accents); an answer is shown when its keyword score is highest. Every pick id must exist in the catalog; every YAML is validated with `esphome config`.",
+ "answers": [
+  {
+   "id": "A1",
+   "task": "local-display",
+   "yaml": "A1-wall-panel-7.yaml",
+   "q": {
+    "en": "I want a 7-inch touch wall panel for Home Assistant",
+    "hu": "7 colos érintős fali panelt szeretnék Home Assistanthoz"
+   },
+   "keys": {
+    "en": [
+     "7",
+     "7in",
+     "touch",
+     "wall",
+     "panel",
+     "dashboard",
+     "screen",
+     "display",
+     "control"
+    ],
+    "hu": [
+     "7",
+     "7in",
+     "erintos",
+     "erinto",
+     "fali",
+     "panel",
+     "kijelzo",
+     "kepernyo",
+     "kezelo",
+     "kezelopanel"
+    ]
+   },
+   "why": {
+    "en": "A complete ESP32-S3 touch controller with an 800 × 480 RGB panel and octal PSRAM can run a local LVGL interface in ESPHome: it keeps working while Home Assistant restarts and needs no browser. The Waveshare ESP32-S3-Touch-LCD-7 has an ESPHome display model named in the publication, so it is the shortest path; the 7B (1024 × 600) and the ESP32-P4 7B (MIPI-DSI) are different devices, not variants of it.",
+    "hu": "Egy komplett ESP32-S3-as érintős kezelő 800 × 480-as RGB panellel és oktális PSRAM-mal helyi LVGL-felületet futtat ESPHome-ban: Home Assistant újraindítás alatt is működik, és nem kell hozzá böngésző. A Waveshare ESP32-S3-Touch-LCD-7-hez a kiadvány ESPHome-kijelzőmodellt nevez meg, így ez a legrövidebb út; a 7B (1024 × 600) és az ESP32-P4-es 7B (MIPI-DSI) más eszköz, nem ennek változata."
+   },
+   "picks": [
+    {
+     "type": "display",
+     "id": "waveshare-esp32-s3-touch-lcd-7",
+     "role": {
+      "en": "first choice: ESPHome model named, 800 × 480",
+      "hu": "első választás: van megnevezett ESPHome-modell, 800 × 480"
+     }
+    },
+    {
+     "type": "display",
+     "id": "waveshare-esp32-s3-touch-lcd-7b",
+     "role": {
+      "en": "sharper 1024 × 600 panel, separate profile check",
+      "hu": "élesebb, 1024 × 600-as panel, külön profilellenőrzés"
+     }
+    },
+    {
+     "type": "display",
+     "id": "elecrow-crowpanel-advance-7-0",
+     "role": {
+      "en": "alternative vendor, check the panel revision",
+      "hu": "másik gyártó, ellenőrizd a panelrevíziót"
+     }
+    },
+    {
+     "type": "display",
+     "id": "waveshare-esp32-p4-wifi6-touch-lcd-7b",
+     "role": {
+      "en": "ESP32-P4 + DSI: more headroom, newer ESPHome support",
+      "hu": "ESP32-P4 + DSI: több tartalék, újabb ESPHome-támogatás"
+     }
+    }
+   ],
+   "accessories": {
+    "en": [
+     "5 V / 2 A USB-C supply or a PoE splitter with a documented 5 V output",
+     "printed bezel – see Mounting (pocket 193.56 × 111.36 mm is only a test-piece start)",
+     "short USB-C cable with an angled plug for the wall box"
+    ],
+    "hu": [
+     "5 V / 2 A USB-C táp vagy dokumentált 5 V-os kimenetű PoE-leválasztó",
+     "nyomtatott keret – lásd Beépítés (a 193,56 × 111,36 mm-es fészek csak próbatest-kiindulás)",
+     "rövid, hajlított dugós USB-C kábel a falidobozhoz"
+    ]
+   },
+   "wiring": {
+    "en": [
+     "No external wiring: display, touch (GT911 on I²C GPIO8/9, IRQ GPIO4) and the CH422G expander are on the board.",
+     "EXIO2 is a CH422G output, not GPIO2; GPIO21 already carries green video data."
+    ],
+    "hu": [
+     "Nincs külső bekötés: a kijelző, az érintés (GT911 az I²C GPIO8/9-en, IRQ GPIO4) és a CH422G bővítő a panelen van.",
+     "Az EXIO2 a CH422G kimenete, nem GPIO2; a GPIO21 már zöld videojelet visz."
+    ]
+   },
+   "limits": {
+    "en": "Touch is not tested by the atlas. The HA action from the button needs “Allow the device to perform Home Assistant actions” in the ESPHome integration options.",
+    "hu": "Az érintést az atlasz nem tesztelte. A gomb HA-művelete akkor működik, ha az ESPHome-integráció beállításaiban engedélyezed, hogy az eszköz Home Assistant-műveleteket hajtson végre."
+   },
+   "check": {
+    "en": "Flash, then press the button: the HA logbook shows exactly one light.toggle.",
+    "hu": "Feltöltés után nyomd meg a gombot: a HA naplójában pontosan egy light.toggle jelenik meg."
+   }
+  },
+  {
+   "id": "A2",
+   "task": null,
+   "yaml": "A2-battery-node.yaml",
+   "q": {
+    "en": "A battery-powered ESP32 sensor that lasts",
+    "hu": "Elemes / akkus ESP32 szenzor, ami sokáig bírja"
+   },
+   "keys": {
+    "en": [
+     "battery",
+     "batteries",
+     "powered",
+     "lipo",
+     "deep",
+     "sleep",
+     "solar",
+     "low",
+     "power"
+    ],
+    "hu": [
+     "elemes",
+     "akkus",
+     "akku",
+     "akkumulator",
+     "elem",
+     "lipo",
+     "alvas",
+     "melyalvas",
+     "napelemes",
+     "fogyasztas",
+     "telepes"
+    ]
+   },
+   "why": {
+    "en": "Battery life is decided by how long the radio is on, not by the chip alone. A small board with a built-in LiPo charger and deep sleep that wakes, measures, sends and sleeps again (here every 10 minutes) gets far more out of a cell than an always-on Wi-Fi node. The XIAO ESP32-C3 has a charger and is supported directly by ESPHome.",
+    "hu": "Az üzemidőt az dönti el, mennyi ideig jár a rádió, nem csak a lapka. Egy kis panel beépített LiPo-töltővel és mélyalvással – felébred, mér, küld, újra elalszik (itt 10 percenként) – sokkal többet hoz ki egy cellából, mint egy folyton bekapcsolt Wi-Fi-csomópont. A XIAO ESP32-C3-on van töltő, és az ESPHome közvetlenül támogatja."
+   },
+   "picks": [
+    {
+     "type": "board",
+     "id": "xiao-esp32c3",
+     "role": {
+      "en": "small, LiPo charger, deep sleep",
+      "hu": "kicsi, LiPo-töltő, mélyalvás"
+     }
+    },
+    {
+     "type": "module",
+     "id": "M001",
+     "role": {
+      "en": "SHT40: low current, fast measurement",
+      "hu": "SHT40: kis áram, gyors mérés"
+     }
+    },
+    {
+     "type": "board",
+     "id": "xiao-esp32c6",
+     "role": {
+      "en": "if you prefer a Zigbee/Thread end device later",
+      "hu": "ha később Zigbee/Thread végpontot szeretnél"
+     }
+    }
+   ],
+   "accessories": {
+    "en": [
+     "single-cell 3.7 V LiPo with protection",
+     "two 220 kΩ resistors for the 1:2 battery divider",
+     "optional: 100 nF capacitor from the divider midpoint to GND"
+    ],
+    "hu": [
+     "egycellás, védett 3,7 V-os LiPo",
+     "két 220 kΩ-os ellenállás az 1:2-es akkuosztóhoz",
+     "opcionális: 100 nF kondenzátor az osztó közepéről GND-re"
+    ]
+   },
+   "wiring": {
+    "en": [
+     "SHT40 VCC → 3V3, GND → GND, SDA → D4 (GPIO6), SCL → D5 (GPIO7)",
+     "Battery + → 220 kΩ → D1 (GPIO3) → 220 kΩ → GND"
+    ],
+    "hu": [
+     "SHT40 VCC → 3V3, GND → GND, SDA → D4 (GPIO6), SCL → D5 (GPIO7)",
+     "Akku + → 220 kΩ → D1 (GPIO3) → 220 kΩ → GND"
+    ]
+   },
+   "limits": {
+    "en": "The divider always draws a small current (about 10 µA at 4.2 V). During deep sleep OTA updates cannot reach the node; disable sleep from HA before updating. Real battery life depends on Wi-Fi signal and must be measured.",
+    "hu": "Az osztó állandóan fogyaszt egy kis áramot (4,2 V-on kb. 10 µA). Mélyalvás alatt az OTA-frissítés nem éri el a csomópontot; frissítés előtt kapcsold ki az alvást. A valós üzemidő a Wi-Fi-jeltől függ, mérni kell."
+   },
+   "check": {
+    "en": "Measure the current with a USB power meter or µA meter during sleep and during the 20 s awake window.",
+    "hu": "Mérd az áramot USB-teljesítménymérővel vagy µA-mérővel alvás alatt és a 20 másodperces ébrenléti ablakban."
+   }
+  },
+  {
+   "id": "A3",
+   "task": "tank-level",
+   "yaml": "A3-tank-level.yaml",
+   "q": {
+    "en": "Measure the water level in a tank",
+    "hu": "Tartály vízszintjének mérése"
+   },
+   "keys": {
+    "en": [
+     "tank",
+     "water",
+     "level",
+     "cistern",
+     "rainwater",
+     "barrel",
+     "fill"
+    ],
+    "hu": [
+     "tartaly",
+     "viz",
+     "vizszint",
+     "ciszterna",
+     "esovizgyujto",
+     "hordo",
+     "toltottseg",
+     "szint"
+    ]
+   },
+   "why": {
+    "en": "A sealed ultrasonic sensor looking down from the lid measures the distance to the water without touching it, so nothing corrodes in the tank. The A02YYUW has a UART output that ESPHome reads directly; the percentage is calculated from two measured distances (empty and full).",
+    "hu": "A fedélből lefelé néző, tokozott ultrahangos szenzor érintés nélkül méri a víz távolságát, így semmi sem korrodál a tartályban. Az A02YYUW UART-kimenetét az ESPHome közvetlenül olvassa; a százalékot két mért távolságból (üres és tele) számoljuk."
+   },
+   "picks": [
+    {
+     "type": "module",
+     "id": "R015",
+     "role": {
+      "en": "waterproof ultrasonic, UART",
+      "hu": "vízálló ultrahangos, UART"
+     }
+    },
+    {
+     "type": "module",
+     "id": "X013",
+     "role": {
+      "en": "JSN-SR04T: cheaper, larger dead zone",
+      "hu": "JSN-SR04T: olcsóbb, nagyobb holttér"
+     }
+    },
+    {
+     "type": "board",
+     "id": "esp32-devkitc-v4",
+     "role": {
+      "en": "reference board of the atlas",
+      "hu": "az atlasz referencia-panelje"
+     }
+    }
+   ],
+   "accessories": {
+    "en": [
+     "weatherproof box for the ESP32",
+     "cable gland for the sensor lead",
+     "5 V supply near the tank"
+    ],
+    "hu": [
+     "időjárásálló doboz az ESP32-nek",
+     "tömszelence a szenzorkábelhez",
+     "5 V-os táp a tartály közelében"
+    ]
+   },
+   "wiring": {
+    "en": [
+     "A02YYUW VCC → 3V3, GND → GND, TX → GPIO16 (ESP RX)",
+     "RX of the sensor left open: in this mode it sends readings by itself"
+    ],
+    "hu": [
+     "A02YYUW VCC → 3V3, GND → GND, TX → GPIO16 (ESP RX)",
+     "A szenzor RX-e szabadon marad: így magától küldi a méréseket"
+    ]
+   },
+   "limits": {
+    "en": "Keep the full-tank water surface outside the sensor's dead zone, and mount the sensor away from walls and inlets that cause echoes. Set empty_mm and full_mm from your own measurements.",
+    "hu": "A tele tartály vízfelszíne a szenzor holtterén kívül legyen, és a szenzort a faltól és a befolyótól távol szereld, mert visszhangot okoznak. Az empty_mm és full_mm értékét a saját mérésedből add meg."
+   },
+   "check": {
+    "en": "Hold a flat board at 50 cm and at 100 cm under the sensor: the distance must change by about 500 mm.",
+    "hu": "Tarts egy sík lapot 50 és 100 cm-re a szenzor alá: a távolság kb. 500 mm-t változzon."
+   }
+  },
+  {
+   "id": "A4",
+   "task": null,
+   "yaml": "A4-poe-node.yaml",
+   "q": {
+    "en": "A wired ESP32 with Ethernet and PoE",
+    "hu": "Vezetékes ESP32 Ethernettel és PoE-vel"
+   },
+   "keys": {
+    "en": [
+     "ethernet",
+     "poe",
+     "wired",
+     "lan",
+     "cable",
+     "rj45",
+     "network"
+    ],
+    "hu": [
+     "ethernet",
+     "poe",
+     "vezetekes",
+     "halozati",
+     "kabeles",
+     "lan",
+     "rj45",
+     "utp"
+    ]
+   },
+   "why": {
+    "en": "Where Wi-Fi is weak or a node must stay reliable (plant room, garage, cabinet), Ethernet removes the radio from the equation and PoE brings power on the same cable. The Olimex ESP32-POE-ISO has a galvanically isolated PoE supply and a ready ESPHome board definition.",
+    "hu": "Ahol gyenge a Wi-Fi, vagy a csomópontnak megbízhatónak kell lennie (gépház, garázs, szekrény), az Ethernet kiveszi a rádiót a képletből, a PoE pedig ugyanazon a kábelen hozza a tápot. Az Olimex ESP32-POE-ISO PoE-tápja galvanikusan leválasztott, és van kész ESPHome-paneldefiníciója."
+   },
+   "picks": [
+    {
+     "type": "board",
+     "id": "olimex-esp32-poe-iso",
+     "role": {
+      "en": "isolated PoE, LAN8720",
+      "hu": "leválasztott PoE, LAN8720"
+     }
+    },
+    {
+     "type": "board",
+     "id": "olimex-esp32-poe2",
+     "role": {
+      "en": "802.3at PoE, feeds external loads, not isolated",
+      "hu": "802.3at PoE, külső terhelést is táplál, nem leválasztott"
+     }
+    },
+    {
+     "type": "board",
+     "id": "waveshare-esp32-s3-eth",
+     "role": {
+      "en": "ESP32-S3 with Ethernet (check the PoE module option)",
+      "hu": "ESP32-S3 Ethernettel (nézd meg a PoE-modul opciót)"
+     }
+    },
+    {
+     "type": "board",
+     "id": "wt32-eth01",
+     "role": {
+      "en": "cheap Ethernet only, no PoE",
+      "hu": "olcsó, csak Ethernet, PoE nélkül"
+     }
+    }
+   ],
+   "accessories": {
+    "en": [
+     "802.3af/at PoE switch or injector",
+     "UEXT cable or four short wires to the sensor"
+    ],
+    "hu": [
+     "802.3af/at PoE-switch vagy injektor",
+     "UEXT-kábel vagy négy rövid vezeték a szenzorhoz"
+    ]
+   },
+   "wiring": {
+    "en": [
+     "SHT40 on the UEXT connector: SDA → GPIO13, SCL → GPIO16, VCC → 3V3, GND → GND",
+     "Ethernet RMII pins are reserved: GPIO12 (PHY power), 17, 18, 23 and the RMII data pins"
+    ],
+    "hu": [
+     "SHT40 az UEXT-csatlakozón: SDA → GPIO13, SCL → GPIO16, VCC → 3V3, GND → GND",
+     "Az Ethernet RMII-lábai foglaltak: GPIO12 (PHY-táp), 17, 18, 23 és az RMII-adatlábak"
+    ]
+   },
+   "limits": {
+    "en": "An Ethernet port alone does not mean PoE. On the non-isolated models never connect USB and a PoE-powered cable at the same time. GPIO12 is a strapping pin used as PHY power here (ESPHome warns about it).",
+    "hu": "Az Ethernet-port önmagában nem jelent PoE-t. A nem leválasztott modelleken soha ne csatlakoztass egyszerre USB-t és PoE-s kábelt. A GPIO12 strapping láb, itt a PHY tápját kapcsolja (az ESPHome figyelmeztet rá)."
+   },
+   "check": {
+    "en": "Unplug the Ethernet cable for 30 s: HA marks the device unavailable and it reconnects by itself.",
+    "hu": "Húzd ki az Ethernet-kábelt 30 másodpercre: a HA elérhetetlennek jelöli, majd magától visszacsatlakozik."
+   }
+  },
+  {
+   "id": "A5",
+   "task": "voice-audio",
+   "yaml": "A5-voice-satellite.yaml",
+   "q": {
+    "en": "A local voice assistant with ESP32",
+    "hu": "Helyi hangasszisztens ESP32-vel"
+   },
+   "keys": {
+    "en": [
+     "voice",
+     "assistant",
+     "assist",
+     "speech",
+     "microphone",
+     "wake",
+     "word",
+     "satellite",
+     "speaker"
+    ],
+    "hu": [
+     "hang",
+     "hangasszisztens",
+     "asszisztens",
+     "hangvezerles",
+     "beszed",
+     "mikrofon",
+     "ebreszto",
+     "szo",
+     "szatellit",
+     "hangszoro"
+    ]
+   },
+   "why": {
+    "en": "In Home Assistant the ESP32 is only the satellite: it records and plays audio, while speech recognition and the answer run in Assist on your server (locally with Whisper and Piper if you choose). The ATOM Echo is the smallest ready device for push-to-talk; the ESP32-S3-BOX-3 adds a screen and the official on-device wake word firmware.",
+    "hu": "Home Assistantban az ESP32 csak szatellit: hangot rögzít és lejátszik, a beszédfelismerés és a válasz a szervereden futó Assistban készül (ha úgy választod, helyben Whisperrel és Piperrel). Az ATOM Echo a legkisebb kész eszköz nyomógombos beszédhez; az ESP32-S3-BOX-3 kijelzőt és a hivatalos, eszközön futó ébresztőszavas firmware-t adja."
+   },
+   "picks": [
+    {
+     "type": "board",
+     "id": "m5stack-atom-echo",
+     "role": {
+      "en": "push-to-talk, smallest",
+      "hu": "nyomógombos, a legkisebb"
+     }
+    },
+    {
+     "type": "board",
+     "id": "esp32-s3-box-3",
+     "role": {
+      "en": "screen, wake word with the official firmware",
+      "hu": "kijelző, ébresztőszó a hivatalos firmware-rel"
+     }
+    }
+   ],
+   "accessories": {
+    "en": [
+     "Home Assistant with an Assist pipeline (local: Whisper + Piper add-ons)",
+     "USB-C supply"
+    ],
+    "hu": [
+     "Home Assistant Assist-folyamattal (helyben: Whisper + Piper kiegészítők)",
+     "USB-C táp"
+    ]
+   },
+   "wiring": {
+    "en": [
+     "No external wiring: microphone (GPIO23), amplifier (GPIO22), shared clock GPIO33/GPIO19 and the button (GPIO39) are inside."
+    ],
+    "hu": [
+     "Nincs külső bekötés: a mikrofon (GPIO23), az erősítő (GPIO22), a közös órajel GPIO33/GPIO19 és a gomb (GPIO39) belül van."
+    ]
+   },
+   "limits": {
+    "en": "The ATOM Echo speaker is small and quiet; wake word on this device needs the more demanding micro_wake_word setup. Recognition quality depends on the Assist pipeline, not on the ESP32.",
+    "hu": "Az ATOM Echo hangszórója kicsi és halk; ezen az eszközön az ébresztőszóhoz az igényesebb micro_wake_word beállítás kell. A felismerés minősége az Assist-folyamaton múlik, nem az ESP32-n."
+   },
+   "check": {
+    "en": "Hold the button and say “What time is it?”: the Assist debug view shows the recognised text and the answer.",
+    "hu": "Tartsd nyomva a gombot, és mondd: „Mennyi az idő?” – az Assist hibakereső nézete mutatja a felismert szöveget és a választ."
+   }
+  },
+  {
+   "id": "A6",
+   "task": "filament",
+   "yaml": "A6-filament-humidity.yaml",
+   "q": {
+    "en": "Monitor the humidity of my 3D printer filament",
+    "hu": "A 3D-nyomtató filament páratartalmának figyelése"
+   },
+   "keys": {
+    "en": [
+     "filament",
+     "dry",
+     "drybox",
+     "humidity",
+     "3d",
+     "printer",
+     "pla",
+     "petg",
+     "nylon"
+    ],
+    "hu": [
+     "filament",
+     "szaraz",
+     "szarito",
+     "paratartalom",
+     "para",
+     "nyomtato",
+     "3d",
+     "doboz",
+     "pla",
+     "petg"
+    ]
+   },
+   "why": {
+    "en": "Filament absorbs moisture slowly, so a dry box only works if you can see when the desiccant is used up. An SHT40 inside the box is accurate at low humidity and tiny enough to fit next to the spool; an alert above 20 % relative humidity tells you when to refresh the desiccant.",
+    "hu": "A filament lassan szívja magába a nedvességet, ezért a szárítódoboz csak akkor ér valamit, ha látod, mikor merült ki a nedvszívó. A dobozba tett SHT40 alacsony páratartalomnál is pontos, és elég kicsi ahhoz, hogy elférjen a tekercs mellett; a 20 % relatív páratartalom feletti jelzés mutatja, mikor kell cserélni a nedvszívót."
+   },
+   "picks": [
+    {
+     "type": "module",
+     "id": "M001",
+     "role": {
+      "en": "SHT40 humidity sensor",
+      "hu": "SHT40 páraérzékelő"
+     }
+    },
+    {
+     "type": "board",
+     "id": "xiao-esp32c3",
+     "role": {
+      "en": "small enough to mount on the lid",
+      "hu": "elég kicsi a fedélre szereléshez"
+     }
+    },
+    {
+     "type": "project",
+     "id": "P01",
+     "role": {
+      "en": "full step-by-step project with light sensor",
+      "hu": "teljes, lépésről lépésre projekt fénymérővel"
+     }
+    }
+   ],
+   "accessories": {
+    "en": [
+     "silica gel with colour indicator",
+     "short 4-wire cable through a sealed hole in the box"
+    ],
+    "hu": [
+     "színjelzős szilikagél",
+     "rövid 4 eres kábel tömített lyukon át a dobozba"
+    ]
+   },
+   "wiring": {
+    "en": [
+     "SHT40 VCC → 3V3, GND → GND, SDA → D4 (GPIO6), SCL → D5 (GPIO7)"
+    ],
+    "hu": [
+     "SHT40 VCC → 3V3, GND → GND, SDA → D4 (GPIO6), SCL → D5 (GPIO7)"
+    ]
+   },
+   "limits": {
+    "en": "Keep the ESP32 outside the box or far from the sensor: its heat lowers the measured humidity. The 20 % limit is a starting point; nylon needs a lower one.",
+    "hu": "Az ESP32 a dobozon kívül vagy a szenzortól távol legyen: a hője csökkenti a mért páratartalmat. A 20 %-os határ kiindulópont; a nejlonhoz alacsonyabb kell."
+   },
+   "check": {
+    "en": "Breathe on the sensor once: humidity jumps, then returns within minutes inside the closed box.",
+    "hu": "Lehelj egyszer a szenzorra: a páratartalom felugrik, majd a zárt dobozban perceken belül visszaáll."
+   }
+  }
+ ]
+}

@@ -6,6 +6,72 @@ import { catalog, moduleById, boardById, guide, LOCAL_PDF } from "@/lib/data";
 import { pageMeta } from "@/lib/meta";
 import { CertBadge, DiffBadge, LogicBadge, OriginBadge, StatusBadge, Section, Callout, fmtParam, supplyText } from "@/components/ui";
 import { ZoomImage } from "@/components/client/ZoomImage";
+import { Illustration } from "@/components/Hardware";
+
+const PATHS = [
+  ["esphome", "ESPHome (native API)"],
+  ["zha", "ZHA"],
+  ["z2m", "Zigbee2MQTT"],
+  ["mqtt", "MQTT"],
+  ["matter", "Matter"],
+  ["homekit", "HomeKit"],
+] as const;
+
+/** Integration paths are shown separately; null = not verified (never "no"). */
+function IntegrationBlock({ lang, m }: { lang: "en" | "hu"; m: Module }) {
+  const H = lang === "hu";
+  const ig = m.integration;
+  return (
+    <section className="mt-6 grid gap-4 md:grid-cols-2" aria-label={H ? "Home Assistant-kapcsolat" : "Home Assistant integration"}>
+      {ig && (
+        <div className="card p-4">
+          <h2 className="font-semibold text-navy-900">{H ? "Út a Home Assistantig" : "Paths into Home Assistant"}</h2>
+          <ul className="mt-2 space-y-1 text-sm">
+            {PATHS.map(([k, label]) => {
+              const v = ig[k];
+              return (
+                <li key={k} className="flex items-center justify-between gap-2">
+                  <span>{label}</span>
+                  <span className={`badge ${v === true ? "badge-ok" : v === false ? "badge-muted" : "badge-warn"}`}>{v === true ? (H ? "igen" : "yes") : v === false ? (H ? "nem" : "no") : H ? "nincs ellenőrizve" : "not verified"}</span>
+                </li>
+              );
+            })}
+            {ig.vendorApp && (
+              <li className="flex items-center justify-between gap-2">
+                <span>{H ? "Gyártói alkalmazás" : "Vendor app"}</span>
+                <span className="badge badge-muted">{ig.vendorApp}</span>
+              </li>
+            )}
+          </ul>
+          {ig.notes && <p className="mt-2 text-sm text-slate-700">{ig.notes[lang]}</p>}
+        </div>
+      )}
+      <div className="card space-y-3 p-4 text-sm">
+        {m.haExample && (
+          <div>
+            <h2 className="font-semibold text-navy-900">{H ? "Példa Home Assistantban" : "Home Assistant example"}</h2>
+            <p className="mt-1">{m.haExample[lang]}</p>
+          </div>
+        )}
+        {m.check && (
+          <div>
+            <h2 className="font-semibold text-navy-900">✓ {H ? "Ellenőrzési lépés" : "Verification step"}</h2>
+            <p className="mt-1">{m.check[lang]}</p>
+          </div>
+        )}
+        {m.esphomeDoc && (
+          <p>
+            📗{" "}
+            <a href={m.esphomeDoc} target="_blank" rel="noopener noreferrer">
+              {H ? "ESPHome-dokumentáció" : "ESPHome documentation"} ↗
+            </a>
+          </p>
+        )}
+        {m.depth === "brief" && <p className="text-slate-600">{H ? "Rövid kutatási lap: a hiányzó adat ismeretlen, nem nulla." : "Brief research sheet: a missing value is unknown, not zero."}</p>}
+      </div>
+    </section>
+  );
+}
 import { ModuleActions, ModuleNote } from "@/components/client/ModuleActions";
 import { CopyButton } from "@/components/client/CopyButton";
 
@@ -157,6 +223,13 @@ export default async function ModulePage({ params }: P) {
           />
         </div>
       )}
+
+      {m.drawing && (
+        <div className="mt-4">
+          <Illustration lang={lang} src={m.drawing} code={m.id} name={m.name} caption={`${m.id} · ${lang === "hu" ? "bekötési ábra a kiadványból (2. kiadás); a feltételek a lap szövegében" : "wiring figure from the publication (edition 2); conditions are in the sheet text"}`} />
+        </div>
+      )}
+      {(m.integration || m.haExample || m.check || m.esphomeDoc) && <IntegrationBlock lang={lang} m={m} />}
 
       {/* 2. parameters */}
       <Section id="params" title={t(lang, "module.params")}>

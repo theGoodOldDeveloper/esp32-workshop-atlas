@@ -1,0 +1,503 @@
+{
+ "approved": "2026-12-16",
+ "items": [
+  {
+   "id": "dwin-dmg80480c070-06w",
+   "code": "D023",
+   "name": "DWIN DMG80480C070_06W (7\" T5L)",
+   "vendor": "DWIN",
+   "kind": "uart-hmi",
+   "inch": 7,
+   "px": [
+    800,
+    480
+   ],
+   "tech": "TN",
+   "iface": "UART",
+   "driverIc": "T5L1 ASIC",
+   "touch": "resistive",
+   "touchIc": null,
+   "sd": true,
+   "buttons": null,
+   "hostRequired": {
+    "en": "Any MCU UART (TTL/CMOS, 10-pin 1.0 mm FPC, typ. 115200 baud); DWIN: no native ESPHome component – custom UART code (DGUS II protocol)",
+    "hu": "Bármely MCU UART-ja (TTL/CMOS, 10 tűs 1,0 mm-es FPC, jell. 115200 baud); DWIN: nincs natív ESPHome-komponens – egyedi UART-kód kell (DGUS II protokoll)"
+   },
+   "mech": {
+    "bodyMm": [
+     165,
+     100,
+     4
+    ],
+    "activeMm": [
+     154.08,
+     85.92
+    ],
+    "glassMm": null,
+    "holes": [],
+    "drawing": "https://ecdn6.globalso.com/upload/p/1355/source/2025-08/Datasheet-DMG80480C070_06W.zip"
+   },
+   "esphome": null,
+   "text": {
+    "summary": {
+     "en": "Thin 7\" 800×480 TN HMI module on DWIN's T5L ASIC with DGUS II firmware and 16 MB NOR flash for images/fonts; an ESP32 drives it over a serial link, typically at 115200 baud.",
+     "hu": "Vékony, 7\"-os, 800×480-as TN HMI-modul a DWIN T5L ASIC-jével, DGUS II firmware-rel és 16 MB NOR flash-sel képekhez/betűkészletekhez; egy ESP32 soros vonalon, jellemzően 115200 bauddal vezérli."
+    },
+    "limits": {
+     "en": "Touch is optional (no-touch or resistive versions); no ESPHome component, so integration needs a custom UART component; TN viewing angles; UI must be built in DGUS and loaded via SD card.",
+     "hu": "Az érintés opcionális (érintés nélküli vagy rezisztív változat); nincs ESPHome-komponens, ezért egyedi UART-komponens kell; TN betekintési szögek; a felületet DGUS-ban kell elkészíteni és SD-kártyáról betölteni."
+    }
+   },
+   "links": {
+    "product": "https://www.dwin-global.com/7-inch-hmi-tft-lcd-touch-display-modeldmg80480c070_06wcommercial-grade-product/",
+    "docs": "https://www.dwin-global.com/7-inch-hmi-tft-lcd-touch-display-modeldmg80480c070_06wcommercial-grade-product/",
+    "esphome": null
+   },
+   "src": [
+    {
+     "u": "https://www.dwin-global.com/7-inch-hmi-tft-lcd-touch-display-modeldmg80480c070_06wcommercial-grade-product/",
+     "t": "DWIN – DMG80480C070_06W product page",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "px",
+      "tech",
+      "driverIc",
+      "touch",
+      "iface",
+      "sd",
+      "mech",
+      "hostRequired"
+     ]
+    },
+    {
+     "u": "https://www.dwin-global.com/cheap-price-tft-lcd-panel-7-inch-hmi-tft-lcd-touch-dmg80480c070_06wcommercial-grade-dwin-product/",
+     "t": "DWIN – DMG80480C070_06W listing (outline dimensions)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "mech"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nextion-nx8048t070",
+   "code": "D022",
+   "name": "Nextion NX8048T070 (Basic 7\")",
+   "vendor": "Nextion (ITEAD)",
+   "kind": "uart-hmi",
+   "inch": 7,
+   "px": [
+    800,
+    480
+   ],
+   "tech": "TFT",
+   "iface": "UART",
+   "driverIc": null,
+   "touch": "resistive",
+   "touchIc": null,
+   "sd": true,
+   "buttons": null,
+   "hostRequired": {
+    "en": "Any ESP32 with a free hardware UART (3.3 V TTL, 4-pin 2.54 mm); ESPHome nextion display component",
+    "hu": "Bármely ESP32 szabad hardveres UART-tal (3,3 V TTL, 4 tűs 2,54 mm); ESPHome nextion kijelzőkomponens"
+   },
+   "mech": {
+    "bodyMm": [
+     181,
+     108,
+     9
+    ],
+    "activeMm": [
+     154.08,
+     85.92
+    ],
+    "glassMm": null,
+    "holes": [],
+    "drawing": "https://nextion.tech/datasheets/nx8048t070/"
+   },
+   "esphome": {
+    "platform": "nextion",
+    "model": null,
+    "st": "ver"
+   },
+   "text": {
+    "summary": {
+     "en": "7\" 800×480 resistive-touch Nextion Basic HMI with its own controller and 16 MB flash; the UI is built in Nextion Editor and an ESP32 running ESPHome talks to it over UART (default 9600 baud), including TFT uploads via tft_url.",
+     "hu": "7\"-os, 800×480-as rezisztív érintésű Nextion Basic HMI saját vezérlővel és 16 MB flash-sel; a felületet a Nextion Editorban kell megrajzolni, az ESPHome-ot futtató ESP32 UART-on (alapból 9600 baud) kommunikál vele, a TFT-feltöltést is beleértve (tft_url)."
+    },
+    "limits": {
+     "en": "Not an ESP32 board – needs a separate host; Basic series is not recommended for new designs (Enhanced NX8048K070 / Intelligent NX8048P070 are the successors); 510 mA at 5 V with full backlight.",
+     "hu": "Nem ESP32-es lap – külön gazdavezérlő kell; a Basic sorozat új tervekhez nem ajánlott (utódok: Enhanced NX8048K070 / Intelligent NX8048P070); teljes háttérfénynél 5 V-on 510 mA."
+    }
+   },
+   "links": {
+    "product": "https://nextion.tech/",
+    "docs": "https://nextion.tech/datasheets/nx8048t070/",
+    "esphome": "https://esphome.io/components/display/nextion/"
+   },
+   "src": [
+    {
+     "u": "https://nextion.tech/datasheets/nx8048t070/",
+     "t": "Nextion – NX8048T070 datasheet page",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "px",
+      "touch",
+      "sd",
+      "iface",
+      "mech",
+      "hostRequired"
+     ]
+    },
+    {
+     "u": "https://esphome.io/components/display/nextion/",
+     "t": "ESPHome – Nextion TFT LCD display component",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "esphome",
+      "hostRequired"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "waveshare-4-dsi-touch-c",
+   "code": "D024",
+   "name": "Waveshare 4-DSI-TOUCH-C",
+   "vendor": "Waveshare",
+   "kind": "bare-display",
+   "inch": 4,
+   "px": [
+    720,
+    720
+   ],
+   "tech": "IPS",
+   "iface": "DSI",
+   "driverIc": "JD9365",
+   "touch": "capacitive",
+   "touchIc": "GT928",
+   "sd": false,
+   "buttons": null,
+   "hostRequired": {
+    "en": "An ESP32-P4 host with a 2-lane MIPI-DSI connector (e.g. ESP32-P4-NANO, ESP32-P4-WIFI6, ESP32-P4-ETH) plus a 22-pin DSI FFC cable and 5 V power.",
+    "hu": "MIPI-DSI csatlakozós (2 sávos) ESP32-P4 gazdapanel kell (pl. ESP32-P4-NANO, ESP32-P4-WIFI6, ESP32-P4-ETH), 22 tűs DSI FFC-kábel és 5 V-os táp."
+   },
+   "mech": {
+    "bodyMm": null,
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": "https://files.waveshare.com/wiki/4-DSI-TOUCH-C/4-dsi-touch-c-20250726.pdf"
+   },
+   "esphome": {
+    "platform": "mipi_dsi",
+    "model": "WAVESHARE-4-DSI-TOUCH-C",
+    "st": "ver"
+   },
+   "text": {
+    "summary": {
+     "en": "4\" 720×720 IPS MIPI-DSI panel with 10-point capacitive touch (GT928) and optically bonded tempered glass; ESPHome drives it on an ESP32-P4 with the mipi_dsi model WAVESHARE-4-DSI-TOUCH-C. Round panel with an aluminium back cover.",
+     "hu": "4\"-os, 720×720-es IPS MIPI-DSI panel 10 pontos kapacitív érintéssel (GT928) és optikailag ragasztott edzett üveggel; ESPHome-ban ESP32-P4-en a mipi_dsi WAVESHARE-4-DSI-TOUCH-C modellel hajtható meg. Kerek panel alumínium hátlappal."
+    },
+    "limits": {
+     "en": "Draws about 0.3 A at 5 V, so power it properly; backlight is set over I2C (device 0x45, register 0x86 on the P4-NANO). Only ESP32-P4 hosts have MIPI-DSI.",
+     "hu": "5 V-on kb. 0,3 A-t vesz fel, megfelelő táp kell; a háttérfény I2C-n állítható (P4-NANO-n 0x45 eszköz, 0x86 regiszter). MIPI-DSI csak ESP32-P4 gazdán van."
+    }
+   },
+   "links": {
+    "product": null,
+    "docs": "https://www.waveshare.com/wiki/4-DSI-TOUCH-C",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": "https://files.waveshare.com/wiki/4-DSI-TOUCH-C/4-DSI-TOUCH-C_3d.zip"
+   },
+   "src": [
+    {
+     "u": "https://www.waveshare.com/wiki/4-DSI-TOUCH-C",
+     "t": "Waveshare wiki – 4-DSI-TOUCH-C",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "inch",
+      "px",
+      "tech",
+      "iface",
+      "driverIc",
+      "touchIc",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://esphome.io/components/display/mipi_dsi/",
+     "t": "ESPHome mipi_dsi",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "esphome"
+     ]
+    }
+   ],
+   "round": true
+  },
+  {
+   "id": "waveshare-7-5inch-e-paper-v2",
+   "code": "D021",
+   "name": "Waveshare 7.5inch e-Paper V2 (HAT / raw panel)",
+   "vendor": "Waveshare",
+   "kind": "epaper-panel",
+   "inch": 7.5,
+   "px": [
+    800,
+    480
+   ],
+   "tech": "ePaper",
+   "iface": "SPI",
+   "driverIc": "UC8179",
+   "touch": "none",
+   "touchIc": null,
+   "sd": false,
+   "buttons": null,
+   "hostRequired": {
+    "en": "Any ESP32 with a free SPI bus plus BUSY, RST and DC GPIOs, through the HAT driver board, the e-Paper ESP32 Driver Board or a 24-pin FPC adapter; 3.3 V logic.",
+    "hu": "Bármely ESP32 szabad SPI-busszal és BUSY, RST, DC GPIO-kkal – HAT illesztőpanelen, e-Paper ESP32 Driver Boardon vagy 24 tűs FPC-adapteren át; 3,3 V-os logika."
+   },
+   "mech": {
+    "bodyMm": [
+     170.2,
+     111.2,
+     1.18
+    ],
+    "activeMm": [
+     163.2,
+     97.92
+    ],
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   },
+   "esphome": {
+    "platform": "epaper_spi",
+    "model": "Waveshare-7.5in-V2",
+    "st": "ver"
+   },
+   "text": {
+    "summary": {
+     "en": "7.5\" 800×480 black/white e-paper (4 grey levels) with 4 s full, 1.5 s fast and 0.4 s partial refresh; a popular large ESPHome dashboard panel (epaper_spi model Waveshare-7.5in-V2).",
+     "hu": "7,5\"-os, 800×480-as fekete-fehér e-papír (4 szürkeárnyalat) 4 s teljes, 1,5 s gyors és 0,4 s részleges frissítéssel; népszerű nagy ESPHome-irányítópult-panel (epaper_spi modell: Waveshare-7.5in-V2)."
+    },
+    "limits": {
+     "en": "A full frame buffer needs a lot of RAM, so ESP8266 is not suitable; the BUSY pin must be configured with the right polarity or the panel can be damaged. V1 (640×384) and pre-09/2023 V2 panels need different drivers; do not use partial refresh forever without full refreshes.",
+     "hu": "A teljes képpufferhez sok RAM kell, ESP8266-tal nem megy; a BUSY lábat helyes polaritással kell beállítani, különben a panel károsodhat. A V1 (640×384) és a 2023/09 előtti V2 panelekhez más meghajtó kell; ne frissíts örökké csak részlegesen."
+    }
+   },
+   "links": {
+    "product": null,
+    "docs": "https://www.waveshare.com/wiki/7.5inch_e-Paper_HAT_Manual",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "src": [
+    {
+     "u": "https://www.waveshare.com/wiki/7.5inch_e-Paper_HAT_Manual",
+     "t": "Waveshare wiki – 7.5inch e-Paper HAT Manual",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "inch",
+      "px",
+      "tech",
+      "iface",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://esphome.io/components/display/epaper_spi/",
+     "t": "ESPHome epaper_spi",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "esphome",
+      "driverIc"
+     ]
+    }
+   ],
+   "variants": [
+    "raw panel 170.2×111.2×1.18 mm",
+    "HAT (driver board 65.0×30.2 mm, screen assembly 177.2×118.2 mm)"
+   ]
+  },
+  {
+   "id": "waveshare-7-dsi-touch-a",
+   "code": "D018",
+   "name": "Waveshare 7-DSI-TOUCH-A",
+   "vendor": "Waveshare",
+   "kind": "bare-display",
+   "inch": 7,
+   "px": [
+    720,
+    1280
+   ],
+   "tech": "IPS",
+   "iface": "DSI",
+   "driverIc": "ILI9881",
+   "touch": "capacitive",
+   "touchIc": "GT9271",
+   "sd": false,
+   "buttons": null,
+   "hostRequired": {
+    "en": "An ESP32-P4 host with a 2-lane MIPI-DSI connector (e.g. ESP32-P4-NANO, ESP32-P4-WIFI6, ESP32-P4-ETH) plus a 22-pin DSI FFC cable and 5 V power.",
+    "hu": "MIPI-DSI csatlakozós (2 sávos) ESP32-P4 gazdapanel kell (pl. ESP32-P4-NANO, ESP32-P4-WIFI6, ESP32-P4-ETH), 22 tűs DSI FFC-kábel és 5 V-os táp."
+   },
+   "mech": {
+    "bodyMm": null,
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": "https://files.waveshare.com/wiki/7-DSI-TOUCH-A/7-DSI-Touch-A-Size.pdf"
+   },
+   "esphome": {
+    "platform": "mipi_dsi",
+    "model": "WAVESHARE-7-DSI-TOUCH-A",
+    "st": "ver"
+   },
+   "text": {
+    "summary": {
+     "en": "7\" 720×1280 IPS MIPI-DSI panel with 10-point capacitive touch (GT9271) and optically bonded tempered glass; ESPHome drives it on an ESP32-P4 with the mipi_dsi model WAVESHARE-7-DSI-TOUCH-A. Anti-fingerprint coated glass.",
+     "hu": "7\"-os, 720×1280-es IPS MIPI-DSI panel 10 pontos kapacitív érintéssel (GT9271) és optikailag ragasztott edzett üveggel; ESPHome-ban ESP32-P4-en a mipi_dsi WAVESHARE-7-DSI-TOUCH-A modellel hajtható meg. Ujjlenyomat-taszító bevonatú üveg."
+    },
+    "limits": {
+     "en": "Draws about 0.5 A at 5 V, so power it properly; backlight is set over I2C (device 0x45, register 0x86 on the P4-NANO). Only ESP32-P4 hosts have MIPI-DSI.",
+     "hu": "5 V-on kb. 0,5 A-t vesz fel, megfelelő táp kell; a háttérfény I2C-n állítható (P4-NANO-n 0x45 eszköz, 0x86 regiszter). MIPI-DSI csak ESP32-P4 gazdán van."
+    }
+   },
+   "links": {
+    "product": null,
+    "docs": "https://www.waveshare.com/wiki/7-DSI-TOUCH-A",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "src": [
+    {
+     "u": "https://www.waveshare.com/wiki/7-DSI-TOUCH-A",
+     "t": "Waveshare wiki – 7-DSI-TOUCH-A",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "inch",
+      "px",
+      "tech",
+      "iface",
+      "driverIc",
+      "touchIc",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://esphome.io/components/display/mipi_dsi/",
+     "t": "ESPHome mipi_dsi",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "waveshare-8-dsi-touch-a",
+   "code": "D017",
+   "name": "Waveshare 8-DSI-TOUCH-A",
+   "vendor": "Waveshare",
+   "kind": "bare-display",
+   "inch": 8,
+   "px": [
+    800,
+    1280
+   ],
+   "tech": "IPS",
+   "iface": "DSI",
+   "driverIc": "JD9365",
+   "touch": "capacitive",
+   "touchIc": "GT9271",
+   "sd": false,
+   "buttons": null,
+   "hostRequired": {
+    "en": "An ESP32-P4 host with a 2-lane MIPI-DSI connector (e.g. ESP32-P4-NANO, ESP32-P4-WIFI6, ESP32-P4-ETH) plus a 22-pin DSI FFC cable and 5 V power.",
+    "hu": "MIPI-DSI csatlakozós (2 sávos) ESP32-P4 gazdapanel kell (pl. ESP32-P4-NANO, ESP32-P4-WIFI6, ESP32-P4-ETH), 22 tűs DSI FFC-kábel és 5 V-os táp."
+   },
+   "mech": {
+    "bodyMm": null,
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": "https://files.waveshare.com/wiki/8-DSI-TOUCH-A/8-DSI-LCD-A-Size-20251025.pdf"
+   },
+   "esphome": {
+    "platform": "mipi_dsi",
+    "model": "WAVESHARE-8-DSI-TOUCH-A",
+    "st": "ver"
+   },
+   "text": {
+    "summary": {
+     "en": "8\" 800×1280 IPS MIPI-DSI panel with 10-point capacitive touch (GT9271) and optically bonded tempered glass; ESPHome drives it on an ESP32-P4 with the mipi_dsi model WAVESHARE-8-DSI-TOUCH-A.",
+     "hu": "8\"-os, 800×1280-es IPS MIPI-DSI panel 10 pontos kapacitív érintéssel (GT9271) és optikailag ragasztott edzett üveggel; ESPHome-ban ESP32-P4-en a mipi_dsi WAVESHARE-8-DSI-TOUCH-A modellel hajtható meg."
+    },
+    "limits": {
+     "en": "Draws about 0.8 A at 5 V, so power it properly; backlight is set over I2C (device 0x45, register 0x86 on the P4-NANO). Only ESP32-P4 hosts have MIPI-DSI.",
+     "hu": "5 V-on kb. 0,8 A-t vesz fel, megfelelő táp kell; a háttérfény I2C-n állítható (P4-NANO-n 0x45 eszköz, 0x86 regiszter). MIPI-DSI csak ESP32-P4 gazdán van."
+    }
+   },
+   "links": {
+    "product": null,
+    "docs": "https://www.waveshare.com/wiki/8-DSI-TOUCH-A",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": "https://files.waveshare.com/wiki/8-DSI-TOUCH-A/8-DSI-LCD-A-Size-20251025-DWG.zip"
+   },
+   "src": [
+    {
+     "u": "https://www.waveshare.com/wiki/8-DSI-TOUCH-A",
+     "t": "Waveshare wiki – 8-DSI-TOUCH-A",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "inch",
+      "px",
+      "tech",
+      "iface",
+      "driverIc",
+      "touchIc",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://esphome.io/components/display/mipi_dsi/",
+     "t": "ESPHome mipi_dsi",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "esphome"
+     ]
+    }
+   ]
+  }
+ ]
+}

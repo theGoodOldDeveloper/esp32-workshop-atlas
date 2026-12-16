@@ -1,0 +1,38 @@
+<svg width="520" height="235" preserveAspectRatio="xMinYMin meet" viewBox="0 0 520 235" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	
+	
+	<clipPath id="clip">
+		<rect x="0" y="0" width="520" height="235"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-235)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="2" y="6" width="137" height="223" rx="9" ry="9" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(6%,16%,25%); fill-rule: evenodd;"/>
+			<text x="34.982499999999995" y="122" style="font-family: Helvetica-Bold; font-size: 15px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,244) scale(1,-1)">ESP32-S3</text>
+			<rect x="138" y="206" width="40" height="2" rx="2" ry="2" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(83%,31%,13%); fill-rule: evenodd;"/>
+			<circle cx="141" cy="207" r="3" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(83%,31%,13%); fill-rule: evenodd;"/>
+			<rect x="176" y="191" width="340" height="36" rx="5" ry="5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,43%,43%); fill-rule: evenodd;"/>
+			<text x="211.1865" y="205" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,410) scale(1,-1)">RGB clock</text>
+			<text x="309.75" y="205" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,410) scale(1,-1)">PCLK 7   DE 5   HSYNC 46   VSYNC 3</text>
+			<rect x="138" y="160" width="40" height="2" rx="2" ry="2" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(83%,31%,13%); fill-rule: evenodd;"/>
+			<circle cx="141" cy="161" r="3" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(83%,31%,13%); fill-rule: evenodd;"/>
+			<rect x="176" y="145" width="340" height="36" rx="5" ry="5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,36%,67%); fill-rule: evenodd;"/>
+			<text x="213.942" y="159" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,318) scale(1,-1)">I2C touch</text>
+			<text x="346.705" y="159" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,318) scale(1,-1)">SDA 8   SCL 9   IRQ 4</text>
+			<rect x="138" y="114" width="40" height="2" rx="2" ry="2" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(83%,31%,13%); fill-rule: evenodd;"/>
+			<circle cx="141" cy="115" r="3" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(83%,31%,13%); fill-rule: evenodd;"/>
+			<rect x="176" y="99" width="340" height="36" rx="5" ry="5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,43%,43%); fill-rule: evenodd;"/>
+			<text x="217.605" y="113" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,226) scale(1,-1)">CH422G</text>
+			<text x="329.75" y="113" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,226) scale(1,-1)">EXIO1 TP_RST   EXIO2 DISP</text>
+			<rect x="138" y="68" width="40" height="2" rx="2" ry="2" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(83%,31%,13%); fill-rule: evenodd;"/>
+			<circle cx="141" cy="69" r="3" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(83%,31%,13%); fill-rule: evenodd;"/>
+			<rect x="176" y="53" width="340" height="36" rx="5" ry="5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,36%,67%); fill-rule: evenodd;"/>
+			<text x="221.587" y="67" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,134) scale(1,-1)">USB-C</text>
+			<text x="369.21" y="67" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,134) scale(1,-1)">5 V   /   USB</text>
+			<rect x="138" y="22" width="40" height="2" rx="2" ry="2" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(83%,31%,13%); fill-rule: evenodd;"/>
+			<circle cx="141" cy="23" r="3" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(83%,31%,13%); fill-rule: evenodd;"/>
+			<rect x="176" y="7" width="340" height="36" rx="5" ry="5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,43%,43%); fill-rule: evenodd;"/>
+			<text x="213.942" y="21" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,42) scale(1,-1)">RGB data</text>
+			<text x="342.54" y="21" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,42) scale(1,-1)">R 5 bit   G 6 bit   B 5 bit</text>
+		</g>
+	</g>
+</svg>

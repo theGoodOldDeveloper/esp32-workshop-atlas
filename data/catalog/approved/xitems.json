@@ -1,0 +1,1792 @@
+{
+ "approved": "2026-12-16",
+ "items": [
+  {
+   "id": "X001",
+   "name": "AHT10",
+   "chip": "AHT10",
+   "vendor": "Aosong (ASAIR)",
+   "kind": "component",
+   "category": "temp-humidity",
+   "q": [
+    "temperature",
+    "humidity"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x38"
+   ],
+   "supply": {
+    "min": 1.8,
+    "max": 3.6
+   },
+   "logic": "3.3",
+   "esphome": {
+    "platform": "aht10",
+    "doc": "https://esphome.io/components/sensor/aht10/",
+    "status": "active"
+   },
+   "integration": {
+    "esphome": true,
+    "zha": null,
+    "z2m": null,
+    "mqtt": null,
+    "matter": null,
+    "homekit": null,
+    "vendorApp": null,
+    "notes": {
+     "en": "Sensor chip on an ESP board; reaches Home Assistant through the ESPHome native API. Same platform as AHT20 (variant option).",
+     "hu": "ESP-panelre kötött érzékelő; a Home Assistantba az ESPHome natív API-ján jut el. Ugyanaz a platform, mint az AHT20-nál (variant beállítás)."
+    }
+   },
+   "text": {
+    "summary": {
+     "en": "Low-cost I²C temperature and humidity chip from Aosong, the predecessor of the AHT20; ESPHome handles both with the aht10 platform.",
+     "hu": "Olcsó, I²C-s hő- és páratartalom-mérő chip az Aosongtól, az AHT20 elődje; az ESPHome mindkettőt az aht10 platformmal kezeli."
+    },
+    "haExample": {
+     "en": "Pantry or wardrobe humidity: alert in Home Assistant when relative humidity stays above a threshold for an hour.",
+     "hu": "Kamra vagy gardrób páratartalma: Home Assistant-riasztás, ha a relatív páratartalom egy órán át a küszöb fölött marad."
+    },
+    "limits": {
+     "en": "The bare chip is rated 1.8–3.6 V; boards sold as AHT10 sometimes need variant: AHT20 to read correctly. A measurement blocks for tens of milliseconds, which ESPHome logs as a warning.",
+     "hu": "A chip 1,8–3,6 V-os; az AHT10 néven árult panelek egy részéhez variant: AHT20 kell a helyes olvasáshoz. Egy mérés néhányszor tíz ms-ig blokkol, ezt az ESPHome figyelmeztetésként naplózza."
+    },
+    "check": {
+     "en": "Run an I²C scan: the device must answer at 0x38; if it is found but readings fail, switch the variant to AHT20.",
+     "hu": "Futtass I²C-keresést: az eszköznek a 0x38 címen kell válaszolnia; ha megvan, de az olvasás hibás, állítsd a variantot AHT20-ra."
+    }
+   },
+   "related": [
+    "M003"
+   ],
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/aht10/",
+     "t": "ESPHome – AHT10 Temperature+Humidity Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "esphome",
+      "bus",
+      "q"
+     ]
+    },
+    {
+     "u": "https://server4.eca.ir/eshop/AHT10/Aosong_AHT10_en_draft_0c.pdf",
+     "t": "Aosong AHT10 datasheet (English draft 0c, mirror linked from Linux kernel docs)",
+     "st": "ds",
+     "d": "2026-12-16",
+     "f": [
+      "supply",
+      "addresses"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "X002",
+   "name": "HTU21D / Si7021 / SHT21",
+   "chip": "HTU21D / Si7021 / SHT21",
+   "vendor": null,
+   "kind": "component",
+   "category": "temp-humidity",
+   "q": [
+    "temperature",
+    "humidity"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [],
+   "supply": null,
+   "logic": null,
+   "esphome": {
+    "platform": "htu21d",
+    "doc": "https://esphome.io/components/sensor/htu21d/",
+    "status": "active"
+   },
+   "integration": {
+    "esphome": true,
+    "zha": null,
+    "z2m": null,
+    "mqtt": null,
+    "matter": null,
+    "homekit": null,
+    "vendorApp": null,
+    "notes": {
+     "en": "Sensor chip on an ESP board; reaches Home Assistant through the ESPHome native API. One platform covers three chip families via the model option.",
+     "hu": "ESP-panelre kötött érzékelő; a Home Assistantba az ESPHome natív API-ján jut el. Egy platform három chipcsaládot fed le a model beállítással."
+    }
+   },
+   "text": {
+    "summary": {
+     "en": "Three compatible I²C humidity/temperature chips (TE HTU21D, Silicon Labs Si7021, Sensirion SHT21) read by a single ESPHome platform; the optional heater value is also exposed.",
+     "hu": "Három kompatibilis I²C-s pára- és hőmérséklet-chip (TE HTU21D, Silicon Labs Si7021, Sensirion SHT21), amelyeket egyetlen ESPHome-platform olvas; az opcionális fűtés értéke is lekérdezhető."
+    },
+    "haExample": {
+     "en": "Bathroom humidity rise starts the extractor fan; a falling trend turns it off after a delay.",
+     "hu": "A fürdőszobai páranövekedés elindítja az elszívót, a csökkenő trend késleltetve leállítja."
+    },
+    "limits": {
+     "en": "Boards are often mislabelled; ESPHome suggests trying the HTU21D model if I²C errors appear. Supply range differs by chip and was not checked here.",
+     "hu": "A paneleket gyakran rosszul feliratozzák; I²C-hiba esetén az ESPHome a HTU21D modell kipróbálását javasolja. A tápfeszültség-tartomány chipenként eltér, itt nem ellenőriztük."
+    },
+    "check": {
+     "en": "Set model: to the chip printed on the board, compare with a reference hygrometer for 30 minutes, then try another model if readings are off.",
+     "hu": "Állítsd a model értékét a panelen olvasható chipre, 30 percig vesd össze egy referencia-páramérővel, és eltérésnél próbálj másik modellt."
+    }
+   },
+   "related": [
+    "M001",
+    "M002"
+   ],
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/htu21d/",
+     "t": "ESPHome – HTU21D | Si7021 | SHT21",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "esphome",
+      "bus",
+      "q"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "X003",
+   "name": "HDC1080",
+   "chip": "HDC1080",
+   "vendor": "Texas Instruments",
+   "kind": "component",
+   "category": "temp-humidity",
+   "q": [
+    "temperature",
+    "humidity"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x40"
+   ],
+   "supply": {
+    "min": 2.7,
+    "max": 5.5
+   },
+   "logic": "3.3-5",
+   "esphome": {
+    "platform": "hdc1080",
+    "doc": "https://esphome.io/components/sensor/hdc1080/",
+    "status": "active"
+   },
+   "integration": {
+    "esphome": true,
+    "zha": null,
+    "z2m": null,
+    "mqtt": null,
+    "matter": null,
+    "homekit": null,
+    "vendorApp": null,
+    "notes": {
+     "en": "Sensor chip on an ESP board; reaches Home Assistant through the ESPHome native API.",
+     "hu": "ESP-panelre kötött érzékelő; a Home Assistantba az ESPHome natív API-ján jut el."
+    }
+   },
+   "text": {
+    "summary": {
+     "en": "TI digital humidity and temperature sensor (typ. ±2 % RH, ±0.2 °C) with a fixed I²C address and a wide 2.7–5.5 V supply.",
+     "hu": "A TI digitális pára- és hőmérséklet-érzékelője (jellemzően ±2% RH, ±0,2 °C), fix I²C-címmel és széles, 2,7–5,5 V-os tápfeszültséggel."
+    },
+    "haExample": {
+     "en": "Room climate card in Home Assistant with temperature, humidity and a calculated dew point template sensor.",
+     "hu": "Szobaklíma-kártya Home Assistantban hőmérséklettel, páratartalommal és egy számított harmatpont-sablonérzékelővel."
+    },
+    "limits": {
+     "en": "The address 0x40 is fixed, so only one per bus; ESPHome does not switch on the built-in heater. TI lists newer HDC2080/HDC302x parts.",
+     "hu": "A 0x40-es cím fix, így buszonként csak egy lehet; az ESPHome nem kapcsolja be a beépített fűtést. A TI újabb HDC2080/HDC302x típusokat is kínál."
+    },
+    "check": {
+     "en": "Read it in the open and inside the final case for 20 minutes each; a constant offset shows self-heating from the enclosure.",
+     "hu": "Mérd 20–20 percig nyitottan és a végleges házban; az állandó eltérés a ház saját melegedését mutatja."
+    }
+   },
+   "related": [
+    "M001"
+   ],
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/hdc1080/",
+     "t": "ESPHome – HDC1080 Temperature+Humidity Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "esphome",
+      "bus"
+     ]
+    },
+    {
+     "u": "https://www.ti.com/lit/ds/symlink/hdc1080.pdf",
+     "t": "TI HDC1080 datasheet (SNAS672A)",
+     "st": "ds",
+     "d": "2026-12-16",
+     "f": [
+      "supply",
+      "addresses"
+     ]
+    },
+    {
+     "u": "https://www.ti.com/product/HDC1080",
+     "t": "TI HDC1080 product page",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "X004",
+   "name": "DHT12",
+   "chip": "DHT12",
+   "vendor": "Aosong (ASAIR)",
+   "kind": "component",
+   "category": "temp-humidity",
+   "q": [
+    "temperature",
+    "humidity"
+   ],
+   "bus": [
+    "i2c",
+    "onewire"
+   ],
+   "addresses": [
+    "0x5C"
+   ],
+   "supply": {
+    "min": 2.7,
+    "max": 5.5
+   },
+   "logic": null,
+   "esphome": {
+    "platform": "dht12",
+    "doc": "https://esphome.io/components/sensor/dht12/",
+    "status": "active"
+   },
+   "integration": {
+    "esphome": true,
+    "zha": null,
+    "z2m": null,
+    "mqtt": null,
+    "matter": null,
+    "homekit": null,
+    "vendorApp": null,
+    "notes": {
+     "en": "Sensor chip on an ESP board; reaches Home Assistant through the ESPHome native API. ESPHome reads it only over I²C.",
+     "hu": "ESP-panelre kötött érzékelő; a Home Assistantba az ESPHome natív API-ján jut el. Az ESPHome csak I²C-n olvassa."
+    }
+   },
+   "text": {
+    "summary": {
+     "en": "Aosong sensor in the DHT form factor that can talk either I²C or a single-wire bus; ESPHome's dht12 platform uses the I²C mode.",
+     "hu": "DHT-tokozású Aosong-érzékelő, amely I²C-n vagy egyvezetékes buszon is kommunikál; az ESPHome dht12 platformja az I²C módot használja."
+    },
+    "haExample": {
+     "en": "Simple climate logging in a shed or attic, with a long-term statistics graph in Home Assistant.",
+     "hu": "Egyszerű klímanaplózás fészerben vagy padláson, hosszú távú statisztikai grafikonnal Home Assistantban."
+    },
+    "limits": {
+     "en": "The bus mode is latched at power-up by the SCL level, so a DHT11-style single-wire wiring will not work with the dht12 platform. Some sellers label it AM2320.",
+     "hu": "A buszmódot bekapcsoláskor az SCL szintje rögzíti, ezért a DHT11-es egyvezetékes bekötés nem működik a dht12 platformmal. Egyes árusok AM2320-ként hirdetik."
+    },
+    "check": {
+     "en": "Power it with SDA/SCL pulled up, scan the bus and confirm a device at 0x5C before adding the sensor.",
+     "hu": "Felhúzott SDA/SCL mellett kapcsold be, futtass buszkeresést, és a 0x5C címen ellenőrizd az eszközt, mielőtt felveszed az érzékelőt."
+    }
+   },
+   "related": [
+    "M004"
+   ],
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/dht12/",
+     "t": "ESPHome – DHT12 Temperature+Humidity Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "esphome",
+      "bus"
+     ]
+    },
+    {
+     "u": "https://atta.szlcsc.com/upload/public/pdf/source/20161112/1478931641580.pdf",
+     "t": "Aosong DHT12 datasheet (Chinese, distributor-hosted copy)",
+     "st": "ds",
+     "d": "2026-12-16",
+     "f": [
+      "supply",
+      "bus"
+     ]
+    },
+    {
+     "u": "https://github.com/RobTillaart/DHT12",
+     "t": "RobTillaart DHT12 Arduino library",
+     "st": "community",
+     "d": "2026-12-16",
+     "f": [
+      "addresses"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "X005",
+   "name": "MS5611",
+   "chip": "MS5611-01BA03",
+   "vendor": "TE Connectivity (MEAS)",
+   "kind": "component",
+   "category": "temp-humidity",
+   "q": [
+    "pressure",
+    "temperature"
+   ],
+   "bus": [
+    "i2c",
+    "spi"
+   ],
+   "addresses": [
+    "0x76",
+    "0x77"
+   ],
+   "supply": {
+    "min": 1.8,
+    "max": 3.6
+   },
+   "logic": "3.3",
+   "esphome": {
+    "platform": "ms5611",
+    "doc": "https://esphome.io/components/sensor/ms5611/",
+    "status": "active"
+   },
+   "integration": {
+    "esphome": true,
+    "zha": null,
+    "z2m": null,
+    "mqtt": null,
+    "matter": null,
+    "homekit": null,
+    "vendorApp": null,
+    "notes": {
+     "en": "Sensor chip on an ESP board; reaches Home Assistant through the ESPHome native API. ESPHome uses I²C only.",
+     "hu": "ESP-panelre kötött érzékelő; a Home Assistantba az ESPHome natív API-ján jut el. Az ESPHome csak I²C-t használ."
+    }
+   },
+   "text": {
+    "summary": {
+     "en": "High-resolution barometric pressure sensor (10–1200 mbar operating range, 24-bit ADC) from TE, popular on altimeter and drone boards.",
+     "hu": "Nagy felbontású légnyomásmérő (10–1200 mbar működési tartomány, 24 bites ADC) a TE-től, magasságmérő és drónpanelek kedvelt érzékelője."
+    },
+    "haExample": {
+     "en": "Weather-trend card: a statistics sensor on the 3-hour pressure change flags an approaching front.",
+     "hu": "Időjárástrend-kártya: a 3 órás nyomásváltozásra épülő statisztikai érzékelő jelzi a közeledő frontot."
+    },
+    "limits": {
+     "en": "The CSB pin sets the address LSB (0x76/0x77) and must not float; the chip is 3.6 V maximum. It reports station pressure, not sea-level pressure.",
+     "hu": "A CSB láb adja a cím legalsó bitjét (0x76/0x77), nem maradhat lebegve; a chip legfeljebb 3,6 V-os. Állomásnyomást mér, nem tengerszintre átszámítottat."
+    },
+    "check": {
+     "en": "Scan the bus: if the module answers at 0x76, set address: 0x76 (ESPHome defaults to 0x77).",
+     "hu": "Futtass buszkeresést: ha a modul a 0x76 címen válaszol, állítsd be az address: 0x76 értéket (az ESPHome alapértéke 0x77)."
+    }
+   },
+   "related": [
+    "M005",
+    "M006",
+    "R009",
+    "R007"
+   ],
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/ms5611/",
+     "t": "ESPHome – MS5611 Atmospheric Pressure Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "esphome",
+      "addresses"
+     ]
+    },
+    {
+     "u": "https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocNm=MS5611-01BA03&DocType=Data+Sheet&DocLang=English",
+     "t": "TE MS5611-01BA03 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "f": [
+      "supply",
+      "addresses",
+      "bus"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "X006",
+   "name": "BMP085",
+   "chip": "BMP085",
+   "vendor": "Bosch Sensortec",
+   "kind": "component",
+   "category": "temp-humidity",
+   "q": [
+    "pressure",
+    "temperature"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x77"
+   ],
+   "supply": {
+    "min": 1.8,
+    "max": 3.6
+   },
+   "logic": "3.3",
+   "esphome": {
+    "platform": "bmp085",
+    "doc": "https://esphome.io/components/sensor/bmp085/",
+    "status": "active"
+   },
+   "integration": {
+    "esphome": true,
+    "zha": null,
+    "z2m": null,
+    "mqtt": null,
+    "matter": null,
+    "homekit": null,
+    "vendorApp": null,
+    "notes": {
+     "en": "Sensor chip on an ESP board; reaches Home Assistant through the ESPHome native API. The same platform reads the BMP180.",
+     "hu": "ESP-panelre kötött érzékelő; a Home Assistantba az ESPHome natív API-ján jut el. Ugyanez a platform a BMP180-at is olvassa."
+    }
+   },
+   "text": {
+    "summary": {
+     "en": "Early Bosch barometric pressure and temperature sensor (300–1100 hPa); ESPHome's bmp085 platform also covers its successor, the BMP180.",
+     "hu": "A Bosch korai légnyomás- és hőmérséklet-érzékelője (300–1100 hPa); az ESPHome bmp085 platformja az utódját, a BMP180-at is kezeli."
+    },
+    "haExample": {
+     "en": "Reusing an old weather-station board to log pressure into Home Assistant history.",
+     "hu": "Régi időjárásállomás-panel újrahasznosítása a légnyomás Home Assistant-előzményekbe naplózására."
+    },
+    "limits": {
+     "en": "No humidity; BMP280/BME280 need different platforms. Accuracy is ±2.5 hPa max per the Bosch flyer.",
+     "hu": "Páratartalmat nem mér; a BMP280/BME280 más platformot igényel. A Bosch ismertetője szerint a pontosság legfeljebb ±2,5 hPa."
+    },
+    "check": {
+     "en": "Confirm the chip marking (BMP085/BMP180 vs BMP280) before choosing the platform; a BMP280 will not answer the bmp085 driver correctly.",
+     "hu": "Platformválasztás előtt ellenőrizd a chip feliratát (BMP085/BMP180 vagy BMP280); a BMP280 nem működik helyesen a bmp085 meghajtóval."
+    }
+   },
+   "related": [
+    "M006"
+   ],
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/bmp085/",
+     "t": "ESPHome – BMP085 Temperature+Pressure Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "esphome",
+      "addresses"
+     ]
+    },
+    {
+     "u": "https://about.caricoos.org/wp-content/uploads/2016/10/BOSCH_BMP085.pdf",
+     "t": "Bosch Sensortec BMP085 flyer (third-party-hosted copy)",
+     "st": "ds",
+     "d": "2026-12-16",
+     "f": [
+      "supply"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "X007",
+   "name": "SDP3x / SDP800",
+   "chip": "SDP31 / SDP32 / SDP8xx",
+   "vendor": "Sensirion",
+   "kind": "component",
+   "category": "air-quality",
+   "q": [
+    "pressure"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x21",
+    "0x22",
+    "0x23",
+    "0x25",
+    "0x26"
+   ],
+   "supply": {
+    "min": 2.7,
+    "max": 5.5
+   },
+   "logic": null,
+   "esphome": {
+    "platform": "sdp3x",
+    "doc": "https://esphome.io/components/sensor/sdp3x/",
+    "status": "active"
+   },
+   "integration": {
+    "esphome": true,
+    "zha": null,
+    "z2m": null,
+    "mqtt": null,
+    "matter": null,
+    "homekit": null,
+    "vendorApp": null,
+    "notes": {
+     "en": "Sensor chip on an ESP board; reaches Home Assistant through the ESPHome native API.",
+     "hu": "ESP-panelre kötött érzékelő; a Home Assistantba az ESPHome natív API-ján jut el."
+    }
+   },
+   "text": {
+    "summary": {
+     "en": "Sensirion differential pressure sensors (SDP31 ±500 Pa, SDP32 ±125 Pa, SDP8xx tube/manifold versions) for airflow and filter monitoring.",
+     "hu": "A Sensirion különbségi nyomásérzékelői (SDP31 ±500 Pa, SDP32 ±125 Pa, SDP8xx csöves/elosztós kivitelek) légáram- és szűrőfigyeléshez."
+    },
+    "haExample": {
+     "en": "HVAC filter alarm: notify when the pressure drop across the filter exceeds the clean-filter baseline by a set margin.",
+     "hu": "Légtechnikai szűrőriasztás: értesítés, ha a szűrőn mért nyomásesés adott mértékben meghaladja a tiszta szűrős alapértéket."
+    },
+    "limits": {
+     "en": "SDP3x addresses are set by a resistor on ADDR (0x21–0x23; never tie it to VDD); SDP800/810 use 0x25 and SDP801/811 use 0x26. Tube polarity flips the sign.",
+     "hu": "Az SDP3x címét az ADDR lábon lévő ellenállás adja (0x21–0x23; VDD-re kötni tilos); az SDP800/810 a 0x25, az SDP801/811 a 0x26 címet használja. A csövek felcserélése előjelet vált."
+    },
+    "check": {
+     "en": "With the fan off the reading should sit near 0 Pa; with the fan on the sign must be positive, otherwise swap the tubes.",
+     "hu": "Álló ventilátornál a mért érték 0 Pa körül legyen; járó ventilátornál pozitív előjelűnek kell lennie, különben cseréld fel a csöveket."
+    }
+   },
+   "related": [],
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/sdp3x/",
+     "t": "ESPHome – SDP3x / SDP800 Series",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "esphome",
+      "addresses"
+     ]
+    },
+    {
+     "u": "https://sensirion.com/media/documents/4D045D69/6375F34F/DP_DS_SDP3x_digital_D1.pdf",
+     "t": "Sensirion SDP3x-Digital datasheet v1.1",
+     "st": "ds",
+     "d": "2026-12-16",
+     "f": [
+      "supply",
+      "addresses"
+     ]
+    },
+    {
+     "u": "https://sensirion.com/media/documents/90500156/6167E43B/Sensirion_Differential_Pressure_Datasheet_SDP8xx_Digital.pdf",
+     "t": "Sensirion SDP8xx-Digital datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "f": [
+      "supply",
+      "addresses"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "X008",
+   "name": "SDS011",
+   "chip": "SDS011",
+   "vendor": "Nova Fitness",
+   "kind": "component",
+   "category": "air-quality",
+   "q": [
+    "particulates"
+   ],
+   "bus": [
+    "uart"
+   ],
+   "addresses": [],
+   "supply": {
+    "min": 5,
+    "max": 5
+   },
+   "logic": "3.3",
+   "esphome": {
+    "platform": "sds011",
+    "doc": "https://esphome.io/components/sensor/sds011/",
+    "status": "active"
+   },
+   "integration": {
+    "esphome": true,
+    "zha": null,
+    "z2m": null,
+    "mqtt": null,
+    "matter": null,
+    "homekit": null,
+    "vendorApp": null,
+    "notes": {
+     "en": "Sensor chip on an ESP board; reaches Home Assistant through the ESPHome native API.",
+     "hu": "ESP-panelre kötött érzékelő; a Home Assistantba az ESPHome natív API-ján jut el."
+    }
+   },
+   "text": {
+    "summary": {
+     "en": "Laser-scattering particulate sensor with a built-in fan that reports PM2.5 and PM10 over a 9600-baud UART.",
+     "hu": "Beépített ventilátoros, lézerszórásos részecskeérzékelő, amely a PM2,5 és PM10 értékeket 9600 baudos UART-on adja."
+    },
+    "haExample": {
+     "en": "Outdoor PM2.5 trend with a Home Assistant alert that closes the ventilation when the value spikes.",
+     "hu": "Kültéri PM2,5-trend Home Assistant-riasztással, amely kiugró értéknél lezárja a szellőzést."
+    },
+    "limits": {
+     "en": "Needs 5 V for the fan and laser, but the UART is 3.3 V TTL. The laser is rated for about 8000 hours, so use ESPHome's update_interval (1–30 min) duty cycle; the setting is stored in the sensor.",
+     "hu": "A ventilátornak és a lézernek 5 V kell, az UART viszont 3,3 V-os TTL. A lézer kb. 8000 órára méretezett, ezért használd az ESPHome update_interval (1–30 perc) ciklusát; a beállítás a szenzorban tárolódik."
+    },
+    "check": {
+     "en": "Set update_interval: 5min and confirm in the log that the fan runs about 30 s before each new reading.",
+     "hu": "Állítsd az update_interval értéket 5 percre, és a naplóban ellenőrizd, hogy a ventilátor minden mérés előtt kb. 30 s-ig jár."
+    }
+   },
+   "related": [],
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/sds011/",
+     "t": "ESPHome – SDS011 Particulate Matter Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "esphome",
+      "bus"
+     ]
+    },
+    {
+     "u": "https://homepages.uni-regensburg.de/%7Eerc24492/Feinstaub_Sensor/Feinstaubsensor.pdf",
+     "t": "Nova Fitness SDS011 specification V1.3 (university-hosted copy)",
+     "st": "ds",
+     "d": "2026-12-16",
+     "f": [
+      "supply",
+      "logic"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "X009",
+   "name": "Sharp GP2Y1010AU0F",
+   "chip": "GP2Y1010AU0F",
+   "vendor": "Sharp",
+   "kind": "component",
+   "category": "air-quality",
+   "q": [
+    "particulates"
+   ],
+   "bus": [
+    "adc",
+    "gpio"
+   ],
+   "addresses": [],
+   "supply": {
+    "min": 4.5,
+    "max": 5.5
+   },
+   "logic": null,
+   "esphome": {
+    "platform": "gp2y1010au0f",
+    "doc": "https://esphome.io/components/sensor/gp2y1010au0f/",
+    "status": "active"
+   },
+   "integration": {
+    "esphome": true,
+    "zha": null,
+    "z2m": null,
+    "mqtt": null,
+    "matter": null,
+    "homekit": null,
+    "vendorApp": null,
+    "notes": {
+     "en": "Sensor chip on an ESP board; reaches Home Assistant through the ESPHome native API. Needs an ADC (or ADS1115) sensor plus a binary output for the IR LED.",
+     "hu": "ESP-panelre kötött érzékelő; a Home Assistantba az ESPHome natív API-ján jut el. Kell hozzá egy ADC- (vagy ADS1115-) érzékelő és egy bináris kimenet az IR LED-hez."
+    }
+   },
+   "text": {
+    "summary": {
+     "en": "Cheap optical dust sensor: an IR LED is pulsed and the scattered light appears as an analog voltage pulse.",
+     "hu": "Olcsó optikai porérzékelő: az IR LED-et impulzusokkal hajtják, a szórt fény analóg feszültségimpulzusként jelenik meg."
+    },
+    "haExample": {
+     "en": "Smoke or dust trend in a workshop, used only as a relative indicator to start an air purifier.",
+     "hu": "Füst- vagy portrend a műhelyben, csak relatív jelzőként egy légtisztító indításához."
+    },
+    "limits": {
+     "en": "Sharp specifies a 0.32 ms LED pulse every 10 ms and a 5 ± 0.5 V supply; the output can exceed the ESP32 ADC range, so a divider is needed. ESPHome documents the LED output and ADC voltage offset/multiplier, but not the pulse timing; it calls the sensor inaccurate.",
+     "hu": "A Sharp 10 ms-onként 0,32 ms-os LED-impulzust és 5 ± 0,5 V tápot ír elő; a kimenet túllépheti az ESP32 ADC tartományát, ezért feszültségosztó kell. Az ESPHome leírja a LED-kimenetet és az ADC feszültségeltolását/szorzóját, az impulzusidőzítést viszont nem; az érzékelőt pontatlannak nevezi."
+    },
+    "check": {
+     "en": "With a divider fitted, measure the clean-air output with a multimeter and set adc_voltage_offset/multiplier so the ESP reading matches it.",
+     "hu": "Beépített osztó mellett mérd meg multiméterrel a tiszta levegőn adott kimenetet, és az adc_voltage_offset/multiplier értékekkel igazítsd hozzá az ESP mérését."
+    }
+   },
+   "related": [],
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/gp2y1010au0f/",
+     "t": "ESPHome – Sharp GP2Y1010AU0F PM2.5 Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "esphome",
+      "bus"
+     ]
+    },
+    {
+     "u": "https://global.sharp/products/device/lineup/data/pdf/datasheet/gp2y1010au_e.pdf",
+     "t": "Sharp GP2Y1010AU0F datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "f": [
+      "supply"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "X010",
+   "name": "MAX44009",
+   "chip": "MAX44009",
+   "vendor": "Analog Devices (Maxim)",
+   "kind": "component",
+   "category": "light-sound-controls",
+   "q": [
+    "illuminance"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x4A"
+   ],
+   "supply": null,
+   "logic": null,
+   "esphome": {
+    "platform": "max44009",
+    "doc": "https://esphome.io/components/sensor/max44009/",
+    "status": "active"
+   },
+   "integration": {
+    "esphome": true,
+    "zha": null,
+    "z2m": null,
+    "mqtt": null,
+    "matter": null,
+    "homekit": null,
+    "vendorApp": null,
+    "notes": {
+     "en": "Sensor chip on an ESP board; reaches Home Assistant through the ESPHome native API.",
+     "hu": "ESP-panelre kötött érzékelő; a Home Assistantba az ESPHome natív API-ján jut el."
+    }
+   },
+   "text": {
+    "summary": {
+     "en": "Ultra-wide-range ambient light sensor (0.045–188,000 lux, 22-bit) for automatic dimming and daylight logic.",
+     "hu": "Nagyon széles tartományú környezetifény-érzékelő (0,045–188 000 lux, 22 bit) automatikus fényerő-szabályozáshoz és nappali logikához."
+    },
+    "haExample": {
+     "en": "Wall-panel backlight follows room brightness through a Home Assistant automation with hysteresis.",
+     "hu": "A fali kezelő háttérvilágítása Home Assistant-automatizálással, hiszterézissel követi a szoba fényerejét."
+    },
+    "limits": {
+     "en": "ESPHome defaults to 0x4A and low_power mode (one reading per 800 ms). Supply range was not verified because the Analog Devices site did not respond.",
+     "hu": "Az ESPHome alapértéke a 0x4A cím és a low_power mód (800 ms-onként egy mérés). A tápfeszültség-tartományt nem ellenőriztük, mert az Analog Devices oldala nem válaszolt."
+    },
+    "check": {
+     "en": "Cover the sensor by hand and then light it with a torch; the lux value should drop near zero and then jump by orders of magnitude.",
+     "hu": "Takard le kézzel, majd világítsd meg zseblámpával; a lux-értéknek nulla közelébe kell esnie, majd nagyságrendekkel megugrania."
+    }
+   },
+   "related": [
+    "M029",
+    "M030",
+    "R026"
+   ],
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/max44009/",
+     "t": "ESPHome – MAX44009 Ambient Light Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "esphome",
+      "addresses"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "X011",
+   "name": "TSL2561",
+   "chip": "TSL2561",
+   "vendor": "ams OSRAM",
+   "kind": "component",
+   "category": "light-sound-controls",
+   "q": [
+    "illuminance"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x29",
+    "0x39",
+    "0x49"
+   ],
+   "supply": {
+    "min": 2.7,
+    "max": 3.6
+   },
+   "logic": "3.3",
+   "esphome": {
+    "platform": "tsl2561",
+    "doc": "https://esphome.io/components/sensor/tsl2561/",
+    "status": "active"
+   },
+   "integration": {
+    "esphome": true,
+    "zha": null,
+    "z2m": null,
+    "mqtt": null,
+    "matter": null,
+    "homekit": null,
+    "vendorApp": null,
+    "notes": {
+     "en": "Sensor chip on an ESP board; reaches Home Assistant through the ESPHome native API.",
+     "hu": "ESP-panelre kötött érzékelő; a Home Assistantba az ESPHome natív API-ján jut el."
+    }
+   },
+   "text": {
+    "summary": {
+     "en": "Two-channel (visible + IR) light-to-digital converter that ESPHome turns into a lux value, with selectable gain and integration time.",
+     "hu": "Kétcsatornás (látható + IR) fény-digitál átalakító, amelyből az ESPHome lux-értéket számol, választható erősítéssel és integrálási idővel."
+    },
+    "haExample": {
+     "en": "Dusk switch: outdoor lights turn on in Home Assistant when lux stays below a threshold for 10 minutes.",
+     "hu": "Alkonykapcsoló: a kültéri világítás Home Assistantban bekapcsol, ha a lux-érték 10 percig a küszöb alatt marad."
+    },
+    "limits": {
+     "en": "3.6 V maximum supply. Gain 1x/16x and 14/101/402 ms integration must suit the cover; it can saturate in direct sun. CS packages need is_cs_package: true.",
+     "hu": "Legfeljebb 3,6 V-os táp. Az 1x/16x erősítést és a 14/101/402 ms-os integrálást a burkolathoz kell igazítani; közvetlen napfényben telítődhet. CS tokozáshoz is_cs_package: true kell."
+    },
+    "check": {
+     "en": "With the final cover on, check readings at noon sun: if the value stops rising, lower gain or integration time.",
+     "hu": "A végleges fedéllel ellenőrizd a déli napsütésben mért értéket: ha nem nő tovább, csökkentsd az erősítést vagy az integrálási időt."
+    }
+   },
+   "related": [
+    "R026",
+    "M029"
+   ],
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/tsl2561/",
+     "t": "ESPHome – TSL2561 Ambient Light Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "esphome",
+      "addresses"
+     ]
+    },
+    {
+     "u": "https://ams.com/documents/20143/36005/TSL2561_DS000110_3-00.pdf",
+     "t": "ams TSL2561 datasheet DS000110 v3-00 (values read via search excerpt)",
+     "st": "ds",
+     "d": "2026-12-16",
+     "f": [
+      "supply",
+      "addresses"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "X012",
+   "name": "MPU6886",
+   "chip": "MPU-6886",
+   "vendor": "TDK InvenSense",
+   "kind": "component",
+   "category": "measurement-bus",
+   "q": [
+    "acceleration",
+    "angular-rate",
+    "temperature"
+   ],
+   "bus": [
+    "i2c",
+    "spi"
+   ],
+   "addresses": [
+    "0x68",
+    "0x69"
+   ],
+   "supply": {
+    "min": 1.71,
+    "max": 3.45
+   },
+   "logic": "3.3",
+   "esphome": {
+    "platform": "mpu6886",
+    "doc": "https://esphome.io/components/sensor/mpu6886/",
+    "status": "active"
+   },
+   "integration": {
+    "esphome": true,
+    "zha": null,
+    "z2m": null,
+    "mqtt": null,
+    "matter": null,
+    "homekit": null,
+    "vendorApp": null,
+    "notes": {
+     "en": "Sensor chip on an ESP board; reaches Home Assistant through the ESPHome native API. Common inside M5Stack devices.",
+     "hu": "ESP-panelre kötött érzékelő; a Home Assistantba az ESPHome natív API-ján jut el. Gyakori M5Stack eszközökben."
+    }
+   },
+   "text": {
+    "summary": {
+     "en": "6-axis accelerometer and gyroscope built into several M5Stack devices (M5StickC, ATOM Matrix, Core2).",
+     "hu": "Hattengelyes gyorsulásmérő és giroszkóp, amely több M5Stack eszközbe be van építve (M5StickC, ATOM Matrix, Core2)."
+    },
+    "haExample": {
+     "en": "Desk panel orientation: a template sensor turns tilt into portrait/landscape and rotates a dashboard.",
+     "hu": "Asztali kezelő tájolása: egy sablonérzékelő a dőlésből álló/fekvő helyzetet képez, és ehhez forgat egy felületet."
+    },
+    "limits": {
+     "en": "ESPHome does only basic filtering and no calibration. SA0 selects 0x68/0x69; VDD and VDDIO are 1.71–3.45 V.",
+     "hu": "Az ESPHome csak alapszűrést végez, kalibrációt nem. Az SA0 láb választ a 0x68/0x69 között; a VDD és a VDDIO 1,71–3,45 V."
+    },
+    "check": {
+     "en": "Lay the device flat: Z acceleration should read about 9.8 m/s² and gyro values near zero.",
+     "hu": "Fektesd le az eszközt: a Z-gyorsulás kb. 9,8 m/s² legyen, a giroszkópértékek pedig nulla közeliek."
+    }
+   },
+   "related": [],
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/mpu6886/",
+     "t": "ESPHome – MPU6886 Accelerometer/Gyroscope",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "esphome",
+      "addresses",
+      "q"
+     ]
+    },
+    {
+     "u": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/core/MPU-6886-000193%2Bv1.1_GHIC_en.pdf",
+     "t": "TDK InvenSense MPU-6886 datasheet v1.1 (M5Stack-hosted)",
+     "st": "ds",
+     "d": "2026-12-16",
+     "f": [
+      "supply",
+      "addresses"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "X013",
+   "name": "JSN-SR04T",
+   "chip": "JSN-SR04T",
+   "vendor": null,
+   "kind": "component",
+   "category": "garden-water",
+   "q": [
+    "distance",
+    "water-level"
+   ],
+   "bus": [
+    "uart",
+    "gpio"
+   ],
+   "addresses": [],
+   "supply": null,
+   "logic": null,
+   "esphome": {
+    "platform": "jsn_sr04t",
+    "doc": "https://esphome.io/components/sensor/jsn_sr04t/",
+    "status": "active"
+   },
+   "integration": {
+    "esphome": true,
+    "zha": null,
+    "z2m": null,
+    "mqtt": null,
+    "matter": null,
+    "homekit": null,
+    "vendorApp": null,
+    "notes": {
+     "en": "Sensor chip on an ESP board; reaches Home Assistant through the ESPHome native API. The jsn_sr04t platform uses UART modes; the AJ_SR04M is also supported.",
+     "hu": "ESP-panelre kötött érzékelő; a Home Assistantba az ESPHome natív API-ján jut el. A jsn_sr04t platform UART-módokat használ; az AJ_SR04M is támogatott."
+    }
+   },
+   "text": {
+    "summary": {
+     "en": "Waterproof-probe ultrasonic range finder (25–600 cm per ESPHome) with a separate driver board; ESPHome reads it over UART.",
+     "hu": "Vízálló fejes ultrahangos távolságmérő (az ESPHome szerint 25–600 cm) külön meghajtópanellel; az ESPHome UART-on olvassa."
+    },
+    "haExample": {
+     "en": "Rain-water tank level: a template sensor converts distance into litres and Home Assistant warns when it is low.",
+     "hu": "Esővíztartály szintje: egy sablonérzékelő a távolságot literre számolja, a Home Assistant alacsony szintnél figyelmeztet."
+    },
+    "limits": {
+     "en": "The UART mode depends on board revision and a mode resistor or pad (e.g. 47k/120k at R27 on V1/V2, M1/M2 pads on V3). Mode 1 streams about every 100 ms, so filters are needed. Only the probe is waterproof.",
+     "hu": "Az UART-mód a panel változatától és a módellenállástól vagy -forrpadtól függ (pl. V1/V2-n R27-en 47k/120k, V3-on M1/M2 pad). Az 1-es mód kb. 100 ms-onként küld, ezért szűrő kell. Csak a fej vízálló."
+    },
+    "check": {
+     "en": "Identify the board revision and mode setting, then measure a flat target at 50 cm and 150 cm and compare with a tape measure.",
+     "hu": "Azonosítsd a panelváltozatot és a módbeállítást, majd mérj sík céltárgyat 50 és 150 cm-en, és vesd össze mérőszalaggal."
+    }
+   },
+   "related": [
+    "M023",
+    "R015"
+   ],
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/jsn_sr04t/",
+     "t": "ESPHome – JSN-SR04T Waterproof Ultrasonic Range Finder",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "esphome",
+      "bus",
+      "q"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "X014",
+   "name": "DS1302",
+   "chip": "DS1302",
+   "vendor": "Analog Devices (Maxim)",
+   "kind": "component",
+   "category": "measurement-bus",
+   "q": [
+    "time"
+   ],
+   "bus": [
+    "gpio"
+   ],
+   "addresses": [],
+   "supply": null,
+   "logic": null,
+   "esphome": null,
+   "integration": {
+    "esphome": false,
+    "zha": null,
+    "z2m": null,
+    "mqtt": null,
+    "matter": null,
+    "homekit": null,
+    "vendorApp": null,
+    "notes": {
+     "en": "No ESPHome time platform exists for DS1302 (only DS1307, DS3231 and others); it would need an external component.",
+     "hu": "A DS1302-höz nincs ESPHome időforrás-platform (csak DS1307, DS3231 és mások); külső komponens kellene hozzá."
+    }
+   },
+   "text": {
+    "summary": {
+     "en": "Trickle-charge real-time clock with a three-wire (CE, I/O, SCLK) serial interface, not I²C.",
+     "hu": "Csepptöltős valós idejű óra háromvezetékes (CE, I/O, SCLK) soros interfésszel, nem I²C-vel."
+    },
+    "haExample": {
+     "en": "Offline data logger keeps timestamps when Wi-Fi and Home Assistant time are unavailable.",
+     "hu": "Hálózat nélküli adatgyűjtő, amely Wi-Fi és Home Assistant-idő hiányában is megtartja az időbélyegeket."
+    },
+    "limits": {
+     "en": "Not supported by stock ESPHome, and DS1307 I²C configs do not apply. Supply range not verified (Analog Devices site did not respond).",
+     "hu": "A gyári ESPHome nem támogatja, és a DS1307 I²C-beállításai nem használhatók rá. A tápfeszültség-tartományt nem ellenőriztük (az Analog Devices oldala nem válaszolt)."
+    },
+    "check": {
+     "en": "For an ESPHome build prefer a DS1307/DS3231 module; if DS1302 is kept, verify the year after a power cycle with the backup cell fitted.",
+     "hu": "ESPHome-hoz inkább DS1307/DS3231 modult válassz; ha marad a DS1302, behelyezett tartalékelemmel áramtalanítás után ellenőrizd az évszámot."
+    }
+   },
+   "related": [
+    "M055"
+   ],
+   "src": [
+    {
+     "u": "https://esphome.io/components/time/",
+     "t": "ESPHome – Time component index (DS1302 not listed)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "X015",
+   "name": "DS1307",
+   "chip": "DS1307",
+   "vendor": "Analog Devices (Maxim)",
+   "kind": "component",
+   "category": "measurement-bus",
+   "q": [
+    "time"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x68"
+   ],
+   "supply": null,
+   "logic": null,
+   "esphome": {
+    "platform": "ds1307",
+    "doc": "https://esphome.io/components/time/ds1307/",
+    "status": "active"
+   },
+   "integration": {
+    "esphome": true,
+    "zha": null,
+    "z2m": null,
+    "mqtt": null,
+    "matter": null,
+    "homekit": null,
+    "vendorApp": null,
+    "notes": {
+     "en": "Sensor chip on an ESP board; reaches Home Assistant through the ESPHome native API. Write the RTC only via ds1307.write_time.",
+     "hu": "ESP-panelre kötött érzékelő; a Home Assistantba az ESPHome natív API-ján jut el. Az RTC-t csak a ds1307.write_time írja."
+    }
+   },
+   "text": {
+    "summary": {
+     "en": "Battery-backed I²C real-time clock; ESPHome uses it as a time source that survives network loss.",
+     "hu": "Elemes tartalékú I²C-s valós idejű óra; az ESPHome hálózatkiesést is túlélő időforrásként használja."
+    },
+    "haExample": {
+     "en": "On boot read_time sets the clock from the RTC; after each Home Assistant time sync, write_time stores the correct time.",
+     "hu": "Indításkor a read_time az RTC-ből állítja az órát; minden Home Assistant-időszinkron után a write_time elmenti a pontos időt."
+    },
+    "limits": {
+     "en": "ESPHome never writes the RTC unless write_time is called. Many modules pull SDA/SCL up to the module supply; check the voltage before wiring to an ESP. Supply range not verified here.",
+     "hu": "Az ESPHome csak a write_time hívására írja az RTC-t. Sok modul a saját tápjára húzza fel az SDA/SCL vonalat; ESP-hez kötés előtt mérd meg a feszültséget. A tápfeszültség-tartományt itt nem ellenőriztük."
+    },
+    "check": {
+     "en": "Measure SDA/SCL idle voltage with the module powered: it must not exceed 3.3 V on an ESP32 bus.",
+     "hu": "Mérd meg a bekapcsolt modul SDA/SCL nyugalmi feszültségét: ESP32-buszon nem lehet 3,3 V fölött."
+    }
+   },
+   "related": [
+    "M055"
+   ],
+   "src": [
+    {
+     "u": "https://esphome.io/components/time/ds1307/",
+     "t": "ESPHome – DS1307 Time Source",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "esphome",
+      "addresses"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "X016",
+   "name": "L9110S",
+   "chip": "L9110S",
+   "vendor": null,
+   "kind": "component",
+   "category": "light-sound-controls",
+   "q": [
+    "switching"
+   ],
+   "bus": [
+    "pwm",
+    "output"
+   ],
+   "addresses": [],
+   "supply": null,
+   "logic": null,
+   "esphome": {
+    "platform": "hbridge",
+    "doc": "https://esphome.io/components/fan/hbridge/",
+    "status": "active"
+   },
+   "integration": {
+    "esphome": true,
+    "zha": null,
+    "z2m": null,
+    "mqtt": null,
+    "matter": null,
+    "homekit": null,
+    "vendorApp": null,
+    "notes": {
+     "en": "Driven as an ESPHome hbridge fan with two float (PWM) outputs; the doc lists L9110S among suitable drivers.",
+     "hu": "ESPHome hbridge ventilátorként, két lebegőpontos (PWM) kimenettel vezérelhető; a leírás az L9110S-t is a megfelelő meghajtók közt említi."
+    }
+   },
+   "text": {
+    "summary": {
+     "en": "Small dual H-bridge driver for low-power DC motors; each motor uses two PWM inputs for speed and direction.",
+     "hu": "Kis kétcsatornás H-híd-meghajtó kis teljesítményű egyenáramú motorokhoz; motoronként két PWM-bemenet adja a sebességet és az irányt."
+    },
+    "haExample": {
+     "en": "Bench test of a small fan or pump exposed as a Home Assistant fan entity with speed and direction.",
+     "hu": "Kis ventilátor vagy szivattyú próbapados vezérlése Home Assistant ventilátor-entitásként, sebességgel és iránnyal."
+    },
+    "limits": {
+     "en": "No vendor datasheet was checked: current and voltage limits unknown here. Power the motor from its own supply, never from a GPIO; keep both inputs low at boot.",
+     "hu": "Gyártói adatlapot nem ellenőriztünk, az áram- és feszültséghatár itt ismeretlen. A motort külön tápról járasd, soha ne GPIO-ról; indításkor mindkét bemenet legyen alacsony."
+    },
+    "check": {
+     "en": "Measure the motor's stall current with a bench supply before connecting it, then test with fan.hbridge.brake.",
+     "hu": "Bekötés előtt laboratóriumi tápon mérd meg a motor indulóáramát, majd próbáld ki a fan.hbridge.brake művelettel."
+    }
+   },
+   "related": [],
+   "src": [
+    {
+     "u": "https://esphome.io/components/fan/hbridge/",
+     "t": "ESPHome – H-bridge Fan",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "esphome",
+      "bus"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "X017",
+   "name": "SIM900 / SIM900A",
+   "chip": "SIM900",
+   "vendor": "SIMCom",
+   "kind": "component",
+   "category": "display-audio-other",
+   "q": [],
+   "bus": [
+    "uart"
+   ],
+   "addresses": [],
+   "supply": null,
+   "logic": null,
+   "esphome": null,
+   "integration": {
+    "esphome": null,
+    "zha": null,
+    "z2m": null,
+    "mqtt": null,
+    "matter": null,
+    "homekit": null,
+    "vendorApp": null,
+    "notes": {
+     "en": "ESPHome's sim800l component documents only the SIM800L; SIM900 compatibility is not stated.",
+     "hu": "Az ESPHome sim800l komponense csak a SIM800L-t dokumentálja; a SIM900-kompatibilitást nem említi."
+    }
+   },
+   "text": {
+    "summary": {
+     "en": "Legacy 2G GSM/GPRS modem module controlled with AT commands over UART, used for SMS alerts.",
+     "hu": "Régi, 2G-s GSM/GPRS modemmodul, amelyet UART-on AT-parancsokkal vezérelnek, SMS-riasztásokhoz."
+    },
+    "haExample": {
+     "en": "SMS notification when the internet connection or mains power fails.",
+     "hu": "SMS-értesítés internet- vagy hálózatikimaradás esetén."
+    },
+    "limits": {
+     "en": "Only useful where a 2G network still operates. Not documented for ESPHome; power peaks of GSM modules are high.",
+     "hu": "Csak ott használható, ahol még működik 2G-hálózat. ESPHome-hoz nem dokumentált; a GSM-modulok áramcsúcsai nagyok."
+    },
+    "check": {
+     "en": "Check with your operator that 2G service is still available at the installation site before buying.",
+     "hu": "Vásárlás előtt kérdezd meg a szolgáltatót, hogy a telepítés helyén elérhető-e még 2G."
+    }
+   },
+   "related": [],
+   "src": [
+    {
+     "u": "https://esphome.io/components/sim800l/",
+     "t": "ESPHome – Sim800L Component (SIM900 not mentioned)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "X018",
+   "name": "A7670",
+   "chip": "A7670",
+   "vendor": "SIMCom",
+   "kind": "component",
+   "category": "display-audio-other",
+   "q": [],
+   "bus": [
+    "uart"
+   ],
+   "addresses": [],
+   "supply": null,
+   "logic": null,
+   "esphome": null,
+   "integration": {
+    "esphome": null,
+    "zha": null,
+    "z2m": null,
+    "mqtt": null,
+    "matter": null,
+    "homekit": null,
+    "vendorApp": null,
+    "notes": {
+     "en": "Not documented by ESPHome; the sim800l component names only the SIM800L.",
+     "hu": "Az ESPHome nem dokumentálja; a sim800l komponens csak a SIM800L-t nevezi meg."
+    }
+   },
+   "text": {
+    "summary": {
+     "en": "LTE Cat 1 modem module family with AT command control over UART, a newer alternative to 2G modules.",
+     "hu": "LTE Cat 1 modemmodul-család UART-os AT-parancs-vezérléssel, a 2G-s modulok újabb alternatívája."
+    },
+    "haExample": {
+     "en": "Out-of-band outage alert: an ESP sends an SMS when home internet is down.",
+     "hu": "Sávon kívüli kimaradásjelzés: az ESP SMS-t küld, ha leáll az otthoni internet."
+    },
+    "limits": {
+     "en": "Regional variants support different LTE bands; supply and logic level were not verified. No documented ESPHome support.",
+     "hu": "A regionális változatok más LTE-sávokat támogatnak; a tápot és a logikai szintet nem ellenőriztük. Dokumentált ESPHome-támogatása nincs."
+    },
+    "check": {
+     "en": "Confirm the module suffix matches your operator's LTE bands, then test SMS sending with the network unplugged.",
+     "hu": "Ellenőrizd, hogy a modul utótagja egyezik-e a szolgáltató LTE-sávjaival, majd próbáld ki az SMS-küldést kihúzott hálózattal."
+    }
+   },
+   "related": [],
+   "src": [
+    {
+     "u": "https://esphome.io/components/sim800l/",
+     "t": "ESPHome – Sim800L Component (A7670 not mentioned)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "X024",
+   "name": "ESP32-C61",
+   "chip": "ESP32-C61",
+   "vendor": "Espressif",
+   "kind": "soc",
+   "category": "display-audio-other",
+   "q": [
+    "digital-io",
+    "analog-input"
+   ],
+   "bus": [
+    "wifi",
+    "gpio",
+    "adc",
+    "i2c",
+    "spi",
+    "uart"
+   ],
+   "addresses": [],
+   "supply": {
+    "min": 3,
+    "max": 3.6
+   },
+   "logic": "3.3",
+   "esphome": {
+    "platform": "esp32",
+    "doc": "https://esphome.io/components/esp32/",
+    "status": "active"
+   },
+   "integration": {
+    "esphome": true,
+    "zha": false,
+    "z2m": false,
+    "mqtt": null,
+    "matter": null,
+    "homekit": null,
+    "vendorApp": null,
+    "notes": {
+     "en": "ESPHome supports variant esp32c61 with the ESP-IDF framework only (no Arduino). No 802.15.4 radio, so no Zigbee/Thread.",
+     "hu": "Az ESPHome az esp32c61 változatot csak ESP-IDF keretrendszerrel támogatja (Arduinóval nem). Nincs 802.15.4 rádió, így Zigbee/Thread sincs."
+    }
+   },
+   "text": {
+    "summary": {
+     "en": "Single-core 160 MHz RISC-V SoC with Wi-Fi 6 (2.4 GHz) and Bluetooth LE 5, 320 KB SRAM and optional in-package PSRAM; a cheaper C6 relative without 802.15.4.",
+     "hu": "Egymagos, 160 MHz-es RISC-V SoC Wi-Fi 6-tal (2,4 GHz) és Bluetooth LE 5-tel, 320 KB SRAM-mal és opcionális tokozáson belüli PSRAM-mal; a C6 olcsóbb rokona 802.15.4 nélkül."
+    },
+    "haExample": {
+     "en": "Low-cost Wi-Fi 6 ESPHome sensor node or Bluetooth proxy on a crowded 2.4 GHz network.",
+     "hu": "Olcsó Wi-Fi 6-os ESPHome érzékelőcsomópont vagy Bluetooth-proxy zsúfolt 2,4 GHz-es hálózatban."
+    },
+    "limits": {
+     "en": "ESP-IDF only in ESPHome. 30 GPIOs, five of them strapping pins; pin map differs from the C6, so take it from the chosen module's datasheet.",
+     "hu": "ESPHome-ban csak ESP-IDF-fel megy. 30 GPIO, ebből öt strapping láb; a lábkiosztás eltér a C6-étól, ezért a választott modul adatlapjából vedd."
+    },
+    "check": {
+     "en": "Compile a minimal config with variant: esp32c61 and framework: esp-idf before ordering boards.",
+     "hu": "Panelrendelés előtt fordíts le egy minimális konfigurációt variant: esp32c61 és framework: esp-idf beállítással."
+    }
+   },
+   "related": [],
+   "src": [
+    {
+     "u": "https://www.espressif.com/en/products/socs/esp32-c61",
+     "t": "Espressif – ESP32-C61 product page",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "q",
+      "bus"
+     ]
+    },
+    {
+     "u": "https://documentation.espressif.com/esp32-c61_datasheet_en.pdf",
+     "t": "Espressif ESP32-C61 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "f": [
+      "supply",
+      "logic"
+     ]
+    },
+    {
+     "u": "https://esphome.io/components/esp32/",
+     "t": "ESPHome – ESP32 Platform",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "X025",
+   "name": "SONOFF SNZB-06P",
+   "chip": "SNZB-06P",
+   "vendor": "SONOFF (ITEAD)",
+   "kind": "ha-device",
+   "category": "presence-distance",
+   "q": [
+    "presence-static",
+    "motion",
+    "light-level"
+   ],
+   "bus": [
+    "zigbee"
+   ],
+   "addresses": [],
+   "supply": null,
+   "logic": null,
+   "esphome": null,
+   "integration": {
+    "esphome": false,
+    "zha": null,
+    "z2m": true,
+    "mqtt": null,
+    "matter": null,
+    "homekit": null,
+    "vendorApp": null,
+    "notes": {
+     "en": "Zigbee2MQTT exposes occupancy, occupancy_timeout, occupancy_sensitivity and a dim/bright illumination state; ZHA support not checked here.",
+     "hu": "A Zigbee2MQTT jelenlétet, occupancy_timeout és occupancy_sensitivity beállítást, valamint sötét/világos megvilágítási állapotot ad; a ZHA-támogatást itt nem ellenőriztük."
+    }
+   },
+   "text": {
+    "summary": {
+     "en": "Mains-powered Zigbee mmWave presence sensor that detects still occupants, with adjustable sensitivity and clear delay.",
+     "hu": "Hálózati tápos Zigbee mmWave jelenlétérzékelő, amely a mozdulatlan személyt is érzékeli, állítható érzékenységgel és késleltetéssel."
+    },
+    "haExample": {
+     "en": "Office lights stay on while someone sits still and turn off after the occupancy timeout.",
+     "hu": "A dolgozószoba világítása égve marad, amíg valaki mozdulatlanul ül, és a késleltetés után kikapcsol."
+    },
+    "limits": {
+     "en": "Firmware 1.0.3 is reported as misbehaving (update to 1.0.5+); illumination updates only during occupancy; some settings need the Z2M dev console. Fans or curtains may trigger it.",
+     "hu": "Az 1.0.3-as firmware hibásan működhet (frissíts 1.0.5+ verzióra); a megvilágítás csak jelenlét alatt frissül; egyes beállítások csak a Z2M fejlesztői konzolján érhetők el. Ventilátor vagy függöny is kiválthatja."
+    },
+    "check": {
+     "en": "Check the firmware version in Zigbee2MQTT, then test an empty room with the fan running for 15 minutes.",
+     "hu": "Ellenőrizd a firmware-verziót a Zigbee2MQTT-ben, majd 15 percig teszteld az üres szobát járó ventilátorral."
+    }
+   },
+   "related": [],
+   "src": [
+    {
+     "u": "https://www.zigbee2mqtt.io/devices/SNZB-06P.html",
+     "t": "Zigbee2MQTT – SONOFF SNZB-06P",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "integration",
+      "q"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "X026",
+   "name": "Aqara Presence Sensor FP2",
+   "chip": "FP2",
+   "vendor": "Aqara",
+   "kind": "ha-device",
+   "category": "presence-distance",
+   "q": [
+    "presence-static",
+    "target-tracking",
+    "illuminance"
+   ],
+   "bus": [
+    "wifi"
+   ],
+   "addresses": [],
+   "supply": null,
+   "logic": null,
+   "esphome": null,
+   "integration": {
+    "esphome": false,
+    "zha": false,
+    "z2m": false,
+    "mqtt": null,
+    "matter": null,
+    "homekit": true,
+    "vendorApp": null,
+    "notes": {
+     "en": "Wi-Fi device; Aqara states Home Assistant support via HomeKit (HomeKit Device integration). Matter is only mentioned as future support.",
+     "hu": "Wi-Fi-s eszköz; az Aqara szerint Home Assistantba a HomeKit Device integráción át kerül. A Matter csak jövőbeli támogatásként szerepel."
+    }
+   },
+   "text": {
+    "summary": {
+     "en": "Wi-Fi mmWave presence sensor with up to 30 zones, multi-person tracking (up to 5) and a built-in light sensor, for rooms up to about 40 m².",
+     "hu": "Wi-Fi-s mmWave jelenlétérzékelő legfeljebb 30 zónával, többszemélyes követéssel (max. 5 fő) és beépített fényérzékelővel, kb. 40 m²-es helyiségekhez."
+    },
+    "haExample": {
+     "en": "Zone-based lighting: the sofa zone dims the living room, the desk zone turns on the desk lamp.",
+     "hu": "Zónás világítás: a kanapézóna lejjebb veszi a nappali fényét, az íróasztal-zóna felkapcsolja az asztali lámpát."
+    },
+    "limits": {
+     "en": "Needs constant USB-C power. Zones and multi-person detection require wall mounting; fall detection needs ceiling mounting and disables zones. Not a medical device.",
+     "hu": "Folyamatos USB-C-tápot igényel. A zónákhoz és a többszemélyes érzékeléshez falra kell szerelni; az eséskészleléshez mennyezetre, ekkor a zónák nem működnek. Nem orvostechnikai eszköz."
+    },
+    "check": {
+     "en": "After HomeKit pairing, walk through each zone and confirm the matching occupancy entity switches in Home Assistant.",
+     "hu": "HomeKit-párosítás után sétálj végig minden zónán, és ellenőrizd, hogy Home Assistantban a megfelelő jelenlét-entitás vált."
+    }
+   },
+   "related": [],
+   "src": [
+    {
+     "u": "https://www.aqara.com/en/product/presence-sensor-fp2/",
+     "t": "Aqara – Presence Sensor FP2 product page",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "integration",
+      "q",
+      "bus"
+     ]
+    },
+    {
+     "u": "https://www.home-assistant.io/integrations/homekit_controller/",
+     "t": "Home Assistant – HomeKit Device integration",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "integration"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "X027",
+   "name": "NTAG213 / NTAG216",
+   "chip": "NTAG213 / NTAG216",
+   "vendor": "NXP",
+   "kind": "nfc-tag",
+   "category": "display-audio-other",
+   "q": [
+    "rfid"
+   ],
+   "bus": [
+    "nfc"
+   ],
+   "addresses": [],
+   "supply": null,
+   "logic": null,
+   "esphome": null,
+   "integration": {
+    "esphome": true,
+    "zha": false,
+    "z2m": false,
+    "mqtt": null,
+    "matter": false,
+    "homekit": null,
+    "vendorApp": null,
+    "notes": {
+     "en": "Read by the Home Assistant companion apps (NFC) or by an ESPHome PN532/RC522 reader that calls homeassistant.tag_scanned; HA then fires tag_scanned with tag_id and device_id.",
+     "hu": "A Home Assistant mobilalkalmazás (NFC) vagy egy homeassistant.tag_scanned műveletet hívó ESPHome PN532/RC522 olvasó olvassa; a HA ekkor tag_scanned eseményt küld tag_id és device_id adattal."
+    }
+   },
+   "text": {
+    "summary": {
+     "en": "NFC Forum Type 2 tags (ISO/IEC 14443A) with a 7-byte UID; NTAG213 holds 144 bytes of user memory, NTAG216 888 bytes.",
+     "hu": "NFC Forum Type 2 címkék (ISO/IEC 14443A) 7 bájtos UID-val; az NTAG213 144, az NTAG216 888 bájt felhasználói memóriát kínál."
+    },
+    "haExample": {
+     "en": "A sticker by the door: scanning it with a phone or an ESPHome reader triggers a Home Assistant 'leaving home' scene via the Tag trigger.",
+     "hu": "Matrica az ajtó mellett: telefonnal vagy ESPHome-olvasóval beolvasva a Tag trigger egy 'elmegyek' jelenetet indít Home Assistantban."
+    },
+    "limits": {
+     "en": "The UID is readable by anyone and can be cloned, so do not use it to grant access; password protection (32-bit) and the originality signature are separate features. Background NFC reading on iPhone needs XS/XR or newer.",
+     "hu": "Az UID bárki számára olvasható és másolható, ezért ne adj vele belépési jogot; a 32 bites jelszóvédelem és az eredetiség-aláírás külön funkció. iPhone-on a háttérben történő NFC-olvasáshoz XS/XR vagy újabb kell."
+    },
+    "check": {
+     "en": "Subscribe to tag_scanned in Settings > Tools > Events, scan the tag and note the tag_id and device_id.",
+     "hu": "Iratkozz fel a tag_scanned eseményre a Beállítások > Eszközök > Események menüben, olvasd be a címkét, és jegyezd fel a tag_id és device_id értékét."
+    }
+   },
+   "related": [
+    "M065",
+    "R027"
+   ],
+   "src": [
+    {
+     "u": "https://www.nxp.com/products/NTAG213_215_216",
+     "t": "NXP – NTAG 213/215/216",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "q",
+      "bus"
+     ]
+    },
+    {
+     "u": "https://www.home-assistant.io/integrations/tag/",
+     "t": "Home Assistant – Tag integration",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "integration"
+     ]
+    },
+    {
+     "u": "https://esphome.io/components/binary_sensor/pn532/",
+     "t": "ESPHome – PN532 NFC/RFID",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "integration"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "X028",
+   "name": "SONOFF ZBDongle-E",
+   "chip": "EFR32MG21",
+   "vendor": "SONOFF (ITEAD)",
+   "kind": "zigbee-coordinator",
+   "category": "display-audio-other",
+   "q": [],
+   "bus": [
+    "zigbee"
+   ],
+   "addresses": [],
+   "supply": null,
+   "logic": null,
+   "esphome": null,
+   "integration": {
+    "esphome": false,
+    "zha": true,
+    "z2m": true,
+    "mqtt": null,
+    "matter": null,
+    "homekit": null,
+    "vendorApp": null,
+    "notes": {
+     "en": "ZHA lists it for USB discovery (1A86:55D4). Zigbee2MQTT uses adapter: ember with EmberZNet NCP 7.4.4 or newer and software flow control only; ezsp is deprecated.",
+     "hu": "A ZHA USB-felismeréssel kezeli (1A86:55D4). A Zigbee2MQTT-ben adapter: ember kell, EmberZNet NCP 7.4.4 vagy újabb firmware-rel és csak szoftveres folyamatvezérléssel; az ezsp elavult."
+    }
+   },
+   "text": {
+    "summary": {
+     "en": "USB Zigbee 3.0 coordinator stick based on the Silicon Labs EFR32MG21, usable with ZHA or Zigbee2MQTT.",
+     "hu": "Silicon Labs EFR32MG21-alapú USB-s Zigbee 3.0 koordinátor, ZHA-val vagy Zigbee2MQTT-vel használható."
+    },
+    "haExample": {
+     "en": "Coordinator for a ZHA network of sensors and plugs, placed on a USB extension cable away from the host.",
+     "hu": "Érzékelőkből és konnektorokból álló ZHA-hálózat koordinátora USB-hosszabbítón, a gazdagéptől távolabb."
+    },
+    "limits": {
+     "en": "Use a USB 2.0 port and an extension cable; USB 3.x ports interfere. The E (Silicon Labs) and P (TI CC2652P) versions need different drivers and firmware. Back up before migrating.",
+     "hu": "USB 2.0-s portot és hosszabbítót használj; az USB 3.x portok zavarnak. Az E (Silicon Labs) és P (TI CC2652P) változat eltérő meghajtót és firmware-t igényel. Áttérés előtt készíts mentést."
+    },
+    "check": {
+     "en": "Check the stick's firmware version in ZHA or the Z2M log; it should be EmberZNet 7.4.4 or newer before adding devices.",
+     "hu": "Eszközök hozzáadása előtt ellenőrizd a firmware-verziót a ZHA-ban vagy a Z2M naplóban; EmberZNet 7.4.4 vagy újabb legyen."
+    }
+   },
+   "related": [],
+   "src": [
+    {
+     "u": "https://www.home-assistant.io/integrations/zha/",
+     "t": "Home Assistant – Zigbee Home Automation",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "integration"
+     ]
+    },
+    {
+     "u": "https://www.zigbee2mqtt.io/guide/adapters/emberznet.html",
+     "t": "Zigbee2MQTT – EmberZNet adapters",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "integration",
+      "chip"
+     ]
+    }
+   ]
+  }
+ ]
+}

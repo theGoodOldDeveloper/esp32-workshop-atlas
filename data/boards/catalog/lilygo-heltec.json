@@ -1,0 +1,3286 @@
+{
+ "group": "lilygo-heltec",
+ "checked": "2026-12-16",
+ "boards": [
+  {
+   "id": "lilygo-t-display",
+   "code": null,
+   "name": "LILYGO T-Display (ESP32)",
+   "vendor": "LILYGO",
+   "family": "esp32",
+   "coprocessor": null,
+   "module": "ESP32-D0WDQ6",
+   "form": "display",
+   "status": "active",
+   "flashMB": 4,
+   "psramMB": 0,
+   "radios": [
+    "wifi4",
+    "bt-classic",
+    "ble"
+   ],
+   "usb": "usb-uart",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "JST-GH 1.25 mm",
+    "notes": {
+     "en": "1S LiPo",
+     "hu": "1 cellás LiPo"
+    }
+   },
+   "display": {
+    "inch": 1.14,
+    "px": [
+     240,
+     135
+    ],
+    "tech": "IPS",
+    "iface": "SPI",
+    "touch": "none",
+    "touchIc": null
+   },
+   "camera": false,
+   "audio": false,
+   "sd": false,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": false,
+   "gpioFree": null,
+   "dimsMm": null,
+   "power": {
+    "en": "5 V via USB-C or 1S LiPo (2.7–4.2 V working range)",
+    "hu": "5 V USB-C-n vagy 1S LiPo (2,7–4,2 V üzemi tartomány)"
+   },
+   "esphome": {
+    "board": "esp32dev",
+    "variant": "esp32",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "Classic ESP32 board with a 1.14-inch ST7789V IPS screen and two buttons; a cheap status display or button panel for Home Assistant via ESPHome.",
+     "hu": "Klasszikus ESP32-es panel 1,14 hüvelykes ST7789V IPS kijelzővel és két gombbal; olcsó állapotkijelző vagy gombpanel Home Assistanthez ESPHome-mal."
+    },
+    "limits": {
+     "en": "No PSRAM, and the small 240×135 screen limits LVGL layouts; the standard SKU has 4 MB flash (a 16 MB variant exists).",
+     "hu": "Nincs PSRAM, a kis 240×135-ös kijelző korlátozza az LVGL-felületeket; az alap változat 4 MB flash-sel jön (van 16 MB-os is)."
+    }
+   },
+   "links": {
+    "product": "https://lilygo.cc/products/t-display",
+    "docs": "https://wiki.lilygo.cc/products/t-display-series/t-display/",
+    "schematic": "https://github.com/Xinyuan-LilyGO/TTGO-T-Display/blob/master/schematic/ESP32-TFT(6-26).pdf",
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://wiki.lilygo.cc/products/t-display-series/t-display/",
+     "t": "LILYGO Wiki – t-display",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "battery",
+      "usbConnector",
+      "power"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+     "t": "Espressif ESP32 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": null,
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   },
+   "variants": [
+    "4 MB flash",
+    "16 MB flash"
+   ]
+  },
+  {
+   "id": "lilygo-t-display-s3-touch",
+   "code": "B208",
+   "name": "LILYGO T-Display-S3 Touch",
+   "vendor": "LILYGO",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3R8",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "JST-GH 1.25 mm",
+    "notes": {
+     "en": "3.7–4.2 V LiPo; battery ADC on GPIO4 only reads without USB",
+     "hu": "3,7–4,2 V LiPo; az akkuszint (GPIO4) csak USB nélkül mérhető"
+    }
+   },
+   "display": {
+    "inch": 1.9,
+    "px": [
+     170,
+     320
+    ],
+    "tech": "IPS",
+    "iface": "I80",
+    "touch": "capacitive",
+    "touchIc": "CST816 (early: CST328)"
+   },
+   "camera": false,
+   "audio": false,
+   "sd": false,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": false,
+   "gpioFree": null,
+   "dimsMm": null,
+   "power": {
+    "en": "5 V via USB-C or 3.7 V LiPo",
+    "hu": "5 V USB-C-n vagy 3,7 V LiPo"
+   },
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ver"
+   },
+   "text": {
+    "summary": {
+     "en": "Touch version of the T-Display-S3: ESP32-S3R8 with a 1.9-inch 170×320 ST7789 LCD on an 8-bit parallel bus plus capacitive touch; a pocket-size ESPHome/LVGL control panel.",
+     "hu": "A T-Display-S3 érintős változata: ESP32-S3R8, 1,9 hüvelykes 170×320-as ST7789 LCD 8 bites párhuzamos buszon, kapacitív érintéssel; zsebméretű ESPHome/LVGL vezérlőpanel."
+    },
+    "limits": {
+     "en": "GPIO15 must be driven high to power the LCD on battery; touch IC changed over time (CST816 default, early units CST328), and there is no on-board SD slot.",
+     "hu": "Akkumulátoros üzemben a GPIO15-öt magasra kell húzni a kijelző tápjához; az érintésvezérlő változott (alapból CST816, korai darabokon CST328), és nincs beépített SD-foglalat."
+    }
+   },
+   "links": {
+    "product": "https://lilygo.cc/products/t-display-s3",
+    "docs": "https://github.com/Xinyuan-LilyGO/T-Display-S3",
+    "schematic": "https://github.com/Xinyuan-LilyGO/T-Display-S3/blob/main/schematic/T_Display_S3.pdf",
+    "pinoutImage": "https://github.com/Xinyuan-LilyGO/T-Display-S3/blob/main/image/T-DISPLAY-S3-TOUCH.png",
+    "cad": "https://github.com/Xinyuan-LilyGO/T-Display-S3/blob/main/dimensions/t-display-s3-full.stp"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://github.com/Xinyuan-LilyGO/T-Display-S3",
+     "t": "LILYGO GitHub – T-Display-S3 README",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "battery",
+      "power"
+     ]
+    },
+    {
+     "u": "https://github.com/Xinyuan-LilyGO/T-Display-S3/blob/main/examples/touch_test/touch_test.ino",
+     "t": "LILYGO GitHub – T-Display-S3 touch_test example",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "display"
+     ]
+    },
+    {
+     "u": "https://lilygo.cc/products/t-display-s3",
+     "t": "lilygo.cc product page – T-Display S3 (Touch SKUs)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "display"
+     ]
+    },
+    {
+     "u": "https://devices.esphome.io/devices/Lilygo-TDisplay-S3-Touch",
+     "t": "ESPHome devices – Lilygo TDisplay S3 Touch",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "esphome"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+     "t": "Espressif ESP32-S3 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": null,
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": "https://github.com/Xinyuan-LilyGO/T-Display-S3/blob/main/dimensions/PCB.dwg"
+   }
+  },
+  {
+   "id": "lilygo-t-display-s3-amoled",
+   "code": "D020",
+   "name": "LILYGO T-Display-S3 AMOLED",
+   "vendor": "LILYGO",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3R8",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": null,
+    "notes": {
+     "en": "Built-in battery management per vendor page",
+     "hu": "A gyártó szerint beépített akkukezelés"
+    }
+   },
+   "display": {
+    "inch": 1.91,
+    "px": [
+     536,
+     240
+    ],
+    "tech": "AMOLED",
+    "iface": "QSPI",
+    "touch": "none",
+    "touchIc": null
+   },
+   "camera": false,
+   "audio": false,
+   "sd": null,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": false,
+   "gpioFree": null,
+   "dimsMm": null,
+   "power": null,
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "T-Display-S3 form factor with a 1.91-inch 536×240 RM67162 AMOLED on QSPI and ESP32-S3R8; a crisp, high-contrast ESPHome status display.",
+     "hu": "T-Display-S3 méretű panel 1,91 hüvelykes, 536×240-es RM67162 AMOLED-del (QSPI) és ESP32-S3R8-cal; éles, nagy kontrasztú ESPHome állapotkijelző."
+    },
+    "limits": {
+     "en": "This record is the non-touch base SKU (V1.0/V2.0 moved some buttons); AMOLED panels suffer burn-in with static dashboards.",
+     "hu": "Ez az érintés nélküli alapváltozat (a V1.0 és V2.0 között gombok kerültek át); statikus felületnél az AMOLED beéghet."
+    }
+   },
+   "links": {
+    "product": "https://lilygo.cc/products/t-display-s3-amoled",
+    "docs": "https://wiki.lilygo.cc/products/t-display-series/t-display-s3-amoled/",
+    "schematic": "https://github.com/Xinyuan-LilyGO/T-Display-S3-AMOLED/blob/main/schematic/T-DISPLAY-S3-AMOLED.pdf",
+    "pinoutImage": null,
+    "cad": "https://github.com/Xinyuan-LilyGO/LilyGo-AMOLED-Series/blob/master/dimensions/T-Display-S3-AMOLED-Touch-PCB-3D.7z"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://wiki.lilygo.cc/products/t-display-series/t-display-s3-amoled/",
+     "t": "LILYGO Wiki – t-display-s3-amoled",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "usbConnector"
+     ]
+    },
+    {
+     "u": "https://github.com/Xinyuan-LilyGO/LilyGo-AMOLED-Series",
+     "t": "LILYGO GitHub – LilyGo-AMOLED-Series README",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "display"
+     ]
+    },
+    {
+     "u": "https://lilygo.cc/products/t-display-s3-amoled",
+     "t": "lilygo.cc product page – T-Display S3 AMOLED",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "display"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+     "t": "Espressif ESP32-S3 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": null,
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": "https://github.com/Xinyuan-LilyGO/LilyGo-AMOLED-Series/blob/master/dimensions/T-Display-S3-AMOLED-Touch.DWG"
+   },
+   "variants": [
+    "V1.0",
+    "V2.0"
+   ]
+  },
+  {
+   "id": "lilygo-t-display-s3-amoled-touch",
+   "code": null,
+   "name": "LILYGO T-Display-S3 AMOLED Touch",
+   "vendor": "LILYGO",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3R8",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": null,
+   "display": {
+    "inch": 1.91,
+    "px": [
+     536,
+     240
+    ],
+    "tech": "AMOLED",
+    "iface": "QSPI",
+    "touch": "capacitive",
+    "touchIc": "CST816"
+   },
+   "camera": false,
+   "audio": false,
+   "sd": null,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": false,
+   "gpioFree": null,
+   "dimsMm": null,
+   "power": null,
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "Capacitive-touch SKU of the 1.91-inch T-Display-S3 AMOLED (RM67162, 536×240); suits a small LVGL touch panel in ESPHome.",
+     "hu": "Az 1,91 hüvelykes T-Display-S3 AMOLED kapacitív érintős változata (RM67162, 536×240); kis LVGL-es érintőpanelnek jó ESPHome-ban."
+    },
+    "limits": {
+     "en": "Touch uses a CST816 on a shared I2C bus; burn-in risk on static AMOLED content.",
+     "hu": "Az érintés CST816 a közös I2C-buszon; statikus AMOLED-tartalomnál beégés veszélye."
+    }
+   },
+   "links": {
+    "product": "https://lilygo.cc/products/t-display-s3-amoled",
+    "docs": "https://wiki.lilygo.cc/products/t-display-series/t-display-s3-amoled/",
+    "schematic": "https://github.com/Xinyuan-LilyGO/LilyGo-AMOLED-Series/blob/master/schematic/T-Display-S3-AMOLED-Touch.pdf",
+    "pinoutImage": null,
+    "cad": "https://github.com/Xinyuan-LilyGO/LilyGo-AMOLED-Series/blob/master/dimensions/T-Display-S3-AMOLED-Touch-PCB-3D.7z"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://wiki.lilygo.cc/products/t-display-series/t-display-s3-amoled/",
+     "t": "LILYGO Wiki – t-display-s3-amoled",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display"
+     ]
+    },
+    {
+     "u": "https://github.com/Xinyuan-LilyGO/LilyGo-AMOLED-Series",
+     "t": "LILYGO GitHub – LilyGo-AMOLED-Series README (pin table, CST816)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "display"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+     "t": "Espressif ESP32-S3 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": null,
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": "https://github.com/Xinyuan-LilyGO/LilyGo-AMOLED-Series/blob/master/dimensions/T-Display-S3-AMOLED-Touch.DWG"
+   }
+  },
+  {
+   "id": "lilygo-t-display-s3-amoled-plus",
+   "code": null,
+   "name": "LILYGO T-Display-S3 AMOLED Plus",
+   "vendor": "LILYGO",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3R8",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": null,
+    "notes": {
+     "en": "PMU + BQ25896 / SY6970 charger depending on board revision",
+     "hu": "PMU + BQ25896 / SY6970 töltő, revíziótól függően"
+    }
+   },
+   "display": {
+    "inch": 1.91,
+    "px": [
+     536,
+     240
+    ],
+    "tech": "AMOLED",
+    "iface": "QSPI",
+    "touch": "capacitive",
+    "touchIc": "CST816"
+   },
+   "camera": false,
+   "audio": false,
+   "sd": true,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": null,
+   "power": null,
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "Upgraded 1.91-inch AMOLED board with touch, PMU/charger, RTC, TF slot and a 2×13 header; a good battery-backed ESPHome display node.",
+     "hu": "Továbbfejlesztett 1,91 hüvelykes AMOLED panel érintéssel, töltő/PMU-val, RTC-vel, TF-foglalattal és 2×13-as tüskesorral; akkus ESPHome kijelzőnek jó."
+    },
+    "limits": {
+     "en": "The wiki lists LoRa bands but no LoRa chip for this SKU, and its stated 60×32×12 mm size is not confirmed elsewhere; verify on the schematic.",
+     "hu": "A wiki LoRa-sávokat említ, de rádiócsipet nem nevez meg ehhez a változathoz, a 60×32×12 mm-es méret máshol nem megerősített; a kapcsolási rajzon ellenőrizd."
+    }
+   },
+   "links": {
+    "product": "https://lilygo.cc/products/t-display-s3-amoled-plus",
+    "docs": "https://wiki.lilygo.cc/products/t-display-series/t-display-s3-amoled-plus/",
+    "schematic": "https://github.com/Xinyuan-LilyGO/LilyGo-AMOLED-Series/blob/master/schematic/T-Display-S3-AMOLED-Plus.pdf",
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://wiki.lilygo.cc/products/t-display-series/t-display-s3-amoled-plus/",
+     "t": "LILYGO Wiki – t-display-s3-amoled-plus",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "sd",
+      "usbConnector"
+     ]
+    },
+    {
+     "u": "https://github.com/Xinyuan-LilyGO/LilyGo-AMOLED-Series",
+     "t": "LILYGO GitHub – LilyGo-AMOLED-Series README",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "display"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+     "t": "Espressif ESP32-S3 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": null,
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "lilygo-t-display-s3-amoled-1-43",
+   "code": null,
+   "name": "LILYGO T-Display-S3 AMOLED 1.43\"",
+   "vendor": "LILYGO",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3R8",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "JST-GH",
+    "notes": {
+     "en": "SY6970 charger",
+     "hu": "SY6970 töltő"
+    }
+   },
+   "display": {
+    "inch": 1.43,
+    "px": [
+     466,
+     466
+    ],
+    "tech": "AMOLED",
+    "iface": "QSPI",
+    "touch": "capacitive",
+    "touchIc": "FT3168",
+    "driver": "SH8601"
+   },
+   "camera": false,
+   "audio": false,
+   "sd": true,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": false,
+   "gpioFree": null,
+   "dimsMm": [
+    45,
+    45,
+    11
+   ],
+   "power": null,
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "ESP32-S3R8 board with a 1.43-inch SH8601 AMOLED (466×466, QSPI), FT3168 touch, SY6970 charger, PCF8563 RTC and TF slot; a round/compact touch display for ESPHome.",
+     "hu": "ESP32-S3R8-as panel 1,43 hüvelykes SH8601 AMOLED-del (466×466, QSPI), FT3168 érintéssel, SY6970 töltővel, PCF8563 RTC-vel és TF-foglalattal; kompakt érintőkijelző ESPHome-hoz."
+    },
+    "limits": {
+     "en": "AMOLED controllers need QSPI drivers (Arduino_GFX/ESPHome qspi_dbi); static content can burn in.",
+     "hu": "Az AMOLED-vezérlő QSPI-meghajtót igényel (Arduino_GFX / ESPHome qspi_dbi); statikus tartalom beéghet."
+    }
+   },
+   "links": {
+    "product": "https://lilygo.cc/products/t-display-s3-amoled-1-64",
+    "docs": "https://wiki.lilygo.cc/products/t-display-series/t-display-s3-amoled-1.43/",
+    "schematic": "https://github.com/Xinyuan-LilyGO/T-Display-S3-AMOLED-1.43-1.75/blob/main/project/T-Display-S3-AMOLED-1.43-1.75_V1.0.pdf",
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://wiki.lilygo.cc/products/t-display-series/t-display-s3-amoled-1.43/",
+     "t": "LILYGO Wiki – t-display-s3-amoled-1.43",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "sd",
+      "dimsMm"
+     ]
+    },
+    {
+     "u": "https://lilygo.cc/products/t-display-s3-amoled-1-64",
+     "t": "lilygo.cc product page – T-Display S3 AMOLED (DS)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "display",
+      "flashMB",
+      "psramMB"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+     "t": "Espressif ESP32-S3 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     45,
+     45,
+     11
+    ],
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   },
+   "variants": [
+    "1.43 inch [H741]"
+   ]
+  },
+  {
+   "id": "lilygo-t-display-s3-amoled-1-64",
+   "code": null,
+   "name": "LILYGO T-Display-S3 AMOLED 1.64\"",
+   "vendor": "LILYGO",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3R8",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "JST-GH",
+    "notes": {
+     "en": "SY6970 charger",
+     "hu": "SY6970 töltő"
+    }
+   },
+   "display": {
+    "inch": 1.64,
+    "px": [
+     280,
+     456
+    ],
+    "tech": "AMOLED",
+    "iface": "QSPI",
+    "touch": "capacitive",
+    "touchIc": "FT3168",
+    "driver": "ICNA3311"
+   },
+   "camera": false,
+   "audio": false,
+   "sd": true,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": false,
+   "gpioFree": null,
+   "dimsMm": [
+    28,
+    42,
+    11
+   ],
+   "power": null,
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "ESP32-S3R8 board with a 1.64-inch ICNA3311 AMOLED (280×456, QSPI), FT3168 touch, SY6970 charger, PCF8563 RTC and TF slot; a round/compact touch display for ESPHome.",
+     "hu": "ESP32-S3R8-as panel 1,64 hüvelykes ICNA3311 AMOLED-del (280×456, QSPI), FT3168 érintéssel, SY6970 töltővel, PCF8563 RTC-vel és TF-foglalattal; kompakt érintőkijelző ESPHome-hoz."
+    },
+    "limits": {
+     "en": "AMOLED controllers need QSPI drivers (Arduino_GFX/ESPHome qspi_dbi); static content can burn in.",
+     "hu": "Az AMOLED-vezérlő QSPI-meghajtót igényel (Arduino_GFX / ESPHome qspi_dbi); statikus tartalom beéghet."
+    }
+   },
+   "links": {
+    "product": "https://lilygo.cc/products/t-display-s3-amoled-1-64",
+    "docs": "https://wiki.lilygo.cc/products/t-display-series/t-display-s3-amoled-1.64/",
+    "schematic": "https://github.com/Xinyuan-LilyGO/T-Display-S3-AMOLED-1.64/blob/arduino-esp32-libs_V2.0.14/project/T-Display-AMOLED-1.64_V1.0.pdf",
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://wiki.lilygo.cc/products/t-display-series/t-display-s3-amoled-1.64/",
+     "t": "LILYGO Wiki – t-display-s3-amoled-1.64",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "sd",
+      "dimsMm"
+     ]
+    },
+    {
+     "u": "https://lilygo.cc/products/t-display-s3-amoled-1-64",
+     "t": "lilygo.cc product page – T-Display S3 AMOLED (DS)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "display",
+      "flashMB",
+      "psramMB"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+     "t": "Espressif ESP32-S3 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     28,
+     42,
+     11
+    ],
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   },
+   "variants": [
+    "1.64 inch [H708]"
+   ]
+  },
+  {
+   "id": "lilygo-t-display-s3-amoled-1-75",
+   "code": null,
+   "name": "LILYGO T-Display-S3 AMOLED 1.75\"",
+   "vendor": "LILYGO",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3R8",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "JST-GH",
+    "notes": {
+     "en": "SY6970 charger",
+     "hu": "SY6970 töltő"
+    }
+   },
+   "display": {
+    "inch": 1.75,
+    "px": [
+     466,
+     466
+    ],
+    "tech": "AMOLED",
+    "iface": "QSPI",
+    "touch": "capacitive",
+    "touchIc": "FT3168",
+    "driver": "SH8601"
+   },
+   "camera": false,
+   "audio": false,
+   "sd": true,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": false,
+   "gpioFree": null,
+   "dimsMm": [
+    45,
+    45,
+    11
+   ],
+   "power": null,
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "ESP32-S3R8 board with a 1.75-inch SH8601 AMOLED (466×466, QSPI), FT3168 touch, SY6970 charger, PCF8563 RTC and TF slot; a round/compact touch display for ESPHome.",
+     "hu": "ESP32-S3R8-as panel 1,75 hüvelykes SH8601 AMOLED-del (466×466, QSPI), FT3168 érintéssel, SY6970 töltővel, PCF8563 RTC-vel és TF-foglalattal; kompakt érintőkijelző ESPHome-hoz."
+    },
+    "limits": {
+     "en": "AMOLED controllers need QSPI drivers (Arduino_GFX/ESPHome qspi_dbi); static content can burn in. The LILYGO wiki gives 280×456 for the 1.75-inch panel, but the product page lists 466×466.",
+     "hu": "Az AMOLED-vezérlő QSPI-meghajtót igényel (Arduino_GFX / ESPHome qspi_dbi); statikus tartalom beéghet. A LILYGO wiki az 1,75 hüvelykes panelre 280×456-ot ír, a termékoldal 466×466-ot."
+    }
+   },
+   "links": {
+    "product": "https://lilygo.cc/products/t-display-s3-amoled-1-64",
+    "docs": "https://wiki.lilygo.cc/products/t-display-series/t-display-s3-amoled-1.75/",
+    "schematic": "https://github.com/Xinyuan-LilyGO/T-Display-S3-AMOLED-1.43-1.75/blob/main/project/T-Display-S3-AMOLED-1.43-1.75_V1.0.pdf",
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://wiki.lilygo.cc/products/t-display-series/t-display-s3-amoled-1.75/",
+     "t": "LILYGO Wiki – t-display-s3-amoled-1.75",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "sd",
+      "dimsMm"
+     ]
+    },
+    {
+     "u": "https://lilygo.cc/products/t-display-s3-amoled-1-64",
+     "t": "lilygo.cc product page – T-Display S3 AMOLED (DS)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "display",
+      "flashMB",
+      "psramMB"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+     "t": "Espressif ESP32-S3 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     45,
+     45,
+     11
+    ],
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   },
+   "variants": [
+    "1.75 inch [H741-01]"
+   ]
+  },
+  {
+   "id": "lilygo-t-display-amoled-lite",
+   "code": null,
+   "name": "LILYGO T-Display-AMOLED-Lite",
+   "vendor": "LILYGO",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3R8",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": null,
+    "notes": {
+     "en": "AXP2101 PMU",
+     "hu": "AXP2101 PMU"
+    }
+   },
+   "display": {
+    "inch": 1.47,
+    "px": [
+     194,
+     368
+    ],
+    "tech": "AMOLED",
+    "iface": "QSPI",
+    "touch": "capacitive",
+    "touchIc": "CHSC5816",
+    "driver": "SH8501"
+   },
+   "camera": false,
+   "audio": false,
+   "sd": false,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": false,
+   "gpioFree": null,
+   "dimsMm": null,
+   "power": null,
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "ESP32-S3R8 board with a 1.47-inch 194×368 SH8501 AMOLED, CHSC5816 touch, AXP2101 PMU and ambient-light sensor; a low-power battery display node.",
+     "hu": "ESP32-S3R8-as panel 1,47 hüvelykes 194×368-as SH8501 AMOLED-del, CHSC5816 érintéssel, AXP2101 PMU-val és fényérzékelővel; kis fogyasztású akkus kijelző."
+    },
+    "limits": {
+     "en": "No on-board SD slot (library defaults expect an external one); sleep current about 1.1 mA per vendor.",
+     "hu": "Nincs beépített SD-foglalat (a könyvtár külsőt feltételez); a gyártó szerint alvó áram kb. 1,1 mA."
+    }
+   },
+   "links": {
+    "product": "https://lilygo.cc/products/t-display-amoled-lite",
+    "docs": "https://wiki.lilygo.cc/products/t-display-series/t-display-amoled-lite/",
+    "schematic": "https://github.com/Xinyuan-LilyGO/LilyGo-AMOLED-Series/blob/master/schematic/T-Display_AMOLED-Lite.pdf",
+    "pinoutImage": null,
+    "cad": "https://github.com/Xinyuan-LilyGO/LilyGo-AMOLED-Series/blob/master/dimensions/T-Display-AMOLED-Lite-PCB-3D.7z"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://wiki.lilygo.cc/products/t-display-series/t-display-amoled-lite/",
+     "t": "LILYGO Wiki – t-display-amoled-lite",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "battery"
+     ]
+    },
+    {
+     "u": "https://github.com/Xinyuan-LilyGO/LilyGo-AMOLED-Series",
+     "t": "LILYGO GitHub – LilyGo-AMOLED-Series README",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "sd"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+     "t": "Espressif ESP32-S3 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": null,
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": "https://github.com/Xinyuan-LilyGO/LilyGo-AMOLED-Series/blob/master/dimensions/T-Display-AMOLED-Lite.DWG"
+   }
+  },
+  {
+   "id": "lilygo-t4-s3",
+   "code": null,
+   "name": "LILYGO T4-S3",
+   "vendor": "LILYGO",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3R8",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "JST-GH 1.25 mm",
+    "notes": {
+     "en": "3.7 V LiPo",
+     "hu": "3,7 V LiPo"
+    }
+   },
+   "display": {
+    "inch": 2.41,
+    "px": [
+     600,
+     450
+    ],
+    "tech": "AMOLED",
+    "iface": "QSPI",
+    "touch": "capacitive",
+    "touchIc": null
+   },
+   "camera": false,
+   "audio": false,
+   "sd": true,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": false,
+   "gpioFree": null,
+   "dimsMm": null,
+   "power": null,
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "2.41-inch 600×450 AMOLED touch board on ESP32-S3R8 with microSD and Qwiic; the largest of the S3 AMOLED family, good for a wall-mounted mini dashboard.",
+     "hu": "2,41 hüvelykes, 600×450-es érintős AMOLED panel ESP32-S3R8-cal, microSD-vel és Qwiic-kel; az S3 AMOLED-család legnagyobb tagja, kis fali dashboardnak jó."
+    },
+    "limits": {
+     "en": "Touch controller is not named on the wiki (README lists CST226SE for one AMOLED board); confirm before writing ESPHome config.",
+     "hu": "A wiki nem nevezi meg az érintésvezérlőt (a README egyik AMOLED-panelhez CST226SE-t ír); ESPHome-konfig előtt ellenőrizd."
+    }
+   },
+   "links": {
+    "product": "https://lilygo.cc/products/t4-s3",
+    "docs": "https://wiki.lilygo.cc/products/t4-series/t4-s3/",
+    "schematic": "https://github.com/Xinyuan-LilyGO/LilyGo-AMOLED-Series/tree/master/schematic",
+    "pinoutImage": null,
+    "cad": "https://github.com/Xinyuan-LilyGO/LilyGo-AMOLED-Series/blob/master/dimensions/T4-S3-AMOLED-PCB.7z"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://wiki.lilygo.cc/products/t4-series/t4-s3/",
+     "t": "LILYGO Wiki – t4-s3",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "sd",
+      "battery"
+     ]
+    },
+    {
+     "u": "https://github.com/Xinyuan-LilyGO/LilyGo-AMOLED-Series",
+     "t": "LILYGO GitHub – LilyGo-AMOLED-Series README",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "display"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+     "t": "Espressif ESP32-S3 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": null,
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": "https://github.com/Xinyuan-LilyGO/LilyGo-AMOLED-Series/blob/master/dimensions/T4-S3-AMOLED.dxf"
+   }
+  },
+  {
+   "id": "lilygo-t-display-s3-long",
+   "code": null,
+   "name": "LILYGO T-Display-S3 Long",
+   "vendor": "LILYGO",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3R8",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": null,
+    "notes": {
+     "en": "Built-in PMU with OTG",
+     "hu": "Beépített PMU, OTG-vel"
+    }
+   },
+   "display": {
+    "inch": null,
+    "px": [
+     180,
+     640
+    ],
+    "tech": null,
+    "iface": "QSPI",
+    "touch": "capacitive",
+    "touchIc": null,
+    "driver": "AXS15231B"
+   },
+   "camera": false,
+   "audio": false,
+   "sd": null,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": false,
+   "gpioFree": null,
+   "dimsMm": null,
+   "power": null,
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "Bar-shaped 180×640 touch display (AXS15231B controller) on ESP32-S3R8 with battery charging and Qwiic; suits a long status strip or media bar.",
+     "hu": "Hosszú, csíkszerű 180×640-es érintőkijelző (AXS15231B vezérlő) ESP32-S3R8-cal, akkutöltéssel és Qwiic-kel; hosszú állapotsávnak vagy médiasávnak jó."
+    },
+    "limits": {
+     "en": "The LILYGO wiki calls the panel AMOLED while the AXS15231B is an LCD controller, so panel technology is left open; ESPHome support for this controller is recent.",
+     "hu": "A LILYGO wiki AMOLED-nek írja a panelt, de az AXS15231B LCD-vezérlő, ezért a technológia nyitva marad; az ESPHome-támogatás ehhez a vezérlőhöz friss."
+    }
+   },
+   "links": {
+    "product": "https://lilygo.cc/products/t-display-s3-long",
+    "docs": "https://wiki.lilygo.cc/products/t-display-series/t-display-s3-long/",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://wiki.lilygo.cc/products/t-display-series/t-display-s3-long/",
+     "t": "LILYGO Wiki – t-display-s3-long",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "battery"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+     "t": "Espressif ESP32-S3 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": null,
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "lilygo-t-display-s3-pro",
+   "code": null,
+   "name": "LILYGO T-Display-S3 Pro",
+   "vendor": "LILYGO",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3R8",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": null,
+    "notes": {
+     "en": "SY6970 charger (1.5 A, OTG)",
+     "hu": "SY6970 töltő (1,5 A, OTG)"
+    }
+   },
+   "display": {
+    "inch": 2.2,
+    "px": [
+     222,
+     480
+    ],
+    "tech": "IPS",
+    "iface": "SPI",
+    "touch": "capacitive",
+    "touchIc": "CST816S",
+    "driver": "ST7789V2"
+   },
+   "camera": null,
+   "audio": false,
+   "sd": true,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": false,
+   "gpioFree": null,
+   "dimsMm": [
+    56.5,
+    56.5,
+    9.6
+   ],
+   "power": null,
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "Square 2.2-inch 222×480 ST7789V2 IPS touch board with SY6970 charger, light sensor, DVP camera connector and TF slot; a capable touch panel for ESPHome.",
+     "hu": "Négyzetes, 2,2 hüvelykes 222×480-as ST7789V2 IPS érintőpanel SY6970 töltővel, fényérzékelővel, DVP kamera-csatlakozóval és TF-foglalattal; komoly ESPHome-érintőpanel."
+    },
+    "limits": {
+     "en": "V1.0 used PWM backlight, V1.1 a constant-current driver; camera and IMU are optional add-ons.",
+     "hu": "A V1.0 PWM-es, a V1.1 áramgenerátoros háttérvilágítást kapott; a kamera és az IMU opcionális kiegészítő."
+    }
+   },
+   "links": {
+    "product": "https://lilygo.cc/products/t-display-s3-pro",
+    "docs": "https://wiki.lilygo.cc/products/t-display-series/t-display-s3-pro/",
+    "schematic": "https://github.com/Xinyuan-LilyGO/T-Display-S3-Pro/blob/master/schematic/T-Display-Pro.pdf",
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://wiki.lilygo.cc/products/t-display-series/t-display-s3-pro/",
+     "t": "LILYGO Wiki – t-display-s3-pro",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "sd",
+      "dimsMm",
+      "camera"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+     "t": "Espressif ESP32-S3 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     56.5,
+     56.5,
+     9.6
+    ],
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   },
+   "variants": [
+    "V1.0",
+    "V1.1"
+   ]
+  },
+  {
+   "id": "lilygo-t-display-s3-pro-lr1121",
+   "code": null,
+   "name": "LILYGO T-Display-S3 Pro LR1121",
+   "vendor": "LILYGO",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3R8",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": null,
+   "display": null,
+   "camera": false,
+   "audio": false,
+   "sd": true,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": "LR1121",
+   "gpioFree": null,
+   "dimsMm": null,
+   "power": null,
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "Display board in the S3 Pro family with an LR1121 multi-band LoRa radio, charger, RTC and TF slot. The LR1121 LoRa radio is a separate long-range sub-GHz link, not Wi-Fi or Zigbee. Home Assistant is reached over the board's own Wi-Fi.",
+     "hu": "Az S3 Pro család kijelzős panele LR1121 többsávos LoRa-rádióval, töltővel, RTC-vel és TF-foglalattal. A(z) LR1121 LoRa-rádió külön, nagy hatótávú sub-GHz kapcsolat, nem Wi-Fi és nem Zigbee. Home Assistant felé a panel saját Wi-Fi-je viszi az adatot."
+    },
+    "limits": {
+     "en": "The wiki page reuses AMOLED Plus data (1.91-inch RM67162, AMOLED Plus schematic), so the exact panel is unverified.",
+     "hu": "A wiki oldal az AMOLED Plus adatait ismétli (1,91 hüvelykes RM67162, AMOLED Plus kapcsolási rajz), így a pontos kijelző nem igazolt."
+    }
+   },
+   "links": {
+    "product": "https://lilygo.cc/products/t-display-s3-pro-lr1121",
+    "docs": "https://wiki.lilygo.cc/products/t-display-series/t-display-s3-pro-lr1121/",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://wiki.lilygo.cc/products/t-display-series/t-display-s3-pro-lr1121/",
+     "t": "LILYGO Wiki – t-display-s3-pro-lr1121",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "lora",
+      "sd"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+     "t": "Espressif ESP32-S3 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": null,
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "lilygo-t-display-bar",
+   "code": null,
+   "name": "LILYGO T-Display Bar",
+   "vendor": "LILYGO",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3R8",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": null,
+    "connector": "JST",
+    "notes": {
+     "en": "Battery connector on expansion",
+     "hu": "Akkucsatlakozó a bővítősoron"
+    }
+   },
+   "display": {
+    "inch": 2.25,
+    "px": [
+     76,
+     284
+    ],
+    "tech": "IPS",
+    "iface": "SPI",
+    "touch": "capacitive",
+    "touchIc": "CST816",
+    "driver": "ST7789"
+   },
+   "camera": false,
+   "audio": false,
+   "sd": true,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": false,
+   "gpioFree": null,
+   "dimsMm": [
+    69,
+    23,
+    15
+   ],
+   "power": null,
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "Slim 2.25-inch 76×284 ST7789 touch bar with BHI260AP motion sensor, buzzer and TF slot; a compact desk or shelf status bar.",
+     "hu": "Keskeny, 2,25 hüvelykes 76×284-es ST7789 érintőcsík BHI260AP mozgásérzékelővel, csipogóval és TF-foglalattal; kompakt asztali vagy polcos állapotsáv."
+    },
+    "limits": {
+     "en": "BHI260AP needs its own firmware upload and has no native ESPHome component.",
+     "hu": "A BHI260AP saját firmware-feltöltést igényel, és nincs natív ESPHome-komponense."
+    }
+   },
+   "links": {
+    "product": "https://lilygo.cc/products/t-display-bar",
+    "docs": "https://wiki.lilygo.cc/products/t-display-series/t-display-bar/",
+    "schematic": "https://github.com/Xinyuan-LilyGO/T-Display-Bar/blob/master/hardware/H764%20T-Display%20Bar_V1.1.pdf",
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://wiki.lilygo.cc/products/t-display-series/t-display-bar/",
+     "t": "LILYGO Wiki – t-display-bar",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "sd",
+      "dimsMm",
+      "battery"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+     "t": "Espressif ESP32-S3 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     69,
+     23,
+     15
+    ],
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "lilygo-t-display-c5",
+   "code": null,
+   "name": "LILYGO T-Display C5",
+   "vendor": "LILYGO",
+   "family": "esp32-c5",
+   "coprocessor": null,
+   "module": null,
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi6",
+    "wifi-5ghz",
+    "ble",
+    "802154"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": null,
+    "connector": null,
+    "notes": {
+     "en": "AXP2602 power management",
+     "hu": "AXP2602 tápkezelés"
+    }
+   },
+   "display": {
+    "inch": 1.9,
+    "px": [
+     170,
+     320
+    ],
+    "tech": "IPS",
+    "iface": "SPI",
+    "touch": "capacitive",
+    "touchIc": "CST816S",
+    "driver": "ST7789"
+   },
+   "camera": false,
+   "audio": false,
+   "sd": null,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": false,
+   "gpioFree": null,
+   "dimsMm": [
+    62,
+    26,
+    10
+   ],
+   "power": {
+    "en": "5 V / 500 mA via USB-C",
+    "hu": "5 V / 500 mA USB-C-n"
+   },
+   "esphome": {
+    "board": null,
+    "variant": "esp32c5",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "ESP32-C5 board with dual-band Wi-Fi 6, 802.15.4, a 1.9-inch 170×320 ST7789 touch LCD and AXP2602 power management; a modern small display node.",
+     "hu": "ESP32-C5-ös panel kétsávos Wi-Fi 6-tal, 802.15.4-gyel, 1,9 hüvelykes 170×320-as ST7789 érintős LCD-vel és AXP2602 tápkezeléssel; modern kis kijelzős csomópont."
+    },
+    "limits": {
+     "en": "ESP32-C5 support in ESPHome/Arduino is still young; single-core RISC-V is slower for LVGL than an S3.",
+     "hu": "Az ESP32-C5 támogatása az ESPHome-ban/Arduinóban még friss; az egymagos RISC-V LVGL-hez lassabb egy S3-nál."
+    }
+   },
+   "links": {
+    "product": "https://lilygo.cc/products/t-display-c5",
+    "docs": "https://wiki.lilygo.cc/products/t-display-series/t-display-c5/",
+    "schematic": "https://github.com/Xinyuan-LilyGO/T-Display-C5/blob/master/hardware/T-Display%20C5_20260519.pdf",
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://wiki.lilygo.cc/products/t-display-series/t-display-c5/",
+     "t": "LILYGO Wiki – t-display-c5",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "flashMB",
+      "psramMB",
+      "display",
+      "radios",
+      "usb",
+      "dimsMm"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-c5_datasheet_en.pdf",
+     "t": "Espressif ESP32-C5 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     62,
+     26,
+     10
+    ],
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "lilygo-t-display-p4",
+   "code": null,
+   "name": "LILYGO T-Display P4",
+   "vendor": "LILYGO",
+   "family": "esp32-p4",
+   "coprocessor": {
+    "chip": "esp32-c6",
+    "role": {
+     "en": "Wi-Fi 6 / BLE 5 via SDIO",
+     "hu": "Wi-Fi 6 / BLE 5 SDIO-n át"
+    }
+   },
+   "module": null,
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": null,
+   "radios": [
+    "wifi6",
+    "ble"
+   ],
+   "usb": null,
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": null,
+   "display": {
+    "inch": 4.1,
+    "px": [
+     568,
+     1232
+    ],
+    "tech": null,
+    "iface": "DSI",
+    "touch": "capacitive",
+    "touchIc": null
+   },
+   "camera": "OV2710",
+   "audio": {
+    "mic": null,
+    "codec": "ES8311",
+    "speaker": true
+   },
+   "sd": null,
+   "ioExpander": "XL9535",
+   "rs485": false,
+   "can": false,
+   "lora": "SX1262",
+   "gpioFree": null,
+   "dimsMm": null,
+   "power": null,
+   "esphome": {
+    "board": null,
+    "variant": "esp32p4",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "ESP32-P4 handheld-class board with a MIPI-DSI 4.05-inch TFT or 4.1-inch AMOLED, ESP32-C6 for Wi-Fi 6/BLE, SX1262 LoRa, GPS, camera and audio. The SX1262 LoRa radio is a separate long-range sub-GHz link, not Wi-Fi or Zigbee, and ESPHome's SX126x/SX127x components can pass packets between ESPHome nodes. Home Assistant is reached over the board's own Wi-Fi.",
+     "hu": "ESP32-P4-es, kézi eszköz méretű panel MIPI-DSI 4,05 hüvelykes TFT-vel vagy 4,1 hüvelykes AMOLED-del, ESP32-C6 Wi-Fi 6/BLE-vel, SX1262 LoRa-val, GPS-szel, kamerával és hanggal. A(z) SX1262 LoRa-rádió külön, nagy hatótávú sub-GHz kapcsolat, nem Wi-Fi és nem Zigbee, az ESPHome SX126x/SX127x komponensével pedig ESPHome-csomópontok között is lehet csomagokat küldeni. Home Assistant felé a panel saját Wi-Fi-je viszi az adatot."
+    },
+    "limits": {
+     "en": "Wireless goes through the C6 co-processor (ESP-Hosted); ESPHome support for P4 displays is limited, so this is mainly an ESP-IDF/LVGL platform.",
+     "hu": "A vezeték nélküli kapcsolat a C6 társprocesszoron át megy (ESP-Hosted); a P4-es kijelzők ESPHome-támogatása korlátozott, inkább ESP-IDF/LVGL platform."
+    }
+   },
+   "links": {
+    "product": "https://lilygo.cc/products/t-display-p4",
+    "docs": "https://wiki.lilygo.cc/products/t-display-series/t-display-p4/",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://wiki.lilygo.cc/products/t-display-series/t-display-p4/",
+     "t": "LILYGO Wiki – t-display-p4",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "flashMB",
+      "coprocessor",
+      "display",
+      "lora",
+      "camera",
+      "audio",
+      "ioExpander",
+      "usbConnector"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-p4_datasheet_en.pdf",
+     "t": "Espressif ESP32-P4 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": null,
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   },
+   "variants": [
+    "4.05\" MIPI TFT 540×1168",
+    "4.1\" AMOLED 568×1232"
+   ]
+  },
+  {
+   "id": "lilygo-t-rgb-2-1-half",
+   "code": null,
+   "name": "LILYGO T-RGB 2.1\" Half Circle",
+   "vendor": "LILYGO",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3R8",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": null,
+   "usbConnector": null,
+   "ethernet": false,
+   "battery": null,
+   "display": {
+    "inch": 2.1,
+    "px": [
+     480,
+     480
+    ],
+    "tech": "IPS",
+    "iface": "RGB",
+    "touch": "capacitive",
+    "touchIc": "FT3267",
+    "driver": "ST7701S"
+   },
+   "camera": false,
+   "audio": false,
+   "sd": true,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": false,
+   "gpioFree": null,
+   "dimsMm": null,
+   "power": null,
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "Round 480×480 ST7701S panel driven over 3-wire SPI + 18-bit RGB from an ESP32-S3R8, with TF slot; a round thermostat-style display for ESPHome.",
+     "hu": "Kerek, 480×480-as ST7701S kijelző 3 vezetékes SPI + 18 bites RGB vezérléssel ESP32-S3R8-ról, TF-foglalattal; kerek, termosztát jellegű ESPHome-kijelző."
+    },
+    "limits": {
+     "en": "The RGB bus uses most GPIOs; the vendor table swaps the flash/PSRAM labels (ESP32-S3R8 has 8 MB PSRAM in package).",
+     "hu": "Az RGB-busz a legtöbb GPIO-t lefoglalja; a gyártói táblázat felcseréli a flash/PSRAM címkéket (az ESP32-S3R8-ban 8 MB PSRAM van)."
+    }
+   },
+   "links": {
+    "product": "https://lilygo.cc/products/t-rgb",
+    "docs": "https://github.com/Xinyuan-LilyGO/LilyGo-T-RGB",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://lilygo.cc/products/t-rgb",
+     "t": "lilygo.cc product page – T-RGB",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "sd"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+     "t": "Espressif ESP32-S3 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": null,
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   },
+   "variants": [
+    "2.1 inches Half Circle [H583]"
+   ]
+  },
+  {
+   "id": "lilygo-t-rgb-2-1-full",
+   "code": null,
+   "name": "LILYGO T-RGB 2.1\" Full Circle",
+   "vendor": "LILYGO",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3R8",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": null,
+   "usbConnector": null,
+   "ethernet": false,
+   "battery": null,
+   "display": {
+    "inch": 2.1,
+    "px": [
+     480,
+     480
+    ],
+    "tech": "IPS",
+    "iface": "RGB",
+    "touch": "capacitive",
+    "touchIc": "CST820",
+    "driver": "ST7701S"
+   },
+   "camera": false,
+   "audio": false,
+   "sd": true,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": false,
+   "gpioFree": null,
+   "dimsMm": null,
+   "power": null,
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "Round 480×480 ST7701S panel driven over 3-wire SPI + 18-bit RGB from an ESP32-S3R8, with TF slot; a round thermostat-style display for ESPHome.",
+     "hu": "Kerek, 480×480-as ST7701S kijelző 3 vezetékes SPI + 18 bites RGB vezérléssel ESP32-S3R8-ról, TF-foglalattal; kerek, termosztát jellegű ESPHome-kijelző."
+    },
+    "limits": {
+     "en": "The RGB bus uses most GPIOs; the vendor table swaps the flash/PSRAM labels (ESP32-S3R8 has 8 MB PSRAM in package).",
+     "hu": "Az RGB-busz a legtöbb GPIO-t lefoglalja; a gyártói táblázat felcseréli a flash/PSRAM címkéket (az ESP32-S3R8-ban 8 MB PSRAM van)."
+    }
+   },
+   "links": {
+    "product": "https://lilygo.cc/products/t-rgb",
+    "docs": "https://github.com/Xinyuan-LilyGO/LilyGo-T-RGB",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://lilygo.cc/products/t-rgb",
+     "t": "lilygo.cc product page – T-RGB",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "sd"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+     "t": "Espressif ESP32-S3 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": null,
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   },
+   "variants": [
+    "2.1 inches Full Circle [H597]"
+   ]
+  },
+  {
+   "id": "lilygo-t-rgb-2-8",
+   "code": null,
+   "name": "LILYGO T-RGB 2.8\"",
+   "vendor": "LILYGO",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3R8",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": null,
+   "usbConnector": null,
+   "ethernet": false,
+   "battery": null,
+   "display": {
+    "inch": 2.8,
+    "px": [
+     480,
+     480
+    ],
+    "tech": null,
+    "iface": "RGB",
+    "touch": "capacitive",
+    "touchIc": "GT911",
+    "driver": "ST7701S"
+   },
+   "camera": false,
+   "audio": false,
+   "sd": true,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": false,
+   "gpioFree": null,
+   "dimsMm": null,
+   "power": null,
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "Round 480×480 ST7701S panel driven over 3-wire SPI + 18-bit RGB from an ESP32-S3R8, with TF slot; a round thermostat-style display for ESPHome.",
+     "hu": "Kerek, 480×480-as ST7701S kijelző 3 vezetékes SPI + 18 bites RGB vezérléssel ESP32-S3R8-ról, TF-foglalattal; kerek, termosztát jellegű ESPHome-kijelző."
+    },
+    "limits": {
+     "en": "The RGB bus uses most GPIOs; the vendor table swaps the flash/PSRAM labels (ESP32-S3R8 has 8 MB PSRAM in package).",
+     "hu": "Az RGB-busz a legtöbb GPIO-t lefoglalja; a gyártói táblázat felcseréli a flash/PSRAM címkéket (az ESP32-S3R8-ban 8 MB PSRAM van)."
+    }
+   },
+   "links": {
+    "product": "https://lilygo.cc/products/t-rgb",
+    "docs": "https://github.com/Xinyuan-LilyGO/LilyGo-T-RGB",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://lilygo.cc/products/t-rgb",
+     "t": "lilygo.cc product page – T-RGB",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "sd"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+     "t": "Espressif ESP32-S3 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": null,
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   },
+   "variants": [
+    "2.8 inches Full Circle [H604]"
+   ]
+  },
+  {
+   "id": "lilygo-t-hmi",
+   "code": null,
+   "name": "LILYGO T-HMI",
+   "vendor": "LILYGO",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": null,
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": null,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "native",
+   "usbConnector": null,
+   "ethernet": false,
+   "battery": null,
+   "display": {
+    "inch": null,
+    "px": null,
+    "tech": null,
+    "iface": "I80",
+    "touch": null,
+    "touchIc": null
+   },
+   "camera": false,
+   "audio": false,
+   "sd": true,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": false,
+   "gpioFree": null,
+   "dimsMm": null,
+   "power": null,
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "ESP32-S3 HMI board with an 8-bit parallel LCD, SPI touchscreen controller and SD slot; a touch control panel candidate.",
+     "hu": "ESP32-S3-as HMI-panel 8 bites párhuzamos LCD-vel, SPI-os érintésvezérlővel és SD-foglalattal; érintős vezérlőpanelnek alkalmas."
+    },
+    "limits": {
+     "en": "The vendor product page lists no specs; size, resolution and touch type are not published in text, so they are left open. GPIO10/14 gate peripheral power.",
+     "hu": "A gyártói termékoldal nem közöl szöveges specifikációt; méret, felbontás és érintéstípus nyitott. A GPIO10/14 kapcsolja a perifériák tápját."
+    }
+   },
+   "links": {
+    "product": "https://lilygo.cc/products/t-hmi",
+    "docs": "https://github.com/Xinyuan-LilyGO/T-HMI",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://github.com/Xinyuan-LilyGO/T-HMI",
+     "t": "LILYGO GitHub – T-HMI README + examples/factory/pins.h",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "flashMB",
+      "psramMB",
+      "display",
+      "sd"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+     "t": "Espressif ESP32-S3 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": null,
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "lilygo-t-panel-s3",
+   "code": null,
+   "name": "LILYGO T-Panel S3",
+   "vendor": "LILYGO",
+   "family": "esp32-s3",
+   "coprocessor": {
+    "chip": "esp32-h2",
+    "role": {
+     "en": "802.15.4 (Thread/Zigbee) + BLE, 4 MB flash",
+     "hu": "802.15.4 (Thread/Zigbee) + BLE, 4 MB flash"
+    }
+   },
+   "module": null,
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble",
+    "802154"
+   ],
+   "usb": null,
+   "usbConnector": null,
+   "ethernet": false,
+   "battery": null,
+   "display": {
+    "inch": 4.0,
+    "px": [
+     480,
+     480
+    ],
+    "tech": "IPS",
+    "iface": "RGB",
+    "touch": "capacitive",
+    "touchIc": "CST3240",
+    "driver": "ST7701S"
+   },
+   "camera": false,
+   "audio": false,
+   "sd": true,
+   "ioExpander": "XL9535",
+   "rs485": null,
+   "can": null,
+   "lora": false,
+   "gpioFree": null,
+   "dimsMm": null,
+   "power": {
+    "en": "7–24 V DC input",
+    "hu": "7–24 V DC bemenet"
+   },
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "4-inch 480×480 ST7701S touch panel (CST3240) with an ESP32-H2 co-processor for 802.15.4, XL9535 expander, TF slot and optional RS485 or CAN FD module; 7–24 V input makes it a wall-panel candidate.",
+     "hu": "4 hüvelykes, 480×480-as ST7701S érintőpanel (CST3240) ESP32-H2 társprocesszorral (802.15.4), XL9535 bővítővel, TF-foglalattal és opcionális RS485 vagy CAN FD modullal; 7–24 V-os bemenete miatt fali panelnek való."
+    },
+    "limits": {
+     "en": "The H2 needs its own firmware (e.g. Thread/Zigbee RCP); RS485/CAN depend on the ordered module.",
+     "hu": "A H2 saját firmware-t igényel (pl. Thread/Zigbee RCP); az RS485/CAN a rendelt modultól függ."
+    }
+   },
+   "links": {
+    "product": "https://lilygo.cc/products/t-panel-s3",
+    "docs": "https://wiki.lilygo.cc/products/t-panel-series/t-panel-s3/",
+    "schematic": "https://github.com/Xinyuan-LilyGO/T-Panel/blob/master/project/T-Panel_V1.2.pdf",
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://wiki.lilygo.cc/products/t-panel-series/t-panel-s3/",
+     "t": "LILYGO Wiki – t-panel-s3",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "flashMB",
+      "psramMB",
+      "coprocessor",
+      "display",
+      "ioExpander",
+      "power"
+     ]
+    },
+    {
+     "u": "https://lilygo.cc/products/t-panel-s3",
+     "t": "lilygo.cc product page – T-Panel S3",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "sd",
+      "rs485",
+      "can"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+     "t": "Espressif ESP32-S3 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": null,
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   },
+   "variants": [
+    "RS485 [H719]",
+    "CAN FD [H720]"
+   ]
+  },
+  {
+   "id": "lilygo-t-panel-s3-lite",
+   "code": null,
+   "name": "LILYGO T-Panel S3 Lite",
+   "vendor": "LILYGO",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": null,
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": null,
+   "usbConnector": null,
+   "ethernet": false,
+   "battery": null,
+   "display": {
+    "inch": 3.95,
+    "px": [
+     480,
+     480
+    ],
+    "tech": "IPS",
+    "iface": "RGB",
+    "touch": "none",
+    "touchIc": null,
+    "driver": "ST7701S"
+   },
+   "camera": false,
+   "audio": false,
+   "sd": null,
+   "ioExpander": "XL9535",
+   "rs485": false,
+   "can": false,
+   "lora": false,
+   "gpioFree": null,
+   "dimsMm": null,
+   "power": null,
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "Lite T-Panel: 3.95-inch 480×480 ST7701S IPS on ESP32-S3 with XL9535 expander, without touch or the H2 co-processor.",
+     "hu": "Egyszerűsített T-Panel: 3,95 hüvelykes 480×480-as ST7701S IPS ESP32-S3-mal és XL9535 bővítővel, érintés és H2 társprocesszor nélkül."
+    },
+    "limits": {
+     "en": "No touch, so it is display-only unless you add buttons; RGB bus uses many pins.",
+     "hu": "Nincs érintés, így gombok nélkül csak kijelző; az RGB-busz sok lábat lefoglal."
+    }
+   },
+   "links": {
+    "product": "https://lilygo.cc/products/t-panel-s3",
+    "docs": "https://wiki.lilygo.cc/products/t-panel-series/t-panel-s3-lite/",
+    "schematic": "https://github.com/Xinyuan-LilyGO/T-Panel-Lite/blob/main/project/T-Panel_Lite_V1.0.pdf",
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://wiki.lilygo.cc/products/t-panel-series/t-panel-s3-lite/",
+     "t": "LILYGO Wiki – t-panel-s3-lite",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "flashMB",
+      "psramMB",
+      "display",
+      "ioExpander"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+     "t": "Espressif ESP32-S3 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": null,
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "lilygo-t-qt-pro",
+   "code": null,
+   "name": "LILYGO T-QT Pro",
+   "vendor": "LILYGO",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3FN4R2 / ESP32-S3FN8",
+   "form": "display",
+   "status": "active",
+   "flashMB": 4,
+   "psramMB": 2,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": null,
+   "usbConnector": null,
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": null,
+    "notes": {
+     "en": "Battery charge/discharge supported",
+     "hu": "Akkutöltés/-merítés támogatott"
+    }
+   },
+   "display": {
+    "inch": 0.85,
+    "px": [
+     128,
+     128
+    ],
+    "tech": "IPS",
+    "iface": "SPI",
+    "touch": "none",
+    "touchIc": null,
+    "driver": "GC9107"
+   },
+   "camera": false,
+   "audio": false,
+   "sd": null,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": false,
+   "gpioFree": null,
+   "dimsMm": null,
+   "power": null,
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "Tiny ESP32-S3 board with a 0.85-inch 128×128 GC9107 IPS LCD, two buttons and battery charging; a key-fob sized status display.",
+     "hu": "Apró ESP32-S3-as panel 0,85 hüvelykes 128×128-as GC9107 IPS LCD-vel, két gombbal és akkutöltéssel; kulcstartó méretű állapotkijelző."
+    },
+    "limits": {
+     "en": "Two SKUs: S3FN4R2 (4 MB flash, 2 MB PSRAM) and S3FN8 (8 MB flash, no PSRAM); very few free pins.",
+     "hu": "Két változat: S3FN4R2 (4 MB flash, 2 MB PSRAM) és S3FN8 (8 MB flash, PSRAM nélkül); nagyon kevés szabad láb."
+    }
+   },
+   "links": {
+    "product": "https://lilygo.cc/products/t-qt-pro",
+    "docs": "https://github.com/Xinyuan-LilyGO/T-QT",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://lilygo.cc/products/t-qt-pro",
+     "t": "lilygo.cc product page – T-QT Pro",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "battery"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+     "t": "Espressif ESP32-S3 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": null,
+    "activeMm": [
+     15.2064,
+     15.2064
+    ],
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   },
+   "variants": [
+    "ESP32-S3FN4R2 (4 MB / 2 MB PSRAM)",
+    "ESP32-S3FN8 (8 MB, no PSRAM)"
+   ]
+  },
+  {
+   "id": "lilygo-t-qt-c6",
+   "code": null,
+   "name": "LILYGO T-QT C6",
+   "vendor": "LILYGO",
+   "family": "esp32-c6",
+   "coprocessor": null,
+   "module": "ESP32-C6-MINI-1U",
+   "form": "display",
+   "status": "active",
+   "flashMB": 4,
+   "psramMB": 4,
+   "radios": [
+    "wifi6",
+    "ble",
+    "802154"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": null,
+   "display": {
+    "inch": 0.85,
+    "px": [
+     128,
+     128
+    ],
+    "tech": null,
+    "iface": "SPI",
+    "touch": "capacitive",
+    "touchIc": "CST816T",
+    "driver": "GC9107"
+   },
+   "camera": false,
+   "audio": false,
+   "sd": null,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": false,
+   "gpioFree": null,
+   "dimsMm": [
+    33,
+    24,
+    44.5
+   ],
+   "power": null,
+   "esphome": {
+    "board": "esp32-c6-devkitc-1",
+    "variant": "esp32c6",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "Mini ESP32-C6 board with a 0.85-inch 128×128 GC9107 TFT, CST816T touch, IMU and WS2812 LED; adds Thread/Zigbee radio to a tiny display.",
+     "hu": "Mini ESP32-C6-os panel 0,85 hüvelykes 128×128-as GC9107 TFT-vel, CST816T érintéssel, IMU-val és WS2812 LED-del; Thread/Zigbee rádiót ad egy apró kijelzőhöz."
+    },
+    "limits": {
+     "en": "PMU changed between revisions (ETA4662 → SGM41562 in V1.2); battery backplate is a separate accessory.",
+     "hu": "A PMU revíziónként változott (ETA4662 → SGM41562 a V1.2-ben); az akkus hátlap külön tartozék."
+    }
+   },
+   "links": {
+    "product": "https://lilygo.cc/products/t-qt-c6",
+    "docs": "https://wiki.lilygo.cc/products/other/t-qt-c6/",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://wiki.lilygo.cc/products/other/t-qt-c6/",
+     "t": "LILYGO Wiki – t-qt-c6",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "dimsMm",
+      "usb"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-c6_datasheet_en.pdf",
+     "t": "Espressif ESP32-C6 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     33,
+     24,
+     44.5
+    ],
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   },
+   "variants": [
+    "V1.0",
+    "V1.1",
+    "V1.2"
+   ]
+  },
+  {
+   "id": "lilygo-t-circle-s3",
+   "code": null,
+   "name": "LILYGO T-Circle S3",
+   "vendor": "LILYGO",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3R8",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "native",
+   "usbConnector": null,
+   "ethernet": false,
+   "battery": null,
+   "display": {
+    "inch": 0.75,
+    "px": [
+     160,
+     160
+    ],
+    "tech": null,
+    "iface": "SPI",
+    "touch": "capacitive",
+    "touchIc": "CST816D",
+    "driver": "GC9D01N"
+   },
+   "camera": false,
+   "audio": {
+    "mic": "MP34DT05-A (V1.1) / MSM261S (V1.0)",
+    "codec": null,
+    "speaker": true
+   },
+   "sd": null,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": false,
+   "gpioFree": null,
+   "dimsMm": [
+    32,
+    17,
+    null
+   ],
+   "power": {
+    "en": "5 V / 500 mA",
+    "hu": "5 V / 500 mA"
+   },
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "Coin-sized ESP32-S3R8 board with a 0.75-inch 160×160 round GC9D01N LCD, CST816D touch, I2S speaker amp and microphone; a voice/indicator puck.",
+     "hu": "Érme méretű ESP32-S3R8-as panel 0,75 hüvelykes, 160×160-as kerek GC9D01N LCD-vel, CST816D érintéssel, I2S erősítővel és mikrofonnal; hang-/jelzőkorong."
+    },
+    "limits": {
+     "en": "Mic changed from I2S MSM261S (V1.0) to PDM MP34DT05-A (V1.1); only two 4-pin IO headers.",
+     "hu": "A mikrofon az I2S MSM261S-ről (V1.0) PDM MP34DT05-A-ra váltott (V1.1); csak két 4 tűs IO-csatlakozó van."
+    }
+   },
+   "links": {
+    "product": "https://lilygo.cc/products/t-circle-s3",
+    "docs": "https://wiki.lilygo.cc/products/other/t-circle-s3/",
+    "schematic": "https://github.com/Xinyuan-LilyGO/T-Circle-S3/blob/arduino-esp32-libs_V2.0.14/project/T-Circle-S3_V1.0.pdf",
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://wiki.lilygo.cc/products/other/t-circle-s3/",
+     "t": "LILYGO Wiki – t-circle-s3",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "audio",
+      "dimsMm",
+      "power"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+     "t": "Espressif ESP32-S3 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     32,
+     17,
+     null
+    ],
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   },
+   "variants": [
+    "V1.0",
+    "V1.1"
+   ]
+  },
+  {
+   "id": "lilygo-t-track",
+   "code": null,
+   "name": "LILYGO T-Track",
+   "vendor": "LILYGO",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3R8",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "native",
+   "usbConnector": null,
+   "ethernet": false,
+   "battery": null,
+   "display": {
+    "inch": 1.1,
+    "px": [
+     126,
+     294
+    ],
+    "tech": "AMOLED",
+    "iface": "SPI",
+    "touch": "none",
+    "touchIc": null,
+    "driver": "JD9613"
+   },
+   "camera": false,
+   "audio": false,
+   "sd": null,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": false,
+   "gpioFree": null,
+   "dimsMm": null,
+   "power": null,
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "ESP32-S3R8 stick with a 1.1-inch 126×294 JD9613 AMOLED and a trackball; a novelty input/status gadget.",
+     "hu": "ESP32-S3R8-as pálca 1,1 hüvelykes 126×294-es JD9613 AMOLED-del és hanyattegérrel; különleges bemeneti/állapot-kütyü."
+    },
+    "limits": {
+     "en": "JD9613 has no stock ESPHome display driver; no battery circuit is listed.",
+     "hu": "A JD9613-hoz nincs gyári ESPHome-kijelzőmeghajtó; akkukezelés nincs feltüntetve."
+    }
+   },
+   "links": {
+    "product": "https://lilygo.cc/products/t-track",
+    "docs": "https://github.com/Xinyuan-LilyGO/T-Track",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://lilygo.cc/products/t-track",
+     "t": "lilygo.cc product page – T-Track",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display"
+     ]
+    },
+    {
+     "u": "https://github.com/Xinyuan-LilyGO/T-Track",
+     "t": "LILYGO GitHub – T-Track",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "usb"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+     "t": "Espressif ESP32-S3 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": null,
+    "activeMm": [
+     10.962,
+     25.578
+    ],
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "lilygo-t-touch-bar",
+   "code": null,
+   "name": "LILYGO T-Touch Bar",
+   "vendor": "LILYGO",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3R8",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": null,
+   "usbConnector": null,
+   "ethernet": false,
+   "battery": null,
+   "display": null,
+   "camera": false,
+   "audio": false,
+   "sd": null,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": false,
+   "gpioFree": null,
+   "dimsMm": null,
+   "power": null,
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "ESP32-S3R8 touch bar sold in LCD and AMOLED versions; a long, thin touch strip for shortcuts.",
+     "hu": "ESP32-S3R8-as érintősáv LCD és AMOLED változatban; hosszú, keskeny gyorsgomb-csík."
+    },
+    "limits": {
+     "en": "The vendor page gives no panel size, resolution or touch IC in text; both versions are merged here.",
+     "hu": "A gyártói oldal szövegesen nem adja meg a kijelző méretét, felbontását és érintésvezérlőjét; a két változat itt össze van vonva."
+    }
+   },
+   "links": {
+    "product": "https://lilygo.cc/products/t-touch-bar",
+    "docs": "https://github.com/Xinyuan-LilyGO/T-Touch_Bar",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://lilygo.cc/products/t-touch-bar",
+     "t": "lilygo.cc product page – T-Touch Bar",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+     "t": "Espressif ESP32-S3 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": null,
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   },
+   "variants": [
+    "LCD [H612]",
+    "AMOLED [H621]"
+   ]
+  },
+  {
+   "id": "lilygo-t-encoder-pro",
+   "code": null,
+   "name": "LILYGO T-Encoder Pro",
+   "vendor": "LILYGO",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3-R8",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": null,
+   "display": {
+    "inch": 2.04,
+    "px": [
+     390,
+     390
+    ],
+    "tech": "AMOLED",
+    "iface": "QSPI",
+    "touch": "capacitive",
+    "touchIc": "CHSC5816",
+    "driver": "SH8601A"
+   },
+   "camera": false,
+   "audio": false,
+   "sd": null,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": false,
+   "gpioFree": null,
+   "dimsMm": [
+    43.5,
+    43.5,
+    27.5
+   ],
+   "power": null,
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "Smart knob: 2.04-inch 390×390 SH8601A round AMOLED with CHSC5816 touch inside a rotary encoder, plus buzzer and vibration; ideal as a Home Assistant dimmer/thermostat knob.",
+     "hu": "Okos tekerőgomb: 2,04 hüvelykes 390×390-es SH8601A kerek AMOLED CHSC5816 érintéssel egy forgó jeladóban, csipogóval és rezgőmotorral; ideális Home Assistant fényerő- vagy termosztát-gombnak."
+    },
+    "limits": {
+     "en": "No battery circuit listed; AMOLED needs QSPI driver.",
+     "hu": "Akkukezelés nincs feltüntetve; az AMOLED QSPI-meghajtót igényel."
+    }
+   },
+   "links": {
+    "product": "https://lilygo.cc/products/t-encoder-pro",
+    "docs": "https://wiki.lilygo.cc/products/t-encoder-series/t-encoder-pro/",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://wiki.lilygo.cc/products/t-encoder-series/t-encoder-pro/",
+     "t": "LILYGO Wiki – t-encoder-pro",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "dimsMm",
+      "usb"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+     "t": "Espressif ESP32-S3 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     43.5,
+     43.5,
+     27.5
+    ],
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "lilygo-t-glass",
+   "code": null,
+   "name": "LILYGO T-Glass",
+   "vendor": "LILYGO",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3FN4R2",
+   "form": "wearable",
+   "status": "active",
+   "flashMB": 4,
+   "psramMB": 2,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": null,
+    "notes": {
+     "en": "3.7 V LiPo",
+     "hu": "3,7 V LiPo"
+    }
+   },
+   "display": {
+    "inch": 1.1,
+    "px": [
+     294,
+     126
+    ],
+    "tech": "AMOLED",
+    "iface": "SPI",
+    "touch": "none",
+    "touchIc": null,
+    "driver": "JD9613"
+   },
+   "camera": false,
+   "audio": {
+    "mic": "PDM",
+    "codec": null,
+    "speaker": false
+   },
+   "sd": null,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": false,
+   "gpioFree": null,
+   "dimsMm": null,
+   "power": null,
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "Smart-glasses dev kit: ESP32-S3 with a 1.1-inch JD9613 AMOLED projected through a prism, BHI260AP motion sensor, RTC and microphone.",
+     "hu": "Okosszemüveg-fejlesztőkészlet: ESP32-S3, prizmán át vetített 1,1 hüvelykes JD9613 AMOLED, BHI260AP mozgásérzékelő, RTC és mikrofon."
+    },
+    "limits": {
+     "en": "Only 4 MB flash / 2 MB PSRAM; the 140×67×111 mm size on the wiki is the whole frame, not a PCB.",
+     "hu": "Csak 4 MB flash / 2 MB PSRAM; a wikin szereplő 140×67×111 mm a teljes keret, nem a panel."
+    }
+   },
+   "links": {
+    "product": "https://lilygo.cc/products/t-glass",
+    "docs": "https://wiki.lilygo.cc/products/other/t-glass/",
+    "schematic": "https://github.com/Xinyuan-LilyGO/LilyGO-T-Wristband-and-T-Glass/blob/master/schematic/LilyGO-T-Wristband-and-T-Glass.pdf",
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://wiki.lilygo.cc/products/other/t-glass/",
+     "t": "LILYGO Wiki – t-glass",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "battery"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+     "t": "Espressif ESP32-S3 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "variants": [
+    "V1",
+    "V2"
+   ]
+  }
+ ]
+}

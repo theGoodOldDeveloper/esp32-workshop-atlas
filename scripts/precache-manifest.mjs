@@ -29,9 +29,11 @@ const statics = walk(path.join(NEXT, "static"))
   .map((f) => `/_next/static${rel(path.join(NEXT, "static"), f)}`)
   .filter((u) => /\.(js|css|woff2?)$/.test(u));
 
-const CORE_PAGES = ["/en", "/hu", ...["modules", "planner", "boards", "tasks", "esphome", "troubleshooting", "compare", "favorites", "offline", "guide", "about"].flatMap((p) => [`/en/${p}`, `/hu/${p}`])];
+const CORE_PAGES = ["/en", "/hu", ...["modules", "planner", "boards", "displays", "choose", "mounting", "tasks", "esphome", "troubleshooting", "compare", "favorites", "offline", "guide", "about"].flatMap((p) => [`/en/${p}`, `/hu/${p}`])];
 const core = [...new Set([...CORE_PAGES.filter((p) => pages.includes(p)), "/data/catalog.json", "/data/docs.json", "/manifest.webmanifest", "/icons/icon.svg", "/icons/icon-192.png", ...statics])];
-const rest = pages.filter((p) => !core.includes(p));
+// warm order: the publication content first (modules, guide, tasks, projects), the large research catalogue last
+const prio = (p) => (/\/(modules|guide|tasks|projects|esphome|troubleshooting)\//.test(p) ? 0 : /\/(boards|displays)\//.test(p) ? 2 : 1);
+const rest = pages.filter((p) => !core.includes(p)).sort((a, b) => prio(a) - prio(b) || a.localeCompare(b));
 if ([...core, ...rest].some((u) => /\.pdf/i.test(u))) throw new Error("a PDF ended up in the precache list");
 
 const version = createHash("sha256").update(`${buildId}|${dataVersion}`).digest("hex").slice(0, 12);

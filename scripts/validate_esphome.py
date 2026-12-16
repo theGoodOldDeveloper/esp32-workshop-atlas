@@ -3,6 +3,7 @@
 Usage:  python -I scripts/validate_esphome.py [path-to-esphome-executable]
 
 * Project files: data/projects/yaml/*.yaml (complete configurations).
+* Q&A answer files: data/answers/yaml/*.yaml (complete configurations).
 * Publication snippets: code blocks on pages 54-59 of data/source/chapters.en.json,
   each merged with the base configuration of page 53 (as the publication says:
   "Try each subsequent block separately with this file").
@@ -70,6 +71,8 @@ def main() -> None:
         jobs: list[tuple[str, str, str, int | None]] = []
         for f in sorted((ROOT / "data/projects/yaml").glob("*.yaml")):
             jobs.append((f.stem.split("-")[0], f.read_text(encoding="utf-8"), "project", None))
+        for f in sorted((ROOT / "data/answers/yaml").glob("*.yaml")):
+            jobs.append((f.stem.split("-")[0], f.read_text(encoding="utf-8"), "answer", None))
         for eid, text, page in publication_examples():
             jobs.append((eid, text, "publication", page))
         for eid, text, kind, page in jobs:

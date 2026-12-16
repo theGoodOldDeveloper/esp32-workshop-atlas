@@ -1,0 +1,174 @@
+{
+  "license": "https://www.espboards.dev/license/",
+  "redistributionApproved": false,
+  "links": [
+    {
+      "id": "B201",
+      "name": "M5Stack Tab5",
+      "source": "https://www.espboards.dev/esp32/m5stack-tab5/",
+      "image": "https://cdn.espboards.net/boards/m5stack-tab5/cover-759.png?v=a656c585",
+      "pinout": "https://cdn.espboards.net/boards/m5stack-tab5/downloads/pinout-high-resolution.png?v=2c6a156d"
+    },
+    {
+      "id": "B202",
+      "name": "Elecrow CrowPanel Advance 5.0 P4",
+      "source": "https://www.espboards.dev/esp32/elecrow-crowpanel-advance-5-esp32-p4/",
+      "image": "https://cdn.espboards.net/boards/elecrow-crowpanel-advance-5-esp32-p4/cover-1400.png",
+      "pinout": null
+    },
+    {
+      "id": "B203",
+      "name": "Waveshare ESP32-S3-Touch-LCD-4B",
+      "source": "https://www.espboards.dev/esp32/waveshare-esp32-s3-touch-lcd-4b/",
+      "image": "https://cdn.espboards.net/boards/waveshare-esp32-s3-touch-lcd-4b/cover-800.png?v=8280fe24",
+      "pinout": "https://cdn.espboards.net/boards/waveshare-esp32-s3-touch-lcd-4b/downloads/pinout-high-resolution.png?v=4ede6460"
+    },
+    {
+      "id": "B204",
+      "name": "Wireless-Tag WT32-SC01 Plus",
+      "source": "https://www.espboards.dev/esp32/wt32-sc01-plus/",
+      "image": "https://cdn.espboards.net/boards/wt32-sc01-plus/cover-1400.png?v=c16e254b",
+      "pinout": null
+    },
+    {
+      "id": "B205",
+      "name": "Elecrow CrowPanel Rotary 2.1",
+      "source": "https://www.espboards.dev/esp32/elecrow-crowpanel-rotary-2-1/",
+      "image": "https://cdn.espboards.net/boards/elecrow-crowpanel-rotary-2-1/cover-1200.jpg",
+      "pinout": null
+    },
+    {
+      "id": "B206",
+      "name": "M5Stack CoreS3",
+      "source": "https://www.espboards.dev/esp32/m5stack-cores3/",
+      "image": "https://cdn.espboards.net/boards/m5stack-cores3/cover-1200.png?v=c2a62b18",
+      "pinout": null
+    },
+    {
+      "id": "B207",
+      "name": "M5Stack ATOMS3",
+      "source": "https://www.espboards.dev/esp32/m5stack-atoms3/",
+      "image": "https://cdn.espboards.net/boards/m5stack-atoms3/cover-788.png?v=d78fdb77",
+      "pinout": null
+    },
+    {
+      "id": "B208",
+      "name": "LILYGO T-Display-S3 Touch",
+      "source": "https://www.espboards.dev/esp32/lilygo-t-display-s3-touch/",
+      "image": "https://cdn.espboards.net/boards/lilygo-t-display-s3-touch/cover-600.png?v=94780e57",
+      "pinout": null
+    },
+    {
+      "id": "B209",
+      "name": "Sunton CYD ESP32-4827S043",
+      "source": "https://www.espboards.dev/esp32/cyd-esp32-4827s043/",
+      "image": "https://cdn.espboards.net/boards/cyd-esp32-4827s043/cover-600.png?v=4f329438",
+      "pinout": null
+    },
+    {
+      "id": "B210",
+      "name": "Elecrow CrowPanel E-Paper 4.2",
+      "source": "https://www.espboards.dev/esp32/elecrow-crowpanel-epaper-4-2/",
+      "image": "https://cdn.espboards.net/boards/elecrow-crowpanel-epaper-4-2/cover-900.png?v=8ae8edf8",
+      "pinout": "https://cdn.espboards.net/boards/elecrow-crowpanel-epaper-4-2/downloads/pinout-high-resolution.png?v=4abbf3f6"
+    },
+    {
+      "id": "B211",
+      "name": "Elecrow CrowPanel E-Paper 5.79",
+      "source": "https://www.espboards.dev/esp32/elecrow-crowpanel-epaper-5-79/",
+      "image": "https://cdn.espboards.net/boards/elecrow-crowpanel-epaper-5-79/cover-888.jpg",
+      "pinout": null
+    },
+    {
+      "id": "B212",
+      "name": "Seeed reTerminal E1001",
+      "source": "https://www.espboards.dev/esp32/reterminal-e1001/",
+      "image": "https://cdn.espboards.net/boards/reterminal-e1001/cover-1400.png?v=59afc57d",
+      "pinout": "https://cdn.espboards.net/boards/reterminal-e1001/downloads/pinout-high-resolution.png?v=8c744c95"
+    },
+    {
+      "id": "B213",
+      "name": "Seeed reTerminal E1002",
+      "source": "https://www.espboards.dev/esp32/reterminal-e1002/",
+      "image": "https://cdn.espboards.net/boards/reterminal-e1002/cover-1400.png?v=5b42dce8",
+      "pinout": "https://cdn.espboards.net/boards/reterminal-e1002/downloads/pinout-high-resolution.png?v=4eeb58c5"
+    },
+    {
+      "id": "B214",
+      "name": "Waveshare ESP32-S3 ePaper 1.54G",
+      "source": "https://www.espboards.dev/esp32/waveshare-esp32-s3-epaper-1-54g/",
+      "image": "https://cdn.espboards.net/boards/waveshare-esp32-s3-epaper-1-54g/cover-1200.png?v=d68a8dab",
+      "pinout": "https://cdn.espboards.net/boards/waveshare-esp32-s3-epaper-1-54g/downloads/pinout-high-resolution.png?v=52bebebf"
+    },
+    {
+      "id": "B215",
+      "name": "Waveshare ESP32-S3-ETH",
+      "source": "https://www.espboards.dev/esp32/waveshare-esp32-s3-eth/",
+      "image": "https://cdn.espboards.net/boards/waveshare-esp32-s3-eth/cover-1600.png?v=d9f3fe81",
+      "pinout": "https://cdn.espboards.net/boards/waveshare-esp32-s3-eth/downloads/pinout-high-resolution.png?v=8e1de083"
+    },
+    {
+      "id": "B216",
+      "name": "Olimex ESP32-POE2",
+      "source": "https://www.espboards.dev/esp32/olimex-esp32-poe2/",
+      "image": "https://cdn.espboards.net/boards/olimex-esp32-poe2/cover-540.png",
+      "pinout": "https://cdn.espboards.net/boards/olimex-esp32-poe2/downloads/pinout-high-resolution.1febff22.png"
+    },
+    {
+      "id": "B217",
+      "name": "Olimex ESP32-GATEWAY",
+      "source": "https://www.espboards.dev/esp32/esp32-gateway/",
+      "image": "https://cdn.espboards.net/boards/esp32-gateway/cover-688.png",
+      "pinout": null
+    },
+    {
+      "id": "B218",
+      "name": "Heltec WiFi LoRa 32 V3",
+      "source": "https://www.espboards.dev/esp32/heltec-wifi-lora-32-v3/",
+      "image": "https://cdn.espboards.net/boards/heltec-wifi-lora-32-v3/cover-798.png?v=ab374888",
+      "pinout": "https://cdn.espboards.net/boards/heltec-wifi-lora-32-v3/downloads/pinout-high-resolution.png?v=977a0554"
+    },
+    {
+      "id": "B219",
+      "name": "Seeed XIAO ESP32S3 Wio-SX1262 Kit",
+      "source": "https://www.espboards.dev/esp32/seeed-xiao-esp32s3-wio-sx1262-kit/",
+      "image": "https://cdn.espboards.net/boards/seeed-xiao-esp32s3-wio-sx1262-kit/cover-1400.png?v=54d600b1",
+      "pinout": "https://cdn.espboards.net/boards/wio-sx1262-for-xiao/downloads/pinout-high-resolution.png?v=31bbe3f7"
+    },
+    {
+      "id": "B220",
+      "name": "Seeed XIAO ESP32C5",
+      "source": "https://www.espboards.dev/esp32/xiao-esp32c5/",
+      "image": "https://cdn.espboards.net/boards/xiao-esp32c5/cover-1050.png?v=1337f35e",
+      "pinout": "https://cdn.espboards.net/boards/xiao-esp32c5/downloads/pinout-high-resolution.png?v=3f65fbaa"
+    },
+    {
+      "id": "B221",
+      "name": "Waveshare ESP32-C5-WIFI6-KIT",
+      "source": "https://www.espboards.dev/esp32/waveshare-esp32-c5-wifi6-kit/",
+      "image": "https://cdn.espboards.net/boards/waveshare-esp32-c5-wifi6-kit/cover-1200.png?v=6a9e0967",
+      "pinout": "https://cdn.espboards.net/boards/waveshare-esp32-c5-wifi6-kit/downloads/pinout-high-resolution.png?v=343202ce"
+    },
+    {
+      "id": "B222",
+      "name": "Espressif ESP32-C6-DevKitM-1",
+      "source": "https://www.espboards.dev/esp32/esp32-c6-devkitm-1/",
+      "image": "https://cdn.espboards.net/boards/esp32-c6-devkitm-1/cover-800.png?v=e1d30831",
+      "pinout": "https://cdn.espboards.net/boards/esp32-c6-devkitm-1/downloads/pinout-high-resolution.png?v=6cb9915a"
+    },
+    {
+      "id": "B223",
+      "name": "Waveshare ESP32-S3-Zero",
+      "source": "https://www.espboards.dev/esp32/esp32-s3-zero/",
+      "image": "https://cdn.espboards.net/boards/esp32-s3-zero/cover-800.png?v=44d6ba75",
+      "pinout": "https://cdn.espboards.net/boards/esp32-s3-zero/downloads/pinout-high-resolution.png?v=997e78d7"
+    },
+    {
+      "id": "B224",
+      "name": "Adafruit FunHouse",
+      "source": "https://www.espboards.dev/esp32/adafruit-funhouse-esp32s2/",
+      "image": null,
+      "pinout": null
+    }
+  ]
+}

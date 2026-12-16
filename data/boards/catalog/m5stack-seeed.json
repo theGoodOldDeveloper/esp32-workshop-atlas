@@ -1,0 +1,3636 @@
+{
+ "group": "m5stack-seeed",
+ "checked": "2026-12-16",
+ "boards": [
+  {
+   "id": "m5stack-tab5",
+   "code": "B201",
+   "name": "M5Stack Tab5",
+   "vendor": "M5Stack",
+   "family": "esp32-p4",
+   "coprocessor": {
+    "chip": "esp32-c6",
+    "role": {
+     "en": "Wi-Fi 6 / BLE / 802.15.4 via ESP32-C6-MINI-1U on SDIO",
+     "hu": "Wi-Fi 6 / BLE / 802.15.4 egy ESP32-C6-MINI-1U modulon, SDIO-n át"
+    }
+   },
+   "module": "ESP32-P4NRW32 + ESP32-C6-MINI-1U",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 32,
+   "radios": [
+    "wifi6",
+    "ble",
+    "802154"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "NP-F550 slot (Kit)",
+    "notes": {
+     "en": "Removable 2000 mAh 7.4 V NP-F550 pack only in the Tab5 Kit (K145); charger IC IP2326; charges only while the device is on.",
+     "hu": "Cserélhető 2000 mAh-s, 7,4 V-os NP-F550 akkumulátor csak a Tab5 Kitben (K145); töltő IC: IP2326; csak bekapcsolt állapotban tölt."
+    }
+   },
+   "display": {
+    "inch": 5,
+    "px": [
+     1280,
+     720
+    ],
+    "tech": "IPS",
+    "iface": "DSI",
+    "touch": "capacitive",
+    "touchIc": "ST7123 (integrated; early units GT911)"
+   },
+   "camera": "SC2356",
+   "audio": {
+    "mic": "ES7210 (dual mic)",
+    "codec": "ES8388",
+    "speaker": true
+   },
+   "sd": true,
+   "ioExpander": "PI4IOE5V6408 x2",
+   "rs485": true,
+   "can": null,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    128.0,
+    80.0,
+    12.0
+   ],
+   "power": {
+    "en": "5 V via USB-C, or 6-24 V via the RS485 port; NP-F550 battery in the Kit",
+    "hu": "5 V USB-C-n, vagy 6–24 V az RS485 porton; a Kitben NP-F550 akkumulátor"
+   },
+   "esphome": {
+    "board": "m5stack-tab5-p4",
+    "variant": "esp32p4",
+    "st": "ver"
+   },
+   "text": {
+    "summary": {
+     "en": "5-inch 1280x720 MIPI-DSI touch tablet built on the ESP32-P4 with an ESP32-C6 radio co-processor, camera, ES8388 audio and RS485; a strong Home Assistant wall panel candidate.",
+     "hu": "5 hüvelykes, 1280×720-as MIPI-DSI érintőkijelzős tablet ESP32-P4-gyel és ESP32-C6 rádiós társprocesszorral, kamerával, ES8388 hangrendszerrel és RS485-tel; jó alap Home Assistant fali panelhez."
+    },
+    "limits": {
+     "en": "Wi-Fi goes through the C6 over SDIO (esp-hosted), so radio firmware matters; three LCD driver revisions exist (ILI9881C, ST7123, ST7121) - check the sticker. The battery only ships with the Kit.",
+     "hu": "A Wi-Fi a C6-on keresztül, SDIO-n (esp-hosted) megy, ezért a rádió firmware-e is számít; három LCD-meghajtó-változat létezik (ILI9881C, ST7123, ST7121) – nézd meg a matricát. Akkumulátor csak a Kitben van."
+    }
+   },
+   "links": {
+    "docs": "https://docs.m5stack.com/en/core/Tab5",
+    "schematic": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1132/Tab5_Schematics_PDF.pdf",
+    "product": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://docs.m5stack.com/en/core/Tab5",
+     "t": "M5Stack docs – Tab5 (C145/K145)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "coprocessor",
+      "flashMB",
+      "psramMB",
+      "radios",
+      "display",
+      "camera",
+      "audio",
+      "sd",
+      "ioExpander",
+      "rs485",
+      "dimsMm",
+      "battery",
+      "power",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://devices.esphome.io/devices/m5stack-tab5/",
+     "t": "ESPHome devices – M5Stack Tab5",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "esphome"
+     ]
+    },
+    {
+     "u": "https://github.com/esphome/esphome/blob/dev/esphome/components/esp32/boards.py",
+     "t": "ESPHome esp32 boards.py",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "esphome"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-p4_datasheet_en.pdf",
+     "t": "Espressif ESP32-P4 datasheet (no integrated radio)",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     128.0,
+     80.0,
+     12.0
+    ],
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "m5stack-cores3",
+   "code": "B206",
+   "name": "M5Stack CoreS3",
+   "vendor": "M5Stack",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3 (chip on board)",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "internal (DinBase)",
+    "notes": {
+     "en": "500 mAh cell; charging/power path handled by AXP2101.",
+     "hu": "500 mAh-s cella; töltés és tápút: AXP2101."
+    }
+   },
+   "display": {
+    "inch": 2.0,
+    "px": [
+     320,
+     240
+    ],
+    "tech": "IPS",
+    "iface": "SPI",
+    "touch": "capacitive",
+    "touchIc": "FT6336U"
+   },
+   "camera": "GC0308",
+   "audio": {
+    "mic": "ES7210 (dual mic)",
+    "codec": null,
+    "speaker": true
+   },
+   "sd": true,
+   "ioExpander": "AW9523B",
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    54.0,
+    54.0,
+    15.5
+   ],
+   "power": {
+    "en": "5 V via USB-C; 9-24 V DC (5.5x2.1 mm) via the bundled DinBase",
+    "hu": "5 V USB-C-n; 9–24 V DC (5,5×2,1 mm) a mellékelt DinBase-en"
+   },
+   "esphome": {
+    "board": "m5stack-cores3",
+    "variant": "esp32s3",
+    "st": "ver"
+   },
+   "text": {
+    "summary": {
+     "en": "ESP32-S3 cube with a 2-inch capacitive touch screen, 0.3 MP camera, dual microphones, speaker, IMU and AXP2101 power management; a compact HA control panel or voice satellite.",
+     "hu": "ESP32-S3 alapú kocka 2 hüvelykes kapacitív érintőkijelzővel, 0,3 MP-es kamerával, két mikrofonnal, hangszóróval, IMU-val és AXP2101 tápkezelővel; kompakt HA-kezelőpanel vagy hangasszisztens-szatellit."
+    },
+    "limits": {
+     "en": "Many peripherals sit behind the AXP2101 and AW9523B expander, so ESPHome configs must enable them first; from 2026-08 units use the ILI9342E LCD driver (needs recent M5GFX). microSD is limited to 16 GB.",
+     "hu": "Sok periféria az AXP2101 és az AW9523B bővítő mögött van, ezért ESPHome-ban előbb ezeket kell engedélyezni; a 2026 augusztusától gyártott példányok ILI9342E LCD-meghajtót kapnak (friss M5GFX kell). A microSD legfeljebb 16 GB."
+    }
+   },
+   "links": {
+    "docs": "https://docs.m5stack.com/en/core/CoreS3",
+    "schematic": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/490/Sch_M5_CoreS3_v1.0.pdf",
+    "product": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://docs.m5stack.com/en/core/CoreS3",
+     "t": "M5Stack docs – CoreS3 (K128)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "flashMB",
+      "psramMB",
+      "display",
+      "camera",
+      "audio",
+      "sd",
+      "ioExpander",
+      "dimsMm",
+      "battery",
+      "power",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://devices.esphome.io/devices/m5stack-cores3/",
+     "t": "ESPHome devices – M5Stack CoreS3",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "esphome"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+     "t": "Espressif ESP32-S3 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     54.0,
+     54.0,
+     15.5
+    ],
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "m5stack-cores3-se",
+   "code": null,
+   "name": "M5Stack CoreS3-SE",
+   "vendor": "M5Stack",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": null,
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": null,
+   "display": {
+    "inch": 2.0,
+    "px": [
+     320,
+     240
+    ],
+    "tech": "IPS",
+    "iface": "SPI",
+    "touch": "capacitive",
+    "touchIc": "FT6336U"
+   },
+   "camera": false,
+   "audio": {
+    "mic": "ES7210 (dual mic)",
+    "codec": null,
+    "speaker": true
+   },
+   "sd": true,
+   "ioExpander": "AW9523B",
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    54.0,
+    54.0,
+    16.5
+   ],
+   "power": {
+    "en": "5 V via USB-C",
+    "hu": "5 V USB-C-n"
+   },
+   "esphome": {
+    "board": "m5stack-cores3",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "Cost-reduced CoreS3: same ESP32-S3, 2-inch touch screen, microphones and speaker, but no camera, IMU, magnetometer or proximity sensor.",
+     "hu": "Olcsóbb CoreS3: ugyanaz az ESP32-S3, 2 hüvelykes érintőkijelző, mikrofonok és hangszóró, de nincs kamera, IMU, iránytű és közelségérzékelő."
+    },
+    "limits": {
+     "en": "No battery capacity is specified (only a 198 mA charge current), so treat it as mains-powered; peripherals are gated by AXP2101/AW9523B.",
+     "hu": "Akkumulátor-kapacitás nincs megadva (csak 198 mA-es töltőáram), ezért tekintsd hálózati tápos eszköznek; a perifériák az AXP2101/AW9523B mögött vannak."
+    }
+   },
+   "links": {
+    "docs": "https://docs.m5stack.com/en/core/CoreS3-SE",
+    "schematic": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/498/Sch_M5_CoreS3_SE_v1.0.pdf",
+    "product": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://docs.m5stack.com/en/core/CoreS3-SE",
+     "t": "M5Stack docs – CoreS3-SE (K128-SE)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "flashMB",
+      "psramMB",
+      "usb",
+      "display",
+      "camera",
+      "audio",
+      "sd",
+      "ioExpander",
+      "dimsMm",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+     "t": "Espressif ESP32-S3 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     54.0,
+     54.0,
+     16.5
+    ],
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "m5stack-cores3-lite",
+   "code": null,
+   "name": "M5Stack CoreS3-Lite",
+   "vendor": "M5Stack",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": null,
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "internal",
+    "notes": {
+     "en": "200 mAh Li-ion, AXP2101 PMIC.",
+     "hu": "200 mAh-s Li-ion, AXP2101 tápkezelő."
+    }
+   },
+   "display": {
+    "inch": 2.0,
+    "px": [
+     320,
+     240
+    ],
+    "tech": "IPS",
+    "iface": "SPI",
+    "touch": "capacitive",
+    "touchIc": "FT6336U"
+   },
+   "camera": "GC0308",
+   "audio": {
+    "mic": "ES7210 (dual mic)",
+    "codec": null,
+    "speaker": true
+   },
+   "sd": true,
+   "ioExpander": "AW9523B",
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    54.0,
+    54.0,
+    16.5
+   ],
+   "power": {
+    "en": "5 V via USB-C",
+    "hu": "5 V USB-C-n"
+   },
+   "esphome": {
+    "board": "m5stack-cores3",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "CoreS3 variant with camera, mics, speaker and BMI270 IMU but a smaller 200 mAh battery and (v1B) no magnetometer.",
+     "hu": "CoreS3-változat kamerával, mikrofonokkal, hangszóróval és BMI270 IMU-val, de kisebb, 200 mAh-s akkumulátorral és (v1B-nél) iránytű nélkül."
+    },
+    "limits": {
+     "en": "Small battery; check the LCD driver revision (ILI9342C vs ILI9342E).",
+     "hu": "Kis akkumulátor; ellenőrizd az LCD-meghajtó változatát (ILI9342C vagy ILI9342E)."
+    }
+   },
+   "links": {
+    "docs": "https://docs.m5stack.com/en/core/CoreS3-Lite",
+    "schematic": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1162/M5_CoreS3_SCH_v1B_20260914.pdf",
+    "product": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://docs.m5stack.com/en/core/CoreS3-Lite",
+     "t": "M5Stack docs – CoreS3-Lite (K128-LITE)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "flashMB",
+      "psramMB",
+      "display",
+      "camera",
+      "audio",
+      "sd",
+      "ioExpander",
+      "battery",
+      "dimsMm",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+     "t": "Espressif ESP32-S3 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     54.0,
+     54.0,
+     16.5
+    ],
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   },
+   "variants": [
+    "K128-LITE",
+    "K128-LITE-V1B (no BMM150 magnetometer)"
+   ]
+  },
+  {
+   "id": "m5stack-cores3-thread-br",
+   "code": null,
+   "name": "M5Stack CoreS3 Thread Border Router",
+   "vendor": "M5Stack",
+   "family": "esp32-s3",
+   "coprocessor": {
+    "chip": "esp32-h2",
+    "role": {
+     "en": "IEEE 802.15.4 RCP (Module Gateway H2) over SPI/UART",
+     "hu": "IEEE 802.15.4 RCP (Module Gateway H2) SPI/UART-on"
+    }
+   },
+   "module": "CoreS3 + Module Gateway H2 (ESP32-H2-MINI-1)",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble",
+    "802154"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "internal (Base DIN)",
+    "notes": {
+     "en": "500 mAh cell in the base, TP4057 charger.",
+     "hu": "500 mAh-s cella az aljzatban, TP4057 töltő."
+    }
+   },
+   "display": {
+    "inch": 2.0,
+    "px": [
+     320,
+     240
+    ],
+    "tech": "IPS",
+    "iface": "SPI",
+    "touch": "capacitive",
+    "touchIc": "FT6336U"
+   },
+   "camera": null,
+   "audio": null,
+   "sd": true,
+   "ioExpander": "AW9523B",
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    54.0,
+    54.0,
+    38.1
+   ],
+   "power": {
+    "en": "5 V via USB-C",
+    "hu": "5 V USB-C-n"
+   },
+   "esphome": null,
+   "text": {
+    "summary": {
+     "en": "Kit of a CoreS3 stacked on an ESP32-H2 gateway module, shipped as an OpenThread border router for Thread/Matter networks.",
+     "hu": "CoreS3 és ESP32-H2 alapú átjárómodul együtt, OpenThread határrouterként (Thread/Matter) szállítva."
+    },
+    "limits": {
+     "en": "Intended for the vendor's border-router firmware; ESPHome does not act as a Thread border router.",
+     "hu": "A gyártói határrouter-firmware-hez készült; az ESPHome nem működik Thread határrouterként."
+    }
+   },
+   "links": {
+    "docs": "https://docs.m5stack.com/en/core/CoreS3_Thread_BR",
+    "schematic": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/490/Sch_M5_CoreS3_v1.0.pdf",
+    "product": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://docs.m5stack.com/en/core/CoreS3_Thread_BR",
+     "t": "M5Stack docs – CoreS3 Thread BR (K149)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "coprocessor",
+      "flashMB",
+      "psramMB",
+      "radios",
+      "display",
+      "battery",
+      "dimsMm"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+     "t": "Espressif ESP32-S3 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m5stack-core-p4x",
+   "code": null,
+   "name": "M5Stack CoreP4X",
+   "vendor": "M5Stack",
+   "family": "esp32-p4",
+   "coprocessor": null,
+   "module": "Stamp-P4X (ESP32-P4NRW32X)",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 32,
+   "radios": [],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": {
+    "phy": "IP101GRI",
+    "poe": false
+   },
+   "battery": {
+    "charger": true,
+    "connector": "MX1.25-2P",
+    "notes": {
+     "en": "3.7 V battery input; charge current 180/650 mA via M5PM1; no cell capacity stated.",
+     "hu": "3,7 V-os akkumulátor-bemenet; töltőáram 180/650 mA (M5PM1); cellakapacitás nincs megadva."
+    }
+   },
+   "display": {
+    "inch": 2.64,
+    "px": [
+     480,
+     480
+    ],
+    "tech": "LCD",
+    "iface": "DSI",
+    "touch": "capacitive",
+    "touchIc": "CST3530"
+   },
+   "camera": false,
+   "audio": {
+    "mic": "ES7210 (dual mic)",
+    "codec": "ES8311",
+    "speaker": true
+   },
+   "sd": true,
+   "ioExpander": "M5IOE1",
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    54.0,
+    54.0,
+    23.5
+   ],
+   "power": {
+    "en": "5 V via USB-C or M5-Bus; 3.7 V battery",
+    "hu": "5 V USB-C-n vagy M5-Buszon; 3,7 V-os akkumulátor"
+   },
+   "esphome": null,
+   "text": {
+    "summary": {
+     "en": "ESP32-P4 Core-format controller with a 2.64-inch 480x480 DSI touch display, 10/100 Ethernet, audio codec, IMU and three USB ports.",
+     "hu": "ESP32-P4 alapú, Core formátumú vezérlő 2,64 hüvelykes, 480×480-as DSI érintőkijelzővel, 10/100-as Ethernettel, hangkodekkel, IMU-val és három USB-porttal."
+    },
+    "limits": {
+     "en": "No radio on board: Wi-Fi needs the separate Stamp-AddOn C6 (SDIO). USB Serial/JTAG is permanently remapped to GPIO26/27 by eFuse.",
+     "hu": "Nincs saját rádió: a Wi-Fi-hez külön Stamp-AddOn C6 kell (SDIO). Az USB Serial/JTAG eFuse-zal véglegesen a GPIO26/27-re van áthelyezve."
+    }
+   },
+   "links": {
+    "docs": "https://docs.m5stack.com/en/core/CoreP4X",
+    "schematic": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1302/CoreP4X_SCH_20261112.pdf",
+    "product": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://docs.m5stack.com/en/core/CoreP4X",
+     "t": "M5Stack docs – CoreP4X (C157)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "radios",
+      "usb",
+      "ethernet",
+      "battery",
+      "display",
+      "audio",
+      "sd",
+      "ioExpander",
+      "dimsMm",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-p4_datasheet_en.pdf",
+     "t": "Espressif ESP32-P4 datasheet (no integrated radio)",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     54.0,
+     54.0,
+     23.5
+    ],
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "m5stack-corematrix",
+   "code": null,
+   "name": "M5Stack CoreMatrix",
+   "vendor": "M5Stack",
+   "family": "esp32-c61",
+   "coprocessor": null,
+   "module": "ESP32-C61HR8",
+   "form": "other",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi6",
+    "ble"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "MX1.25-2P",
+    "notes": {
+     "en": "Battery input with 180/650 mA charging via M5PM1; no cell included/specified.",
+     "hu": "Akkumulátor-bemenet 180/650 mA-es töltéssel (M5PM1); cella nincs megadva."
+    }
+   },
+   "display": false,
+   "camera": false,
+   "audio": false,
+   "sd": true,
+   "ioExpander": "M5IOE1",
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    54.0,
+    54.0,
+    11.6
+   ],
+   "power": {
+    "en": "5 V via USB-C or M5-Bus; 3.7 V battery",
+    "hu": "5 V USB-C-n vagy M5-Buszon; 3,7 V-os akkumulátor"
+   },
+   "esphome": null,
+   "text": {
+    "summary": {
+     "en": "Core-format ESP32-C61 controller with a 16x16 white LED matrix (TM1680), buzzer, BMI270 IMU and microSD; good for status displays.",
+     "hu": "Core formátumú ESP32-C61 vezérlő 16×16-os fehér LED-mátrixszal (TM1680), zümmerrel, BMI270 IMU-val és microSD-vel; állapotkijelzőnek jó."
+    },
+    "limits": {
+     "en": "ESP32-C61 is single-core and newer than most ESPHome examples; check current ESPHome support before relying on it. Published schematic is a V0.7 draft.",
+     "hu": "Az ESP32-C61 egymagos és újabb a legtöbb ESPHome-példánál; használat előtt nézd meg az aktuális ESPHome-támogatást. A közzétett kapcsolási rajz V0.7-es tervezet."
+    }
+   },
+   "links": {
+    "docs": "https://docs.m5stack.com/en/core/CoreMatrix",
+    "schematic": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1274/CoreMatrix_V0.7_SCH_PDF_20260609.pdf",
+    "product": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://docs.m5stack.com/en/core/CoreMatrix",
+     "t": "M5Stack docs – CoreMatrix (C158)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": "V0.7",
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "radios",
+      "usb",
+      "battery",
+      "sd",
+      "ioExpander",
+      "dimsMm"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-c61_datasheet_en.pdf",
+     "t": "Espressif ESP32-C61 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m5stack-core2",
+   "code": null,
+   "name": "M5Stack Core2 (v1.0)",
+   "vendor": "M5Stack",
+   "family": "esp32",
+   "coprocessor": null,
+   "module": "ESP32-D0WDQ6-V3",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "bt-classic",
+    "ble"
+   ],
+   "usb": "usb-uart",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "internal",
+    "notes": {
+     "en": "500 mAh, AXP192 PMIC.",
+     "hu": "500 mAh, AXP192 tápkezelő."
+    }
+   },
+   "display": {
+    "inch": 2.0,
+    "px": [
+     320,
+     240
+    ],
+    "tech": "IPS",
+    "iface": "SPI",
+    "touch": "capacitive",
+    "touchIc": "FT6336U"
+   },
+   "camera": false,
+   "audio": {
+    "mic": "SPM1423 (PDM)",
+    "codec": null,
+    "speaker": true
+   },
+   "sd": true,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    54.0,
+    54.0,
+    16.5
+   ],
+   "power": {
+    "en": "5 V via USB-C",
+    "hu": "5 V USB-C-n"
+   },
+   "esphome": {
+    "board": "m5stack-core2",
+    "variant": "esp32",
+    "st": "ver"
+   },
+   "text": {
+    "summary": {
+     "en": "Classic ESP32 Core2 with 2-inch capacitive touch screen, PDM mic, NS4168 speaker amp, MPU6886 IMU, vibration motor and AXP192 power management.",
+     "hu": "Klasszikus ESP32-es Core2 2 hüvelykes kapacitív érintőkijelzővel, PDM-mikrofonnal, NS4168 hangerősítővel, MPU6886 IMU-val, rezgőmotorral és AXP192 tápkezelővel."
+    },
+    "limits": {
+     "en": "USB-UART bridge is CP2104 or CH9102F depending on batch; the display backlight and peripherals depend on the AXP192, so an AXP component is needed in ESPHome.",
+     "hu": "Az USB-UART híd gyártási tételtől függően CP2104 vagy CH9102F; a háttérvilágítás és a perifériák az AXP192-től függenek, ezért ESPHome-ban AXP komponens kell."
+    }
+   },
+   "links": {
+    "docs": "https://docs.m5stack.com/en/core/Core2",
+    "schematic": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/644/CORE2_V1.0_SCH.pdf",
+    "product": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://docs.m5stack.com/en/core/Core2",
+     "t": "M5Stack docs – Core2 (K010)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "usb",
+      "display",
+      "audio",
+      "battery",
+      "dimsMm",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://devices.esphome.io/devices/m5stack-core2/",
+     "t": "ESPHome devices – M5Stack M5Core2",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "esphome"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+     "t": "Espressif ESP32 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     54.0,
+     54.0,
+     16.5
+    ],
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "m5stack-core2-v1-1",
+   "code": null,
+   "name": "M5Stack Core2 v1.1",
+   "vendor": "M5Stack",
+   "family": "esp32",
+   "coprocessor": null,
+   "module": "ESP32-D0WDQ6-V3",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "bt-classic",
+    "ble"
+   ],
+   "usb": "usb-uart",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "internal",
+    "notes": {
+     "en": "500 mAh, AXP2101 PMIC with INA3221 current monitor.",
+     "hu": "500 mAh, AXP2101 tápkezelő, INA3221 árammérő."
+    }
+   },
+   "display": {
+    "inch": 2.0,
+    "px": [
+     320,
+     240
+    ],
+    "tech": "IPS",
+    "iface": "SPI",
+    "touch": "capacitive",
+    "touchIc": "FT6336U"
+   },
+   "camera": false,
+   "audio": {
+    "mic": "SPM1423 (PDM)",
+    "codec": null,
+    "speaker": true
+   },
+   "sd": true,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    54.0,
+    54.0,
+    16.5
+   ],
+   "power": {
+    "en": "5 V via USB-C",
+    "hu": "5 V USB-C-n"
+   },
+   "esphome": {
+    "board": "m5stack-core2",
+    "variant": "esp32",
+    "st": "ver"
+   },
+   "text": {
+    "summary": {
+     "en": "Core2 revision with the AXP2101 PMIC and CH9102F USB-UART; otherwise the same touch-screen ESP32 controller.",
+     "hu": "Core2-változat AXP2101 tápkezelővel és CH9102F USB-UART-tal; egyébként ugyanaz az érintőkijelzős ESP32-es vezérlő."
+    },
+    "limits": {
+     "en": "Configs written for the AXP192 Core2 do not work unchanged - the PMIC is different.",
+     "hu": "Az AXP192-es Core2-höz írt konfigurációk módosítás nélkül nem működnek, mert más a tápkezelő."
+    }
+   },
+   "links": {
+    "docs": "https://docs.m5stack.com/en/core/Core2_v1.1",
+    "schematic": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/486/Sch_Core2_v1.1_2023-07-20.pdf",
+    "product": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://docs.m5stack.com/en/core/Core2_v1.1",
+     "t": "M5Stack docs – Core2 v1.1 (K010-V11)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "usb",
+      "display",
+      "audio",
+      "battery",
+      "dimsMm",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://devices.esphome.io/devices/m5stack-core2-v11/",
+     "t": "ESPHome devices – M5Stack Core2 V1.1",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "esphome"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+     "t": "Espressif ESP32 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     54.0,
+     54.0,
+     16.5
+    ],
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "m5stack-core2-v1-3",
+   "code": null,
+   "name": "M5Stack Core2 v1.3",
+   "vendor": "M5Stack",
+   "family": "esp32",
+   "coprocessor": null,
+   "module": "ESP32-D0WDQ6-V3",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "bt-classic",
+    "ble"
+   ],
+   "usb": "usb-uart",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "internal",
+    "notes": {
+     "en": "500 mAh, AXP192 PMIC (back to the v1.0 PMIC).",
+     "hu": "500 mAh, AXP192 tápkezelő (visszatérés a v1.0-s tápkezelőre)."
+    }
+   },
+   "display": {
+    "inch": 2.0,
+    "px": [
+     320,
+     240
+    ],
+    "tech": "IPS",
+    "iface": "SPI",
+    "touch": "capacitive",
+    "touchIc": "FT6336U"
+   },
+   "camera": false,
+   "audio": {
+    "mic": "SPM1423 (PDM)",
+    "codec": null,
+    "speaker": true
+   },
+   "sd": true,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    54.0,
+    54.0,
+    16.5
+   ],
+   "power": {
+    "en": "5 V via USB-C",
+    "hu": "5 V USB-C-n"
+   },
+   "esphome": {
+    "board": "m5stack-core2",
+    "variant": "esp32",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "Latest Core2 revision: AXP192 PMIC like v1.0, BMI270 IMU instead of MPU6886, CH9102F USB-UART.",
+     "hu": "A legújabb Core2: a v1.0-hoz hasonlóan AXP192 tápkezelő, MPU6886 helyett BMI270 IMU, CH9102F USB-UART."
+    },
+    "limits": {
+     "en": "Three Core2 revisions differ in PMIC and IMU - pick the matching ESPHome example. LCD driver changed to ILI9342E in 2026-08.",
+     "hu": "A három Core2-változat tápkezelőben és IMU-ban eltér – a megfelelő ESPHome-példát válaszd. Az LCD-meghajtó 2026 augusztusától ILI9342E."
+    }
+   },
+   "links": {
+    "docs": "https://docs.m5stack.com/en/core/Core2_v1.3",
+    "schematic": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/486/core2_v1.3_SCH_2025_11_14_09_40_33.pdf",
+    "product": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://docs.m5stack.com/en/core/Core2_v1.3",
+     "t": "M5Stack docs – Core2 v1.3 (K010-V13)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "usb",
+      "display",
+      "audio",
+      "battery",
+      "dimsMm",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+     "t": "Espressif ESP32 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     54.0,
+     54.0,
+     16.5
+    ],
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "m5stack-core2-for-aws",
+   "code": null,
+   "name": "M5Stack Core2 for AWS IoT",
+   "vendor": "M5Stack",
+   "family": "esp32",
+   "coprocessor": null,
+   "module": "ESP32-D0WDQ6-V3",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "bt-classic",
+    "ble"
+   ],
+   "usb": "usb-uart",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "internal (bottom base)",
+    "notes": {
+     "en": "500 mAh in the M5GO bottom; AXP192 PMIC.",
+     "hu": "500 mAh az M5GO aljban; AXP192 tápkezelő."
+    }
+   },
+   "display": {
+    "inch": 2.0,
+    "px": [
+     320,
+     240
+    ],
+    "tech": "IPS",
+    "iface": "SPI",
+    "touch": "capacitive",
+    "touchIc": "FT6336U"
+   },
+   "camera": false,
+   "audio": {
+    "mic": "SPM1423 (PDM)",
+    "codec": null,
+    "speaker": true
+   },
+   "sd": true,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    54.0,
+    54.0,
+    23.7
+   ],
+   "power": {
+    "en": "5 V via USB-C",
+    "hu": "5 V USB-C-n"
+   },
+   "esphome": {
+    "board": "m5stack-core2",
+    "variant": "esp32",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "Core2 with an ATECC608 secure element and a base carrying 10 RGB LEDs, extra IMU/mic and two more ports, originally sold for AWS IoT EduKit.",
+     "hu": "ATECC608 biztonsági chippel és 10 RGB LED-et, plusz IMU-t/mikrofont és két további portot tartalmazó aljjal szerelt Core2, eredetileg AWS IoT EduKithez."
+    },
+    "limits": {
+     "en": "The secure element is mainly useful with AWS tooling; the bottom base adds height (23.7 mm).",
+     "hu": "A biztonsági chip főleg AWS-eszközökkel hasznos; az alj megnöveli a magasságot (23,7 mm)."
+    }
+   },
+   "links": {
+    "docs": "https://docs.m5stack.com/en/core/Core2_For_AWS_v1.3",
+    "schematic": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/644/CORE2_V1.0_SCH.pdf",
+    "product": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://docs.m5stack.com/en/core/Core2_For_AWS_v1.3",
+     "t": "M5Stack docs – Core2 For AWS v1.3 (K010-AWS-V13)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "usb",
+      "display",
+      "audio",
+      "battery",
+      "dimsMm",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+     "t": "Espressif ESP32 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     54.0,
+     54.0,
+     23.7
+    ],
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   },
+   "variants": [
+    "K010-AWS (MPU6886, CP2104/CH9102)",
+    "K010-AWS-V13 (BMI270, CH9102F)"
+   ]
+  },
+  {
+   "id": "m5stack-powerhub",
+   "code": null,
+   "name": "M5Stack PowerHub",
+   "vendor": "M5Stack",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3-WROOM-1U-N16R8",
+   "form": "industrial",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "NP-F550/750/950 slot",
+    "notes": {
+     "en": "2S 7.4 V NP-F pack; the 2000 mAh NP-F550 ships only in the K148 kit.",
+     "hu": "2S, 7,4 V-os NP-F akkumulátor; a 2000 mAh-s NP-F550 csak a K148 kitben van."
+    }
+   },
+   "display": false,
+   "camera": false,
+   "audio": false,
+   "sd": false,
+   "ioExpander": null,
+   "rs485": true,
+   "can": true,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    88.0,
+    56.0,
+    38.5
+   ],
+   "power": {
+    "en": "9-20 V DC (5.5x2.1 mm), USB-C, 2S battery, or back-powered via RS485/CAN",
+    "hu": "9–20 V DC (5,5×2,1 mm), USB-C, 2S akkumulátor, vagy visszatáplálás RS485/CAN felől"
+   },
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "Programmable power-distribution hub: ESP32-S3 plus an STM32 helper switching and metering (INA226) USB, Grove, RS485 and CAN power rails, with RTC and RGB LEDs.",
+     "hu": "Programozható tápelosztó: ESP32-S3 és egy STM32 segédvezérlő kapcsolja és méri (INA226) az USB-, Grove-, RS485- és CAN-tápágakat; RTC és RGB LED-ek is vannak rajta."
+    },
+    "limits": {
+     "en": "Rail switching goes through the STM32 co-processor, so ESPHome needs custom I2C handling; operating range 0-40 C; the base model has no battery.",
+     "hu": "Az ágak kapcsolása az STM32 társprocesszoron át megy, ezért ESPHome-ban egyedi I2C-kezelés kell; üzemi hőmérséklet 0–40 °C; az alapváltozatban nincs akkumulátor."
+    }
+   },
+   "links": {
+    "docs": "https://docs.m5stack.com/en/core/PowerHub",
+    "schematic": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1183/PowerHub_SCH_Main_b0.3_20250704_Docs_2025_09_09_14_01_58.pdf",
+    "product": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://docs.m5stack.com/en/core/PowerHub",
+     "t": "M5Stack docs – PowerHub (C148/K148)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "usb",
+      "battery",
+      "rs485",
+      "can",
+      "dimsMm",
+      "power"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+     "t": "Espressif ESP32-S3 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "variants": [
+    "C148 (no battery)",
+    "K148 (with NP-F550 2000 mAh)"
+   ]
+  },
+  {
+   "id": "m5stack-toughc5",
+   "code": null,
+   "name": "M5Stack ToughC5",
+   "vendor": "M5Stack",
+   "family": "esp32-c5",
+   "coprocessor": null,
+   "module": "ESP32-C5HR8",
+   "form": "industrial",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi6",
+    "wifi-5ghz",
+    "ble",
+    "802154"
+   ],
+   "usb": null,
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "MX1.25-2P",
+    "notes": {
+     "en": "3.7 V battery interface (cell not included); CR2032-type RTC backup.",
+     "hu": "3,7 V-os akkumulátor-csatlakozó (cella nélkül); CR2032-típusú RTC-tartalék."
+    }
+   },
+   "display": {
+    "inch": 2.0,
+    "px": [
+     320,
+     240
+    ],
+    "tech": "IPS",
+    "iface": "SPI",
+    "touch": "capacitive",
+    "touchIc": "CHSC6540"
+   },
+   "camera": false,
+   "audio": false,
+   "sd": false,
+   "ioExpander": "M5IOE1",
+   "rs485": true,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    75.9,
+    58.0,
+    42.5
+   ],
+   "power": {
+    "en": "5 V via USB-C, 6-24 V via RS485 port, or 3.7 V battery",
+    "hu": "5 V USB-C-n, 6–24 V az RS485 porton, vagy 3,7 V-os akkumulátor"
+   },
+   "esphome": {
+    "board": "esp32-c5-devkitc-1",
+    "variant": "esp32c5",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "Rugged wall-mount touch controller with a dual-band Wi-Fi 6 ESP32-C5, 2-inch touch screen and RS485 that can be powered from the bus.",
+     "hu": "Strapabíró, falra szerelhető érintőkijelzős vezérlő kétsávos Wi-Fi 6-os ESP32-C5-tel, 2 hüvelykes kijelzővel és buszról is táplálható RS485-tel."
+    },
+    "limits": {
+     "en": "Splash-resistant but not for immersion; entering download mode requires opening the housing. ESP32-C5 is single-core.",
+     "hu": "Fröccsenésálló, de nem vízálló merítésre; letöltési módhoz szét kell nyitni a házat. Az ESP32-C5 egymagos."
+    }
+   },
+   "links": {
+    "docs": "https://docs.m5stack.com/en/core/ToughC5",
+    "schematic": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1275/K162_ToughC5_sche.pdf",
+    "product": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://docs.m5stack.com/en/core/ToughC5",
+     "t": "M5Stack docs – ToughC5 (K162)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "radios",
+      "display",
+      "rs485",
+      "ioExpander",
+      "battery",
+      "dimsMm",
+      "power",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-c5_datasheet_en.pdf",
+     "t": "Espressif ESP32-C5 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     75.9,
+     58.0,
+     42.5
+    ],
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "m5stack-tough",
+   "code": null,
+   "name": "M5Stack Tough",
+   "vendor": "M5Stack",
+   "family": "esp32",
+   "coprocessor": null,
+   "module": "ESP32-D0WDQ6-V3",
+   "form": "industrial",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "bt-classic",
+    "ble"
+   ],
+   "usb": "usb-uart",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": false,
+   "display": {
+    "inch": 2.0,
+    "px": [
+     320,
+     240
+    ],
+    "tech": "IPS",
+    "iface": "SPI",
+    "touch": "capacitive",
+    "touchIc": "CHSC6540"
+   },
+   "camera": false,
+   "audio": {
+    "mic": null,
+    "codec": null,
+    "speaker": true
+   },
+   "sd": false,
+   "ioExpander": null,
+   "rs485": true,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    76.0,
+    58.0,
+    41.6
+   ],
+   "power": {
+    "en": "5 V via USB-C or 6-24 V via RS485 port",
+    "hu": "5 V USB-C-n vagy 6–24 V az RS485 porton"
+   },
+   "esphome": {
+    "board": "m5stack-core-esp32-16M",
+    "variant": "esp32",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "Weather-resistant ESP32 panel with a bright 2-inch touch screen, RS485 and AXP192 power management for outdoor/industrial HMI use.",
+     "hu": "Időjárásálló ESP32-es panel fényes, 2 hüvelykes érintőkijelzővel, RS485-tel és AXP192 tápkezelővel, kültéri/ipari kezelőfelületnek."
+    },
+    "limits": {
+     "en": "No battery; not rated for immersion; peripherals depend on the AXP192.",
+     "hu": "Nincs akkumulátor; merítésre nem alkalmas; a perifériák az AXP192-től függenek."
+    }
+   },
+   "links": {
+    "docs": "https://docs.m5stack.com/en/core/Tough",
+    "schematic": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/647/Tough-Schematics-PDF.pdf",
+    "product": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://docs.m5stack.com/en/core/Tough",
+     "t": "M5Stack docs – Tough (K034)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "usb",
+      "display",
+      "rs485",
+      "audio",
+      "dimsMm",
+      "power",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+     "t": "Espressif ESP32 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     76.0,
+     58.0,
+     41.6
+    ],
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "m5stack-basic-v2-7",
+   "code": null,
+   "name": "M5Stack Basic v2.7",
+   "vendor": "M5Stack",
+   "family": "esp32",
+   "coprocessor": null,
+   "module": "ESP32-D0WDQ6-V3",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": false,
+   "radios": [
+    "wifi4",
+    "bt-classic",
+    "ble"
+   ],
+   "usb": "usb-uart",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "internal",
+    "notes": {
+     "en": "110 mAh, IP5306 (I2C) power IC.",
+     "hu": "110 mAh, IP5306 (I2C) táp-IC."
+    }
+   },
+   "display": {
+    "inch": 2.0,
+    "px": [
+     320,
+     240
+    ],
+    "tech": "IPS",
+    "iface": "SPI",
+    "touch": "none",
+    "touchIc": null
+   },
+   "camera": false,
+   "audio": {
+    "mic": null,
+    "codec": null,
+    "speaker": true
+   },
+   "sd": true,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    54.0,
+    54.0,
+    17.0
+   ],
+   "power": {
+    "en": "5 V via USB-C",
+    "hu": "5 V USB-C-n"
+   },
+   "esphome": {
+    "board": "m5stack-core-esp32-16M",
+    "variant": "esp32",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "The original M5Stack Core: ESP32, 2-inch non-touch IPS screen, three buttons, speaker and microSD in a stackable case.",
+     "hu": "Az eredeti M5Stack Core: ESP32, 2 hüvelykes, nem érintős IPS kijelző, három gomb, hangszóró és microSD egy bővíthető házban."
+    },
+    "limits": {
+     "en": "No PSRAM and only a 110 mAh battery; cannot be switched off while on USB power. Older batches have 4 MB flash and CP2104.",
+     "hu": "Nincs PSRAM, és az akkumulátor csak 110 mAh; USB-ről táplálva nem kapcsolható ki. A régebbi példányokban 4 MB flash és CP2104 van."
+    }
+   },
+   "links": {
+    "docs": "https://docs.m5stack.com/en/core/Basic_v2.7",
+    "schematic": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/654/K001_V2.7_SCH.pdf",
+    "product": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://docs.m5stack.com/en/core/Basic_v2.7",
+     "t": "M5Stack docs – Basic v2.7 (K001-V27)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "usb",
+      "display",
+      "battery",
+      "sd",
+      "dimsMm",
+      "power",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+     "t": "Espressif ESP32 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     54.0,
+     54.0,
+     17.0
+    ],
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "m5stack-fire-v2-7",
+   "code": null,
+   "name": "M5Stack Fire v2.7",
+   "vendor": "M5Stack",
+   "family": "esp32",
+   "coprocessor": null,
+   "module": "ESP32-D0WDQ6",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "bt-classic",
+    "ble"
+   ],
+   "usb": "usb-uart",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "internal (M5GO base)",
+    "notes": {
+     "en": "500 mAh, IP5306 power IC.",
+     "hu": "500 mAh, IP5306 táp-IC."
+    }
+   },
+   "display": {
+    "inch": 2.0,
+    "px": [
+     320,
+     240
+    ],
+    "tech": "IPS",
+    "iface": "SPI",
+    "touch": "none",
+    "touchIc": null
+   },
+   "camera": false,
+   "audio": {
+    "mic": "BSE3729 (analog)",
+    "codec": null,
+    "speaker": true
+   },
+   "sd": true,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    54.0,
+    54.0,
+    28.6
+   ],
+   "power": {
+    "en": "5 V via USB-C or pogo-pin charging base",
+    "hu": "5 V USB-C-n vagy pogo-tűs töltőaljzaton"
+   },
+   "esphome": {
+    "board": "m5stack-fire",
+    "variant": "esp32",
+    "st": "ver"
+   },
+   "text": {
+    "summary": {
+     "en": "Core with 8 MB PSRAM, MPU6886 IMU, analog mic, 10 SK6812 LEDs and a 500 mAh battery base; a handy HA status display.",
+     "hu": "Core 8 MB PSRAM-mal, MPU6886 IMU-val, analóg mikrofonnal, 10 SK6812 LED-del és 500 mAh-s akkumulátoros aljjal; praktikus HA-állapotkijelző."
+    },
+    "limits": {
+     "en": "GPIO16/17 are taken by the PSRAM; no touch screen; cannot be switched off while on USB.",
+     "hu": "A GPIO16/17 a PSRAM-hoz kell; nincs érintőkijelző; USB-ről táplálva nem kapcsolható ki."
+    }
+   },
+   "links": {
+    "docs": "https://docs.m5stack.com/en/core/Fire_v2.7",
+    "schematic": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/480/M5-Core-Schematic_20171206.pdf",
+    "product": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://docs.m5stack.com/en/core/Fire_v2.7",
+     "t": "M5Stack docs – Fire v2.7 (K007-V27)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "usb",
+      "display",
+      "audio",
+      "battery",
+      "sd",
+      "dimsMm",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://devices.esphome.io/devices/m5stack-fire/",
+     "t": "ESPHome devices – M5Stack Fire",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "esphome"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+     "t": "Espressif ESP32 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     54.0,
+     54.0,
+     28.6
+    ],
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "m5stack-sticks3",
+   "code": null,
+   "name": "M5Stack StickS3",
+   "vendor": "M5Stack",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3-PICO-1-N8R8",
+   "form": "wearable",
+   "status": "active",
+   "flashMB": 8,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": null,
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "internal",
+    "notes": {
+     "en": "250 mAh Li-ion managed by M5PM1.",
+     "hu": "250 mAh-s Li-ion, M5PM1 tápkezelővel."
+    }
+   },
+   "display": {
+    "inch": 1.14,
+    "px": [
+     135,
+     240
+    ],
+    "tech": "LCD",
+    "iface": "SPI",
+    "touch": "none",
+    "touchIc": null
+   },
+   "camera": false,
+   "audio": {
+    "mic": "MEMS mic",
+    "codec": "ES8311",
+    "speaker": true
+   },
+   "sd": false,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    48.0,
+    24.0,
+    15.0
+   ],
+   "power": {
+    "en": "5 V via USB-C; 250 mAh battery",
+    "hu": "5 V USB-C-n; 250 mAh-s akkumulátor"
+   },
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "ESP32-S3 successor of the StickC line: 1.14-inch screen, ES8311 audio with speaker and mic, IR TX/RX, BMI270 IMU, Grove and Hat2 header.",
+     "hu": "A StickC család ESP32-S3-as utódja: 1,14 hüvelykes kijelző, ES8311 hangkodek hangszóróval és mikrofonnal, IR adó/vevő, BMI270 IMU, Grove és Hat2 csatlakozó."
+    },
+    "limits": {
+     "en": "Keep speaker volume below 75% on battery to avoid brown-out resets; IR receive needs the amplifier off. Some older Hats do not fit.",
+     "hu": "Akkumulátorról 75% alatt tartsd a hangerőt, különben újraindulhat; IR-vételhez ki kell kapcsolni az erősítőt. Néhány régi Hat mechanikailag nem illik rá."
+    }
+   },
+   "links": {
+    "docs": "https://docs.m5stack.com/en/core/StickS3",
+    "schematic": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1207/K150_Stick_S3_PRJ_V0.6_20251111_2025_11_17_16_10_24.pdf",
+    "product": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://docs.m5stack.com/en/core/StickS3",
+     "t": "M5Stack docs – StickS3 (K150)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "audio",
+      "battery",
+      "dimsMm",
+      "power",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+     "t": "Espressif ESP32-S3 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     48.0,
+     24.0,
+     15.0
+    ],
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "m5stack-stickc-plus2",
+   "code": null,
+   "name": "M5Stack StickC Plus2",
+   "vendor": "M5Stack",
+   "family": "esp32",
+   "coprocessor": null,
+   "module": "ESP32-PICO-V3-02",
+   "form": "wearable",
+   "status": "discontinued",
+   "flashMB": 8,
+   "psramMB": 2,
+   "radios": [
+    "wifi4",
+    "bt-classic",
+    "ble"
+   ],
+   "usb": "usb-uart",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "internal",
+    "notes": {
+     "en": "200 mAh; no AXP192 - power is held via GPIO4 (HOLD).",
+     "hu": "200 mAh; nincs AXP192 – a tápot a GPIO4 (HOLD) tartja."
+    }
+   },
+   "display": {
+    "inch": 1.14,
+    "px": [
+     135,
+     240
+    ],
+    "tech": "LCD",
+    "iface": "SPI",
+    "touch": "none",
+    "touchIc": null
+   },
+   "camera": false,
+   "audio": {
+    "mic": "SPM1423 (PDM)",
+    "codec": null,
+    "speaker": false
+   },
+   "sd": false,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    48.0,
+    24.0,
+    13.5
+   ],
+   "power": {
+    "en": "5 V via USB-C; 200 mAh battery",
+    "hu": "5 V USB-C-n; 200 mAh-s akkumulátor"
+   },
+   "esphome": {
+    "board": "m5stick-c",
+    "variant": "esp32",
+    "st": "ver"
+   },
+   "text": {
+    "summary": {
+     "en": "Pocket ESP32 stick with 1.14-inch screen, PDM mic, IR LED, buzzer, MPU6886 IMU and RTC; popular as a BLE proxy or small remote.",
+     "hu": "Zsebméretű ESP32-es stick 1,14 hüvelykes kijelzővel, PDM-mikrofonnal, IR LED-del, zümmerrel, MPU6886 IMU-val és RTC-vel; népszerű BLE-proxy vagy kis távirányító."
+    },
+    "limits": {
+     "en": "Firmware must drive GPIO4 high at boot or the unit switches itself off; IR LED shares G19 with the red LED.",
+     "hu": "A firmware-nek induláskor magasra kell húznia a GPIO4-et, különben a készülék kikapcsol; az IR LED a G19-en osztozik a piros LED-del."
+    }
+   },
+   "links": {
+    "docs": "https://docs.m5stack.com/en/core/StickC-Plus2",
+    "schematic": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/512/Sch_M5StickC_Plus2_v0.5.pdf",
+    "product": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://docs.m5stack.com/en/core/StickC-Plus2",
+     "t": "M5Stack docs – StickC-Plus2 (K016-P2)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "usb",
+      "display",
+      "audio",
+      "battery",
+      "dimsMm",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://devices.esphome.io/devices/m5stack-m5stickc-plus2/",
+     "t": "ESPHome devices – M5StickC PLUS2",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "esphome"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+     "t": "Espressif ESP32 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     48.0,
+     24.0,
+     13.5
+    ],
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "m5stack-stickc-plus",
+   "code": null,
+   "name": "M5Stack StickC Plus",
+   "vendor": "M5Stack",
+   "family": "esp32",
+   "coprocessor": null,
+   "module": "ESP32-PICO-D4",
+   "form": "wearable",
+   "status": "active",
+   "flashMB": 4,
+   "psramMB": false,
+   "radios": [
+    "wifi4",
+    "bt-classic",
+    "ble"
+   ],
+   "usb": "usb-uart",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "internal",
+    "notes": {
+     "en": "120 mAh, AXP192 PMIC.",
+     "hu": "120 mAh, AXP192 tápkezelő."
+    }
+   },
+   "display": {
+    "inch": 1.14,
+    "px": [
+     135,
+     240
+    ],
+    "tech": "LCD",
+    "iface": "SPI",
+    "touch": "none",
+    "touchIc": null
+   },
+   "camera": false,
+   "audio": {
+    "mic": "SPM1423 (PDM)",
+    "codec": null,
+    "speaker": false
+   },
+   "sd": false,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    48.0,
+    24.0,
+    13.5
+   ],
+   "power": {
+    "en": "4.8-5.5 V via USB-C; 120 mAh battery",
+    "hu": "4,8–5,5 V USB-C-n; 120 mAh-s akkumulátor"
+   },
+   "esphome": {
+    "board": "m5stick-c",
+    "variant": "esp32",
+    "st": "ver"
+   },
+   "text": {
+    "summary": {
+     "en": "ESP32-PICO stick with 1.14-inch screen, mic, IR LED, buzzer, MPU6886 and AXP192; still documented as an active product.",
+     "hu": "ESP32-PICO-alapú stick 1,14 hüvelykes kijelzővel, mikrofonnal, IR LED-del, zümmerrel, MPU6886-tal és AXP192-vel; még aktív termékként szerepel."
+    },
+    "limits": {
+     "en": "Only 4 MB flash and no PSRAM; G36 and G25 share one pin - set the unused one as floating input.",
+     "hu": "Csak 4 MB flash, PSRAM nincs; a G36 és G25 egy lábon osztozik – a nem használtat lebegő bemenetre kell állítani."
+    }
+   },
+   "links": {
+    "docs": "https://docs.m5stack.com/en/core/StickC-Plus",
+    "schematic": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/669/k016-p-StickC-Plus-sche.pdf",
+    "product": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://docs.m5stack.com/en/core/StickC-Plus",
+     "t": "M5Stack docs – StickC-Plus (K016-P)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "audio",
+      "battery",
+      "dimsMm",
+      "power",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://devices.esphome.io/devices/m5stack-m5stickc-plus/",
+     "t": "ESPHome devices – M5StickC PLUS",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "esphome"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+     "t": "Espressif ESP32 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     48.0,
+     24.0,
+     13.5
+    ],
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "m5stack-stickc-plus-se",
+   "code": null,
+   "name": "M5Stack StickC Plus SE",
+   "vendor": "M5Stack",
+   "family": "esp32",
+   "coprocessor": null,
+   "module": "ESP32-PICO-D4",
+   "form": "wearable",
+   "status": "active",
+   "flashMB": 4,
+   "psramMB": false,
+   "radios": [
+    "wifi4",
+    "bt-classic",
+    "ble"
+   ],
+   "usb": "usb-uart",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "internal",
+    "notes": {
+     "en": "120 mAh, AXP192 PMIC.",
+     "hu": "120 mAh, AXP192 tápkezelő."
+    }
+   },
+   "display": {
+    "inch": 1.14,
+    "px": [
+     135,
+     240
+    ],
+    "tech": "LCD",
+    "iface": "SPI",
+    "touch": "none",
+    "touchIc": null
+   },
+   "camera": false,
+   "audio": {
+    "mic": "SPM1423 (PDM)",
+    "codec": null,
+    "speaker": false
+   },
+   "sd": false,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    48.0,
+    24.0,
+    13.5
+   ],
+   "power": {
+    "en": "4.8-5.5 V via USB-C; 120 mAh battery",
+    "hu": "4,8–5,5 V USB-C-n; 120 mAh-s akkumulátor"
+   },
+   "esphome": {
+    "board": "m5stick-c",
+    "variant": "esp32",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "StickC Plus without the IMU, in a translucent case; otherwise the same ESP32-PICO stick with screen, mic, IR and buzzer.",
+     "hu": "IMU nélküli StickC Plus áttetsző házban; egyébként ugyanaz az ESP32-PICO-s stick kijelzővel, mikrofonnal, IR-rel és zümmerrel."
+    },
+    "limits": {
+     "en": "No IMU, 4 MB flash, no PSRAM.",
+     "hu": "Nincs IMU, 4 MB flash, PSRAM nincs."
+    }
+   },
+   "links": {
+    "docs": "https://docs.m5stack.com/en/core/StickC-Plus_SE",
+    "schematic": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1234/K016-P-SE-SCH_StickC-Plus-SE_SCH.pdf",
+    "product": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://docs.m5stack.com/en/core/StickC-Plus_SE",
+     "t": "M5Stack docs – StickC-Plus SE (K016-P-SE)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "audio",
+      "battery",
+      "dimsMm",
+      "power",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+     "t": "Espressif ESP32 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     48.0,
+     24.0,
+     13.5
+    ],
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "m5stack-stickt2",
+   "code": null,
+   "name": "M5Stack StickT2",
+   "vendor": "M5Stack",
+   "family": "esp32",
+   "coprocessor": null,
+   "module": "ESP32-PICO-D4",
+   "form": "camera",
+   "status": "active",
+   "flashMB": 4,
+   "psramMB": false,
+   "radios": [
+    "wifi4",
+    "bt-classic",
+    "ble"
+   ],
+   "usb": null,
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "internal",
+    "notes": {
+     "en": "300 mAh, AXP192 PMIC.",
+     "hu": "300 mAh, AXP192 tápkezelő."
+    }
+   },
+   "display": {
+    "inch": 1.14,
+    "px": [
+     135,
+     240
+    ],
+    "tech": "IPS",
+    "iface": "SPI",
+    "touch": "none",
+    "touchIc": null
+   },
+   "camera": "FLIR Lepton 3.0 (160x120 thermal)",
+   "audio": {
+    "mic": "SPM1423 (PDM)",
+    "codec": null,
+    "speaker": false
+   },
+   "sd": false,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    48.0,
+    24.0,
+    24.0
+   ],
+   "power": {
+    "en": "5 V via USB-C; 300 mAh battery",
+    "hu": "5 V USB-C-n; 300 mAh-s akkumulátor"
+   },
+   "esphome": null,
+   "text": {
+    "summary": {
+     "en": "Handheld thermal imager: ESP32-PICO stick with a FLIR Lepton 3.0 (160x120) LWIR sensor and 1.14-inch screen.",
+     "hu": "Kézi hőkamera: ESP32-PICO-s stick FLIR Lepton 3.0 (160×120) LWIR érzékelővel és 1,14 hüvelykes kijelzővel."
+    },
+    "limits": {
+     "en": "Built for the vendor's thermal firmware; no ready ESPHome Lepton component. 4 MB flash, no PSRAM, 3D-printed nylon case.",
+     "hu": "A gyártói hőkamera-firmware-hez készült; ESPHome-ban nincs kész Lepton-komponens. 4 MB flash, PSRAM nincs, 3D-nyomtatott nejlonház."
+    }
+   },
+   "links": {
+    "docs": "https://docs.m5stack.com/en/core/StickT2",
+    "cad": "https://github.com/m5stack/M5_Hardware/tree/master/Products/K016-T2_StickT2/Structures",
+    "product": null,
+    "schematic": null,
+    "pinoutImage": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://docs.m5stack.com/en/core/StickT2",
+     "t": "M5Stack docs – StickT2 (K016-T2)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "camera",
+      "audio",
+      "battery",
+      "dimsMm",
+      "power",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+     "t": "Espressif ESP32 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     48.0,
+     24.0,
+     24.0
+    ],
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "m5stack-atoms3",
+   "code": "B207",
+   "name": "M5Stack ATOMS3",
+   "vendor": "M5Stack",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3FN8",
+   "form": "display",
+   "status": "discontinued",
+   "flashMB": 8,
+   "psramMB": false,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": null,
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": false,
+   "display": {
+    "inch": 0.85,
+    "px": [
+     128,
+     128
+    ],
+    "tech": "IPS",
+    "iface": "SPI",
+    "touch": "none",
+    "touchIc": null
+   },
+   "camera": false,
+   "audio": false,
+   "sd": false,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    24.0,
+    24.0,
+    12.9
+   ],
+   "power": {
+    "en": "5 V via USB-C",
+    "hu": "5 V USB-C-n"
+   },
+   "esphome": {
+    "board": "m5stack-atoms3",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "24 mm ESP32-S3 cube with a 0.85-inch 128x128 IPS screen that doubles as a button, MPU6886 IMU, IR LED and Grove port; a tiny HA status tile.",
+     "hu": "24 mm-es ESP32-S3-as kocka 0,85 hüvelykes, 128×128-as IPS kijelzővel, amely gombként is működik, MPU6886 IMU-val, IR LED-del és Grove porttal; apró HA-állapotkijelző."
+    },
+    "limits": {
+     "en": "No PSRAM; IMU I2C (G38/G39) shares the bus with the rear pins; replaced in the active line-up by the ATOMS3R.",
+     "hu": "Nincs PSRAM; az IMU I2C-je (G38/G39) a hátsó lábakkal közös buszon van; az aktív kínálatban az ATOMS3R váltja."
+    }
+   },
+   "links": {
+    "docs": "https://docs.m5stack.com/en/core/AtomS3",
+    "schematic": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/472/Sch_M5_AtomS3_v1.0.pdf",
+    "product": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://docs.m5stack.com/en/core/AtomS3",
+     "t": "M5Stack docs – AtomS3 (C123)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "dimsMm",
+      "power",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://github.com/esphome/esphome/blob/dev/esphome/components/esp32/boards.py",
+     "t": "ESPHome esp32 boards.py (m5stack-atoms3)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "esphome"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+     "t": "Espressif ESP32-S3 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     24.0,
+     24.0,
+     12.9
+    ],
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "m5stack-atom-lite",
+   "code": null,
+   "name": "M5Stack ATOM Lite",
+   "vendor": "M5Stack",
+   "family": "esp32",
+   "coprocessor": null,
+   "module": "ESP32-PICO-D4",
+   "form": "mini",
+   "status": "active",
+   "flashMB": 4,
+   "psramMB": false,
+   "radios": [
+    "wifi4",
+    "bt-classic",
+    "ble"
+   ],
+   "usb": "usb-uart",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": false,
+   "display": false,
+   "camera": false,
+   "audio": false,
+   "sd": false,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    24.0,
+    24.0,
+    9.5
+   ],
+   "power": {
+    "en": "5 V via USB-C",
+    "hu": "5 V USB-C-n"
+   },
+   "esphome": {
+    "board": "m5stack-atom",
+    "variant": "esp32",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "24 mm ESP32-PICO cube with one SK6812 RGB LED, a button, IR transmitter and Grove port; a cheap BLE proxy or IR blaster for Home Assistant.",
+     "hu": "24 mm-es ESP32-PICO-s kocka egy SK6812 RGB LED-del, gombbal, IR adóval és Grove porttal; olcsó BLE-proxy vagy IR-adó Home Assistanthez."
+    },
+    "limits": {
+     "en": "4 MB flash, no PSRAM; LED, button and IR use G27, G39 and G12 - only a handful of pins are free.",
+     "hu": "4 MB flash, PSRAM nincs; a LED, a gomb és az IR a G27-et, G39-et és G12-t foglalja – csak néhány láb marad szabadon."
+    }
+   },
+   "links": {
+    "docs": "https://docs.m5stack.com/en/core/Atom-Lite",
+    "product": null,
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://docs.m5stack.com/en/core/Atom-Lite",
+     "t": "M5Stack docs – Atom-Lite (C008)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "dimsMm",
+      "power"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-pico-d4_datasheet_en.pdf",
+     "t": "Espressif ESP32-PICO-D4 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "psramMB",
+      "radios"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m5stack-atom-matrix",
+   "code": null,
+   "name": "M5Stack ATOM Matrix",
+   "vendor": "M5Stack",
+   "family": "esp32",
+   "coprocessor": null,
+   "module": "ESP32-PICO-D4",
+   "form": "mini",
+   "status": "active",
+   "flashMB": 4,
+   "psramMB": false,
+   "radios": [
+    "wifi4",
+    "bt-classic",
+    "ble"
+   ],
+   "usb": "usb-uart",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": false,
+   "display": false,
+   "camera": false,
+   "audio": false,
+   "sd": false,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    24.0,
+    24.0,
+    13.9
+   ],
+   "power": {
+    "en": "5 V via USB-C",
+    "hu": "5 V USB-C-n"
+   },
+   "esphome": {
+    "board": "m5stack-atom",
+    "variant": "esp32",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "ATOM with a 5x5 WS2812C RGB matrix (which is also a push button), IMU, IR transmitter and Grove port; good for glanceable status icons.",
+     "hu": "ATOM 5×5-ös WS2812C RGB-mátrixszal (amely egyben nyomógomb), IMU-val, IR adóval és Grove porttal; jól látható állapotikonokhoz."
+    },
+    "limits": {
+     "en": "Keep LED brightness moderate (heat can damage the LEDs/diffuser); v1.1 swapped the MPU6886 for a BMI270, so IMU configs differ.",
+     "hu": "A LED-fényerőt tartsd mérsékelten (a hő károsíthatja a LED-eket és a szórólapot); a v1.1-ben MPU6886 helyett BMI270 van, ezért eltér az IMU-konfiguráció."
+    }
+   },
+   "links": {
+    "docs": "https://docs.m5stack.com/en/core/Atom-Matrix_v1.1",
+    "product": null,
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://docs.m5stack.com/en/core/Atom-Matrix_v1.1",
+     "t": "M5Stack docs – Atom-Matrix v1.1 (C008-B-V11)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": "v1.1",
+     "f": [
+      "module",
+      "flashMB",
+      "dimsMm",
+      "power"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-pico-d4_datasheet_en.pdf",
+     "t": "Espressif ESP32-PICO-D4 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "psramMB",
+      "radios"
+     ]
+    }
+   ],
+   "variants": [
+    "C008-B (MPU6886)",
+    "C008-B-V11 (BMI270)"
+   ]
+  },
+  {
+   "id": "m5stack-atoms3-lite",
+   "code": null,
+   "name": "M5Stack ATOMS3 Lite",
+   "vendor": "M5Stack",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3FN8",
+   "form": "mini",
+   "status": "active",
+   "flashMB": 8,
+   "psramMB": false,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": null,
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": false,
+   "display": false,
+   "camera": false,
+   "audio": false,
+   "sd": false,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    24.0,
+    24.0,
+    9.5
+   ],
+   "power": {
+    "en": "5 V via USB-C",
+    "hu": "5 V USB-C-n"
+   },
+   "esphome": {
+    "board": "m5stack-atoms3",
+    "variant": "esp32s3",
+    "st": "ver"
+   },
+   "text": {
+    "summary": {
+     "en": "ESP32-S3 version of the ATOM Lite: RGB LED, button, IR LED, Grove port and six bottom GPIOs; a solid BLE proxy.",
+     "hu": "Az ATOM Lite ESP32-S3-as változata: RGB LED, gomb, IR LED, Grove port és hat alsó GPIO; megbízható BLE-proxy."
+    },
+    "limits": {
+     "en": "No PSRAM; download mode needs a long reset press until the green LED lights.",
+     "hu": "Nincs PSRAM; letöltési módhoz hosszan nyomd a resetet, amíg a zöld LED felgyullad."
+    }
+   },
+   "links": {
+    "docs": "https://docs.m5stack.com/en/core/AtomS3-Lite",
+    "schematic": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/471/Sch_M5_AtomS3_v1.0.pdf",
+    "product": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://docs.m5stack.com/en/core/AtomS3-Lite",
+     "t": "M5Stack docs – AtomS3-Lite (C124)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "dimsMm",
+      "power"
+     ]
+    },
+    {
+     "u": "https://devices.esphome.io/devices/m5stack-atoms3-lite/",
+     "t": "ESPHome devices – M5Stack ATOM S3 Lite",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "esphome"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+     "t": "Espressif ESP32-S3 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m5stack-atoms3u",
+   "code": null,
+   "name": "M5Stack ATOMS3U",
+   "vendor": "M5Stack",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3FN8",
+   "form": "mini",
+   "status": "active",
+   "flashMB": 8,
+   "psramMB": false,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "native",
+   "usbConnector": null,
+   "ethernet": false,
+   "battery": false,
+   "display": false,
+   "camera": false,
+   "audio": {
+    "mic": "SPM1423 (PDM)",
+    "codec": null,
+    "speaker": false
+   },
+   "sd": false,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    53.0,
+    20.0,
+    10.3
+   ],
+   "power": {
+    "en": "5 V from a USB-A host port",
+    "hu": "5 V USB-A hosztportról"
+   },
+   "esphome": {
+    "board": "m5stack-atoms3u",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "USB-A stick form ESP32-S3 with native USB OTG, PDM mic, RGB LED, IR emitter and Grove port; plugs straight into a PC or router.",
+     "hu": "USB-A pendrive formájú ESP32-S3 natív USB OTG-vel, PDM-mikrofonnal, RGB LED-del, IR adóval és Grove porttal; közvetlenül PC-be vagy routerbe dugható."
+    },
+    "limits": {
+     "en": "Connector is USB-A (not Type-C); flash/PSRAM come from the S3FN8 chip marking (8 MB, no PSRAM), the page itself does not list them.",
+     "hu": "A csatlakozó USB-A (nem Type-C); a flash/PSRAM az S3FN8 jelölésből adódik (8 MB, PSRAM nincs), az oldal maga nem adja meg."
+    }
+   },
+   "links": {
+    "docs": "https://docs.m5stack.com/en/core/AtomS3U",
+    "schematic": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/477/Sch_AtomS3U_v1.0.pdf",
+    "product": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://docs.m5stack.com/en/core/AtomS3U",
+     "t": "M5Stack docs – AtomS3U (K125)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "usb",
+      "audio",
+      "dimsMm"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+     "t": "Espressif ESP32-S3 datasheet (S3FN8 ordering code)",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "flashMB",
+      "psramMB"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+     "t": "Espressif ESP32-S3 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m5stack-atoms3r",
+   "code": null,
+   "name": "M5Stack ATOMS3R",
+   "vendor": "M5Stack",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3-PICO-1-N8R8",
+   "form": "display",
+   "status": "active",
+   "flashMB": 8,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": false,
+   "display": {
+    "inch": 0.85,
+    "px": [
+     128,
+     128
+    ],
+    "tech": "IPS",
+    "iface": "SPI",
+    "touch": "none",
+    "touchIc": null
+   },
+   "camera": false,
+   "audio": false,
+   "sd": false,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    24.0,
+    24.0,
+    12.9
+   ],
+   "power": {
+    "en": "5 V via USB-C",
+    "hu": "5 V USB-C-n"
+   },
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "ATOMS3 successor with 8 MB PSRAM: 0.85-inch 128x128 screen, BMI270 IMU, IR emitter, LP5562 LED driver and Grove port.",
+     "hu": "Az ATOMS3 utódja 8 MB PSRAM-mal: 0,85 hüvelykes, 128×128-as kijelző, BMI270 IMU, IR adó, LP5562 LED-meghajtó és Grove port."
+    },
+    "limits": {
+     "en": "LCD driver changed from GC9107 to ST7735 in 2026-05 and the V1B revision dropped the magnetometer - match the display driver to your unit.",
+     "hu": "Az LCD-meghajtó 2026 májusában GC9107-ről ST7735-re váltott, a V1B-ből kimaradt az iránytű – a kijelző meghajtóját a példányhoz igazítsd."
+    }
+   },
+   "links": {
+    "docs": "https://docs.m5stack.com/en/core/AtomS3R",
+    "schematic": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/680/Sch_M5_AtomS3R_V1B_v0.4.1.pdf",
+    "product": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://docs.m5stack.com/en/core/AtomS3R",
+     "t": "M5Stack docs – AtomS3R (C126/C126-V1B)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "usb",
+      "display",
+      "dimsMm",
+      "power",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+     "t": "Espressif ESP32-S3 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     24.0,
+     24.0,
+     12.9
+    ],
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   },
+   "variants": [
+    "C126 (BMI270 + BMM150)",
+    "C126-V1B (BMI270 only)"
+   ]
+  },
+  {
+   "id": "m5stack-atoms3r-cam",
+   "code": null,
+   "name": "M5Stack ATOMS3R-CAM",
+   "vendor": "M5Stack",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3-PICO-1-N8R8",
+   "form": "camera",
+   "status": "active",
+   "flashMB": 8,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": false,
+   "display": false,
+   "camera": "GC0308",
+   "audio": false,
+   "sd": false,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    24.0,
+    24.0,
+    13.5
+   ],
+   "power": {
+    "en": "5 V via USB-C",
+    "hu": "5 V USB-C-n"
+   },
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "Tiny ESP32-S3 camera cube with a 0.3 MP GC0308 sensor, 9-axis IMU and IR emitter; ships with UVC webcam firmware.",
+     "hu": "Apró ESP32-S3-as kamerakocka 0,3 MP-es GC0308 érzékelővel, 9 tengelyes IMU-val és IR adóval; UVC-webkamera firmware-rel érkezik."
+    },
+    "limits": {
+     "en": "GPIO18 must be driven low to power the camera; 0.3 MP is only enough for presence/snapshot use.",
+     "hu": "A kamera tápjához a GPIO18-at alacsonyra kell húzni; a 0,3 MP csak jelenlét-érzékelésre/pillanatképre elég."
+    }
+   },
+   "links": {
+    "docs": "https://docs.m5stack.com/en/core/AtomS3R-CAM",
+    "schematic": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/681/main_board_schematic.pdf",
+    "product": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://docs.m5stack.com/en/core/AtomS3R-CAM",
+     "t": "M5Stack docs – AtomS3R-CAM (C126-CAM)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "usb",
+      "camera",
+      "dimsMm"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+     "t": "Espressif ESP32-S3 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m5stack-atoms3r-m12",
+   "code": null,
+   "name": "M5Stack ATOMS3R-M12",
+   "vendor": "M5Stack",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3-PICO-1-N8R8",
+   "form": "camera",
+   "status": "active",
+   "flashMB": 8,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": false,
+   "display": false,
+   "camera": "OV3660",
+   "audio": false,
+   "sd": false,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    26.4,
+    24.0,
+    22.5
+   ],
+   "power": {
+    "en": "5 V via USB-C",
+    "hu": "5 V USB-C-n"
+   },
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "ATOMS3R camera variant with a 3 MP OV3660 on a 120-degree M12 lens mount, 9-axis IMU and IR emitter.",
+     "hu": "ATOMS3R-kameraváltozat 3 MP-es OV3660 érzékelővel, 120 fokos M12 objektívfoglalattal, 9 tengelyes IMU-val és IR adóval."
+    },
+    "limits": {
+     "en": "Wide lens distorts the image; keep magnets away from the BMM150.",
+     "hu": "A nagy látószögű objektív torzít; mágneseket tarts távol a BMM150-től."
+    }
+   },
+   "links": {
+    "docs": "https://docs.m5stack.com/en/core/AtomS3R-M12",
+    "schematic": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/681/main_board_schematic.pdf",
+    "product": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://docs.m5stack.com/en/core/AtomS3R-M12",
+     "t": "M5Stack docs – AtomS3R-M12 (C126-M12)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "usb",
+      "camera",
+      "dimsMm"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+     "t": "Espressif ESP32-S3 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m5stack-atoms3r-ext",
+   "code": null,
+   "name": "M5Stack ATOMS3R-Ext",
+   "vendor": "M5Stack",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3-PICO-1-N8R8",
+   "form": "mini",
+   "status": "active",
+   "flashMB": 8,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": false,
+   "display": false,
+   "camera": false,
+   "audio": false,
+   "sd": false,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    24.0,
+    24.0,
+    12.0
+   ],
+   "power": {
+    "en": "5 V via USB-C",
+    "hu": "5 V USB-C-n"
+   },
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "ATOMS3R controller with a small solderable proto board on top that breaks out many extra GPIOs.",
+     "hu": "ATOMS3R vezérlő, a tetején egy kis forrasztható próbapanellel, amely sok további GPIO-t kivezet."
+    },
+    "limits": {
+     "en": "The proto area has no circuitry of its own; 2.4 GHz only.",
+     "hu": "A próbafelületen nincs saját áramkör; csak 2,4 GHz."
+    }
+   },
+   "links": {
+    "docs": "https://docs.m5stack.com/en/core/AtomS3R-Ext",
+    "schematic": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/681/main_board_schematic.pdf",
+    "product": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://docs.m5stack.com/en/core/AtomS3R-Ext",
+     "t": "M5Stack docs – AtomS3R-Ext (C126-Ext)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "usb",
+      "dimsMm"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+     "t": "Espressif ESP32-S3 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m5stack-atom-voices3r",
+   "code": null,
+   "name": "M5Stack ATOM VoiceS3R (ATOM EchoS3R)",
+   "vendor": "M5Stack",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3-PICO-1-N8R8",
+   "form": "audio",
+   "status": "active",
+   "flashMB": 8,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": null,
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": false,
+   "display": false,
+   "camera": false,
+   "audio": {
+    "mic": "MEMS mic",
+    "codec": "ES8311",
+    "speaker": true
+   },
+   "sd": false,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    24.0,
+    24.0,
+    16.8
+   ],
+   "power": {
+    "en": "5 V via USB-C",
+    "hu": "5 V USB-C-n"
+   },
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "ESP32-S3 successor of the ATOM Echo with 8 MB PSRAM, ES8311 codec, mic and 1 W speaker; M5Stack documents Home Assistant voice-assistant use.",
+     "hu": "Az ATOM Echo ESP32-S3-as utódja 8 MB PSRAM-mal, ES8311 kodekkel, mikrofonnal és 1 W-os hangszóróval; az M5Stack Home Assistant hangasszisztens-használatot is leír."
+    },
+    "limits": {
+     "en": "Single microphone, so far-field pickup is limited; the old ATOM EchoS3R URL now opens this page.",
+     "hu": "Egyetlen mikrofon, ezért a távoli hangfelvétel korlátozott; a régi ATOM EchoS3R cím erre az oldalra vezet."
+    }
+   },
+   "links": {
+    "docs": "https://docs.m5stack.com/en/core/Atom_VoiceS3R",
+    "schematic": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1182/Sch_M5_AtomEchoS3R_Audio_v1.0_20250716.pdf",
+    "product": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://docs.m5stack.com/en/core/Atom_VoiceS3R",
+     "t": "M5Stack docs – Atom VoiceS3R (C126-ECHO)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "audio",
+      "dimsMm",
+      "power"
+     ]
+    },
+    {
+     "u": "https://docs.m5stack.com/en/core/Atom_EchoS3R",
+     "t": "M5Stack docs – Atom EchoS3R (same page)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module"
+     ]
+    },
+    {
+     "u": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+     "t": "Espressif ESP32-S3 datasheet",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "radios"
+     ]
+    }
+   ]
+  }
+ ],
+ "panels": []
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "name": "ESP32-HA.pdf",
+    "size": 3953342,
+    "sha256": "cea182060655aee7ba5f801558ba6b030d81b209ea98163c1bd28b3312b60d96",
+    "pages": 138,
+    "internal": 874,
+    "external": 322,
+    "index": 566
+  },
+  {
+    "name": "ESP32-HA-EN.pdf",
+    "size": 3929705,
+    "sha256": "127db3df57f8f581ebc4e96291f7fecf832f7cc94300a416d978bbf9790cde37",
+    "pages": 138,
+    "internal": 873,
+    "external": 322,
+    "index": 566
+  }
+]

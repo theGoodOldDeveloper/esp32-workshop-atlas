@@ -1,0 +1,4159 @@
+{
+ "group": "displays",
+ "checked": "2026-12-16",
+ "boards": [
+  {
+   "id": "elecrow-crowpanel-esp32-hmi-2-4",
+   "code": null,
+   "name": "Elecrow CrowPanel ESP32 HMI 2.4\" (DIS03024H)",
+   "vendor": "Elecrow",
+   "family": "esp32",
+   "coprocessor": null,
+   "module": "ESP32-WROOM-32-N4",
+   "form": "display",
+   "status": "active",
+   "flashMB": null,
+   "psramMB": null,
+   "radios": [
+    "wifi4",
+    "bt-classic",
+    "ble"
+   ],
+   "usb": "usb-uart",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "PH2.0-2P",
+    "notes": {
+     "en": "3.7–4.2 V Li-ion input with on-board charging circuit",
+     "hu": "3,7–4,2 V-os Li-ion bemenet, beépített töltőáramkörrel"
+    }
+   },
+   "display": {
+    "inch": 2.4,
+    "px": [
+     240,
+     320
+    ],
+    "tech": "TN",
+    "iface": "SPI",
+    "touch": "resistive",
+    "touchIc": null,
+    "driverIc": "ILI9341V"
+   },
+   "camera": false,
+   "audio": {
+    "mic": null,
+    "codec": null,
+    "speaker": true
+   },
+   "sd": true,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    76.75,
+    46.7,
+    null
+   ],
+   "power": {
+    "en": "5 V / 2 A via USB-C or UART0 connector; Li-ion battery 3.7–4.2 V",
+    "hu": "5 V / 2 A USB-C-n vagy UART0 csatlakozón; Li-ion akkumulátor 3,7–4,2 V"
+   },
+   "esphome": {
+    "board": "esp32dev",
+    "variant": "esp32",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "Entry-level 2.4\" resistive-touch panel on a classic ESP32; fine for a simple Home Assistant button page or status display.",
+     "hu": "Belépő szintű 2,4\"-os, rezisztív érintőkijelzős panel klasszikus ESP32-vel; egyszerű Home Assistant gombos oldalhoz vagy állapotkijelzőnek jó."
+    },
+    "limits": {
+     "en": "No PSRAM listed, resistive touch (XPT2046) and a TN panel with narrow viewing angles; only two spare GPIOs on the GPIO_D port.",
+     "hu": "PSRAM nincs megadva, rezisztív érintés (XPT2046) és szűk betekintési szögű TN panel; a GPIO_D porton csak két szabad GPIO van."
+    }
+   },
+   "links": {
+    "product": "https://www.elecrow.com/esp32-display-2-4-inch-intelligent-spi-tft-lcd-touch-screen-hmi-display.html",
+    "docs": "https://www.elecrow.com/wiki/esp32-display-242727-intelligent-touch-screen-wi-fi26ble-240320-hmi-display.html",
+    "schematic": "https://www.elecrow.com/download/product/ESP32_Display/2.4inch/ESP32_Dispaly_2.4_module-SCH+PCB_schematic.zip",
+    "pinoutImage": null,
+    "cad": "https://www.elecrow.com/download/product/ESP32_Display/2.4inch/3D_File_CrowPanel_2.4-ESP32_HMI-2.1.zip"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.elecrow.com/wiki/esp32-display-242727-intelligent-touch-screen-wi-fi26ble-240320-hmi-display.html",
+     "t": "Elecrow wiki – CrowPanel ESP32 HMI 2.4\"",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": "V2.0/V2.1",
+     "f": [
+      "module",
+      "display",
+      "sd",
+      "audio",
+      "battery",
+      "usbConnector",
+      "esphome"
+     ]
+    },
+    {
+     "u": "https://www.elecrow.com/esp32-display-2-4-inch-intelligent-spi-tft-lcd-touch-screen-hmi-display.html",
+     "t": "Elecrow shop – 2.4\" CrowPanel spec",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "display",
+      "power",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://www.elecrow.com/download/product/ESP32_Display/2.4inch/2.4inch_HMI_Outline_Dimensions.pdf",
+     "t": "Elecrow – 2.4\" HMI outline dimensions PDF",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "dimsMm",
+      "mech"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     76.75,
+     46.7,
+     null
+    ],
+    "activeMm": [
+     36.72,
+     48.96
+    ],
+    "glassMm": null,
+    "holes": [
+     {
+      "x": 3.5,
+      "y": 3.5,
+      "d": 3.2
+     },
+     {
+      "x": 73.25,
+      "y": 3.5,
+      "d": 3.2
+     },
+     {
+      "x": 3.5,
+      "y": 43.2,
+      "d": 3.2
+     },
+     {
+      "x": 73.25,
+      "y": 43.2,
+      "d": 3.2
+     }
+    ],
+    "drawing": "https://www.elecrow.com/download/product/ESP32_Display/2.4inch/2.4inch_HMI_Outline_Dimensions.pdf"
+   }
+  },
+  {
+   "id": "elecrow-crowpanel-esp32-hmi-2-8",
+   "code": null,
+   "name": "Elecrow CrowPanel ESP32 HMI 2.8\" (DIS04028H)",
+   "vendor": "Elecrow",
+   "family": "esp32",
+   "coprocessor": null,
+   "module": "ESP32-WROOM-32-N4",
+   "form": "display",
+   "status": "active",
+   "flashMB": null,
+   "psramMB": null,
+   "radios": [
+    "wifi4",
+    "bt-classic",
+    "ble"
+   ],
+   "usb": "usb-uart",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "PH2.0-2P",
+    "notes": {
+     "en": "3.7–4.2 V Li-ion with charging circuit",
+     "hu": "3,7–4,2 V-os Li-ion, töltőáramkörrel"
+    }
+   },
+   "display": {
+    "inch": 2.8,
+    "px": [
+     240,
+     320
+    ],
+    "tech": "TN",
+    "iface": "SPI",
+    "touch": "resistive",
+    "touchIc": null,
+    "driverIc": "ILI9341V"
+   },
+   "camera": false,
+   "audio": {
+    "mic": null,
+    "codec": null,
+    "speaker": true
+   },
+   "sd": true,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    85.7,
+    54,
+    null
+   ],
+   "power": {
+    "en": "5 V / 2 A via USB-C; Li-ion 3.7–4.2 V",
+    "hu": "5 V / 2 A USB-C-n; Li-ion 3,7–4,2 V"
+   },
+   "esphome": {
+    "board": "esp32dev",
+    "variant": "esp32",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "2.8\" resistive-touch ESP32 panel with SD slot, speaker output and battery charger; a cheap wall switch or info screen for Home Assistant.",
+     "hu": "2,8\"-os, rezisztív érintésű ESP32 panel SD-foglalattal, hangszórókimenettel és akkutöltővel; olcsó fali kapcsoló vagy infókijelző Home Assistanthez."
+    },
+    "limits": {
+     "en": "Same limits as the 2.4\": no PSRAM listed, TN panel, resistive XPT2046 touch, few free GPIOs.",
+     "hu": "Ugyanazok a korlátok, mint a 2,4\"-osnál: PSRAM nincs megadva, TN panel, rezisztív XPT2046 érintés, kevés szabad GPIO."
+    }
+   },
+   "links": {
+    "product": "https://www.elecrow.com/esp32-display-2-8-inch-hmi-display-spi-tft-lcd-touch-screen.html",
+    "docs": "https://www.elecrow.com/wiki/esp32-display-282727-intelligent-touch-screen-wi-fi26ble-240320-hmi-display.html",
+    "schematic": "https://www.elecrow.com/download/product/ESP32_Display/2.8inch/ESP32_Dispaly_2.8_module-SCH+PCB_schematic.zip",
+    "pinoutImage": null,
+    "cad": "https://www.elecrow.com/download/product/ESP32_Display/2.8inch/3D_File_CrowPanel_2.8-ESP32_HMI-2.1.zip"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.elecrow.com/wiki/esp32-display-282727-intelligent-touch-screen-wi-fi26ble-240320-hmi-display.html",
+     "t": "Elecrow wiki – CrowPanel ESP32 HMI 2.8\"",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "display",
+      "sd",
+      "audio",
+      "battery",
+      "usbConnector",
+      "esphome"
+     ]
+    },
+    {
+     "u": "https://www.elecrow.com/esp32-display-2-8-inch-hmi-display-spi-tft-lcd-touch-screen.html",
+     "t": "Elecrow shop – 2.8\" CrowPanel spec",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "display",
+      "power",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://www.elecrow.com/download/product/ESP32_Display/2.8inch/2.8inch_HMI_Outline_Dimensions.pdf",
+     "t": "Elecrow – 2.8\" HMI outline dimensions PDF",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "dimsMm",
+      "mech"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     85.7,
+     54,
+     null
+    ],
+    "activeMm": [
+     43.2,
+     57.6
+    ],
+    "glassMm": null,
+    "holes": [
+     {
+      "x": 3.5,
+      "y": 3.5,
+      "d": 3.2
+     },
+     {
+      "x": 82.2,
+      "y": 3.5,
+      "d": 3.2
+     },
+     {
+      "x": 3.5,
+      "y": 50.5,
+      "d": 3.2
+     },
+     {
+      "x": 82.2,
+      "y": 50.5,
+      "d": 3.2
+     }
+    ],
+    "drawing": "https://www.elecrow.com/download/product/ESP32_Display/2.8inch/2.8inch_HMI_Outline_Dimensions.pdf"
+   }
+  },
+  {
+   "id": "elecrow-crowpanel-esp32-hmi-3-5",
+   "code": null,
+   "name": "Elecrow CrowPanel ESP32 HMI 3.5\" (DIS05035H)",
+   "vendor": "Elecrow",
+   "family": "esp32",
+   "coprocessor": null,
+   "module": "ESP32-WROVER-B",
+   "form": "display",
+   "status": "active",
+   "flashMB": null,
+   "psramMB": null,
+   "radios": [
+    "wifi4",
+    "bt-classic",
+    "ble"
+   ],
+   "usb": "usb-uart",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "PH2.0-2P",
+    "notes": {
+     "en": "3.7–4.2 V Li-ion with charging circuit",
+     "hu": "3,7–4,2 V-os Li-ion, töltőáramkörrel"
+    }
+   },
+   "display": {
+    "inch": 3.5,
+    "px": [
+     320,
+     480
+    ],
+    "tech": "TN",
+    "iface": "SPI",
+    "touch": "resistive",
+    "touchIc": null,
+    "driverIc": "ILI9488"
+   },
+   "camera": false,
+   "audio": {
+    "mic": null,
+    "codec": null,
+    "speaker": true
+   },
+   "sd": true,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    101.5,
+    59.5,
+    null
+   ],
+   "power": {
+    "en": "5 V / 2 A via USB-C; Li-ion 3.7–4.2 V",
+    "hu": "5 V / 2 A USB-C-n; Li-ion 3,7–4,2 V"
+   },
+   "esphome": {
+    "board": "esp32dev",
+    "variant": "esp32",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "3.5\" 480×320 resistive-touch panel built on an ESP32-WROVER-B; the largest of the classic-ESP32 CrowPanels.",
+     "hu": "3,5\"-os, 480×320-as rezisztív érintőkijelzős panel ESP32-WROVER-B modullal; a klasszikus ESP32-es CrowPanelek közül a legnagyobb."
+    },
+    "limits": {
+     "en": "The wiki contradicts itself on the module (WROVER-B vs WROOM-32); the v2.2 board moved TFT_MISO and TOUCH_CS pins, so check your revision.",
+     "hu": "A wiki ellentmondásos a modult illetően (WROVER-B vagy WROOM-32); a v2.2-es lapon áthelyezték a TFT_MISO és TOUCH_CS lábat, ezért ellenőrizd a revíziót."
+    }
+   },
+   "links": {
+    "product": "https://www.elecrow.com/esp32-display-3-5-inch-hmi-display-spi-tft-lcd-touch-screen.html",
+    "docs": "https://www.elecrow.com/wiki/esp32-display-352727-intelligent-touch-screen-wi-fi26ble-320480-hmi-display.html",
+    "schematic": "https://www.elecrow.com/download/product/ESP32_Display/3.5inch/ESP32_Dispaly_3.5_module-SCH+PCB_schematic.zip",
+    "pinoutImage": null,
+    "cad": "https://www.elecrow.com/download/product/ESP32_Display/3.5inch/3D_File_CrowPanel_3.5-ESP32_HMI-2.2.zip"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.elecrow.com/wiki/esp32-display-352727-intelligent-touch-screen-wi-fi26ble-320480-hmi-display.html",
+     "t": "Elecrow wiki – CrowPanel ESP32 HMI 3.5\"",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": "v2.2",
+     "f": [
+      "module",
+      "display",
+      "sd",
+      "audio",
+      "battery",
+      "usbConnector",
+      "esphome"
+     ]
+    },
+    {
+     "u": "https://www.elecrow.com/esp32-display-3-5-inch-hmi-display-spi-tft-lcd-touch-screen.html",
+     "t": "Elecrow shop – 3.5\" CrowPanel spec",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "display",
+      "power",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://www.elecrow.com/download/product/ESP32_Display/3.5inch/3.5inch_HMI_Outline_Dimensions.pdf",
+     "t": "Elecrow – 3.5\" HMI outline dimensions PDF",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "dimsMm",
+      "mech"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     101.5,
+     59.5,
+     null
+    ],
+    "activeMm": [
+     48.96,
+     73.44
+    ],
+    "glassMm": null,
+    "holes": [
+     {
+      "x": 3.5,
+      "y": 3.5,
+      "d": 3.2
+     },
+     {
+      "x": 98.0,
+      "y": 3.5,
+      "d": 3.2
+     },
+     {
+      "x": 3.5,
+      "y": 56.0,
+      "d": 3.2
+     },
+     {
+      "x": 98.0,
+      "y": 56.0,
+      "d": 3.2
+     }
+    ],
+    "drawing": "https://www.elecrow.com/download/product/ESP32_Display/3.5inch/3.5inch_HMI_Outline_Dimensions.pdf"
+   }
+  },
+  {
+   "id": "elecrow-crowpanel-esp32-hmi-4-3",
+   "code": null,
+   "name": "Elecrow CrowPanel ESP32 HMI 4.3\" (DIS06043H)",
+   "vendor": "Elecrow",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3-WROOM-1-N4R2",
+   "form": "display",
+   "status": "active",
+   "flashMB": 4,
+   "psramMB": 2,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "usb-uart",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "PH2.0-2P",
+    "notes": {
+     "en": "Li-ion 3.7–4.2 V with charging circuit",
+     "hu": "Li-ion 3,7–4,2 V, töltőáramkörrel"
+    }
+   },
+   "display": {
+    "inch": 4.3,
+    "px": [
+     480,
+     272
+    ],
+    "tech": "TN",
+    "iface": "RGB",
+    "touch": "resistive",
+    "touchIc": "XPT2046",
+    "driverIc": "NV3047"
+   },
+   "camera": false,
+   "audio": {
+    "mic": null,
+    "codec": null,
+    "speaker": true
+   },
+   "sd": true,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    121.7,
+    71.5,
+    null
+   ],
+   "power": {
+    "en": "5 V / 2 A via USB-C; Li-ion 3.7–4.2 V",
+    "hu": "5 V / 2 A USB-C-n; Li-ion 3,7–4,2 V"
+   },
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "4.3\" 480×272 RGB panel on ESP32-S3 with resistive touch, SD and I2S speaker amp; an inexpensive mid-size HA dashboard.",
+     "hu": "4,3\"-os, 480×272-es RGB panel ESP32-S3-mal, rezisztív érintéssel, SD-vel és I2S hangszóróerősítővel; olcsó közepes méretű HA-vezérlőpult."
+    },
+    "limits": {
+     "en": "Low resolution, TN panel and resistive touch; only 2 MB PSRAM (N4R2), which is tight for LVGL double buffering at RGB.",
+     "hu": "Alacsony felbontás, TN panel és rezisztív érintés; csak 2 MB PSRAM (N4R2), ami szűkös az RGB-s LVGL dupla puffereléshez."
+    }
+   },
+   "links": {
+    "product": "https://www.elecrow.com/esp32-display-4-3-inch-hmi-display-rgb-tft-lcd-touch-screen.html",
+    "docs": "https://www.elecrow.com/wiki/esp32-display-432727-intelligent-touch-screen-wi-fi26ble-480272-hmi-display.html",
+    "schematic": "https://www.elecrow.com/download/product/ESP32_Display/4.3inch/ESP32_Dispaly_4.3_module-SCH+PCB_schematic.zip",
+    "pinoutImage": null,
+    "cad": "https://www.elecrow.com/download/product/ESP32_Display/4.3inch/3D_File_CrowPanel_4.3-ESP32_HMI-2.1.zip"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.elecrow.com/wiki/esp32-display-432727-intelligent-touch-screen-wi-fi26ble-480272-hmi-display.html",
+     "t": "Elecrow wiki – CrowPanel ESP32 HMI 4.3\"",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "display",
+      "sd",
+      "audio",
+      "battery",
+      "usbConnector",
+      "esphome"
+     ]
+    },
+    {
+     "u": "https://www.elecrow.com/esp32-display-4-3-inch-hmi-display-rgb-tft-lcd-touch-screen.html",
+     "t": "Elecrow shop – 4.3\" CrowPanel spec",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "display",
+      "power",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://www.elecrow.com/download/product/ESP32_Display/4.3inch/4.3inch_HMI_Outline_Dimensions.pdf",
+     "t": "Elecrow – 4.3\" HMI outline dimensions PDF",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "dimsMm",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf",
+     "t": "Espressif ESP32-S3-WROOM-1 datasheet (ordering codes Nx/Rx)",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "flashMB",
+      "psramMB"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     121.7,
+     71.5,
+     null
+    ],
+    "activeMm": [
+     95.04,
+     53.86
+    ],
+    "glassMm": [
+     105.7,
+     67.5,
+     null
+    ],
+    "holes": [
+     {
+      "x": 3.5,
+      "y": 3.5,
+      "d": 3.2
+     },
+     {
+      "x": 118.2,
+      "y": 3.5,
+      "d": 3.2
+     },
+     {
+      "x": 3.5,
+      "y": 68.0,
+      "d": 3.2
+     },
+     {
+      "x": 118.2,
+      "y": 68.0,
+      "d": 3.2
+     }
+    ],
+    "drawing": "https://www.elecrow.com/download/product/ESP32_Display/4.3inch/4.3inch_HMI_Outline_Dimensions.pdf"
+   }
+  },
+  {
+   "id": "elecrow-crowpanel-esp32-hmi-5-0",
+   "code": null,
+   "name": "Elecrow CrowPanel ESP32 HMI 5.0\" (DIS07050H)",
+   "vendor": "Elecrow",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3-WROOM-1-N4R8",
+   "form": "display",
+   "status": "active",
+   "flashMB": 4,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "usb-uart",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "PH2.0-2P",
+    "notes": {
+     "en": "Li-ion 3.7–4.2 V with charging circuit",
+     "hu": "Li-ion 3,7–4,2 V, töltőáramkörrel"
+    }
+   },
+   "display": {
+    "inch": 5.0,
+    "px": [
+     800,
+     480
+    ],
+    "tech": "TN",
+    "iface": "RGB",
+    "touch": "capacitive",
+    "touchIc": "GT911",
+    "driverIc": "ILI6122/ILI5960"
+   },
+   "camera": false,
+   "audio": {
+    "mic": null,
+    "codec": null,
+    "speaker": true
+   },
+   "sd": true,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    137.2,
+    79.9,
+    null
+   ],
+   "power": {
+    "en": "5 V / 2 A via USB-C; Li-ion 3.7–4.2 V",
+    "hu": "5 V / 2 A USB-C-n; Li-ion 3,7–4,2 V"
+   },
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "5\" 800×480 RGB panel with capacitive GT911 touch on ESP32-S3 (8 MB PSRAM); a solid low-cost Home Assistant wall dashboard.",
+     "hu": "5\"-os, 800×480-as RGB panel kapacitív GT911 érintéssel, ESP32-S3-mal (8 MB PSRAM); jó ár-érték arányú Home Assistant fali vezérlőpult."
+    },
+    "limits": {
+     "en": "Only 4 MB flash; TN panel; the RGB bus uses most GPIOs, leaving one GPIO plus UART and I2C ports. V3.0 changed touch reset timing.",
+     "hu": "Csak 4 MB flash; TN panel; az RGB-busz elviszi a legtöbb GPIO-t, csak egy GPIO, valamint UART- és I2C-port marad. A V3.0 módosította az érintésvezérlő reset-időzítését."
+    }
+   },
+   "links": {
+    "product": "https://www.elecrow.com/esp32-display-5-inch-hmi-display-rgb-tft-lcd-touch-screen-support-lvgl.html",
+    "docs": "https://www.elecrow.com/wiki/esp32-display-502727-intelligent-touch-screen-wi-fi26ble-800480-hmi-display.html",
+    "schematic": "https://www.elecrow.com/download/product/ESP32_Display/5.0inch/ESP32_Dispaly_5.0_module-SCH+PCB_schematic.zip",
+    "pinoutImage": null,
+    "cad": "https://www.elecrow.com/download/product/ESP32_Display/5.0inch/3D_File_CrowPanel_5.0-ESP32_HMI-3.0.zip"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.elecrow.com/wiki/esp32-display-502727-intelligent-touch-screen-wi-fi26ble-800480-hmi-display.html",
+     "t": "Elecrow wiki – CrowPanel ESP32 HMI 5.0\"",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": "V3.0",
+     "f": [
+      "module",
+      "display",
+      "sd",
+      "audio",
+      "battery",
+      "usbConnector",
+      "esphome"
+     ]
+    },
+    {
+     "u": "https://www.elecrow.com/esp32-display-5-inch-hmi-display-rgb-tft-lcd-touch-screen-support-lvgl.html",
+     "t": "Elecrow shop – 5.0\" CrowPanel spec",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "display",
+      "power",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://www.elecrow.com/download/product/ESP32_Display/5.0inch/5.0inch_HMI_Outline_Dimensions.pdf",
+     "t": "Elecrow – 5\" HMI outline dimensions PDF",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "dimsMm",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf",
+     "t": "Espressif ESP32-S3-WROOM-1 datasheet (ordering codes Nx/Rx)",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "flashMB",
+      "psramMB"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     137.2,
+     79.9,
+     null
+    ],
+    "activeMm": [
+     108,
+     64.8
+    ],
+    "glassMm": [
+     120.7,
+     76.3,
+     null
+    ],
+    "holes": [
+     {
+      "x": 3.5,
+      "y": 3.5,
+      "d": 3.2
+     },
+     {
+      "x": 133.7,
+      "y": 3.5,
+      "d": 3.2
+     },
+     {
+      "x": 3.5,
+      "y": 76.4,
+      "d": 3.2
+     },
+     {
+      "x": 133.7,
+      "y": 76.4,
+      "d": 3.2
+     }
+    ],
+    "drawing": "https://www.elecrow.com/download/product/ESP32_Display/5.0inch/5.0inch_HMI_Outline_Dimensions.pdf"
+   }
+  },
+  {
+   "id": "elecrow-crowpanel-esp32-hmi-7-0",
+   "code": null,
+   "name": "Elecrow CrowPanel ESP32 HMI 7.0\" (DIS08070H)",
+   "vendor": "Elecrow",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3-WROOM-1-N4R8",
+   "form": "display",
+   "status": "active",
+   "flashMB": 4,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "usb-uart",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "PH2.0-2P",
+    "notes": {
+     "en": "Li-ion 3.7–4.2 V with charging circuit",
+     "hu": "Li-ion 3,7–4,2 V, töltőáramkörrel"
+    }
+   },
+   "display": {
+    "inch": 7.0,
+    "px": [
+     800,
+     480
+    ],
+    "tech": "TN",
+    "iface": "RGB",
+    "touch": "capacitive",
+    "touchIc": "GT911",
+    "driverIc": "EK9716BD3 + EK73002ACGB"
+   },
+   "camera": false,
+   "audio": {
+    "mic": null,
+    "codec": null,
+    "speaker": true
+   },
+   "sd": true,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    181,
+    104,
+    null
+   ],
+   "power": {
+    "en": "5 V / 2 A via USB-C; Li-ion 3.7–4.2 V",
+    "hu": "5 V / 2 A USB-C-n; Li-ion 3,7–4,2 V"
+   },
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "7\" 800×480 capacitive-touch panel on ESP32-S3; a popular budget 7\" Home Assistant wall panel with vendor ESPHome tutorial.",
+     "hu": "7\"-os, 800×480-as kapacitív érintőkijelzős panel ESP32-S3-mal; népszerű, olcsó 7\"-os Home Assistant fali panel, gyártói ESPHome-útmutatóval."
+    },
+    "limits": {
+     "en": "TN panel (washed-out off-axis), only 4 MB flash and few free GPIOs; superseded by the IPS Advance 7\".",
+     "hu": "TN panel (oldalról fakó), csak 4 MB flash és kevés szabad GPIO; utódja az IPS-es Advance 7\"."
+    }
+   },
+   "links": {
+    "product": "https://www.elecrow.com/esp32-display-7-inch-hmi-display-rgb-tft-lcd-touch-screen-support-lvgl.html",
+    "docs": "https://www.elecrow.com/wiki/esp32-display-702727-intelligent-touch-screen-wi-fi26ble-800480-hmi-display.html",
+    "schematic": "https://www.elecrow.com/download/product/ESP32_Display/7.0inch/ESP32_Dispaly_7.0_module-SCH+PCB_schematic.zip",
+    "pinoutImage": null,
+    "cad": "https://www.elecrow.com/download/product/ESP32_Display/7.0inch/3D_File_CrowPanel_7.0-ESP32_HMI-3.0.zip"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.elecrow.com/wiki/esp32-display-702727-intelligent-touch-screen-wi-fi26ble-800480-hmi-display.html",
+     "t": "Elecrow wiki – CrowPanel ESP32 HMI 7.0\"",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": "V3.0",
+     "f": [
+      "display",
+      "sd",
+      "audio",
+      "battery",
+      "usbConnector",
+      "esphome"
+     ]
+    },
+    {
+     "u": "https://www.elecrow.com/esp32-display-7-inch-hmi-display-rgb-tft-lcd-touch-screen-support-lvgl.html",
+     "t": "Elecrow shop – 7.0\" CrowPanel spec",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "power",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://www.elecrow.com/download/product/ESP32_Display/7.0inch/7.0inch_HMI_Outline_Dimensions.pdf",
+     "t": "Elecrow – 7\" HMI outline dimensions PDF",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "dimsMm",
+      "mech"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     181,
+     104,
+     null
+    ],
+    "activeMm": [
+     153.84,
+     85.63
+    ],
+    "glassMm": [
+     164.85,
+     99.95,
+     null
+    ],
+    "holes": [
+     {
+      "x": 3.5,
+      "y": 3.5,
+      "d": 3.2
+     },
+     {
+      "x": 177.5,
+      "y": 3.5,
+      "d": 3.2
+     },
+     {
+      "x": 3.5,
+      "y": 100.5,
+      "d": 3.2
+     },
+     {
+      "x": 177.5,
+      "y": 100.5,
+      "d": 3.2
+     }
+    ],
+    "drawing": "https://www.elecrow.com/download/product/ESP32_Display/7.0inch/7.0inch_HMI_Outline_Dimensions.pdf"
+   }
+  },
+  {
+   "id": "elecrow-crowpanel-advance-2-4",
+   "code": null,
+   "name": "Elecrow CrowPanel Advance 2.4\" HMI (DIS01624A)",
+   "vendor": "Elecrow",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3-WROOM-1-N16R8",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "usb-uart",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "PH2.0-2P",
+    "notes": {
+     "en": "Li-ion 3.7–4.2 V with charging circuit",
+     "hu": "Li-ion 3,7–4,2 V, töltőáramkörrel"
+    }
+   },
+   "display": {
+    "inch": 2.4,
+    "px": [
+     240,
+     320
+    ],
+    "tech": "IPS",
+    "iface": "SPI",
+    "touch": "capacitive",
+    "touchIc": null,
+    "driverIc": "ST7789"
+   },
+   "camera": false,
+   "audio": {
+    "mic": "I2S MEMS mic",
+    "codec": null,
+    "speaker": true
+   },
+   "sd": true,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    77.1,
+    51.8,
+    15.8
+   ],
+   "power": {
+    "en": "5 V / 2 A via USB or UART0-IN terminal (5.5 V max); Li-ion battery",
+    "hu": "5 V / 2 A USB-n vagy UART0-IN sorkapcson (max. 5,5 V); Li-ion akkumulátor"
+   },
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "2.4\" IPS capacitive-touch HMI on ESP32-S3 (16 MB flash, 8 MB PSRAM) with mic, speaker amp, battery charger and a swappable wireless-module slot (ESP32-C6/H2, nRF24, SX1262).",
+     "hu": "2,4\"-os IPS kapacitív érintőkijelzős HMI ESP32-S3-mal (16 MB flash, 8 MB PSRAM), mikrofonnal, hangszóróerősítővel, akkutöltővel és cserélhető rádiómodul-foglalattal (ESP32-C6/H2, nRF24, SX1262)."
+    },
+    "limits": {
+     "en": "Microphone and SD card share pins and cannot be used at the same time; the wireless-module slot shares pins with the mic as well (IO45 selects).",
+     "hu": "A mikrofon és az SD-kártya közös lábakon van, egyszerre nem használhatók; a rádiómodul-foglalat is a mikrofonnal osztozik (IO45 választ)."
+    }
+   },
+   "links": {
+    "product": "https://www.elecrow.com/crowpanel-advance-2-4-hmi-esp32-320x240-ips-ai-display-artificial-intelligent-touchscreen-1.html",
+    "docs": "https://www.elecrow.com/wiki/CrowPanel_Advance_2.4-HMI_ESP32_AI_Display.html",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": "https://github.com/Elecrow-RD/CrowPanel-Advance-2.4-HMI-ESP32-S3-AI-Powered-IPS-Touch-Screen-320x240/tree/master/3D%20file"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.elecrow.com/crowpanel-advance-2-4-hmi-esp32-320x240-ips-ai-display-artificial-intelligent-touchscreen-1.html",
+     "t": "Elecrow shop – Elecrow CrowPanel Advance 2.4\" HMI (DIS01624A) spec",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "dimsMm",
+      "power",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://www.elecrow.com/wiki/CrowPanel_Advance_2.4-HMI_ESP32_AI_Display.html",
+     "t": "Elecrow wiki – Elecrow CrowPanel Advance 2.4\" HMI (DIS01624A)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": "V1.2",
+     "f": [
+      "audio",
+      "sd",
+      "battery",
+      "esphome",
+      "ioExpander"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     77.1,
+     51.8,
+     15.8
+    ],
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "elecrow-crowpanel-advance-2-8",
+   "code": null,
+   "name": "Elecrow CrowPanel Advance 2.8\" HMI (DIS01728A)",
+   "vendor": "Elecrow",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3-WROOM-1-N16R8",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "usb-uart",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "PH2.0-2P",
+    "notes": {
+     "en": "Li-ion 3.7–4.2 V with charging circuit",
+     "hu": "Li-ion 3,7–4,2 V, töltőáramkörrel"
+    }
+   },
+   "display": {
+    "inch": 2.8,
+    "px": [
+     240,
+     320
+    ],
+    "tech": "IPS",
+    "iface": "SPI",
+    "touch": "capacitive",
+    "touchIc": null,
+    "driverIc": "ST7789"
+   },
+   "camera": false,
+   "audio": {
+    "mic": "I2S MEMS mic",
+    "codec": null,
+    "speaker": true
+   },
+   "sd": true,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    85.4,
+    58.5,
+    15.5
+   ],
+   "power": {
+    "en": "5 V / 2 A via USB or UART0-IN terminal (5.5 V max); Li-ion battery",
+    "hu": "5 V / 2 A USB-n vagy UART0-IN sorkapcson (max. 5,5 V); Li-ion akkumulátor"
+   },
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "2.8\" IPS capacitive-touch HMI on ESP32-S3 (16 MB flash, 8 MB PSRAM) with mic, speaker amp, battery charger and a swappable wireless-module slot (ESP32-C6/H2, nRF24, SX1262).",
+     "hu": "2,8\"-os IPS kapacitív érintőkijelzős HMI ESP32-S3-mal (16 MB flash, 8 MB PSRAM), mikrofonnal, hangszóróerősítővel, akkutöltővel és cserélhető rádiómodul-foglalattal (ESP32-C6/H2, nRF24, SX1262)."
+    },
+    "limits": {
+     "en": "Microphone and SD card share pins and cannot be used at the same time; the wireless-module slot shares pins with the mic as well (IO45 selects).",
+     "hu": "A mikrofon és az SD-kártya közös lábakon van, egyszerre nem használhatók; a rádiómodul-foglalat is a mikrofonnal osztozik (IO45 választ)."
+    }
+   },
+   "links": {
+    "product": "https://www.elecrow.com/crowpanel-advance-2-8-hmi-esp32-ai-display-320x240-artificial-ips-intelligent-touchscreen.html",
+    "docs": "https://www.elecrow.com/wiki/CrowPanel_Advance_2.8-HMI_ESP32_AI_Display.html",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": "https://github.com/Elecrow-RD/CrowPanel-Advance-2.8-HMI-ESP32-S3-AI-Powered-IPS-Touch-Screen-320x240/tree/master/3D%20file"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.elecrow.com/crowpanel-advance-2-8-hmi-esp32-ai-display-320x240-artificial-ips-intelligent-touchscreen.html",
+     "t": "Elecrow shop – Elecrow CrowPanel Advance 2.8\" HMI (DIS01728A) spec",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "dimsMm",
+      "power",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://www.elecrow.com/wiki/CrowPanel_Advance_2.8-HMI_ESP32_AI_Display.html",
+     "t": "Elecrow wiki – Elecrow CrowPanel Advance 2.8\" HMI (DIS01728A)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": "V1.2",
+     "f": [
+      "audio",
+      "sd",
+      "battery",
+      "esphome",
+      "ioExpander"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     85.4,
+     58.5,
+     15.5
+    ],
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "elecrow-crowpanel-advance-3-5",
+   "code": null,
+   "name": "Elecrow CrowPanel Advance 3.5\" HMI (DIS01835A)",
+   "vendor": "Elecrow",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3-WROOM-1-N16R8",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "usb-uart",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "PH2.0-2P",
+    "notes": {
+     "en": "Li-ion 3.7–4.2 V with charging circuit",
+     "hu": "Li-ion 3,7–4,2 V, töltőáramkörrel"
+    }
+   },
+   "display": {
+    "inch": 3.5,
+    "px": [
+     320,
+     480
+    ],
+    "tech": "IPS",
+    "iface": null,
+    "touch": "capacitive",
+    "touchIc": null,
+    "driverIc": "ILI9488"
+   },
+   "camera": false,
+   "audio": {
+    "mic": "I2S MEMS mic",
+    "codec": null,
+    "speaker": true
+   },
+   "sd": true,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    101.4,
+    63.3,
+    15.8
+   ],
+   "power": {
+    "en": "5 V / 2 A via USB or UART0-IN terminal (5.5 V max); Li-ion battery",
+    "hu": "5 V / 2 A USB-n vagy UART0-IN sorkapcson (max. 5,5 V); Li-ion akkumulátor"
+   },
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "3.5\" IPS capacitive-touch HMI on ESP32-S3 (16 MB flash, 8 MB PSRAM) with mic, speaker amp, battery charger and a swappable wireless-module slot (ESP32-C6/H2, nRF24, SX1262).",
+     "hu": "3,5\"-os IPS kapacitív érintőkijelzős HMI ESP32-S3-mal (16 MB flash, 8 MB PSRAM), mikrofonnal, hangszóróerősítővel, akkutöltővel és cserélhető rádiómodul-foglalattal (ESP32-C6/H2, nRF24, SX1262)."
+    },
+    "limits": {
+     "en": "Microphone and SD card share pins and cannot be used at the same time; the wireless-module slot shares pins with the mic as well (IO45 selects).",
+     "hu": "A mikrofon és az SD-kártya közös lábakon van, egyszerre nem használhatók; a rádiómodul-foglalat is a mikrofonnal osztozik (IO45 választ)."
+    }
+   },
+   "links": {
+    "product": "https://www.elecrow.com/crowpanel-advance-3-5-hmi-esp32-ai-display-320x240-artificial-intelligent-ips-touch-screen.html",
+    "docs": "https://www.elecrow.com/wiki/CrowPanel_Advance_3.5-HMI_ESP32_AI_Display.html",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": "https://github.com/Elecrow-RD/CrowPanel-Advance-3.5-HMI-ESP32-S3-AI-Powered-IPS-Touch-Screen-480x320/tree/master/3D%20file"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.elecrow.com/crowpanel-advance-3-5-hmi-esp32-ai-display-320x240-artificial-intelligent-ips-touch-screen.html",
+     "t": "Elecrow shop – Elecrow CrowPanel Advance 3.5\" HMI (DIS01835A) spec",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "dimsMm",
+      "power",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://www.elecrow.com/wiki/CrowPanel_Advance_3.5-HMI_ESP32_AI_Display.html",
+     "t": "Elecrow wiki – Elecrow CrowPanel Advance 3.5\" HMI (DIS01835A)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": "V1.4",
+     "f": [
+      "audio",
+      "sd",
+      "battery",
+      "esphome",
+      "ioExpander"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     101.4,
+     63.3,
+     15.8
+    ],
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "elecrow-crowpanel-advance-4-3",
+   "code": null,
+   "name": "Elecrow CrowPanel Advance 4.3\" HMI (DIS01943A)",
+   "vendor": "Elecrow",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3-WROOM-1-N16R8",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "usb-uart",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "PH2.0-2P",
+    "notes": {
+     "en": "Li-ion 3.7–4.2 V with charging circuit",
+     "hu": "Li-ion 3,7–4,2 V, töltőáramkörrel"
+    }
+   },
+   "display": {
+    "inch": 4.3,
+    "px": [
+     800,
+     480
+    ],
+    "tech": "IPS",
+    "iface": "RGB",
+    "touch": "capacitive",
+    "touchIc": null,
+    "driverIc": "ST7265"
+   },
+   "camera": false,
+   "audio": {
+    "mic": "I2S MEMS mic",
+    "codec": null,
+    "speaker": true
+   },
+   "sd": true,
+   "ioExpander": "STC8H1K28 (v1.1+)",
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    121.9,
+    75.6,
+    15.3
+   ],
+   "power": {
+    "en": "5 V / 2 A via USB or UART0-IN terminal (5.5 V max); Li-ion battery",
+    "hu": "5 V / 2 A USB-n vagy UART0-IN sorkapcson (max. 5,5 V); Li-ion akkumulátor"
+   },
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "4.3\" IPS capacitive-touch HMI on ESP32-S3 (16 MB flash, 8 MB PSRAM) with mic, speaker amp, battery charger and a swappable wireless-module slot (ESP32-C6/H2, nRF24, SX1262).",
+     "hu": "4,3\"-os IPS kapacitív érintőkijelzős HMI ESP32-S3-mal (16 MB flash, 8 MB PSRAM), mikrofonnal, hangszóróerősítővel, akkutöltővel és cserélhető rádiómodul-foglalattal (ESP32-C6/H2, nRF24, SX1262)."
+    },
+    "limits": {
+     "en": "Microphone and SD card share pins and cannot be used at the same time; the wireless-module slot shares pins with the mic as well (IO45 selects).",
+     "hu": "A mikrofon és az SD-kártya közös lábakon van, egyszerre nem használhatók; a rádiómodul-foglalat is a mikrofonnal osztozik (IO45 választ)."
+    }
+   },
+   "links": {
+    "product": "https://www.elecrow.com/crowpanel-advance-4-3-hmi-esp32-800x480-ai-display-ips-touch-artificial-intelligent-screen.html",
+    "docs": "https://www.elecrow.com/wiki/CrowPanel_Advance_4.3-HMI_ESP32_AI_Display.html",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": "https://github.com/Elecrow-RD/CrowPanel-Advance-4.3-HMI-ESP32-S3-AI-Powered-IPS-Touch-Screen-800x480/tree/master/3D%20file"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.elecrow.com/crowpanel-advance-4-3-hmi-esp32-800x480-ai-display-ips-touch-artificial-intelligent-screen.html",
+     "t": "Elecrow shop – Elecrow CrowPanel Advance 4.3\" HMI (DIS01943A) spec",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "dimsMm",
+      "power",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://www.elecrow.com/wiki/CrowPanel_Advance_4.3-HMI_ESP32_AI_Display.html",
+     "t": "Elecrow wiki – Elecrow CrowPanel Advance 4.3\" HMI (DIS01943A)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": "V1.3",
+     "f": [
+      "audio",
+      "sd",
+      "battery",
+      "esphome",
+      "ioExpander"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     121.9,
+     75.6,
+     15.3
+    ],
+    "activeMm": [
+     95.5,
+     54
+    ],
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "elecrow-crowpanel-advance-5-0",
+   "code": null,
+   "name": "Elecrow CrowPanel Advance 5.0\" HMI (DIS02050A)",
+   "vendor": "Elecrow",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3-WROOM-1-N16R8",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "usb-uart",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "PH2.0-2P",
+    "notes": {
+     "en": "Li-ion 3.7–4.2 V with charging circuit",
+     "hu": "Li-ion 3,7–4,2 V, töltőáramkörrel"
+    }
+   },
+   "display": {
+    "inch": 5.0,
+    "px": [
+     800,
+     480
+    ],
+    "tech": "IPS",
+    "iface": "RGB",
+    "touch": "capacitive",
+    "touchIc": null,
+    "driverIc": "ST7262"
+   },
+   "camera": false,
+   "audio": {
+    "mic": "I2S MEMS mic",
+    "codec": null,
+    "speaker": true
+   },
+   "sd": true,
+   "ioExpander": "STC8H1K28 (v1.1+)",
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    136.4,
+    84.7,
+    15.4
+   ],
+   "power": {
+    "en": "5 V / 2 A via USB or UART0-IN terminal (5.5 V max); Li-ion battery",
+    "hu": "5 V / 2 A USB-n vagy UART0-IN sorkapcson (max. 5,5 V); Li-ion akkumulátor"
+   },
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "5.0\" IPS capacitive-touch HMI on ESP32-S3 (16 MB flash, 8 MB PSRAM) with mic, speaker amp, battery charger and a swappable wireless-module slot (ESP32-C6/H2, nRF24, SX1262).",
+     "hu": "5,0\"-os IPS kapacitív érintőkijelzős HMI ESP32-S3-mal (16 MB flash, 8 MB PSRAM), mikrofonnal, hangszóróerősítővel, akkutöltővel és cserélhető rádiómodul-foglalattal (ESP32-C6/H2, nRF24, SX1262)."
+    },
+    "limits": {
+     "en": "Microphone and SD card share pins and cannot be used at the same time; the wireless-module slot shares pins with the mic as well (IO45 selects).",
+     "hu": "A mikrofon és az SD-kártya közös lábakon van, egyszerre nem használhatók; a rádiómodul-foglalat is a mikrofonnal osztozik (IO45 választ)."
+    }
+   },
+   "links": {
+    "product": "https://www.elecrow.com/crowpanel-advance-5-0-hmi-esp32-ai-display-800x480-ips-artificial-intelligent-touch-screen.html",
+    "docs": "https://www.elecrow.com/wiki/CrowPanel_Advance_5.0-HMI_ESP32_AI_Display.html",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": "https://github.com/Elecrow-RD/CrowPanel-Advance-5-HMI-ESP32-S3-AI-Powered-IPS-Touch-Screen-800x480/tree/master/3D%20file"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.elecrow.com/crowpanel-advance-5-0-hmi-esp32-ai-display-800x480-ips-artificial-intelligent-touch-screen.html",
+     "t": "Elecrow shop – Elecrow CrowPanel Advance 5.0\" HMI (DIS02050A) spec",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "dimsMm",
+      "power",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://www.elecrow.com/wiki/CrowPanel_Advance_5.0-HMI_ESP32_AI_Display.html",
+     "t": "Elecrow wiki – Elecrow CrowPanel Advance 5.0\" HMI (DIS02050A)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": "V1.3",
+     "f": [
+      "audio",
+      "sd",
+      "battery",
+      "esphome",
+      "ioExpander"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     136.4,
+     84.7,
+     15.4
+    ],
+    "activeMm": [
+     108,
+     65
+    ],
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "elecrow-crowpanel-advance-7-0",
+   "code": "D014",
+   "name": "Elecrow CrowPanel Advance 7.0\" HMI (DIS02170A)",
+   "vendor": "Elecrow",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3-WROOM-1-N16R8",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "usb-uart",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "PH2.0-2P",
+    "notes": {
+     "en": "Li-ion 3.7–4.2 V with charging circuit",
+     "hu": "Li-ion 3,7–4,2 V, töltőáramkörrel"
+    }
+   },
+   "display": {
+    "inch": 7.0,
+    "px": [
+     800,
+     480
+    ],
+    "tech": "IPS",
+    "iface": "RGB",
+    "touch": "capacitive",
+    "touchIc": "GT911",
+    "driverIc": "SC7277"
+   },
+   "camera": false,
+   "audio": {
+    "mic": "I2S MEMS mic",
+    "codec": null,
+    "speaker": true
+   },
+   "sd": true,
+   "ioExpander": "PCA9557 (v1.0) / STC8H1K28 MCU (v1.2+)",
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    181.26,
+    108.36,
+    16
+   ],
+   "power": {
+    "en": "5 V / 2 A via USB or UART0-IN terminal (5.5 V max); Li-ion battery",
+    "hu": "5 V / 2 A USB-n vagy UART0-IN sorkapcson (max. 5,5 V); Li-ion akkumulátor"
+   },
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "7\" 800×480 IPS capacitive panel on ESP32-S3 (16 MB/8 MB) with mic, speaker amp, battery charger and a swappable radio slot; Elecrow's mainstream 7\" Home Assistant panel with vendor ESPHome tutorials.",
+     "hu": "7\"-os, 800×480-as IPS kapacitív panel ESP32-S3-mal (16 MB/8 MB), mikrofonnal, hangszóróerősítővel, akkutöltővel és cserélhető rádiómodul-foglalattal; az Elecrow fő 7\"-os Home Assistant panelje gyártói ESPHome-útmutatókkal."
+    },
+    "limits": {
+     "en": "Backlight, buzzer and touch reset moved from a PCA9557 (v1.0) to an STC8H1K28 helper MCU (v1.2+), so ESPHome configs differ by board version; mic and SD card are mutually exclusive.",
+     "hu": "A háttérvilágítás, a zümmer és az érintés-reset a v1.0 PCA9557-éről a v1.2-től egy STC8H1K28 segéd-MCU-ra került, így az ESPHome-konfiguráció lapverziónként eltér; a mikrofon és az SD-kártya egymást kizárja."
+    }
+   },
+   "links": {
+    "product": "https://www.elecrow.com/crowpanel-advance-7-0-hmi-esp32-ai-display-800x480-artificial-intelligent-ips-touch-screen-support-meshtastic-and-arduino-lvgl-micropython.html",
+    "docs": "https://www.elecrow.com/wiki/ESP32_Display-7.0_inch%28Advance_Series%29wiki.html",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": "https://github.com/Elecrow-RD/CrowPanel-Advance-7-HMI-ESP32-S3-AI-Powered-IPS-Touch-Screen-800x480/tree/master/3D%20file"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.elecrow.com/crowpanel-advance-7-0-hmi-esp32-ai-display-800x480-artificial-intelligent-ips-touch-screen-support-meshtastic-and-arduino-lvgl-micropython.html",
+     "t": "Elecrow shop – Elecrow CrowPanel Advance 7.0\" HMI (DIS02170A) spec",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "display",
+      "power"
+     ]
+    },
+    {
+     "u": "https://www.elecrow.com/wiki/ESP32_Display-7.0_inch%28Advance_Series%29wiki.html",
+     "t": "Elecrow wiki – Elecrow CrowPanel Advance 7.0\" HMI (DIS02170A)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": "V1.5",
+     "f": [
+      "audio",
+      "sd",
+      "battery",
+      "esphome",
+      "ioExpander"
+     ]
+    },
+    {
+     "u": "https://github.com/Elecrow-RD/CrowPanel-Advance-7-HMI-ESP32-S3-AI-Powered-IPS-Touch-Screen-800x480",
+     "t": "Elecrow GitHub – CrowPanel Advance 7 README",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "dimsMm",
+      "mech"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     181.26,
+     108.36,
+     16
+    ],
+    "activeMm": [
+     156,
+     87
+    ],
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "elecrow-crowpanel-advanced-5-esp32-p4",
+   "code": "B202",
+   "name": "Elecrow CrowPanel Advanced 5\" ESP32-P4 (DHE04005D)",
+   "vendor": "Elecrow",
+   "family": "esp32-p4",
+   "coprocessor": {
+    "chip": "esp32-c6",
+    "role": {
+     "en": "Wi-Fi 6 / BLE 5.3 via ESP32-C6-MINI-1 (SDIO, factory ESP-Hosted firmware)",
+     "hu": "Wi-Fi 6 / BLE 5.3 ESP32-C6-MINI-1-en át (SDIO, gyári ESP-Hosted firmware)"
+    }
+   },
+   "module": "ESP32-P4NRW32",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 32,
+   "radios": [
+    "wifi6",
+    "ble"
+   ],
+   "usb": "usb-uart+native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "PH2.0-2P",
+    "notes": {
+     "en": "Li-ion 3.7–4.2 V, max. 430 mA charge input",
+     "hu": "Li-ion 3,7–4,2 V, max. 430 mA töltőbemenet"
+    }
+   },
+   "display": {
+    "inch": 5.0,
+    "px": [
+     800,
+     480
+    ],
+    "tech": "IPS",
+    "iface": "RGB",
+    "touch": "capacitive",
+    "touchIc": "GT911",
+    "driverIc": "ST7265"
+   },
+   "camera": null,
+   "audio": {
+    "mic": "PDM mic",
+    "codec": null,
+    "speaker": true
+   },
+   "sd": true,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    131,
+    80,
+    15
+   ],
+   "power": {
+    "en": "5 V / 2 A via USB-C or UART3-IN; screen-heavy use draws 8–10 W",
+    "hu": "5 V / 2 A USB-C-n vagy UART3-IN-en; erős kijelzőhasználatnál 8–10 W"
+   },
+   "esphome": null,
+   "text": {
+    "summary": {
+     "en": "5\" 800×480 IPS panel on an ESP32-P4 (16 MB flash, 32 MB PSRAM) with ESP32-C6 Wi-Fi 6/BLE, PDM mic, speaker amp, SD, battery charger and an optional MIPI-CSI camera; a powerful compact Home Assistant panel.",
+     "hu": "5\"-os, 800×480-as IPS panel ESP32-P4-gyel (16 MB flash, 32 MB PSRAM), ESP32-C6 Wi-Fi 6/BLE-vel, PDM mikrofonnal, hangszóróerősítővel, SD-vel, akkutöltővel és opcionális MIPI-CSI kamerával; erős, kompakt Home Assistant panel."
+    },
+    "limits": {
+     "en": "Unlike the larger P4 panels the 5\" uses a parallel RGB panel (wiki timing ≈42 Hz), not MIPI-DSI; Wi-Fi only via the C6 (ESP-Hosted); M3 hole positions are not published.",
+     "hu": "A nagyobb P4-es panelekkel ellentétben az 5\"-os párhuzamos RGB kijelzőt használ (a wiki szerint kb. 42 Hz), nem MIPI-DSI-t; Wi-Fi csak a C6-on át (ESP-Hosted); az M3-as furatok helye nincs publikálva."
+    }
+   },
+   "links": {
+    "product": "https://www.elecrow.com/crowpanel-advanced-5inch-esp32-p4-hmi-ai-display-800x480-ips-touch-screen-with-wifi-6.html",
+    "docs": "https://www.elecrow.com/wiki/CrowPanel_Advanced_5inch_ESP32-P4_HMI_AI_Display_800x480_IPS_Touch_Screen_with_WiFi_6.html",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": "https://github.com/Elecrow-RD/-CrowPanel-Advanced-5inch-ESP32-P4-HMI-AI-Display-800x480-IPS-Touch-Screen/tree/master/3D%20file"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.elecrow.com/crowpanel-advanced-5inch-esp32-p4-hmi-ai-display-800x480-ips-touch-screen-with-wifi-6.html",
+     "t": "Elecrow shop – Elecrow CrowPanel Advanced 5\" ESP32-P4 (DHE04005D) spec",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "coprocessor",
+      "display",
+      "dimsMm",
+      "usbConnector",
+      "power",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://www.elecrow.com/wiki/CrowPanel_Advanced_5inch_ESP32-P4_HMI_AI_Display_800x480_IPS_Touch_Screen_with_WiFi_6.html",
+     "t": "Elecrow wiki – Elecrow CrowPanel Advanced 5\" ESP32-P4 (DHE04005D)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": "V2.0",
+     "f": [
+      "display",
+      "audio",
+      "sd",
+      "battery",
+      "esphome",
+      "lora"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     131,
+     80,
+     15
+    ],
+    "activeMm": [
+     108,
+     65
+    ],
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "elecrow-crowpanel-advanced-7-esp32-p4",
+   "code": null,
+   "name": "Elecrow CrowPanel Advanced 7\" ESP32-P4 (DHE04107D)",
+   "vendor": "Elecrow",
+   "family": "esp32-p4",
+   "coprocessor": {
+    "chip": "esp32-c6",
+    "role": {
+     "en": "Wi-Fi 6 / BLE 5.3 via ESP32-C6-MINI-1 (SDIO, factory ESP-Hosted firmware)",
+     "hu": "Wi-Fi 6 / BLE 5.3 ESP32-C6-MINI-1-en át (SDIO, gyári ESP-Hosted firmware)"
+    }
+   },
+   "module": "ESP32-P4NRW32",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 32,
+   "radios": [
+    "wifi6",
+    "ble"
+   ],
+   "usb": "usb-uart+native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "PH2.0-2P",
+    "notes": {
+     "en": "Li-ion 3.7–4.2 V, max. 430 mA charge input",
+     "hu": "Li-ion 3,7–4,2 V, max. 430 mA töltőbemenet"
+    }
+   },
+   "display": {
+    "inch": 7.0,
+    "px": [
+     1024,
+     600
+    ],
+    "tech": "IPS",
+    "iface": "DSI",
+    "touch": "capacitive",
+    "touchIc": "GT911",
+    "driverIc": "EK79007"
+   },
+   "camera": null,
+   "audio": {
+    "mic": "ES7210 dual mic (V2.0) / single mic (older)",
+    "codec": "ES8311 (V2.0) / NS4168 amp (older)",
+    "speaker": true
+   },
+   "sd": true,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    180,
+    105,
+    null
+   ],
+   "power": {
+    "en": "5 V / 2 A via USB-C or UART3-IN; screen-heavy use draws 8–10 W",
+    "hu": "5 V / 2 A USB-C-n vagy UART3-IN-en; erős kijelzőhasználatnál 8–10 W"
+   },
+   "esphome": null,
+   "text": {
+    "summary": {
+     "en": "7.0\" 1024×600 IPS MIPI-DSI panel driven by an ESP32-P4 (32 MB PSRAM) with an ESP32-C6 for Wi-Fi 6/BLE, audio, SD, battery charger and a camera header; a high-end Home Assistant wall panel.",
+     "hu": "7,0\"-os, 1024×600-as IPS MIPI-DSI panel ESP32-P4-gyel (32 MB PSRAM) és ESP32-C6 Wi-Fi 6/BLE társprocesszorral, hanggal, SD-vel, akkutöltővel és kameracsatlakozóval; csúcskategóriás Home Assistant fali panel."
+    },
+    "limits": {
+     "en": "The P4 has no radio of its own: Wi-Fi goes through the C6 over SDIO (ESP-Hosted), which needs recent ESPHome/ESP-IDF; hardware revisions V1.x and V2.0 differ in audio chips and LoRa pins.",
+     "hu": "A P4-nek nincs saját rádiója: a Wi-Fi a C6-on keresztül, SDIO-n (ESP-Hosted) megy, ehhez friss ESPHome/ESP-IDF kell; a V1.x és V2.0 hardver hangchipekben és LoRa-lábakban eltér."
+    }
+   },
+   "links": {
+    "product": "https://www.elecrow.com/crowpanel-advanced-7inch-esp32-p4-hmi-ai-display-1024x600-ips-touch-screen-with-wifi-6-compatible-with-arduino-lvgl-micropython.html",
+    "docs": "https://www.elecrow.com/wiki/CrowPanel_Advanced_7inch_ESP32-P4_HMI_AI_Display_1024x600_IPS_Touch_Screen_with_WiFi6_Compatible_with_ArduinoLVGL.html",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": "https://github.com/Elecrow-RD/CrowPanel-Advanced-7inch-ESP32-P4-HMI-AI-Display-1024x600-IPS-Touch-Screen/tree/master/3D%20file"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.elecrow.com/crowpanel-advanced-7inch-esp32-p4-hmi-ai-display-1024x600-ips-touch-screen-with-wifi-6-compatible-with-arduino-lvgl-micropython.html",
+     "t": "Elecrow shop – Elecrow CrowPanel Advanced 7\" ESP32-P4 (DHE04107D) spec",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "coprocessor",
+      "display",
+      "dimsMm",
+      "usbConnector",
+      "power",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://www.elecrow.com/wiki/CrowPanel_Advanced_7inch_ESP32-P4_HMI_AI_Display_1024x600_IPS_Touch_Screen_with_WiFi6_Compatible_with_ArduinoLVGL.html",
+     "t": "Elecrow wiki – Elecrow CrowPanel Advanced 7\" ESP32-P4 (DHE04107D)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": "V2.0",
+     "f": [
+      "display",
+      "audio",
+      "sd",
+      "battery",
+      "esphome",
+      "lora"
+     ]
+    },
+    {
+     "u": "https://www.elecrow.com/wiki/7inch_Home_Assistant_Smart_Control_Panel_ESP32_P4_1024x600.html",
+     "t": "Elecrow wiki – 7\" Home Assistant Smart Control Panel (DHA02007C, same hardware, HA firmware)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "display"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     180,
+     105,
+     null
+    ],
+    "activeMm": [
+     155,
+     87
+    ],
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   },
+   "variants": [
+    {
+     "sku": "DHA02007C",
+     "name": "7\" Home Assistant Smart Control Panel",
+     "note": {
+      "en": "same board shipped with Home Assistant firmware",
+      "hu": "ugyanez a lap Home Assistant firmware-rel"
+     }
+    }
+   ]
+  },
+  {
+   "id": "elecrow-crowpanel-advanced-9-esp32-p4",
+   "code": null,
+   "name": "Elecrow CrowPanel Advanced 9\" ESP32-P4 (DHE04209D)",
+   "vendor": "Elecrow",
+   "family": "esp32-p4",
+   "coprocessor": {
+    "chip": "esp32-c6",
+    "role": {
+     "en": "Wi-Fi 6 / BLE 5.3 via ESP32-C6-MINI-1 (SDIO, factory ESP-Hosted firmware)",
+     "hu": "Wi-Fi 6 / BLE 5.3 ESP32-C6-MINI-1-en át (SDIO, gyári ESP-Hosted firmware)"
+    }
+   },
+   "module": "ESP32-P4NRW32",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 32,
+   "radios": [
+    "wifi6",
+    "ble"
+   ],
+   "usb": "usb-uart+native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "PH2.0-2P",
+    "notes": {
+     "en": "Li-ion 3.7–4.2 V, max. 430 mA charge input",
+     "hu": "Li-ion 3,7–4,2 V, max. 430 mA töltőbemenet"
+    }
+   },
+   "display": {
+    "inch": 9.0,
+    "px": [
+     1024,
+     600
+    ],
+    "tech": "IPS",
+    "iface": "DSI",
+    "touch": "capacitive",
+    "touchIc": "GT911",
+    "driverIc": "EK79007"
+   },
+   "camera": null,
+   "audio": {
+    "mic": "ES7210 dual mic (V2.0) / single mic (older)",
+    "codec": "ES8311 (V2.0) / NS4168 amp (older)",
+    "speaker": true
+   },
+   "sd": true,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    222,
+    130,
+    16
+   ],
+   "power": {
+    "en": "5 V / 2 A via USB-C or UART3-IN; screen-heavy use draws 8–10 W",
+    "hu": "5 V / 2 A USB-C-n vagy UART3-IN-en; erős kijelzőhasználatnál 8–10 W"
+   },
+   "esphome": null,
+   "text": {
+    "summary": {
+     "en": "9.0\" 1024×600 IPS MIPI-DSI panel driven by an ESP32-P4 (32 MB PSRAM) with an ESP32-C6 for Wi-Fi 6/BLE, audio, SD, battery charger and a camera header; a high-end Home Assistant wall panel.",
+     "hu": "9,0\"-os, 1024×600-as IPS MIPI-DSI panel ESP32-P4-gyel (32 MB PSRAM) és ESP32-C6 Wi-Fi 6/BLE társprocesszorral, hanggal, SD-vel, akkutöltővel és kameracsatlakozóval; csúcskategóriás Home Assistant fali panel."
+    },
+    "limits": {
+     "en": "The P4 has no radio of its own: Wi-Fi goes through the C6 over SDIO (ESP-Hosted), which needs recent ESPHome/ESP-IDF; hardware revisions V1.x and V2.0 differ in audio chips and LoRa pins.",
+     "hu": "A P4-nek nincs saját rádiója: a Wi-Fi a C6-on keresztül, SDIO-n (ESP-Hosted) megy, ehhez friss ESPHome/ESP-IDF kell; a V1.x és V2.0 hardver hangchipekben és LoRa-lábakban eltér."
+    }
+   },
+   "links": {
+    "product": "https://www.elecrow.com/crowpanel-advanced-9inch-esp32-p4-hmi-ai-display-1024x600-ips-touch-screen-wifi-6-support.html",
+    "docs": "https://www.elecrow.com/wiki/CrowPanel_Advanced_9inch_ESP32-P4_HMI_AI_Display_1024x600_IPS.html",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": "https://github.com/Elecrow-RD/CrowPanel-Advanced-9inch-ESP32-P4-HMI-AI-Display-1024x600-IPS-Touch-Screen/tree/master/3D%20file"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.elecrow.com/crowpanel-advanced-9inch-esp32-p4-hmi-ai-display-1024x600-ips-touch-screen-wifi-6-support.html",
+     "t": "Elecrow shop – Elecrow CrowPanel Advanced 9\" ESP32-P4 (DHE04209D) spec",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "coprocessor",
+      "display",
+      "dimsMm",
+      "usbConnector",
+      "power",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://www.elecrow.com/wiki/CrowPanel_Advanced_9inch_ESP32-P4_HMI_AI_Display_1024x600_IPS.html",
+     "t": "Elecrow wiki – Elecrow CrowPanel Advanced 9\" ESP32-P4 (DHE04209D)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": "V2.0",
+     "f": [
+      "display",
+      "audio",
+      "sd",
+      "battery",
+      "esphome",
+      "lora"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     222,
+     130,
+     16
+    ],
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "elecrow-crowpanel-advanced-10-1-esp32-p4",
+   "code": null,
+   "name": "Elecrow CrowPanel Advanced 10.1\" ESP32-P4 (DHE04310D)",
+   "vendor": "Elecrow",
+   "family": "esp32-p4",
+   "coprocessor": {
+    "chip": "esp32-c6",
+    "role": {
+     "en": "Wi-Fi 6 / BLE 5.3 via ESP32-C6-MINI-1 (SDIO, factory ESP-Hosted firmware)",
+     "hu": "Wi-Fi 6 / BLE 5.3 ESP32-C6-MINI-1-en át (SDIO, gyári ESP-Hosted firmware)"
+    }
+   },
+   "module": "ESP32-P4NRW32",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 32,
+   "radios": [
+    "wifi6",
+    "ble"
+   ],
+   "usb": "usb-uart+native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "PH2.0-2P",
+    "notes": {
+     "en": "Li-ion 3.7–4.2 V, max. 430 mA charge input",
+     "hu": "Li-ion 3,7–4,2 V, max. 430 mA töltőbemenet"
+    }
+   },
+   "display": {
+    "inch": 10.1,
+    "px": [
+     1024,
+     600
+    ],
+    "tech": "IPS",
+    "iface": "DSI",
+    "touch": "capacitive",
+    "touchIc": "GT911",
+    "driverIc": "EK79007"
+   },
+   "camera": null,
+   "audio": {
+    "mic": "ES7210 dual mic (V2.0) / single mic (older)",
+    "codec": "ES8311 (V2.0) / NS4168 amp (older)",
+    "speaker": true
+   },
+   "sd": true,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    248,
+    147,
+    null
+   ],
+   "power": {
+    "en": "5 V / 2 A via USB-C or UART3-IN; screen-heavy use draws 8–10 W",
+    "hu": "5 V / 2 A USB-C-n vagy UART3-IN-en; erős kijelzőhasználatnál 8–10 W"
+   },
+   "esphome": null,
+   "text": {
+    "summary": {
+     "en": "10.1\" 1024×600 IPS MIPI-DSI panel driven by an ESP32-P4 (32 MB PSRAM) with an ESP32-C6 for Wi-Fi 6/BLE, audio, SD, battery charger and a camera header; a high-end Home Assistant wall panel.",
+     "hu": "10,1\"-os, 1024×600-as IPS MIPI-DSI panel ESP32-P4-gyel (32 MB PSRAM) és ESP32-C6 Wi-Fi 6/BLE társprocesszorral, hanggal, SD-vel, akkutöltővel és kameracsatlakozóval; csúcskategóriás Home Assistant fali panel."
+    },
+    "limits": {
+     "en": "The P4 has no radio of its own: Wi-Fi goes through the C6 over SDIO (ESP-Hosted), which needs recent ESPHome/ESP-IDF; hardware revisions V1.x and V2.0 differ in audio chips and LoRa pins.",
+     "hu": "A P4-nek nincs saját rádiója: a Wi-Fi a C6-on keresztül, SDIO-n (ESP-Hosted) megy, ehhez friss ESPHome/ESP-IDF kell; a V1.x és V2.0 hardver hangchipekben és LoRa-lábakban eltér."
+    }
+   },
+   "links": {
+    "product": "https://www.elecrow.com/crowpanel-advanced-10-1inch-esp32-p4-hmi-ai-display-1024x600-ips-touch-screen-wifi-6.html",
+    "docs": "https://www.elecrow.com/wiki/CrowPanel_Advanced_10.1inch_ESP32-P4_HMI_AI_Display_1024x600_IPS.html",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": "https://github.com/Elecrow-RD/CrowPanel-Advanced-10.1inch-ESP32-P4-HMI-AI-Display-1024x600-IPS-Touch-Screen/tree/master/3D%20file"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.elecrow.com/crowpanel-advanced-10-1inch-esp32-p4-hmi-ai-display-1024x600-ips-touch-screen-wifi-6.html",
+     "t": "Elecrow shop – Elecrow CrowPanel Advanced 10.1\" ESP32-P4 (DHE04310D) spec",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "coprocessor",
+      "display",
+      "dimsMm",
+      "usbConnector",
+      "power",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://www.elecrow.com/wiki/CrowPanel_Advanced_10.1inch_ESP32-P4_HMI_AI_Display_1024x600_IPS.html",
+     "t": "Elecrow wiki – Elecrow CrowPanel Advanced 10.1\" ESP32-P4 (DHE04310D)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": "V2.0",
+     "f": [
+      "display",
+      "audio",
+      "sd",
+      "battery",
+      "esphome",
+      "lora"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     248,
+     147,
+     null
+    ],
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "elecrow-crowpanel-rotary-1-28",
+   "code": null,
+   "name": "Elecrow CrowPanel 1.28\" HMI ESP32 Rotary Display (DHE38128D)",
+   "vendor": "Elecrow",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3R8",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": null,
+   "usbConnector": null,
+   "ethernet": false,
+   "battery": null,
+   "display": {
+    "inch": 1.28,
+    "px": [
+     240,
+     240
+    ],
+    "tech": "IPS",
+    "iface": "SPI",
+    "touch": "capacitive",
+    "touchIc": "CST816D",
+    "driverIc": "GC9A01"
+   },
+   "camera": false,
+   "audio": null,
+   "sd": null,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    48,
+    48,
+    33
+   ],
+   "power": {
+    "en": "5 V / 1 A through the ZX-MX 1.25-4P port (MX1.25-to-USB cable included)",
+    "hu": "5 V / 1 A a ZX-MX 1.25-4P porton (MX1.25–USB kábel tartozék)"
+   },
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "Round 1.28\" touch display in an aluminium knob housing with rotary encoder, push switch and a WS2812 LED ring; a tactile thermostat/dimmer controller for Home Assistant.",
+     "hu": "Kerek, 1,28\"-os érintőkijelző alumínium forgatógombházban, forgó jeladóval, nyomókapcsolóval és WS2812 LED-gyűrűvel; tapintható termosztát- vagy dimmervezérlő Home Assistanthez."
+    },
+    "limits": {
+     "en": "Power and flashing go through a 1.25 mm connector/FPC rather than a normal USB socket; very few free GPIOs.",
+     "hu": "A táplálás és a programozás 1,25 mm-es csatlakozón/FPC-n megy, nem szabványos USB-aljzaton; nagyon kevés szabad GPIO."
+    }
+   },
+   "links": {
+    "product": "https://www.elecrow.com/crowpanel-1-28inch-hmi-esp32-rotary-display-240-240-ips-round-touch-knob-screen.html",
+    "docs": "https://www.elecrow.com/wiki/CrowPanel_1.28inch-HMI_ESP32_Rotary_Display.html",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": "https://github.com/Elecrow-RD/CrowPanel-1.28inch-HMI-ESP32-Rotary-Display-240-240-IPS-Round-Touch-Knob-Screen/tree/master/3D%20file"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.elecrow.com/crowpanel-1-28inch-hmi-esp32-rotary-display-240-240-ips-round-touch-knob-screen.html",
+     "t": "Elecrow shop – CrowPanel 1.28\" Rotary spec",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "dimsMm",
+      "power"
+     ]
+    },
+    {
+     "u": "https://www.elecrow.com/wiki/CrowPanel_1.28inch-HMI_ESP32_Rotary_Display.html",
+     "t": "Elecrow wiki – CrowPanel 1.28\" Rotary",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "display",
+      "esphome"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     48,
+     48,
+     33
+    ],
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "elecrow-crowpanel-rotary-1-46",
+   "code": null,
+   "name": "Elecrow CrowPanel 1.46\" HMI ESP32 Rotary Display (DHR55146D)",
+   "vendor": "Elecrow",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3R8",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": null,
+   "usbConnector": null,
+   "ethernet": false,
+   "battery": null,
+   "display": {
+    "inch": 1.46,
+    "px": [
+     360,
+     360
+    ],
+    "tech": "IPS",
+    "iface": "SPI",
+    "touch": "capacitive",
+    "touchIc": "CST816T",
+    "driverIc": "JD9855"
+   },
+   "camera": false,
+   "audio": null,
+   "sd": null,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    60,
+    60,
+    27.5
+   ],
+   "power": {
+    "en": "5 V / 1 A through the ZX-MX 1.25-4P port (MX1.25-to-USB cable included)",
+    "hu": "5 V / 1 A a ZX-MX 1.25-4P porton (MX1.25–USB kábel tartozék)"
+   },
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "Round 1.46\" 360×360 touch knob with rotary encoder and RGB LED; a mid-size rotary controller for lights, climate or media in Home Assistant.",
+     "hu": "Kerek, 1,46\"-os, 360×360-as érintős forgatógomb forgó jeladóval és RGB LED-del; közepes méretű forgó vezérlő világításhoz, klímához vagy médiához Home Assistantben."
+    },
+    "limits": {
+     "en": "JD9855 panel driver is uncommon, so check driver support in your firmware; power/flash via 1.25 mm connector.",
+     "hu": "A JD9855 kijelzővezérlő ritka, ellenőrizd a támogatását a firmware-ben; táplálás/programozás 1,25 mm-es csatlakozón."
+    }
+   },
+   "links": {
+    "product": "https://www.elecrow.com/crowpanel-1-46inch-hmi-esp32-rotary-display-360-360-ips-round-touch-knob-screen.html",
+    "docs": "https://www.elecrow.com/wiki/CrowPanel_1.46-inch-HMI_ESP32_Rotary_Display_360x360_IPS_Round_Touch_Knob_Screen.html",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": "https://github.com/Elecrow-RD/CrowPanel-1.46inch-HMI-ESP32-Rotary-Display/tree/master/3D%20file"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.elecrow.com/crowpanel-1-46inch-hmi-esp32-rotary-display-360-360-ips-round-touch-knob-screen.html",
+     "t": "Elecrow shop – CrowPanel 1.46\" Rotary spec",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "dimsMm",
+      "power"
+     ]
+    },
+    {
+     "u": "https://www.elecrow.com/wiki/CrowPanel_1.46-inch-HMI_ESP32_Rotary_Display_360x360_IPS_Round_Touch_Knob_Screen.html",
+     "t": "Elecrow wiki – CrowPanel 1.46\" Rotary",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "display",
+      "esphome"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     60,
+     60,
+     27.5
+    ],
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "elecrow-crowpanel-rotary-2-1",
+   "code": "B205",
+   "name": "Elecrow CrowPanel 2.1\" HMI ESP32 Rotary Display (DHE03921D)",
+   "vendor": "Elecrow",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3R8",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": null,
+   "usbConnector": null,
+   "ethernet": false,
+   "battery": null,
+   "display": {
+    "inch": 2.1,
+    "px": [
+     480,
+     480
+    ],
+    "tech": "IPS",
+    "iface": "RGB",
+    "touch": "capacitive",
+    "touchIc": null,
+    "driverIc": "ST7701S"
+   },
+   "camera": false,
+   "audio": null,
+   "sd": null,
+   "ioExpander": "PCF8574",
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    79,
+    79,
+    30
+   ],
+   "power": {
+    "en": "5 V / 1 A through the ZX-MX 1.25-4P port (MX1.25-to-USB cable included)",
+    "hu": "5 V / 1 A a ZX-MX 1.25-4P porton (MX1.25–USB kábel tartozék)"
+   },
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "Round 2.1\" 480×480 IPS touch knob (RGB-interface ST7701S) with rotary encoder and press switch in an aluminium/acrylic housing; the largest CrowPanel knob, with a vendor ESPHome course.",
+     "hu": "Kerek, 2,1\"-os, 480×480-as IPS érintős forgatógomb (RGB interfészes ST7701S), forgó jeladóval és nyomókapcsolóval, alumínium/akril házban; a legnagyobb CrowPanel-forgatógomb, gyártói ESPHome-tananyaggal."
+    },
+    "limits": {
+     "en": "Touch reset/interrupt, LCD power/reset and the encoder button sit on a PCF8574 I/O expander, so they need expander support in your config; power/flash via 1.25 mm connector, no SD or audio.",
+     "hu": "Az érintés reset/megszakítás, az LCD táp/reset és a jeladó gombja egy PCF8574 I/O-bővítőn van, ezért a konfigurációnak kezelnie kell; táplálás/programozás 1,25 mm-es csatlakozón, SD és hang nincs."
+    }
+   },
+   "links": {
+    "product": "https://www.elecrow.com/crowpanel-2-1inch-hmi-esp32-rotary-display-480-480-ips-round-touch-knob-screen.html",
+    "docs": "https://www.elecrow.com/wiki/CrowPanel_2.1inch-HMI_ESP32_Rotary_Display_480_IPS_Round_Touch_Knob_Screen.html",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": "https://github.com/Elecrow-RD/CrowPanel-2.1inch-HMI-ESP32-Rotary-Display-480-480-IPS-Round-Touch-Knob-Screen/tree/master/3D%20file"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.elecrow.com/crowpanel-2-1inch-hmi-esp32-rotary-display-480-480-ips-round-touch-knob-screen.html",
+     "t": "Elecrow shop – CrowPanel 2.1\" Rotary spec",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "dimsMm",
+      "power",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://www.elecrow.com/wiki/CrowPanel_2.1inch-HMI_ESP32_Rotary_Display_480_IPS_Round_Touch_Knob_Screen.html",
+     "t": "Elecrow wiki – CrowPanel 2.1\" Rotary",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "display",
+      "ioExpander",
+      "esphome"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     79,
+     79,
+     30
+    ],
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "elecrow-crowpanel-epaper-1-54",
+   "code": null,
+   "name": "Elecrow CrowPanel ESP32 E-Paper HMI 1.54\" (DIE09154S)",
+   "vendor": "Elecrow",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": null,
+   "form": "epaper",
+   "status": "active",
+   "flashMB": 8,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": null,
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "SH1.0-2P",
+    "notes": {
+     "en": "3.7 V Li-ion, charging circuit on board",
+     "hu": "3,7 V-os Li-ion, beépített töltőáramkör"
+    }
+   },
+   "display": {
+    "inch": 1.54,
+    "px": [
+     152,
+     152
+    ],
+    "tech": "ePaper",
+    "iface": "SPI",
+    "touch": "none",
+    "touchIc": null,
+    "driverIc": "SSD1680"
+   },
+   "camera": false,
+   "audio": false,
+   "sd": null,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": null,
+   "power": {
+    "en": "USB-C or 3.7 V Li-ion on SH1.0 connector",
+    "hu": "USB-C vagy 3,7 V-os Li-ion az SH1.0 csatlakozón"
+   },
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "1.54\" black-and-white e-paper HMI on ESP32-S3 (8 MB/8 MB) with rotary switch, menu/back buttons, battery charger and GPIO header; a low-power info or status display.",
+     "hu": "1,54\"-os fekete-fehér e-papír HMI ESP32-S3-mal (8 MB/8 MB), forgókapcsolóval, menü/vissza gombokkal, akkutöltővel és GPIO-csatlakozóval; alacsony fogyasztású infó- vagy állapotkijelző."
+    },
+    "limits": {
+     "en": "Vendor sources conflict: the wiki spec table copies the 2.9\" values (128×296, active area), the user manual says 152×152; the shop page returned 404 on 2026-12-16.",
+     "hu": "A gyártói források ellentmondanak: a wiki táblázata a 2,9\"-os adatait másolja (128×296, aktív terület), a felhasználói kézikönyv 152×152-t ír; a webshop-oldal 2026-12-16-án 404-et adott."
+    }
+   },
+   "links": {
+    "product": "https://www.elecrow.com/crowpanel-esp32-1-54-e-paper-hmi-display-with-152-152-resolution-black-white-color-driven-by-spi-interface.html",
+    "docs": "https://www.elecrow.com/wiki/CrowPanel_ESP32_E-Paper_HMI_1.54-inch_Display.html",
+    "schematic": "https://www.elecrow.com/download/product/DIE09154S/Eagle_SCH&PCB.zip",
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.elecrow.com/wiki/CrowPanel_ESP32_E-Paper_HMI_1.54-inch_Display.html",
+     "t": "Elecrow wiki – Elecrow CrowPanel ESP32 E-Paper HMI 1.54\" (DIE09154S)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "sd",
+      "battery",
+      "usbConnector",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://www.elecrow.com/download/product/DIE01129S/User_Manual_for_ESP32_E-Paper_HMI_Display.pdf",
+     "t": "Elecrow – E-Paper HMI user manual (size table)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "display"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": null,
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "elecrow-crowpanel-epaper-2-13",
+   "code": null,
+   "name": "Elecrow CrowPanel ESP32 E-Paper HMI 2.13\" (DIE01021S)",
+   "vendor": "Elecrow",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": null,
+   "form": "epaper",
+   "status": "active",
+   "flashMB": 8,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": null,
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "SH1.0-2P",
+    "notes": {
+     "en": "3.7 V Li-ion, charging circuit on board",
+     "hu": "3,7 V-os Li-ion, beépített töltőáramkör"
+    }
+   },
+   "display": {
+    "inch": 2.13,
+    "px": [
+     122,
+     250
+    ],
+    "tech": "ePaper",
+    "iface": "SPI",
+    "touch": "none",
+    "touchIc": null,
+    "driverIc": "SSD1680Z / JD79661"
+   },
+   "camera": false,
+   "audio": false,
+   "sd": null,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": null,
+   "power": {
+    "en": "USB-C or 3.7 V Li-ion on SH1.0 connector",
+    "hu": "USB-C vagy 3,7 V-os Li-ion az SH1.0 csatlakozón"
+   },
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "2.13\" black-and-white e-paper HMI on ESP32-S3 (8 MB/8 MB) with rotary switch, menu/back buttons, battery charger and GPIO header; a low-power info or status display.",
+     "hu": "2,13\"-os fekete-fehér e-papír HMI ESP32-S3-mal (8 MB/8 MB), forgókapcsolóval, menü/vissza gombokkal, akkutöltővel és GPIO-csatlakozóval; alacsony fogyasztású infó- vagy állapotkijelző."
+    },
+    "limits": {
+     "en": "Black-and-white only and full refreshes take seconds, so not for live values; GPIO header is 2×10 but only about 12 pins are free.",
+     "hu": "Csak fekete-fehér, a teljes frissítés másodpercekig tart, így élő értékekhez nem való; a GPIO-csatlakozó 2×10-es, de csak kb. 12 láb szabad."
+    }
+   },
+   "links": {
+    "product": "https://www.elecrow.com/crowpanel-esp32-2-13-e-paper-hmi-display-with-122-250-resolution-black-white-color-driven-by-spi-interface.html",
+    "docs": "https://www.elecrow.com/wiki/CrowPanel_ESP32_E-Paper_HMI_2.13-inch_Display.html",
+    "schematic": "https://www.elecrow.com/download/product/DIE01021S/Eagle_SCH&PCB.zip",
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.elecrow.com/wiki/CrowPanel_ESP32_E-Paper_HMI_2.13-inch_Display.html",
+     "t": "Elecrow wiki – Elecrow CrowPanel ESP32 E-Paper HMI 2.13\" (DIE01021S)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "sd",
+      "battery",
+      "usbConnector",
+      "mech"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": null,
+    "activeMm": [
+     31.2,
+     63.19
+    ],
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "elecrow-crowpanel-epaper-2-9",
+   "code": null,
+   "name": "Elecrow CrowPanel ESP32 E-Paper HMI 2.9\" (DIE01129S)",
+   "vendor": "Elecrow",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3-WROOM-1-N8R8",
+   "form": "epaper",
+   "status": "active",
+   "flashMB": 8,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": null,
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "SH1.0-2P",
+    "notes": {
+     "en": "3.7 V Li-ion, charging circuit on board",
+     "hu": "3,7 V-os Li-ion, beépített töltőáramkör"
+    }
+   },
+   "display": {
+    "inch": 2.9,
+    "px": [
+     128,
+     296
+    ],
+    "tech": "ePaper",
+    "iface": "SPI",
+    "touch": "none",
+    "touchIc": null,
+    "driverIc": "UC8253"
+   },
+   "camera": false,
+   "audio": false,
+   "sd": true,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": null,
+   "power": {
+    "en": "USB-C or 3.7 V Li-ion on SH1.0 connector",
+    "hu": "USB-C vagy 3,7 V-os Li-ion az SH1.0 csatlakozón"
+   },
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "2.9\" black-and-white e-paper HMI on ESP32-S3 (8 MB/8 MB) with rotary switch, menu/back buttons, battery charger and GPIO header; a low-power info or status display.",
+     "hu": "2,9\"-os fekete-fehér e-papír HMI ESP32-S3-mal (8 MB/8 MB), forgókapcsolóval, menü/vissza gombokkal, akkutöltővel és GPIO-csatlakozóval; alacsony fogyasztású infó- vagy állapotkijelző."
+    },
+    "limits": {
+     "en": "Black-and-white only and full refreshes take seconds, so not for live values; GPIO header is 2×10 but only about 12 pins are free.",
+     "hu": "Csak fekete-fehér, a teljes frissítés másodpercekig tart, így élő értékekhez nem való; a GPIO-csatlakozó 2×10-es, de csak kb. 12 láb szabad."
+    }
+   },
+   "links": {
+    "product": "https://www.elecrow.com/crowpanel-esp32-2-9-e-paper-hmi-display-with-128-296-resolution-black-white-color-driven-by-spi-interface.html",
+    "docs": "https://www.elecrow.com/wiki/CrowPanel_ESP32_E-paper_2.9-inch_HMI_Display.html",
+    "schematic": "https://www.elecrow.com/download/product/CrowPanel/E-paper/2.9-DIE01129S/CrowPanel-ESP32-Display-2.9E-Inch.zip",
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.elecrow.com/wiki/CrowPanel_ESP32_E-paper_2.9-inch_HMI_Display.html",
+     "t": "Elecrow wiki – Elecrow CrowPanel ESP32 E-Paper HMI 2.9\" (DIE01129S)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "sd",
+      "battery",
+      "usbConnector",
+      "mech"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": null,
+    "activeMm": [
+     29.056,
+     66.896
+    ],
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "elecrow-crowpanel-epaper-3-7",
+   "code": null,
+   "name": "Elecrow CrowPanel ESP32 E-Paper HMI 3.7\" (DIE01237S)",
+   "vendor": "Elecrow",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3-WROOM-1-N8R8",
+   "form": "epaper",
+   "status": "active",
+   "flashMB": 8,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": null,
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "SH1.0-2P",
+    "notes": {
+     "en": "3.7 V Li-ion, charging circuit on board",
+     "hu": "3,7 V-os Li-ion, beépített töltőáramkör"
+    }
+   },
+   "display": {
+    "inch": 3.7,
+    "px": [
+     240,
+     416
+    ],
+    "tech": "ePaper",
+    "iface": "SPI",
+    "touch": "none",
+    "touchIc": null,
+    "driverIc": "UC8253"
+   },
+   "camera": false,
+   "audio": false,
+   "sd": true,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": null,
+   "power": {
+    "en": "USB-C or 3.7 V Li-ion on SH1.0 connector",
+    "hu": "USB-C vagy 3,7 V-os Li-ion az SH1.0 csatlakozón"
+   },
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "3.7\" black-and-white e-paper HMI on ESP32-S3 (8 MB/8 MB) with rotary switch, menu/back buttons, battery charger and GPIO header; a low-power info or status display.",
+     "hu": "3,7\"-os fekete-fehér e-papír HMI ESP32-S3-mal (8 MB/8 MB), forgókapcsolóval, menü/vissza gombokkal, akkutöltővel és GPIO-csatlakozóval; alacsony fogyasztású infó- vagy állapotkijelző."
+    },
+    "limits": {
+     "en": "Black-and-white only and full refreshes take seconds, so not for live values; GPIO header is 2×10 but only about 12 pins are free.",
+     "hu": "Csak fekete-fehér, a teljes frissítés másodpercekig tart, így élő értékekhez nem való; a GPIO-csatlakozó 2×10-es, de csak kb. 12 láb szabad."
+    }
+   },
+   "links": {
+    "product": "https://www.elecrow.com/crowpanel-esp32-3-7-e-paper-hmi-display-with-240-416-resolution-black-white-color-driven-by-spi-interface.html",
+    "docs": "https://www.elecrow.com/wiki/CrowPanel_ESP32_E-paper_3.7-inch_HMI_Display.html",
+    "schematic": "https://www.elecrow.com/download/product/CrowPanel/E-paper/3.7-DIE01237S/CrowPanel-ESP32-Display-3.7E-Inch.zip",
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.elecrow.com/wiki/CrowPanel_ESP32_E-paper_3.7-inch_HMI_Display.html",
+     "t": "Elecrow wiki – Elecrow CrowPanel ESP32 E-Paper HMI 3.7\" (DIE01237S)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "sd",
+      "battery",
+      "usbConnector",
+      "mech"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": null,
+    "activeMm": [
+     47.04,
+     81.54
+    ],
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "elecrow-crowpanel-epaper-4-2",
+   "code": "B210",
+   "name": "Elecrow CrowPanel ESP32 E-Paper HMI 4.2\" (DIE07300S)",
+   "vendor": "Elecrow",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3-WROOM-1-N8R8",
+   "form": "epaper",
+   "status": "active",
+   "flashMB": 8,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": null,
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "SH1.0-2P",
+    "notes": {
+     "en": "3.7 V Li-ion, charging circuit on board",
+     "hu": "3,7 V-os Li-ion, beépített töltőáramkör"
+    }
+   },
+   "display": {
+    "inch": 4.2,
+    "px": [
+     400,
+     300
+    ],
+    "tech": "ePaper",
+    "iface": "SPI",
+    "touch": "none",
+    "touchIc": null,
+    "driverIc": "SSD1683 (V1.1) / UC8276C (V1.2)"
+   },
+   "camera": false,
+   "audio": false,
+   "sd": true,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": null,
+   "power": {
+    "en": "USB-C or 3.7 V Li-ion on SH1.0 connector",
+    "hu": "USB-C vagy 3,7 V-os Li-ion az SH1.0 csatlakozón"
+   },
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "4.2\" 400×300 black-and-white e-paper HMI on ESP32-S3 (8 MB/8 MB) with rotary switch, buttons, SD slot and Li-ion charger; Elecrow documents an ESPHome/Home Assistant setup for the V1.2 board.",
+     "hu": "4,2\"-os, 400×300-as fekete-fehér e-papír HMI ESP32-S3-mal (8 MB/8 MB), forgókapcsolóval, gombokkal, SD-foglalattal és Li-ion töltővel; a V1.2-es laphoz az Elecrow ESPHome/Home Assistant leírást ad."
+    },
+    "limits": {
+     "en": "The e-paper controller changed between revisions (SSD1683 on V1.1, UC8276C on V1.2), so the ESPHome model must match the board; outline dimensions are not published (only a 3D file).",
+     "hu": "Az e-papír vezérlő revíziónként változott (V1.1: SSD1683, V1.2: UC8276C), ezért az ESPHome-modellnek egyeznie kell a lappal; befoglaló méret nincs publikálva (csak 3D-fájl)."
+    }
+   },
+   "links": {
+    "product": "https://www.elecrow.com/crowpanel-esp32-4-2-e-paper-hmi-display-with-400-300-resolution-black-white-color-driven-by-spi-interface.html",
+    "docs": "https://www.elecrow.com/wiki/CrowPanel_ESP32_E-paper_4.2-inch_HMI_Display.html",
+    "schematic": "https://www.elecrow.com/download/product/DIE07300S/CrowPanel_ESP32_Display-4.2(E)_Inch.pdf",
+    "pinoutImage": null,
+    "cad": "https://www.elecrow.com/download/product/DIE07300S/3D_File_CrowPanel_ESP32_4.2%E2%80%9D_E-paper_HMI_Display.zip"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.elecrow.com/wiki/CrowPanel_ESP32_E-paper_4.2-inch_HMI_Display.html",
+     "t": "Elecrow wiki – Elecrow CrowPanel ESP32 E-Paper HMI 4.2\" (DIE07300S)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": "V1.1/V1.2",
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "sd",
+      "battery",
+      "usbConnector",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://www.elecrow.com/crowpanel-esp32-4-2-e-paper-hmi-display-with-400-300-resolution-black-white-color-driven-by-spi-interface.html",
+     "t": "Elecrow shop – CrowPanel E-Paper 4.2\" spec & downloads",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "display",
+      "mech"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": null,
+    "activeMm": [
+     84.8,
+     63.6
+    ],
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "elecrow-crowpanel-epaper-5-79",
+   "code": "B211",
+   "name": "Elecrow CrowPanel ESP32 E-Paper HMI 5.79\" (DIS08792E)",
+   "vendor": "Elecrow",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3-WROOM-1-N8R8",
+   "form": "epaper",
+   "status": "active",
+   "flashMB": 8,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": null,
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "SH1.0-2P",
+    "notes": {
+     "en": "3.7 V Li-ion, charging circuit on board",
+     "hu": "3,7 V-os Li-ion, beépített töltőáramkör"
+    }
+   },
+   "display": {
+    "inch": 5.79,
+    "px": [
+     792,
+     272
+    ],
+    "tech": "ePaper",
+    "iface": "SPI",
+    "touch": "none",
+    "touchIc": null,
+    "driverIc": "SSD1683 ×2"
+   },
+   "camera": false,
+   "audio": false,
+   "sd": true,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": null,
+   "power": {
+    "en": "USB-C or 3.7 V Li-ion on SH1.0 connector",
+    "hu": "USB-C vagy 3,7 V-os Li-ion az SH1.0 csatlakozón"
+   },
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "Wide 5.79\" 792×272 black-and-white e-paper bar on ESP32-S3 (8 MB/8 MB) with rotary switch, buttons, SD and Li-ion charger; suits a shelf-edge or door-side status strip.",
+     "hu": "Széles, 5,79\"-os, 792×272-es fekete-fehér e-papír sáv ESP32-S3-mal (8 MB/8 MB), forgókapcsolóval, gombokkal, SD-vel és Li-ion töltővel; polcra vagy ajtó mellé szánt állapotcsíknak jó."
+    },
+    "limits": {
+     "en": "The panel is driven by two cascaded SSD1683 controllers, which stock ESPHome e-paper models do not cover out of the box; no ESPHome guide and no outline drawing from the vendor.",
+     "hu": "A kijelzőt két kaszkádolt SSD1683 vezérli, ezt a gyári ESPHome e-papír modellek alapból nem kezelik; a gyártó nem ad ESPHome-leírást és méretrajzot."
+    }
+   },
+   "links": {
+    "product": "https://www.elecrow.com/crowpanel-esp32-5-79-e-paper-hmi-display-with-272-792-resolution-black-white-color-driven-by-spi-interface.html",
+    "docs": "https://www.elecrow.com/wiki/CrowPanel_ESP32_E-paper_5.79-inch_HMI_Display.html",
+    "schematic": "https://www.elecrow.com/download/product/DIS08792E/CrowPanel_ESP32_Display-5.79(E)_Inch.pdf",
+    "pinoutImage": null,
+    "cad": "https://www.elecrow.com/download/product/DIS08792E/3D_File_CrowPanel_ESP32_5.79%E2%80%9D_E-paper_HMI_Display.zip"
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://www.elecrow.com/wiki/CrowPanel_ESP32_E-paper_5.79-inch_HMI_Display.html",
+     "t": "Elecrow wiki – Elecrow CrowPanel ESP32 E-Paper HMI 5.79\" (DIS08792E)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "sd",
+      "battery",
+      "usbConnector",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://www.elecrow.com/crowpanel-esp32-5-79-e-paper-hmi-display-with-272-792-resolution-black-white-color-driven-by-spi-interface.html",
+     "t": "Elecrow shop – CrowPanel E-Paper 5.79\" spec & downloads",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "display",
+      "mech"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": null,
+    "activeMm": [
+     139.0,
+     47.74
+    ],
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   }
+  },
+  {
+   "id": "sunton-esp32-4827s043",
+   "code": "B209",
+   "name": "Sunton ESP32-4827S043 (C, capacitive)",
+   "vendor": "Sunton",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3-WROOM-1-N16R8",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": null,
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": null,
+   "display": {
+    "inch": 4.3,
+    "px": [
+     480,
+     272
+    ],
+    "tech": null,
+    "iface": "RGB",
+    "touch": "capacitive",
+    "touchIc": "GT911",
+    "driverIc": "ST7262"
+   },
+   "camera": false,
+   "audio": null,
+   "sd": true,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": null,
+   "power": {
+    "en": "5 V via USB-C",
+    "hu": "5 V USB-C-n"
+   },
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "Low-cost 4.3\" 480×272 parallel-RGB \"cheap yellow display\" on ESP32-S3 (16 MB/8 MB) with GT911 capacitive touch (C variant) and TF slot; a budget small Home Assistant panel.",
+     "hu": "Olcsó, 4,3\"-os, 480×272-es párhuzamos RGB „cheap yellow display” ESP32-S3-mal (16 MB/8 MB), GT911 kapacitív érintéssel (C változat) és TF-foglalattal; költségkímélő kis Home Assistant panel."
+    },
+    "limits": {
+     "en": "No manufacturer documentation: all data is community-sourced. Sold as C (GT911), R (XPT2046 resistive) and N (no touch) variants; the RGB bus uses almost every GPIO.",
+     "hu": "Nincs gyártói dokumentáció: minden adat közösségi forrásból származik. C (GT911), R (XPT2046 rezisztív) és N (érintés nélküli) változatban kapható; az RGB-busz szinte minden GPIO-t lefoglal."
+    }
+   },
+   "links": {
+    "product": null,
+    "docs": "https://github.com/rzeldent/platformio-espressif32-sunton",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://github.com/rzeldent/platformio-espressif32-sunton",
+     "t": "rzeldent/platformio-espressif32-sunton – community board definitions",
+     "st": "community",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "sd",
+      "usbConnector"
+     ]
+    }
+   ],
+   "mech": null
+  },
+  {
+   "id": "sunton-esp32-8048s050",
+   "code": "D008",
+   "name": "Sunton ESP32-8048S050 (C, capacitive)",
+   "vendor": "Sunton",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3-WROOM-1-N16R8",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": null,
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": null,
+   "display": {
+    "inch": 5.0,
+    "px": [
+     800,
+     480
+    ],
+    "tech": "IPS",
+    "iface": "RGB",
+    "touch": "capacitive",
+    "touchIc": "GT911",
+    "driverIc": "ST7262"
+   },
+   "camera": false,
+   "audio": null,
+   "sd": true,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": null,
+   "power": {
+    "en": "5 V via USB-C (4.75–5.25 V per reseller wiki)",
+    "hu": "5 V USB-C-n (a viszonteladói wiki szerint 4,75–5,25 V)"
+   },
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ver"
+   },
+   "text": {
+    "summary": {
+     "en": "5\" 800×480 IPS parallel-RGB panel on ESP32-S3 (16 MB/8 MB) with GT911 touch and TF slot; ESPHome's mipi_rgb driver has a ready-made model for it, so it is a quick LVGL Home Assistant dashboard.",
+     "hu": "5\"-os, 800×480-as IPS párhuzamos RGB panel ESP32-S3-mal (16 MB/8 MB), GT911 érintéssel és TF-foglalattal; az ESPHome mipi_rgb meghajtójában kész modell van hozzá, így gyorsan lesz belőle LVGL-es Home Assistant vezérlőpult."
+    },
+    "limits": {
+     "en": "No manufacturer documentation (community data only); frame buffer must live in PSRAM, and the RGB bus leaves very few free GPIOs. C/R/N touch variants exist.",
+     "hu": "Nincs gyártói dokumentáció (csak közösségi adat); a képpuffernek PSRAM-ban kell lennie, és az RGB-busz nagyon kevés szabad GPIO-t hagy. C/R/N érintésváltozatok léteznek."
+    }
+   },
+   "links": {
+    "product": "https://www.makerfabs.com/sunton-esp32-s3-5-inch-ips-with-touch.html",
+    "docs": "https://github.com/rzeldent/platformio-espressif32-sunton",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://github.com/rzeldent/platformio-espressif32-sunton",
+     "t": "rzeldent/platformio-espressif32-sunton – community board definitions",
+     "st": "community",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "sd",
+      "usbConnector"
+     ]
+    },
+    {
+     "u": "https://wiki.makerfabs.com/Sunton_ESP32_S3_5_7_inch_IPS_with_Touch.html",
+     "t": "Makerfabs wiki (reseller) – Sunton ESP32-S3 5\"/7\"",
+     "st": "community",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "display",
+      "power"
+     ]
+    },
+    {
+     "u": "https://esphome.io/components/display/mipi_rgb/",
+     "t": "ESPHome – MIPI RGB display (predefined model ESP32-8048S050)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "esphome"
+     ]
+    }
+   ],
+   "mech": null
+  },
+  {
+   "id": "sunton-esp32-8048s070",
+   "code": "D011",
+   "name": "Sunton ESP32-8048S070 (C, capacitive)",
+   "vendor": "Sunton",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "ESP32-S3-WROOM-1-N16R8",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": null,
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": null,
+   "display": {
+    "inch": 7.0,
+    "px": [
+     800,
+     480
+    ],
+    "tech": "TN",
+    "iface": "RGB",
+    "touch": "capacitive",
+    "touchIc": "GT911",
+    "driverIc": "ST7262"
+   },
+   "camera": false,
+   "audio": {
+    "mic": null,
+    "codec": null,
+    "speaker": true
+   },
+   "sd": true,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": null,
+   "power": {
+    "en": "5 V via USB-C (4.75–5.25 V per reseller wiki)",
+    "hu": "5 V USB-C-n (a viszonteladói wiki szerint 4,75–5,25 V)"
+   },
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ver"
+   },
+   "text": {
+    "summary": {
+     "en": "7\" 800×480 TN parallel-RGB panel on ESP32-S3 (16 MB/8 MB) with GT911 touch, TF slot and I2S amp output; supported as a predefined model by ESPHome's mipi_rgb driver.",
+     "hu": "7\"-os, 800×480-as TN párhuzamos RGB panel ESP32-S3-mal (16 MB/8 MB), GT911 érintéssel, TF-foglalattal és I2S erősítőkimenettel; az ESPHome mipi_rgb meghajtója előre definiált modellként támogatja."
+    },
+    "limits": {
+     "en": "No manufacturer documentation (community data); TN panel with poor off-axis view; v1.1 and v1.3 boards map RGB colour pins differently, so pick the matching config.",
+     "hu": "Nincs gyártói dokumentáció (közösségi adat); a TN panel oldalról rosszul látszik; a v1.1 és v1.3 lap eltérően köti az RGB színlábakat, ezért a hozzá illő konfigurációt kell választani."
+    }
+   },
+   "links": {
+    "product": "https://www.makerfabs.com/sunton-esp32-s3-7-inch-tn-display-with-touch.html",
+    "docs": "https://github.com/rzeldent/platformio-espressif32-sunton",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://github.com/rzeldent/platformio-espressif32-sunton",
+     "t": "rzeldent/platformio-espressif32-sunton – community board definitions",
+     "st": "community",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display",
+      "sd",
+      "usbConnector"
+     ]
+    },
+    {
+     "u": "https://wiki.makerfabs.com/Sunton_ESP32_S3_5_7_inch_IPS_with_Touch.html",
+     "t": "Makerfabs wiki (reseller) – Sunton ESP32-S3 5\"/7\"",
+     "st": "community",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "display",
+      "power"
+     ]
+    },
+    {
+     "u": "https://esphome.io/components/display/mipi_rgb/",
+     "t": "ESPHome – MIPI RGB display (predefined model ESP32-8048S070)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "esphome"
+     ]
+    }
+   ],
+   "mech": null
+  },
+  {
+   "id": "guition-esp32-s3-4848s040",
+   "code": "D005",
+   "name": "Guition ESP32-S3-4848S040",
+   "vendor": "Guition",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": null,
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 8,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": null,
+   "usbConnector": null,
+   "ethernet": false,
+   "battery": null,
+   "display": {
+    "inch": 4.0,
+    "px": [
+     480,
+     480
+    ],
+    "tech": null,
+    "iface": "RGB",
+    "touch": "capacitive",
+    "touchIc": "GT911",
+    "driverIc": "ST7701S"
+   },
+   "camera": false,
+   "audio": null,
+   "sd": null,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": null,
+   "power": null,
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ver"
+   },
+   "text": {
+    "summary": {
+     "en": "Square 4\" 480×480 touch panel on ESP32-S3 (16 MB/8 MB), sold for 86-type wall boxes with an optional 3-relay module; devices.esphome.io has a plug-and-flash config, making it a popular Home Assistant wall switch.",
+     "hu": "Négyzetes, 4\"-os, 480×480-as érintőpanel ESP32-S3-mal (16 MB/8 MB), 86-os fali dobozba, opcionális 3 relés modullal; a devices.esphome.io-n kész konfiguráció van hozzá, ezért népszerű Home Assistant fali kapcsoló."
+    },
+    "limits": {
+     "en": "No manufacturer documentation (community data only); the relay module is optional and does not fit a standard EU 60 mm round box; mains-powered versions need safe installation.",
+     "hu": "Nincs gyártói dokumentáció (csak közösségi adat); a relémodul opcionális, és nem fér el a szabványos EU-s 60 mm-es kerek dobozban; a hálózati tápos változatot szakszerűen kell telepíteni."
+    }
+   },
+   "links": {
+    "product": null,
+    "docs": "https://devices.esphome.io/devices/guition-esp32-s3-4848s040/",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://devices.esphome.io/devices/guition-esp32-s3-4848s040/",
+     "t": "ESPHome Devices – Guition ESP32-S3-4848S040",
+     "st": "community",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "flashMB",
+      "psramMB",
+      "display",
+      "esphome"
+     ]
+    },
+    {
+     "u": "https://esphome.io/components/display/mipi_rgb/",
+     "t": "ESPHome – MIPI RGB display (predefined model GUITION-4848S040)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "esphome",
+      "display"
+     ]
+    }
+   ],
+   "mech": null,
+   "relays": 3
+  },
+  {
+   "id": "wireless-tag-wt32-sc01-plus",
+   "code": "B204",
+   "name": "Wireless-Tag WT32-SC01 Plus (ZX3D50CE02S)",
+   "vendor": "Wireless-Tag",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "WT32-S3-WROVER-N16R2",
+   "form": "display",
+   "status": "active",
+   "flashMB": 16,
+   "psramMB": 2,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": null,
+   "display": {
+    "inch": 3.5,
+    "px": [
+     480,
+     320
+    ],
+    "tech": "IPS",
+    "iface": "I80",
+    "touch": "capacitive",
+    "touchIc": "FT6336U",
+    "driverIc": "ST7796UI"
+   },
+   "camera": false,
+   "audio": {
+    "mic": null,
+    "codec": null,
+    "speaker": true
+   },
+   "sd": true,
+   "ioExpander": null,
+   "rs485": true,
+   "can": false,
+   "lora": null,
+   "gpioFree": 6,
+   "dimsMm": [
+    60,
+    92,
+    10.8
+   ],
+   "power": {
+    "en": "5 V (4.7–5.5 V) via USB-C, ~175 mA at full backlight",
+    "hu": "5 V (4,7–5,5 V) USB-C-n, teljes háttérfénynél kb. 175 mA"
+   },
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "3.5\" 480×320 IPS capacitive panel on ESP32-S3 with 8-bit 8080 LCD bus, RS485, SD slot, I2S speaker amp and a 6-pin extension header; a compact, case-mounted Home Assistant panel.",
+     "hu": "3,5\"-os, 480×320-as IPS kapacitív panel ESP32-S3-mal, 8 bites 8080-as LCD-busszal, RS485-tel, SD-foglalattal, I2S hangszóróerősítővel és 6 lábas bővítőcsatlakozóval; kompakt, házba épített Home Assistant panel."
+    },
+    "limits": {
+     "en": "Only 2 MB PSRAM; flashing is via the 7-pin MX1.25 debug header and a downloader board or the native USB; module flash size varies (N4R2/N8R2/N16R2 listed by the maker).",
+     "hu": "Csak 2 MB PSRAM; a programozás a 7 tűs MX1.25 debug csatlakozón letöltőpanellel vagy a natív USB-n megy; a modul flashmérete változhat (a gyártó N4R2/N8R2/N16R2-t ír)."
+    }
+   },
+   "links": {
+    "product": "https://www.seeedstudio.com/WT32-3-5-Inch-Display-p-5542.html",
+    "docs": "https://img01.71360.com/file/read/www2/M00/44/23/rBwBEmRaCvuAX1KHABi3-yFxud8814.pdf?dl=1&dlf=ZX3D50CE02S-USRC-4832+Datasheet.pdf",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://img01.71360.com/file/read/www2/M00/44/23/rBwBEmRaCvuAX1KHABi3-yFxud8814.pdf?dl=1&dlf=ZX3D50CE02S-USRC-4832+Datasheet.pdf",
+     "t": "Smart Panlee/Wireless-Tag – ZX3D50CE02S-USRC-4832 (SC01 Plus) datasheet",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": "2022-09-27",
+     "f": [
+      "module",
+      "display",
+      "audio",
+      "sd",
+      "rs485",
+      "gpioFree",
+      "dimsMm",
+      "power",
+      "usb",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://www.seeedstudio.com/WT32-3-5-Inch-Display-p-5542.html",
+     "t": "Seeed Studio – WT32-SC01 Plus product page (reseller)",
+     "st": "community",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "psramMB",
+      "display"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     60,
+     92,
+     10.8
+    ],
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": "https://img01.71360.com/file/read/www2/M00/44/23/rBwBEmRaCvuAX1KHABi3-yFxud8814.pdf?dl=1&dlf=ZX3D50CE02S-USRC-4832+Datasheet.pdf",
+    "note": {
+     "en": "Drawing: 4× Ø2.3 mm holes on the rear frame, 51.39 × 75.14 mm apart; viewing window 49.56 × 74.04 mm.",
+     "hu": "Rajz: a hátsó kereten 4 db Ø2,3 mm-es furat, 51,39 × 75,14 mm távolságra; látható ablak 49,56 × 74,04 mm."
+    }
+   }
+  },
+  {
+   "id": "m5stack-dial",
+   "code": "D019",
+   "name": "M5Stack Dial (K130)",
+   "vendor": "M5Stack",
+   "family": "esp32-s3",
+   "coprocessor": null,
+   "module": "M5StampS3 (ESP32-S3FN8)",
+   "form": "display",
+   "status": "active",
+   "flashMB": 8,
+   "psramMB": false,
+   "radios": [
+    "wifi4",
+    "ble"
+   ],
+   "usb": "native",
+   "usbConnector": "USB-C",
+   "ethernet": false,
+   "battery": {
+    "charger": true,
+    "connector": "MX1.25-2P",
+    "notes": {
+     "en": "3.7 V Li-ion",
+     "hu": "3,7 V-os Li-ion"
+    }
+   },
+   "display": {
+    "inch": 1.28,
+    "px": [
+     240,
+     240
+    ],
+    "tech": null,
+    "iface": "SPI",
+    "touch": "capacitive",
+    "touchIc": "FT3267",
+    "driverIc": "GC9A01"
+   },
+   "camera": false,
+   "audio": {
+    "mic": null,
+    "codec": null,
+    "speaker": "buzzer"
+   },
+   "sd": false,
+   "ioExpander": null,
+   "rs485": false,
+   "can": false,
+   "lora": null,
+   "gpioFree": null,
+   "dimsMm": [
+    51.0,
+    51.0,
+    32.3
+   ],
+   "power": {
+    "en": "5 V USB-C, 6–36 V DC rear terminal, or 3.7 V Li-ion",
+    "hu": "5 V USB-C, 6–36 V DC hátsó sorkapocs vagy 3,7 V-os Li-ion"
+   },
+   "esphome": {
+    "board": "esp32-s3-devkitc-1",
+    "variant": "esp32s3",
+    "st": "ds"
+   },
+   "text": {
+    "summary": {
+     "en": "Round 1.28\" touch knob built on a StampS3 with rotary encoder, 13.56 MHz RFID reader, RTC, buzzer and 6–36 V input; a ready-made smart knob for Home Assistant (lights, thermostat, access tags).",
+     "hu": "Kerek, 1,28\"-os érintős forgatógomb StampS3-ra építve, forgó jeladóval, 13,56 MHz-es RFID-olvasóval, RTC-vel, zümmerrel és 6–36 V-os bemenettel; kész okos forgatógomb Home Assistanthez (világítás, termosztát, RFID-kártya)."
+    },
+    "limits": {
+     "en": "No PSRAM (ESP32-S3FN8), so large LVGL screens are tight; only two Grove ports for expansion.",
+     "hu": "Nincs PSRAM (ESP32-S3FN8), így a nagy LVGL-képernyők szűkösek; bővítésre csak két Grove-port van."
+    }
+   },
+   "links": {
+    "product": "https://shop.m5stack.com/",
+    "docs": "https://docs.m5stack.com/en/core/M5Dial",
+    "schematic": null,
+    "pinoutImage": null,
+    "cad": null
+   },
+   "photo": null,
+   "src": [
+    {
+     "u": "https://docs.m5stack.com/en/core/M5Dial",
+     "t": "M5Stack docs – Dial",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "module",
+      "flashMB",
+      "display",
+      "battery",
+      "usbConnector",
+      "dimsMm",
+      "power",
+      "mech"
+     ]
+    },
+    {
+     "u": "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf",
+     "t": "Espressif ESP32-S3 datasheet (FN8 = 8 MB in-package flash, no PSRAM)",
+     "st": "ds",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "psramMB"
+     ]
+    }
+   ],
+   "mech": {
+    "bodyMm": [
+     51.0,
+     51.0,
+     32.3
+    ],
+    "activeMm": null,
+    "glassMm": null,
+    "holes": [],
+    "drawing": null
+   },
+   "rfid": "WS1850S"
+  }
+ ],
+ "panels": [
+  {
+   "id": "nextion-nx8048t070",
+   "code": "D022",
+   "name": "Nextion NX8048T070 (Basic 7\")",
+   "vendor": "Nextion (ITEAD)",
+   "kind": "uart-hmi",
+   "inch": 7.0,
+   "px": [
+    800,
+    480
+   ],
+   "tech": "TFT",
+   "iface": "UART",
+   "driverIc": null,
+   "touch": "resistive",
+   "touchIc": null,
+   "sd": true,
+   "buttons": null,
+   "hostRequired": {
+    "en": "Any ESP32 with a free hardware UART (3.3 V TTL, 4-pin 2.54 mm); ESPHome nextion display component",
+    "hu": "Bármely ESP32 szabad hardveres UART-tal (3,3 V TTL, 4 tűs 2,54 mm); ESPHome nextion kijelzőkomponens"
+   },
+   "mech": {
+    "bodyMm": [
+     181,
+     108,
+     9
+    ],
+    "activeMm": [
+     154.08,
+     85.92
+    ],
+    "glassMm": null,
+    "holes": [],
+    "drawing": "https://nextion.tech/datasheets/nx8048t070/"
+   },
+   "esphome": {
+    "platform": "nextion",
+    "model": null,
+    "st": "ver"
+   },
+   "text": {
+    "summary": {
+     "en": "7\" 800×480 resistive-touch Nextion Basic HMI with its own controller and 16 MB flash; the UI is built in Nextion Editor and an ESP32 running ESPHome talks to it over UART (default 9600 baud), including TFT uploads via tft_url.",
+     "hu": "7\"-os, 800×480-as rezisztív érintésű Nextion Basic HMI saját vezérlővel és 16 MB flash-sel; a felületet a Nextion Editorban kell megrajzolni, az ESPHome-ot futtató ESP32 UART-on (alapból 9600 baud) kommunikál vele, a TFT-feltöltést is beleértve (tft_url)."
+    },
+    "limits": {
+     "en": "Not an ESP32 board – needs a separate host; Basic series is not recommended for new designs (Enhanced NX8048K070 / Intelligent NX8048P070 are the successors); 510 mA at 5 V with full backlight.",
+     "hu": "Nem ESP32-es lap – külön gazdavezérlő kell; a Basic sorozat új tervekhez nem ajánlott (utódok: Enhanced NX8048K070 / Intelligent NX8048P070); teljes háttérfénynél 5 V-on 510 mA."
+    }
+   },
+   "links": {
+    "product": "https://nextion.tech/",
+    "docs": "https://nextion.tech/datasheets/nx8048t070/",
+    "esphome": "https://esphome.io/components/display/nextion/"
+   },
+   "src": [
+    {
+     "u": "https://nextion.tech/datasheets/nx8048t070/",
+     "t": "Nextion – NX8048T070 datasheet page",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "px",
+      "touch",
+      "sd",
+      "iface",
+      "mech",
+      "hostRequired"
+     ]
+    },
+    {
+     "u": "https://esphome.io/components/display/nextion/",
+     "t": "ESPHome – Nextion TFT LCD display component",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "esphome",
+      "hostRequired"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dwin-dmg80480c070-06w",
+   "code": "D023",
+   "name": "DWIN DMG80480C070_06W (7\" T5L)",
+   "vendor": "DWIN",
+   "kind": "uart-hmi",
+   "inch": 7.0,
+   "px": [
+    800,
+    480
+   ],
+   "tech": "TN",
+   "iface": "UART",
+   "driverIc": "T5L1 ASIC",
+   "touch": "resistive",
+   "touchIc": null,
+   "sd": true,
+   "buttons": null,
+   "hostRequired": {
+    "en": "Any MCU UART (TTL/CMOS, 10-pin 1.0 mm FPC, typ. 115200 baud); DWIN: no native ESPHome component – custom UART code (DGUS II protocol)",
+    "hu": "Bármely MCU UART-ja (TTL/CMOS, 10 tűs 1,0 mm-es FPC, jell. 115200 baud); DWIN: nincs natív ESPHome-komponens – egyedi UART-kód kell (DGUS II protokoll)"
+   },
+   "mech": {
+    "bodyMm": [
+     165,
+     100,
+     4
+    ],
+    "activeMm": [
+     154.08,
+     85.92
+    ],
+    "glassMm": null,
+    "holes": [],
+    "drawing": "https://ecdn6.globalso.com/upload/p/1355/source/2025-08/Datasheet-DMG80480C070_06W.zip"
+   },
+   "esphome": null,
+   "text": {
+    "summary": {
+     "en": "Thin 7\" 800×480 TN HMI module on DWIN's T5L ASIC with DGUS II firmware and 16 MB NOR flash for images/fonts; an ESP32 drives it over a serial link, typically at 115200 baud.",
+     "hu": "Vékony, 7\"-os, 800×480-as TN HMI-modul a DWIN T5L ASIC-jével, DGUS II firmware-rel és 16 MB NOR flash-sel képekhez/betűkészletekhez; egy ESP32 soros vonalon, jellemzően 115200 bauddal vezérli."
+    },
+    "limits": {
+     "en": "Touch is optional (no-touch or resistive versions); no ESPHome component, so integration needs a custom UART component; TN viewing angles; UI must be built in DGUS and loaded via SD card.",
+     "hu": "Az érintés opcionális (érintés nélküli vagy rezisztív változat); nincs ESPHome-komponens, ezért egyedi UART-komponens kell; TN betekintési szögek; a felületet DGUS-ban kell elkészíteni és SD-kártyáról betölteni."
+    }
+   },
+   "links": {
+    "product": "https://www.dwin-global.com/7-inch-hmi-tft-lcd-touch-display-modeldmg80480c070_06wcommercial-grade-product/",
+    "docs": "https://www.dwin-global.com/7-inch-hmi-tft-lcd-touch-display-modeldmg80480c070_06wcommercial-grade-product/",
+    "esphome": null
+   },
+   "src": [
+    {
+     "u": "https://www.dwin-global.com/7-inch-hmi-tft-lcd-touch-display-modeldmg80480c070_06wcommercial-grade-product/",
+     "t": "DWIN – DMG80480C070_06W product page",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "px",
+      "tech",
+      "driverIc",
+      "touch",
+      "iface",
+      "sd",
+      "mech",
+      "hostRequired"
+     ]
+    },
+    {
+     "u": "https://www.dwin-global.com/cheap-price-tft-lcd-panel-7-inch-hmi-tft-lcd-touch-dmg80480c070_06wcommercial-grade-dwin-product/",
+     "t": "DWIN – DMG80480C070_06W listing (outline dimensions)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "rev": null,
+     "f": [
+      "mech"
+     ]
+    }
+   ]
+  }
+ ]
+}

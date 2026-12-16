@@ -41,12 +41,12 @@ export function SwRegister({ lang, dataVersion, updateText, reloadText, offlineT
   return (
     <div aria-live="polite" className="no-print">
       {offline && (
-        <div className="fixed bottom-3 left-3 z-40 rounded-full bg-navy-900 px-3 py-1.5 text-sm text-white shadow-lg" data-testid="offline-badge">
+        <div className="fixed bottom-3 left-3 z-40 rounded-full bg-deep-900 px-3 py-1.5 text-sm text-white shadow-lg" data-testid="offline-badge">
           ⚡ {offlineText}
         </div>
       )}
       {update && (
-        <div className="fixed right-3 bottom-3 z-40 flex items-center gap-2 rounded-xl bg-white p-3 text-sm shadow-lg ring-1 ring-slate-200">
+        <div className="fixed right-3 bottom-3 z-40 flex items-center gap-2 rounded-xl bg-surface p-3 text-sm shadow-lg ring-1 ring-slate-200">
           <span>{updateText}</span>
           <button type="button" className="btn btn-primary !min-h-8" onClick={() => window.location.reload()}>
             {reloadText}

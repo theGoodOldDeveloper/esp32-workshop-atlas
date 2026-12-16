@@ -9,6 +9,8 @@ import { FACETS, applyFilters, facetCounts, filtersFromParams, filtersToParams, 
 import type { Chip, Hit, Why } from "@/lib/search";
 import { facetLabel, groupLabel } from "@/lib/labels";
 import { useCatalog, useDocs } from "./useCatalog";
+import { boardDoc, displayDoc, hwSearch } from "@/lib/hw";
+import { matchAnswers } from "@/lib/answers";
 import { useCompareList, useFavorites } from "./storage";
 
 type Mod = ClientCatalog["modules"][number];
@@ -87,6 +89,9 @@ export function ModuleExplorer({ lang }: { lang: Lang }) {
     return arr;
   }, [filtered.list, sort, q, lang]);
   const relax = useMemo(() => (list.length === 0 && activeCount(filters) ? relaxations(base, filters) : []), [list.length, filters, base]);
+  const hwDocs = useMemo(() => (cat ? [...cat.boards.map(boardDoc), ...cat.displays.map(displayDoc)] : []), [cat]);
+  const answerHit = useMemo(() => (cat && q.trim() ? matchAnswers(cat.answers, q)[0] : undefined), [cat, q]);
+  const hwHits = useMemo(() => (q.trim() ? hwSearch(hwDocs, q, 8) : []), [hwDocs, q]);
   const docs = useDocs(!!q);
   const docHits = useMemo(() => (docs && q ? docs.search(q).slice(0, 8).map((h) => docs.docs.find((d) => d.id === h.id)!).filter(Boolean) : []), [docs, q]);
 
@@ -218,7 +223,7 @@ export function ModuleExplorer({ lang }: { lang: Lang }) {
                 <span className="text-xs text-slate-500">{t(lang, `chip.${c.group}`)}:</span> {chipText(cat, lang, c)}
                 <button
                   type="button"
-                  className="ml-1 rounded-full px-1 text-slate-500 hover:bg-white hover:text-err-700"
+                  className="ml-1 rounded-full px-1 text-slate-500 hover:bg-surface hover:text-err-700"
                   aria-label={t(lang, "search.removeChip", { x: chipText(cat, lang, c) })}
                   onClick={() => setParams((p) => p.set("ign", [...ignore, `${c.group}:${c.key}`].join(",")))}
                 >
@@ -247,6 +252,28 @@ export function ModuleExplorer({ lang }: { lang: Lang }) {
             ℹ {l(lang, n)}
           </p>
         ))}
+        {answerHit && (
+          <p className="card mb-3 border-teal-500/40 bg-teal-50 p-3 text-sm" data-testid="answer-banner">
+            💡 {lang === "hu" ? "Kidolgozott válasz: " : "Worked answer: "}
+            <Link href={`/${lang}/choose?q=${encodeURIComponent(q)}`} className="font-semibold">
+              {answerHit.answer.q[lang]}
+            </Link>
+          </p>
+        )}
+        {hwHits.length > 0 && (
+          <div className="card mb-3 p-3" data-testid="hw-hits">
+            <h2 className="text-sm font-semibold text-slate-600">{lang === "hu" ? "Panelek és kijelzők" : "Boards and displays"}</h2>
+            <ul className="mt-1 flex flex-wrap gap-2">
+              {hwHits.map((h) => (
+                <li key={h.doc.id}>
+                  <Link href={`/${lang}/${h.doc.type === "display" ? "displays" : "boards"}/${h.doc.id}`} className="chip no-underline">
+                    {h.doc.code && <span className="font-mono text-xs">{h.doc.code}</span>} {h.doc.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         {result?.loose && list.length > 0 && <p className="mb-2 text-sm text-warn-700">{t(lang, "search.loose")}</p>}
         {(result?.unknownExcluded ?? 0) + filtered.unknownExcluded > 0 && (
           <p className="mb-2 text-sm text-slate-600" data-testid="unknown-excluded">
@@ -295,9 +322,9 @@ export function ModuleExplorer({ lang }: { lang: Lang }) {
                 </option>
               ))}
             </select>
-            <div className="flex rounded-lg border border-slate-300 bg-white p-0.5" role="group" aria-label="view">
+            <div className="flex rounded-lg border border-slate-300 bg-surface p-0.5" role="group" aria-label="view">
               {(["cards", "table"] as const).map((v) => (
-                <button key={v} type="button" aria-pressed={view === v} className={`rounded-md px-2.5 py-1 text-sm ${view === v ? "bg-teal-600 text-white" : "text-slate-700"}`} onClick={() => setParams((p) => (v === "cards" ? p.delete("view") : p.set("view", v)))}>
+                <button key={v} type="button" aria-pressed={view === v} className={`rounded-md px-2.5 py-1 text-sm ${view === v ? "bg-brand-600 text-white" : "text-slate-700"}`} onClick={() => setParams((p) => (v === "cards" ? p.delete("view") : p.set("view", v)))}>
                   {t(lang, `view.${v}`)}
                 </button>
               ))}

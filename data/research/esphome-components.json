@@ -1,0 +1,7629 @@
+{
+ "group": "esphome-components",
+ "checked": "2026-12-16",
+ "components": [
+  {
+   "id": "E001",
+   "name": "A4988 stepper driver",
+   "chip": "A4988",
+   "vendor": "Allegro MicroSystems",
+   "category": "garden-water",
+   "q": [
+    "position-output"
+   ],
+   "bus": [
+    "gpio"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "a4988",
+    "domain": "stepper",
+    "doc": "https://esphome.io/components/stepper/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Step/direction stepper driver supported by the generic ESPHome stepper component.",
+     "hu": "Lépés/irány vezérlésű léptetőmotor-meghajtó, az általános ESPHome stepper-komponens kezeli."
+    },
+    "use": {
+     "en": "Motorised curtain, valve or camera slider.",
+     "hu": "Motoros függöny, szelep vagy kamerasín."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/stepper/",
+     "t": "ESPHome – Stepper Component",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E002",
+   "name": "AC phase-control dimmer module",
+   "chip": null,
+   "vendor": null,
+   "category": "display-audio-other",
+   "q": [
+    "led-light",
+    "switching"
+   ],
+   "bus": [
+    "gpio"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "ac_dimmer",
+    "domain": "output",
+    "doc": "https://esphome.io/components/output/ac_dimmer/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Mains phase-cut dimming using a zero-cross detector input and a triac gate output, e.g. RobotDyn-style dimmer boards.",
+     "hu": "Hálózati fázishasításos fényerő-szabályzás nullátmenet-érzékelő bemenettel és triakvezérlő kimenettel, például RobotDyn-típusú dimmerpaneleken."
+    },
+    "use": {
+     "en": "Dimming incandescent or dimmable LED lamps and fan speed from Home Assistant (mains voltage: take care).",
+     "hu": "Izzók vagy dimmelhető LED-lámpák fényerejének, illetve ventilátor fordulatának állítása (hálózati feszültség: óvatosan!)."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/output/ac_dimmer/",
+     "t": "ESPHome – AC Dimmer Component",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E003",
+   "name": "Ai-Thinker RD-03D tracking radar",
+   "chip": "RD-03D",
+   "vendor": "Ai-Thinker",
+   "category": "presence-distance",
+   "q": [
+    "target-tracking",
+    "presence-static",
+    "distance"
+   ],
+   "bus": [
+    "uart"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "rd03d",
+    "domain": "rd03d",
+    "doc": "https://esphome.io/components/sensor/rd03d/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "24 GHz radar module that tracks up to three moving targets with X/Y position and speed over UART.",
+     "hu": "24 GHz-es radarmodul, amely UART-on legfeljebb három mozgó célt követ X/Y-helyzettel és sebességgel."
+    },
+    "use": {
+     "en": "Low-cost multi-person tracking for zone automations.",
+     "hu": "Olcsó többszemélyes követés zónás automatizmusokhoz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/rd03d/",
+     "t": "ESPHome – RD-03D mmWave Radar",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E004",
+   "name": "AM2315C",
+   "chip": "AM2315C",
+   "vendor": "Aosong (ASAIR)",
+   "category": "temp-humidity",
+   "q": [
+    "temperature",
+    "humidity"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "am2315c",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/am2315c/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Temperature and humidity sensor in a protective housing, read over I²C.",
+     "hu": "Védőházas hőmérséklet- és páratartalom-érzékelő, I²C-n olvasható."
+    },
+    "use": {
+     "en": "Outdoor or greenhouse climate readings where a bare breakout would not survive.",
+     "hu": "Kültéri vagy üvegházi klímamérés, ahol egy csupasz modul nem bírná sokáig."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/am2315c/",
+     "t": "ESPHome – AM2315C Temperature+Humidity Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E005",
+   "name": "AM2320",
+   "chip": "AM2320",
+   "vendor": "Aosong (ASAIR)",
+   "category": "temp-humidity",
+   "q": [
+    "temperature",
+    "humidity"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "am2320",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/am2320/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Small temperature and humidity sensor read over I²C; it can be sensitive to high I²C clock speeds.",
+     "hu": "Kis hőmérséklet- és páratartalom-érzékelő I²C-n; érzékeny lehet a magas I²C-órajelre."
+    },
+    "use": {
+     "en": "Room or greenhouse temperature and humidity for climate automations and mould alerts.",
+     "hu": "Szoba- vagy üvegházi hőmérséklet és páratartalom klímaautomatizmusokhoz és penészriasztáshoz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/am2320/",
+     "t": "ESPHome – AM2320 Temperature+Humidity Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E006",
+   "name": "Amphenol NPI-19 pressure sensor",
+   "chip": "NPI-19",
+   "vendor": "Amphenol",
+   "category": "temp-humidity",
+   "q": [
+    "pressure",
+    "temperature"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x28"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "npi19",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/npi19/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Pressure sensor with a digital I²C output (all known parts ship at address 0x28).",
+     "hu": "Nyomásérzékelő digitális I²C-kimenettel (minden ismert példány a 0x28 címen érkezik)."
+    },
+    "use": {
+     "en": "Water or hydraulic line pressure monitoring.",
+     "hu": "Víz- vagy hidraulikavezeték nyomásának figyelése."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/npi19/",
+     "t": "ESPHome – NPI-19 Pressure Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E007",
+   "name": "APA102 / SK9822 SPI LED strip",
+   "chip": "APA102",
+   "vendor": null,
+   "category": "display-audio-other",
+   "q": [
+    "led-light"
+   ],
+   "bus": [
+    "spi"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "spi_led_strip",
+    "domain": "light",
+    "doc": "https://esphome.io/components/light/spi_led_strip/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Light platform for clocked (SPI) addressable LEDs; tested with APA102 and the P9813 driver, expected to work with SK9822 and HD107.",
+     "hu": "Fényplatform órajeles (SPI-s) címezhető LED-ekhez; APA102-vel és P9813-meghajtóval tesztelték, SK9822-vel és HD107-tel is várhatóan működik."
+    },
+    "use": {
+     "en": "Flicker-free addressable LED strips with smooth dimming.",
+     "hu": "Vibrálásmentes, finoman dimmelhető címezhető LED-szalagok."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/light/spi_led_strip/",
+     "t": "ESPHome – SPI LED Strip Light",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E008",
+   "name": "AT581x 5.8 GHz radar",
+   "chip": "AT581x",
+   "vendor": "AirTouch",
+   "category": "presence-distance",
+   "q": [
+    "motion",
+    "presence-static"
+   ],
+   "bus": [
+    "i2c",
+    "gpio"
+   ],
+   "addresses": [
+    "0x28",
+    "0x29"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "at581x",
+    "domain": "at581x",
+    "doc": "https://esphome.io/components/at581x/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "5.8 GHz microwave radar family for presence detection; configured over I²C and reports detection on a GPIO, sensing tiny movements continuously.",
+     "hu": "5,8 GHz-es mikrohullámú radarcsalád jelenlét-érzékeléshez; I²C-n konfigurálható, az észlelést GPIO-n jelzi, és az apró mozgásokat is folyamatosan érzékeli."
+    },
+    "use": {
+     "en": "Keeping room lights on while someone sits still, where a PIR would time out.",
+     "hu": "A szoba világításának ébren tartása, amíg valaki mozdulatlanul ül – ahol egy PIR már lekapcsolna."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/at581x/",
+     "t": "ESPHome – AirTouch AT581x Radar",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E009",
+   "name": "Atlas Scientific EZO-PMP peristaltic pump",
+   "chip": "EZO-PMP",
+   "vendor": "Atlas Scientific",
+   "category": "garden-water",
+   "q": [
+    "water-flow"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x67"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "ezo_pmp",
+    "domain": "ezo_pmp",
+    "doc": "https://esphome.io/components/ezo_pmp/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Dosing pump with its own controller (EZO-PMP and EZO-PMP-L); ESPHome doses volumes and reports dosed amounts over I²C (default address 103 = 0x67).",
+     "hu": "Saját vezérlős adagolószivattyú (EZO-PMP és EZO-PMP-L); az ESPHome I²C-n adagol és jelenti a kiadagolt mennyiséget (alapcím 103 = 0x67)."
+    },
+    "use": {
+     "en": "Automatic fertiliser or pH dosing for hydroponics and aquariums.",
+     "hu": "Automatikus tápoldat- vagy pH-adagolás hidropóniához és akváriumhoz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/ezo_pmp/",
+     "t": "ESPHome – Atlas Scientific Peristaltic Pump",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E010",
+   "name": "AXS15231 touch controller",
+   "chip": "AXS15231",
+   "vendor": null,
+   "category": "display-audio-other",
+   "q": [
+    "touch"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "axs15231",
+    "domain": "touchscreen",
+    "doc": "https://esphome.io/components/touchscreen/axs15231/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Capacitive touch controller built into AXS15231-based display modules, read over I²C.",
+     "hu": "Az AXS15231-alapú kijelzőmodulokba épített kapacitív érintésvezérlő, I²C-n olvasható."
+    },
+    "use": {
+     "en": "Touch input for an LVGL control panel to switch lights, scenes and climate in Home Assistant.",
+     "hu": "Érintéses bevitel LVGL-es vezérlőpanelhez, amellyel a Home Assistantban fényeket, jeleneteket és klímát kapcsolsz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/touchscreen/axs15231/",
+     "t": "ESPHome – AXS15231 Touch Screen Controller",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E011",
+   "name": "Benewake TF-Luna LiDAR",
+   "chip": "TF-Luna",
+   "vendor": "Benewake",
+   "category": "presence-distance",
+   "q": [
+    "distance"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x10"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "tfluna",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/tfluna/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Single-point infrared time-of-flight LiDAR measuring about 20–800 cm, read over I²C.",
+     "hu": "Egypontos infravörös repülésiidő-mérő LiDAR kb. 20–800 cm-es tartománnyal, I²C-n olvasva."
+    },
+    "use": {
+     "en": "Garage parking distance or long-range presence trigger.",
+     "hu": "Garázsparkolási távolság vagy nagy távolságú jelenlétindító."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/tfluna/",
+     "t": "ESPHome – TF-Luna LiDAR Distance Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E012",
+   "name": "BH1900NUX",
+   "chip": "BH1900NUX",
+   "vendor": "ROHM",
+   "category": "temp-humidity",
+   "q": [
+    "temperature"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x48",
+    "0x49",
+    "0x4A",
+    "0x4B",
+    "0x4C",
+    "0x4D",
+    "0x4E",
+    "0x4F"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "bh1900nux",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/bh1900nux/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Digital I²C temperature sensor with three address pins, so up to eight can share one bus.",
+     "hu": "Digitális I²C-s hőmérséklet-érzékelő három címlábbal, így akár nyolc is lehet egy buszon."
+    },
+    "use": {
+     "en": "Several measuring points, e.g. pipe or radiator temperatures, on one bus.",
+     "hu": "Több mérési pont egy buszon, például cső- vagy radiátorhőmérsékletek."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/bh1900nux/",
+     "t": "ESPHome – BH1900NUX Temperature Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E013",
+   "name": "BME688 (via BSEC2)",
+   "chip": "BME688",
+   "vendor": "Bosch Sensortec",
+   "category": "air-quality",
+   "q": [
+    "temperature",
+    "humidity",
+    "pressure",
+    "gas-resistance",
+    "voc-index",
+    "eco2"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x76",
+    "0x77"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "bme68x_bsec2",
+    "domain": "bme68x_bsec2_i2c",
+    "doc": "https://esphome.io/components/sensor/bme68x_bsec2/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Four-in-one environmental sensor (temperature, humidity, pressure, gas) used with Bosch's BSEC2 library for IAQ, eCO₂ and bVOC estimates; the same page also covers the BME680.",
+     "hu": "Négy az egyben környezeti érzékelő (hőmérséklet, páratartalom, nyomás, gáz) a Bosch BSEC2 könyvtárával IAQ-, eCO₂- és bVOC-becsléshez; ugyanez a leírás a BME680-at is kezeli."
+    },
+    "use": {
+     "en": "Indoor air-quality index that triggers ventilation or a hood fan.",
+     "hu": "Beltéri levegőminőség-index, amely szellőztetést vagy elszívót indít."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/bme68x_bsec2/",
+     "t": "ESPHome – BME68x Temperature, Humidity, Pressure & Gas Sensor via BSEC2",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E014",
+   "name": "BMP581 / BMP585",
+   "chip": "BMP581",
+   "vendor": "Bosch Sensortec",
+   "category": "temp-humidity",
+   "q": [
+    "pressure",
+    "temperature"
+   ],
+   "bus": [
+    "i2c",
+    "spi"
+   ],
+   "addresses": [
+    "0x46",
+    "0x47"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "bmp581_i2c",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/bmp581/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "High-accuracy barometric pressure and temperature sensor (BMP581, also BMP585) over I²C or SPI.",
+     "hu": "Nagy pontosságú légnyomás- és hőmérséklet-érzékelő (BMP581, illetve BMP585) I²C-n vagy SPI-n."
+    },
+    "use": {
+     "en": "Weather trends and storm warnings from pressure change; floor-level detection.",
+     "hu": "Időjárási trendek és viharjelzés a nyomásváltozásból; emeletszint-érzékelés."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/bmp581/",
+     "t": "ESPHome – BMP581 Temperature+Pressure Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E015",
+   "name": "BP1658CJ LED driver",
+   "chip": "BP1658CJ",
+   "vendor": null,
+   "category": "display-audio-other",
+   "q": [
+    "led-light",
+    "pwm-out"
+   ],
+   "bus": [
+    "gpio"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "bp1658cj",
+    "domain": "output",
+    "doc": "https://esphome.io/components/output/bp1658cj/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Smart-bulb LED driver chain controlled with two GPIO lines (data and clock); colour and white channel currents are set separately.",
+     "hu": "Okosizzókban használt LED-meghajtólánc két GPIO-vonallal (adat és órajel); a szín- és fehércsatornák árama külön állítható."
+    },
+    "use": {
+     "en": "Running reflashed smart bulbs locally in Home Assistant with full colour and white control.",
+     "hu": "Átflashelt okosizzók helyi vezérlése a Home Assistantból, teljes szín- és fehérszabályzással."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/output/bp1658cj/",
+     "t": "ESPHome – BP1658CJ LED driver",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E016",
+   "name": "BP5758D LED driver",
+   "chip": "BP5758D",
+   "vendor": null,
+   "category": "display-audio-other",
+   "q": [
+    "led-light",
+    "pwm-out"
+   ],
+   "bus": [
+    "gpio"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "bp5758d",
+    "domain": "output",
+    "doc": "https://esphome.io/components/output/bp5758d/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Smart-bulb LED driver chain on two GPIO lines (data and clock) with per-channel current settings.",
+     "hu": "Okosizzós LED-meghajtólánc két GPIO-vonalon (adat és órajel), csatornánként állítható árammal."
+    },
+    "use": {
+     "en": "Running reflashed smart bulbs locally in Home Assistant with full colour and white control.",
+     "hu": "Átflashelt okosizzók helyi vezérlése a Home Assistantból, teljes szín- és fehérszabályzással."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/output/bp5758d/",
+     "t": "ESPHome – BP5758D LED driver",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E017",
+   "name": "CAP1188",
+   "chip": "CAP1188",
+   "vendor": "Microchip",
+   "category": "light-sound-controls",
+   "q": [
+    "touch"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x29"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "cap1188",
+    "domain": "cap1188",
+    "doc": "https://esphome.io/components/binary_sensor/cap1188/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Eight-channel capacitive touch controller on I²C; each pad becomes a binary sensor.",
+     "hu": "Nyolccsatornás kapacitív érintésvezérlő I²C-n; minden érintőfelület egy bináris érzékelő lesz."
+    },
+    "use": {
+     "en": "Hidden touch buttons behind glass or wood for lights and scenes.",
+     "hu": "Üveg vagy fa mögé rejtett érintőgombok fényekhez és jelenetekhez."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/binary_sensor/cap1188/",
+     "t": "ESPHome – CAP1188 Capacitive Touch Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E018",
+   "name": "CFSensor XGZP68xx differential pressure",
+   "chip": "XGZP68xx",
+   "vendor": "CFSensor",
+   "category": "temp-humidity",
+   "q": [
+    "pressure",
+    "temperature"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x6D",
+    "0x58"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "xgzp68xx",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/xgzp68xx/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Differential pressure sensors in two incompatible generations: older XGZP68xxD (0x6D) and newer XGZP6899DC (0x58), selected via the variant option.",
+     "hu": "Különbséginyomás-érzékelők két, egymással nem kompatibilis generációban: régebbi XGZP68xxD (0x6D) és újabb XGZP6899DC (0x58), a variant opcióval választható."
+    },
+    "use": {
+     "en": "Filter clogging or duct airflow in a ventilation unit.",
+     "hu": "Szűrőeltömődés vagy légcsatorna-áramlás egy szellőztetőgépben."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/xgzp68xx/",
+     "t": "ESPHome – CFSensor XGZP68xx Differential Pressure Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E019",
+   "name": "CH422G",
+   "chip": "CH422G",
+   "vendor": "WCH",
+   "category": "measurement-bus",
+   "q": [
+    "digital-io"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "ch422g",
+    "domain": "ch422g",
+    "doc": "https://esphome.io/components/ch422g/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "I²C I/O expander with 12 usable pins; it answers on a fixed set of per-register addresses, so the address cannot be changed.",
+     "hu": "I²C-s I/O-bővítő 12 használható lábbal; regiszterenként fix címeken válaszol, ezért a címe nem állítható."
+    },
+    "use": {
+     "en": "Extra GPIO for buttons, relays or display reset lines on boards where it is pre-fitted.",
+     "hu": "Plusz GPIO gombokhoz, relékhez vagy kijelző-reset vonalakhoz olyan paneleken, ahol eleve rajta van."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/ch422g/",
+     "t": "ESPHome – CH422G I/O Expander",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E020",
+   "name": "CH423",
+   "chip": "CH423",
+   "vendor": "WCH",
+   "category": "measurement-bus",
+   "q": [
+    "digital-io"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "ch423",
+    "domain": "ch423",
+    "doc": "https://esphome.io/components/ch423/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Larger sibling of the CH422G with 24 usable I/O pins over I²C; like the CH422G, its address is fixed.",
+     "hu": "A CH422G nagyobb testvére 24 használható I/O-lábbal I²C-n; a CH422G-hez hasonlóan a címe fix."
+    },
+    "use": {
+     "en": "Adding many inputs and outputs (switches, LEDs, relays) to a single ESP32.",
+     "hu": "Sok be- és kimenet (kapcsolók, LED-ek, relék) hozzáadása egyetlen ESP32-höz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/ch423/",
+     "t": "ESPHome – CH423 I/O Expander",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E021",
+   "name": "CHSC6x touch controller",
+   "chip": "CHSC6x",
+   "vendor": null,
+   "category": "display-audio-other",
+   "q": [
+    "touch"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "chsc6x",
+    "domain": "touchscreen",
+    "doc": "https://esphome.io/components/touchscreen/chsc6x/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Small capacitive touch controller read over I²C; used for example on a Seeed Studio display board.",
+     "hu": "Kis kapacitív érintésvezérlő I²C-n; például egy Seeed Studio kijelzős panelen."
+    },
+    "use": {
+     "en": "Touch input for an LVGL control panel to switch lights, scenes and climate in Home Assistant.",
+     "hu": "Érintéses bevitel LVGL-es vezérlőpanelhez, amellyel a Home Assistantban fényeket, jeleneteket és klímát kapcsolsz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/touchscreen/chsc6x/",
+     "t": "ESPHome – chsc6x Touch Screen Controller",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E022",
+   "name": "CST226 touch controller",
+   "chip": "CST226",
+   "vendor": "Hynitron",
+   "category": "display-audio-other",
+   "q": [
+    "touch"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "cst226",
+    "domain": "touchscreen",
+    "doc": "https://esphome.io/components/touchscreen/cst226/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Capacitive touch controller read over I²C, used for example on the LilyGO T4-S3 AMOLED.",
+     "hu": "Kapacitív érintésvezérlő I²C-n, például a LilyGO T4-S3 AMOLED panelen."
+    },
+    "use": {
+     "en": "Touch input for an LVGL control panel to switch lights, scenes and climate in Home Assistant.",
+     "hu": "Érintéses bevitel LVGL-es vezérlőpanelhez, amellyel a Home Assistantban fényeket, jeleneteket és klímát kapcsolsz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/touchscreen/cst226/",
+     "t": "ESPHome – cst226 Touch Screen Controller",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E023",
+   "name": "CST328 touch controller",
+   "chip": "CST328",
+   "vendor": "Hynitron",
+   "category": "display-audio-other",
+   "q": [
+    "touch"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "cst328",
+    "domain": "touchscreen",
+    "doc": "https://esphome.io/components/touchscreen/cst328/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Capacitive multi-touch controller read over I²C, used for example on the Waveshare ESP32-S3 Touch LCD 2.",
+     "hu": "Kapacitív többujjas érintésvezérlő I²C-n, például a Waveshare ESP32-S3 Touch LCD 2 panelen."
+    },
+    "use": {
+     "en": "Touch input for an LVGL control panel to switch lights, scenes and climate in Home Assistant.",
+     "hu": "Érintéses bevitel LVGL-es vezérlőpanelhez, amellyel a Home Assistantban fényeket, jeleneteket és klímát kapcsolsz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/touchscreen/cst328/",
+     "t": "ESPHome – CST328 Touch Screen Controller",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E024",
+   "name": "CST816 touch controller",
+   "chip": "CST816",
+   "vendor": "Hynitron",
+   "category": "display-audio-other",
+   "q": [
+    "touch"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "cst816",
+    "domain": "touchscreen",
+    "doc": "https://esphome.io/components/touchscreen/cst816/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Single-touch capacitive controller series common on small round and AMOLED displays, read over I²C.",
+     "hu": "Egyujjas kapacitív vezérlőcsalád, gyakori kis kerek és AMOLED kijelzőkön, I²C-n olvasható."
+    },
+    "use": {
+     "en": "Touch input for an LVGL control panel to switch lights, scenes and climate in Home Assistant.",
+     "hu": "Érintéses bevitel LVGL-es vezérlőpanelhez, amellyel a Home Assistantban fényeket, jeleneteket és klímát kapcsolsz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/touchscreen/cst816/",
+     "t": "ESPHome – cst816 Touch Screen Controller",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E025",
+   "name": "CST9220 / CST9217 touch controller",
+   "chip": "CST92xx",
+   "vendor": "Hynitron",
+   "category": "display-audio-other",
+   "q": [
+    "touch"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "cst9220",
+    "domain": "touchscreen",
+    "doc": "https://esphome.io/components/touchscreen/cst9220/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Hynitron touch controllers (CST9220 multi-touch, CST9217 single-touch) found on several Waveshare ESP32-S3 AMOLED boards.",
+     "hu": "Hynitron érintésvezérlők (CST9220 többujjas, CST9217 egyujjas), több Waveshare ESP32-S3 AMOLED panelen."
+    },
+    "use": {
+     "en": "Touch input for an LVGL control panel to switch lights, scenes and climate in Home Assistant.",
+     "hu": "Érintéses bevitel LVGL-es vezérlőpanelhez, amellyel a Home Assistantban fényeket, jeleneteket és klímát kapcsolsz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/touchscreen/cst9220/",
+     "t": "ESPHome – cst9220 Touch Screen Controller",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E026",
+   "name": "DAC7678",
+   "chip": "DAC7678",
+   "vendor": "Texas Instruments",
+   "category": "measurement-bus",
+   "q": [
+    "analog-input",
+    "pwm-out"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x48",
+    "0x4A"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "dac7678",
+    "domain": "dac7678",
+    "doc": "https://esphome.io/components/output/dac7678/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "8-channel 12-bit DAC with internal reference on I²C; each channel becomes an ESPHome float output.",
+     "hu": "8 csatornás, 12 bites DAC belső referenciával I²C-n; minden csatorna egy ESPHome lebegőpontos kimenet."
+    },
+    "use": {
+     "en": "Generating 0–10 V-style control voltages (with an amplifier) for fans, valves or dimmers.",
+     "hu": "Vezérlőfeszültségek előállítása (erősítővel 0–10 V-os jelhez) ventilátorokhoz, szelepekhez vagy dimmerekhez."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/output/dac7678/",
+     "t": "ESPHome – DAC7678",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E027",
+   "name": "DFRobot A01NYUB waterproof ultrasonic",
+   "chip": "A01NYUB",
+   "vendor": "DFRobot",
+   "category": "presence-distance",
+   "q": [
+    "distance"
+   ],
+   "bus": [
+    "uart"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "a01nyub",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/a01nyub/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Waterproof ultrasonic distance sensor (28–750 cm, 1 mm resolution) with UART output.",
+     "hu": "Vízálló ultrahangos távolságérzékelő (28–750 cm, 1 mm felbontás) UART-kimenettel."
+    },
+    "use": {
+     "en": "Water tank or well level measured from above.",
+     "hu": "Víztartály vagy kút szintjének mérése felülről."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/a01nyub/",
+     "t": "ESPHome – A01NYUB Waterproof Ultrasonic Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E028",
+   "name": "DFRobot SEN0395 mmWave radar",
+   "chip": "SEN0395",
+   "vendor": "DFRobot",
+   "category": "presence-distance",
+   "q": [
+    "presence-static",
+    "motion"
+   ],
+   "bus": [
+    "uart",
+    "gpio"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "dfrobot_sen0395",
+    "domain": "dfrobot_sen0395",
+    "doc": "https://esphome.io/components/dfrobot_sen0395/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "24 GHz human-presence radar module with a configurable detection range up to 9 m, controlled over UART.",
+     "hu": "24 GHz-es emberi jelenlétet érzékelő radarmodul legfeljebb 9 m-re állítható hatótávval, UART-on vezérelve."
+    },
+    "use": {
+     "en": "Room occupancy for lighting and heating automations.",
+     "hu": "Helyiség foglaltsága világítási és fűtési automatizmusokhoz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/dfrobot_sen0395/",
+     "t": "ESPHome – DFRobot mmWave Radar",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E029",
+   "name": "DFRobot SEN0609 / SEN0610 mmWave radar",
+   "chip": "C4001",
+   "vendor": "DFRobot",
+   "category": "presence-distance",
+   "q": [
+    "presence-static",
+    "motion",
+    "distance"
+   ],
+   "bus": [
+    "uart"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "dfrobot_sen0609",
+    "domain": "dfrobot_sen0609",
+    "doc": "https://esphome.io/components/dfrobot_sen0609/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "24 GHz radars of the C4001 family reporting presence and, in speed/distance mode, the distance and speed of a moving target (SEN0609 up to 25 m, SEN0610 up to 12 m).",
+     "hu": "A C4001-család 24 GHz-es radarjai: jelenlétet jeleznek, sebesség/távolság módban pedig a mozgó cél távolságát és sebességét (SEN0609 legfeljebb 25 m, SEN0610 legfeljebb 12 m)."
+    },
+    "use": {
+     "en": "Hallway or driveway occupancy and approach detection.",
+     "hu": "Folyosó vagy kocsibeálló foglaltsága és közeledés érzékelése."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/dfrobot_sen0609/",
+     "t": "ESPHome – DFRobot SEN0609 mmWave Radar",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E030",
+   "name": "DS1603L ultrasonic liquid level sensor",
+   "chip": "DS1603L",
+   "vendor": null,
+   "category": "garden-water",
+   "q": [
+    "water-level",
+    "distance"
+   ],
+   "bus": [
+    "uart"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "ds1603l",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/ds1603l/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Ultrasonic sensor that measures 5–200 cm over UART; used for non-contact liquid level measurement.",
+     "hu": "UART-os ultrahangos érzékelő 5–200 cm-es méréshatárral; érintkezésmentes folyadékszint-méréshez."
+    },
+    "use": {
+     "en": "Fuel, water or rain-barrel level tracking.",
+     "hu": "Üzemanyag-, víz- vagy esővízhordó-szint követése."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/ds1603l/",
+     "t": "ESPHome – DS1603L Ultrasonic Distance Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E031",
+   "name": "E+E HTE501",
+   "chip": "HTE501",
+   "vendor": "E+E Elektronik",
+   "category": "temp-humidity",
+   "q": [
+    "temperature",
+    "humidity"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x40"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "hte501",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/hte501/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Industrial humidity and temperature sensing element from E+E on I²C.",
+     "hu": "Az E+E ipari páratartalom- és hőmérséklet-érzékelő eleme I²C-n."
+    },
+    "use": {
+     "en": "Room or greenhouse temperature and humidity for climate automations and mould alerts.",
+     "hu": "Szoba- vagy üvegházi hőmérséklet és páratartalom klímaautomatizmusokhoz és penészriasztáshoz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/hte501/",
+     "t": "ESPHome – HTE501 Temperature+Humidity Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E032",
+   "name": "E+E TEE501",
+   "chip": "TEE501",
+   "vendor": "E+E Elektronik",
+   "category": "temp-humidity",
+   "q": [
+    "temperature"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x48"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "tee501",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/tee501/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "High-accuracy digital temperature sensor from E+E on I²C.",
+     "hu": "Az E+E nagy pontosságú digitális hőmérséklet-érzékelője I²C-n."
+    },
+    "use": {
+     "en": "Accurate temperature for a thermostat, fridge/freezer alarm or heating loop.",
+     "hu": "Pontos hőmérséklet termosztáthoz, hűtő/fagyasztó riasztáshoz vagy fűtési körhöz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/tee501/",
+     "t": "ESPHome – TEE501 Temperature Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E033",
+   "name": "EKTF2232 touch controller",
+   "chip": "EKTF2232",
+   "vendor": "ELAN Microelectronics",
+   "category": "display-audio-other",
+   "q": [
+    "touch"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "ektf2232",
+    "domain": "touchscreen",
+    "doc": "https://esphome.io/components/touchscreen/ektf2232/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Touch controller of the Inkplate 6 Plus e-paper board, read over I²C.",
+     "hu": "Az Inkplate 6 Plus e-papír panel érintésvezérlője, I²C-n olvasható."
+    },
+    "use": {
+     "en": "Touch input for an LVGL control panel to switch lights, scenes and climate in Home Assistant.",
+     "hu": "Érintéses bevitel LVGL-es vezérlőpanelhez, amellyel a Home Assistantban fényeket, jeleneteket és klímát kapcsolsz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/touchscreen/ektf2232/",
+     "t": "ESPHome – EKTF2232 Touchscreen Controller",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E034",
+   "name": "EMC2101 fan controller",
+   "chip": "EMC2101",
+   "vendor": "Microchip",
+   "category": "measurement-bus",
+   "q": [
+    "temperature",
+    "rpm",
+    "pwm-out"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x4C"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "emc2101",
+    "domain": "emc2101",
+    "doc": "https://esphome.io/components/emc2101/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Fan controller with PWM or DAC output, a tachometer input and internal/external temperature sensing.",
+     "hu": "Ventilátorvezérlő PWM- vagy DAC-kimenettel, fordulatszám-bemenettel és belső/külső hőmérsékletméréssel."
+    },
+    "use": {
+     "en": "Temperature-driven cooling for a rack, network cabinet or 3D printer enclosure.",
+     "hu": "Hőmérsékletfüggő hűtés rackhez, hálózati szekrényhez vagy 3D-nyomtató házához."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/emc2101/",
+     "t": "ESPHome – EMC2101 Fan Controller and Temperature sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E035",
+   "name": "ENS210",
+   "chip": "ENS210",
+   "vendor": "ScioSense",
+   "category": "temp-humidity",
+   "q": [
+    "temperature",
+    "humidity"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "ens210",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/ens210/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Compact high-accuracy relative humidity and temperature sensor on I²C.",
+     "hu": "Kompakt, nagy pontosságú relatív páratartalom- és hőmérséklet-érzékelő I²C-n."
+    },
+    "use": {
+     "en": "Room or greenhouse temperature and humidity for climate automations and mould alerts.",
+     "hu": "Szoba- vagy üvegházi hőmérséklet és páratartalom klímaautomatizmusokhoz és penészriasztáshoz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/ens210/",
+     "t": "ESPHome – ENS210 Temperature+Humidity Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E036",
+   "name": "ES7210",
+   "chip": "ES7210",
+   "vendor": "Everest Semiconductor",
+   "category": "display-audio-other",
+   "q": [
+    "audio-in"
+   ],
+   "bus": [
+    "i2c",
+    "i2s"
+   ],
+   "addresses": [
+    "0x40"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "es7210",
+    "domain": "audio_adc",
+    "doc": "https://esphome.io/components/audio_adc/es7210/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Four-channel audio ADC that digitises microphone signals and hands them to the ESP32 over I²S, with gain set over I²C.",
+     "hu": "Négycsatornás hang-A/D átalakító: a mikrofonjeleket digitalizálja és I²S-en adja az ESP32-nek, az erősítést I²C-n állítod."
+    },
+    "use": {
+     "en": "Multi-microphone input for a local voice assistant satellite or wake-word device.",
+     "hu": "Többmikrofonos bemenet helyi hangasszisztens-szatellithez vagy ébresztőszó-figyelőhöz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/audio_adc/es7210/",
+     "t": "ESPHome – ES7210",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E037",
+   "name": "ES7243",
+   "chip": "ES7243",
+   "vendor": "Everest Semiconductor",
+   "category": "display-audio-other",
+   "q": [
+    "audio-in"
+   ],
+   "bus": [
+    "i2c",
+    "i2s"
+   ],
+   "addresses": [
+    "0x13"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "es7243",
+    "domain": "audio_adc",
+    "doc": "https://esphome.io/components/audio_adc/es7243/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Stereo audio ADC for microphone input; ESPHome configures it over I²C and reads the audio stream over I²S.",
+     "hu": "Sztereó hang-A/D átalakító mikrofonbemenethez; az ESPHome I²C-n konfigurálja, a hangot I²S-en olvassa."
+    },
+    "use": {
+     "en": "Microphone front end for voice control on audio dev boards that carry this chip.",
+     "hu": "Mikrofon-előfokozat hangvezérléshez olyan audiós fejlesztőpaneleken, amelyeken ez a chip van."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/audio_adc/es7243/",
+     "t": "ESPHome – ES7243",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E038",
+   "name": "ES7243E",
+   "chip": "ES7243E",
+   "vendor": "Everest Semiconductor",
+   "category": "display-audio-other",
+   "q": [
+    "audio-in"
+   ],
+   "bus": [
+    "i2c",
+    "i2s"
+   ],
+   "addresses": [
+    "0x10"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "es7243e",
+    "domain": "audio_adc",
+    "doc": "https://esphome.io/components/audio_adc/es7243e/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Audio ADC variant with its own ESPHome platform, used to bring analogue microphones into the I²S microphone pipeline.",
+     "hu": "Saját ESPHome-platformmal rendelkező hang-A/D változat, amely analóg mikrofonokat illeszt az I²S-mikrofonláncba."
+    },
+    "use": {
+     "en": "Voice-assistant microphone input on boards built around the ES7243E.",
+     "hu": "Hangasszisztens-mikrofonbemenet ES7243E-re épülő paneleken."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/audio_adc/es7243e/",
+     "t": "ESPHome – ES7243E",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E039",
+   "name": "ES8156",
+   "chip": "ES8156",
+   "vendor": "Everest Semiconductor",
+   "category": "display-audio-other",
+   "q": [
+    "audio-out"
+   ],
+   "bus": [
+    "i2c",
+    "i2s"
+   ],
+   "addresses": [
+    "0x18"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "es8156",
+    "domain": "audio_dac",
+    "doc": "https://esphome.io/components/audio_dac/es8156/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Low-power mono audio codec used as a DAC for speaker and media-player output.",
+     "hu": "Kis fogyasztású monó hangkodek, DAC-ként szolgál hangszóró- és médialejátszó-kimenethez."
+    },
+    "use": {
+     "en": "Small speaker output for notifications, TTS or a compact media player.",
+     "hu": "Kis hangszórókimenet értesítésekhez, szövegfelolvasáshoz vagy kompakt médialejátszóhoz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/audio_dac/es8156/",
+     "t": "ESPHome – ES8156",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E040",
+   "name": "ES8311",
+   "chip": "ES8311",
+   "vendor": "Everest Semiconductor",
+   "category": "display-audio-other",
+   "q": [
+    "audio-out"
+   ],
+   "bus": [
+    "i2c",
+    "i2s"
+   ],
+   "addresses": [
+    "0x18"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "es8311",
+    "domain": "audio_dac",
+    "doc": "https://esphome.io/components/audio_dac/es8311/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Low-power mono audio codec found on many ESP32-S3 audio and display boards; ESPHome drives its DAC for playback.",
+     "hu": "Sok ESP32-S3-as audio- és kijelzős panelen megtalálható, kis fogyasztású monó hangkodek; az ESPHome a DAC-ját hajtja lejátszáshoz."
+    },
+    "use": {
+     "en": "Voice-assistant replies and announcements through the board's speaker.",
+     "hu": "Hangasszisztens-válaszok és bemondások a panel hangszóróján."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/audio_dac/es8311/",
+     "t": "ESPHome – ES8311",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E041",
+   "name": "ES8388",
+   "chip": "ES8388",
+   "vendor": "Everest Semiconductor",
+   "category": "display-audio-other",
+   "q": [
+    "audio-out"
+   ],
+   "bus": [
+    "i2c",
+    "i2s"
+   ],
+   "addresses": [
+    "0x10"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "es8388",
+    "domain": "audio_dac",
+    "doc": "https://esphome.io/components/audio_dac/es8388/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Stereo low-power audio codec; ESPHome uses its two-channel DAC output for speaker and media-player playback.",
+     "hu": "Sztereó, kis fogyasztású hangkodek; az ESPHome a kétcsatornás DAC-kimenetét használja hangszóróhoz és médialejátszóhoz."
+    },
+    "use": {
+     "en": "Stereo media player or audio announcements on ESP32 audio kits.",
+     "hu": "Sztereó médialejátszó vagy hangos bemondások ESP32-es audiókészleteken."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/audio_dac/es8388/",
+     "t": "ESPHome – ES8388",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E042",
+   "name": "ES9038Q2M (Katana-compatible DAC board)",
+   "chip": "ES9038Q2M",
+   "vendor": "ESS Technology",
+   "category": "display-audio-other",
+   "q": [
+    "audio-out"
+   ],
+   "bus": [
+    "i2c",
+    "i2s"
+   ],
+   "addresses": [
+    "0x30"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "es9038q2m_katana",
+    "domain": "audio_dac",
+    "doc": "https://esphome.io/components/audio_dac/es9038q2m_katana/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "High-end stereo DAC supported on boards that expose it through an Allo Katana-compatible I²C control interface; audio arrives over I²S.",
+     "hu": "Igényes sztereó DAC, olyan paneleken támogatott, amelyek Allo Katana-kompatibilis I²C-vezérlőfelületen érik el; a hang I²S-en érkezik."
+    },
+    "use": {
+     "en": "Hi-fi network audio player streaming music from Home Assistant.",
+     "hu": "Hi-fi hálózati lejátszó, amely a Home Assistantból streamelt zenét szól."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/audio_dac/es9038q2m_katana/",
+     "t": "ESPHome – ES9038Q2M Katana",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E043",
+   "name": "FT5x06 touch controller",
+   "chip": "FT5x06",
+   "vendor": "FocalTech",
+   "category": "display-audio-other",
+   "q": [
+    "touch"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "ft5x06",
+    "domain": "touchscreen",
+    "doc": "https://esphome.io/components/touchscreen/ft5x06/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Widely used capacitive multi-touch controller family read over I²C, e.g. in the SenseCAP Indicator.",
+     "hu": "Elterjedt kapacitív többujjas érintésvezérlő-család I²C-n, például a SenseCAP Indicatorban."
+    },
+    "use": {
+     "en": "Touch input for an LVGL control panel to switch lights, scenes and climate in Home Assistant.",
+     "hu": "Érintéses bevitel LVGL-es vezérlőpanelhez, amellyel a Home Assistantban fényeket, jeleneteket és klímát kapcsolsz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/touchscreen/ft5x06/",
+     "t": "ESPHome – FT5X06 Touch Screen Controller",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E044",
+   "name": "FT63x6 touch controller",
+   "chip": "FT63x6",
+   "vendor": "FocalTech",
+   "category": "display-audio-other",
+   "q": [
+    "touch"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "ft63x6",
+    "domain": "touchscreen",
+    "doc": "https://esphome.io/components/touchscreen/ft63x6/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Capacitive touch controller documented for the WT32-SC01 display board, read over I²C.",
+     "hu": "Kapacitív érintésvezérlő, a WT32-SC01 kijelzős panelhez dokumentálva, I²C-n."
+    },
+    "use": {
+     "en": "Touch input for an LVGL control panel to switch lights, scenes and climate in Home Assistant.",
+     "hu": "Érintéses bevitel LVGL-es vezérlőpanelhez, amellyel a Home Assistantban fényeket, jeleneteket és klímát kapcsolsz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/touchscreen/ft63x6/",
+     "t": "ESPHome – FT63X6 Touchscreen Controller",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E045",
+   "name": "GL-R01 ToF LiDAR",
+   "chip": "GL-R01",
+   "vendor": null,
+   "category": "presence-distance",
+   "q": [
+    "distance"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x74"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "gl_r01_i2c",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/gl_r01/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Mini time-of-flight laser ranging sensor read over I²C (default address 0x74).",
+     "hu": "Mini repülésiidő-alapú lézeres távolságmérő I²C-n (alapcím 0x74)."
+    },
+    "use": {
+     "en": "Short-range distance or object-presence checks, e.g. parking aid.",
+     "hu": "Rövid távú távolság- vagy tárgyjelenlét-ellenőrzés, például parkolássegéd."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/gl_r01/",
+     "t": "ESPHome – GL-R01 I²C - Time Of Flight Mini LiDAR Laser Ranging Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E046",
+   "name": "Goermicro SPA06-003",
+   "chip": "SPA06-003",
+   "vendor": "Goermicro",
+   "category": "temp-humidity",
+   "q": [
+    "pressure",
+    "temperature"
+   ],
+   "bus": [
+    "i2c",
+    "spi"
+   ],
+   "addresses": [
+    "0x77",
+    "0x76"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "spa06_i2c",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/spa06/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Barometric pressure and temperature sensor usable over I²C or SPI.",
+     "hu": "Légnyomás- és hőmérséklet-érzékelő I²C-n vagy SPI-n."
+    },
+    "use": {
+     "en": "Barometric pressure trend for a home weather station.",
+     "hu": "Légnyomástrend otthoni időjárás-állomáshoz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/spa06/",
+     "t": "ESPHome – SPA06-003 Temperature+Pressure Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E047",
+   "name": "GP8403 / GP8413 2-channel DAC",
+   "chip": "GP8403",
+   "vendor": null,
+   "category": "measurement-bus",
+   "q": [
+    "pwm-out"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "gp8403",
+    "domain": "gp8403",
+    "doc": "https://esphome.io/components/output/gp8403/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Two-channel DAC output modules on I²C: GP8403 (12-bit) and GP8413 (15-bit); the output range is configured as 5 V or 10 V.",
+     "hu": "Kétcsatornás DAC-kimeneti modulok I²C-n: GP8403 (12 bites) és GP8413 (15 bites); a kimeneti tartomány 5 V-ra vagy 10 V-ra állítható."
+    },
+    "use": {
+     "en": "Analog speed control of EC fans or 0–10 V LED dimmers.",
+     "hu": "EC-ventilátorok vagy 0–10 V-os LED-dimmerek analóg szabályzása."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/output/gp8403/",
+     "t": "ESPHome – GP8403 Component",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E048",
+   "name": "Grove TB6612FNG motor driver",
+   "chip": "TB6612FNG",
+   "vendor": "Seeed Studio",
+   "category": "garden-water",
+   "q": [
+    "position-output"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x14"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "grove_tb6612fng",
+    "domain": "grove_tb6612fng",
+    "doc": "https://esphome.io/components/grove_tb6612fng/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Grove I²C motor driver board around the Toshiba TB6612FNG; ESPHome currently implements DC motor control (direction and speed).",
+     "hu": "A Toshiba TB6612FNG-re épülő Grove I²C-s motormeghajtó panel; az ESPHome jelenleg az egyenáramú motorvezérlést (irány és sebesség) valósítja meg."
+    },
+    "use": {
+     "en": "Motorised blinds, a small pump or a cat-feeder mechanism.",
+     "hu": "Motoros redőny, kis szivattyú vagy macskaetető-mechanika."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/grove_tb6612fng/",
+     "t": "ESPHome – Grove TB6612FNG Motor Drive",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E049",
+   "name": "GSL3670 / GSL3680 touch controller",
+   "chip": "GSL3670",
+   "vendor": "Silead",
+   "category": "display-audio-other",
+   "q": [
+    "touch"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "gsl3670",
+    "domain": "touchscreen",
+    "doc": "https://esphome.io/components/touchscreen/gsl3670/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Capacitive controller for larger touch panels, e.g. the Seeed reTerminal D1001 and Guition JC8012P4A1 (ESP32-P4).",
+     "hu": "Kapacitív vezérlő nagyobb érintőpanelekhez, például a Seeed reTerminal D1001-hez és a Guition JC8012P4A1-hez (ESP32-P4)."
+    },
+    "use": {
+     "en": "Touch input for an LVGL control panel to switch lights, scenes and climate in Home Assistant.",
+     "hu": "Érintéses bevitel LVGL-es vezérlőpanelhez, amellyel a Home Assistantban fényeket, jeleneteket és klímát kapcsolsz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/touchscreen/gsl3670/",
+     "t": "ESPHome – GSL3670 Touch Screen Controller",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E050",
+   "name": "GT911 touch controller",
+   "chip": "GT911",
+   "vendor": "Goodix",
+   "category": "display-audio-other",
+   "q": [
+    "touch"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "gt911",
+    "domain": "touchscreen",
+    "doc": "https://esphome.io/components/touchscreen/gt911/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Very common 5-point capacitive touch controller on 4–7\" ESP32 display boards, read over I²C.",
+     "hu": "Nagyon gyakori 5 pontos kapacitív érintésvezérlő 4–7\"-es ESP32-es kijelzős paneleken, I²C-n."
+    },
+    "use": {
+     "en": "Touch input for an LVGL control panel to switch lights, scenes and climate in Home Assistant.",
+     "hu": "Érintéses bevitel LVGL-es vezérlőpanelhez, amellyel a Home Assistantban fényeket, jeleneteket és klímát kapcsolsz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/touchscreen/gt911/",
+     "t": "ESPHome – gt911 Touch Screen Controller",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E051",
+   "name": "HD44780 character LCD (direct or PCF8574 backpack)",
+   "chip": "HD44780",
+   "vendor": null,
+   "category": "display-audio-other",
+   "q": [
+    "display"
+   ],
+   "bus": [
+    "i2c",
+    "gpio"
+   ],
+   "addresses": [
+    "0x3F",
+    "0x27"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "lcd_pcf8574",
+    "domain": "display",
+    "doc": "https://esphome.io/components/display/lcd_display/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Classic character LCD (typically 16×2 or 20×4) driven either directly from GPIO (lcd_gpio) or through a PCF8574 I²C backpack (lcd_pcf8574).",
+     "hu": "Klasszikus karakteres LCD (jellemzően 16×2 vagy 20×4), közvetlenül GPIO-ról (lcd_gpio) vagy PCF8574-es I²C-illesztőn át (lcd_pcf8574) hajtva."
+    },
+    "use": {
+     "en": "Simple status panel near a heating system or 3D printer.",
+     "hu": "Egyszerű állapotkijelző a fűtésrendszer vagy a 3D-nyomtató mellett."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/display/lcd_display/",
+     "t": "ESPHome – Character-Based LCD Display",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E052",
+   "name": "HDC2010",
+   "chip": "HDC2010",
+   "vendor": "Texas Instruments",
+   "category": "temp-humidity",
+   "q": [
+    "temperature",
+    "humidity"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "hdc2010",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/hdc2010/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Low-power, high-precision humidity and temperature sensor in a tiny package, read over I²C.",
+     "hu": "Kis fogyasztású, nagy pontosságú páratartalom- és hőmérséklet-érzékelő apró tokban, I²C-n."
+    },
+    "use": {
+     "en": "Battery-powered room climate sensor.",
+     "hu": "Elemes szobai klímaérzékelő."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/hdc2010/",
+     "t": "ESPHome – HDC2010 High Precision Temperature and Humidity Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E053",
+   "name": "HDC2080",
+   "chip": "HDC2080",
+   "vendor": "Texas Instruments",
+   "category": "temp-humidity",
+   "q": [
+    "temperature",
+    "humidity"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x40"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "hdc2080",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/hdc2080/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Low-power humidity and temperature sensor on I²C; ESPHome does not currently use its built-in heater.",
+     "hu": "Kis fogyasztású páratartalom- és hőmérséklet-érzékelő I²C-n; az ESPHome jelenleg nem használja a beépített fűtőelemét."
+    },
+    "use": {
+     "en": "Room or greenhouse temperature and humidity for climate automations and mould alerts.",
+     "hu": "Szoba- vagy üvegházi hőmérséklet és páratartalom klímaautomatizmusokhoz és penészriasztáshoz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/hdc2080/",
+     "t": "ESPHome – HDC2080 Temperature+Humidity Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E054",
+   "name": "HDC3020 / HDC3021 / HDC3022",
+   "chip": "HDC302x",
+   "vendor": "Texas Instruments",
+   "category": "temp-humidity",
+   "q": [
+    "temperature",
+    "humidity"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x44",
+    "0x45",
+    "0x46",
+    "0x47"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "hdc302x",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/hdc302x/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Precision humidity and temperature sensors; HDC3020 open cavity, HDC3021 with removable tape, HDC3022 with a permanent IP67 PTFE filter.",
+     "hu": "Precíziós páratartalom- és hőmérséklet-érzékelők: HDC3020 nyitott üreggel, HDC3021 eltávolítható védőszalaggal, HDC3022 állandó IP67-es PTFE-szűrővel."
+    },
+    "use": {
+     "en": "Bathroom or cellar humidity where condensation and dust are an issue.",
+     "hu": "Fürdőszobai vagy pincei páratartalom-mérés, ahol a kondenzáció és a por gond."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/hdc302x/",
+     "t": "ESPHome – HDC302x Temperature and Humidity Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E055",
+   "name": "HLK-FM225 / FM223 face recognition module",
+   "chip": "HLK-FM22x",
+   "vendor": "Hi-Link",
+   "category": "presence-distance",
+   "q": [
+    "presence-static"
+   ],
+   "bus": [
+    "uart"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "hlk_fm22x",
+    "domain": "hlk_fm22x",
+    "doc": "https://esphome.io/components/hlk_fm22x/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Face recognition module that enrols and matches faces itself and reports results over UART (115200 baud by default).",
+     "hu": "Arcfelismerő modul, amely maga végzi az arcok rögzítését és egyeztetését, az eredményt UART-on (alapból 115200 baud) jelenti."
+    },
+    "use": {
+     "en": "Face-unlock for a door or personalised greetings at the entrance.",
+     "hu": "Arcalapú ajtónyitás vagy személyre szabott üdvözlés a bejáratnál."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/hlk_fm22x/",
+     "t": "ESPHome – HLK-FM22x Face Recognition Module",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E056",
+   "name": "HLK-LD2410S presence radar",
+   "chip": "LD2410S",
+   "vendor": "Hi-Link",
+   "category": "presence-distance",
+   "q": [
+    "presence-static",
+    "motion",
+    "distance"
+   ],
+   "bus": [
+    "uart"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "ld2410s",
+    "domain": "ld2410s",
+    "doc": "https://esphome.io/components/sensor/ld2410s/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Low-power member of the LD2410 radar family reporting presence and target distance over UART; gates are 0.7 m wide.",
+     "hu": "Az LD2410 radarcsalád kis fogyasztású tagja, UART-on jelenlétet és céltávolságot jelent; a zónák 0,7 m szélesek."
+    },
+    "use": {
+     "en": "Battery-friendly room presence sensing.",
+     "hu": "Akkumulátorkímélő jelenlét-érzékelés helyiségekben."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/ld2410s/",
+     "t": "ESPHome – LD2410S Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E057",
+   "name": "HLK-LD2460 tracking radar",
+   "chip": "LD2460",
+   "vendor": "Hi-Link",
+   "category": "presence-distance",
+   "q": [
+    "target-tracking",
+    "presence-static",
+    "distance"
+   ],
+   "bus": [
+    "uart"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "ld2460",
+    "domain": "ld2460",
+    "doc": "https://esphome.io/components/sensor/ld2460/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "24 GHz multi-target tracking radar that follows up to five moving people, reporting position, distance and angle over UART.",
+     "hu": "24 GHz-es többcélos követőradar, amely legfeljebb öt mozgó személyt követ, és UART-on jelenti a helyzetüket, távolságukat és szögüket."
+    },
+    "use": {
+     "en": "Zone-based automations, e.g. lights for the sofa vs. the dining table.",
+     "hu": "Zónaalapú automatizmusok, például külön fény a kanapéhoz és az étkezőasztalhoz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/ld2460/",
+     "t": "ESPHome – LD2460 Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E058",
+   "name": "HLK-LD6002B 3D presence radar",
+   "chip": "LD6002B",
+   "vendor": "Hi-Link",
+   "category": "presence-distance",
+   "q": [
+    "target-tracking",
+    "presence-static"
+   ],
+   "bus": [
+    "uart"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "ld6002b",
+    "domain": "ld6002b",
+    "doc": "https://esphome.io/components/sensor/ld6002b/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "60 GHz 3D presence radar that tracks up to three people with X/Y/Z positions over UART (about 6 m detection distance).",
+     "hu": "60 GHz-es 3D jelenlétradar, amely legfeljebb három személyt követ X/Y/Z koordinátákkal, UART-on (kb. 6 m érzékelési távolság)."
+    },
+    "use": {
+     "en": "Ceiling-mounted occupancy with per-area zones.",
+     "hu": "Mennyezetre szerelt foglaltságérzékelés területenkénti zónákkal."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/ld6002b/",
+     "t": "ESPHome – LD6002B 3D Presence Radar",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E059",
+   "name": "HLK-LD6004 3D presence radar",
+   "chip": "LD6004",
+   "vendor": "Hi-Link",
+   "category": "presence-distance",
+   "q": [
+    "target-tracking",
+    "presence-static"
+   ],
+   "bus": [
+    "uart",
+    "gpio"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "ld6004",
+    "domain": "ld6004",
+    "doc": "https://esphome.io/components/sensor/ld6004/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "60 GHz 3D presence radar tracking up to three people (X/Y/Z) over UART, detecting moving people up to about 6 m.",
+     "hu": "60 GHz-es 3D jelenlétradar, amely UART-on legfeljebb három személyt követ (X/Y/Z), és kb. 6 m-ig érzékeli a mozgó embereket."
+    },
+    "use": {
+     "en": "Room-level presence with zones for lights and climate.",
+     "hu": "Helyiségszintű jelenlét zónákkal világításhoz és klímához."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/ld6004/",
+     "t": "ESPHome – LD6004 3D Presence Radar",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E060",
+   "name": "Honeywell ABP pressure sensor (SPI)",
+   "chip": "ABP series",
+   "vendor": "Honeywell",
+   "category": "temp-humidity",
+   "q": [
+    "pressure",
+    "temperature"
+   ],
+   "bus": [
+    "spi"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "honeywellabp",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/honeywellabp/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Board-mount pressure sensors with SPI output; range and units depend on the ordered part.",
+     "hu": "Panelre szerelhető nyomásérzékelők SPI-kimenettel; a tartomány és a mértékegység a rendelt típustól függ."
+    },
+    "use": {
+     "en": "Water pressure in a pump system or air pressure in a duct.",
+     "hu": "Víznyomás szivattyús rendszerben vagy légnyomás légcsatornában."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/honeywellabp/",
+     "t": "ESPHome – Honeywell ABP Pressure Sensors",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E061",
+   "name": "Honeywell ABP2 pressure sensor (I²C)",
+   "chip": "ABP2 series",
+   "vendor": "Honeywell",
+   "category": "temp-humidity",
+   "q": [
+    "pressure",
+    "temperature"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "honeywellabp2_i2c",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/honeywellabp2_i2c/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Second-generation ABP board-mount pressure sensors read over I²C; minimum and maximum pressure must match the part.",
+     "hu": "Második generációs, panelre szerelhető ABP nyomásérzékelők I²C-n; a minimális és maximális nyomást a típushoz kell igazítani."
+    },
+    "use": {
+     "en": "Tank level via hydrostatic pressure or HVAC duct pressure.",
+     "hu": "Tartályszint hidrosztatikus nyomásból vagy légcsatornanyomás."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/honeywellabp2_i2c/",
+     "t": "ESPHome – Honeywell ABP 2 Pressure Sensors",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E062",
+   "name": "Honeywell HumidIcon HIH (I²C)",
+   "chip": "HIH series (I²C)",
+   "vendor": "Honeywell",
+   "category": "temp-humidity",
+   "q": [
+    "temperature",
+    "humidity"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "honeywell_hih_i2c",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/honeywell_hih_i2c/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Industrial-grade humidity and temperature sensors of the HumidIcon series with I²C output.",
+     "hu": "A HumidIcon sorozat ipari minőségű, I²C-kimenetű páratartalom- és hőmérséklet-érzékelői."
+    },
+    "use": {
+     "en": "Reliable humidity control in a workshop, server room or terrarium.",
+     "hu": "Megbízható páratartalom-szabályozás műhelyben, szerverszobában vagy terráriumban."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/honeywell_hih_i2c/",
+     "t": "ESPHome – Honeywell HumidIcon (I2C HIH series) Temperature & Humidity Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E063",
+   "name": "HT16K33 character display",
+   "chip": "HT16K33",
+   "vendor": "Holtek",
+   "category": "display-audio-other",
+   "q": [
+    "display"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x70"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "ht16k33_char",
+    "domain": "display",
+    "doc": "https://esphome.io/components/display/ht16k33_char/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "LED matrix driver chip used on 14-segment alphanumeric display backpacks; ESPHome's platform handles displays wired as characters.",
+     "hu": "LED-mátrix-meghajtó chip, 14 szegmenses alfanumerikus kijelzőpaneleken; az ESPHome-platform a karakterként bekötött kijelzőket kezeli."
+    },
+    "use": {
+     "en": "A short text or clock readout, e.g. room temperature or the next bin day.",
+     "hu": "Rövid szöveg vagy óra kijelzése, például szobahőmérséklet vagy a következő kukaürítés napja."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/display/ht16k33_char/",
+     "t": "ESPHome – HT16K33 Character Display",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E064",
+   "name": "HTU31D",
+   "chip": "HTU31D",
+   "vendor": "TE Connectivity",
+   "category": "temp-humidity",
+   "q": [
+    "temperature",
+    "humidity"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "htu31d",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/htu31d/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Digital relative humidity and temperature sensor on I²C.",
+     "hu": "Digitális relatív páratartalom- és hőmérséklet-érzékelő I²C-n."
+    },
+    "use": {
+     "en": "Room or greenhouse temperature and humidity for climate automations and mould alerts.",
+     "hu": "Szoba- vagy üvegházi hőmérséklet és páratartalom klímaautomatizmusokhoz és penészriasztáshoz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/htu31d/",
+     "t": "ESPHome – HTU31D Temperature & Humidity Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E065",
+   "name": "HUB75 RGB LED matrix panel",
+   "chip": null,
+   "vendor": null,
+   "category": "display-audio-other",
+   "q": [
+    "display"
+   ],
+   "bus": [
+    "gpio"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "hub75",
+    "domain": "display",
+    "doc": "https://esphome.io/components/display/hub75/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Parallel-interface RGB LED matrix panels (e.g. 64×32, 64×64) driven with DMA; not supported on ESP32-C2/C3/H2.",
+     "hu": "Párhuzamos interfészű RGB LED-mátrix panelek (pl. 64×32, 64×64) DMA-s meghajtással; ESP32-C2/C3/H2-n nem támogatott."
+    },
+    "use": {
+     "en": "Large colourful wall clock, scoreboard or notification board.",
+     "hu": "Nagy, színes fali óra, eredményjelző vagy értesítőtábla."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/display/hub75/",
+     "t": "ESPHome – HUB75 RGB LED Matrix Display",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E066",
+   "name": "ICNT86 touch controller",
+   "chip": "ICNT86",
+   "vendor": null,
+   "category": "display-audio-other",
+   "q": [
+    "touch"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x48"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "icnt86",
+    "domain": "touchscreen",
+    "doc": "https://esphome.io/components/touchscreen/icnt86/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Capacitive touch controller used for example on the Waveshare Touch HAT for e-Paper.",
+     "hu": "Kapacitív érintésvezérlő, például a Waveshare e-Paper érintős HAT-en."
+    },
+    "use": {
+     "en": "Touch input for an LVGL control panel to switch lights, scenes and climate in Home Assistant.",
+     "hu": "Érintéses bevitel LVGL-es vezérlőpanelhez, amellyel a Home Assistantban fényeket, jeleneteket és klímát kapcsolsz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/touchscreen/icnt86/",
+     "t": "ESPHome – ICNT86 Touch Screen Controller",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E067",
+   "name": "IST HYT271",
+   "chip": "HYT271",
+   "vendor": "IST (Innovative Sensor Technology)",
+   "category": "temp-humidity",
+   "q": [
+    "temperature",
+    "humidity"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "hyt271",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/hyt271/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Calibrated humidity and temperature module with I²C output.",
+     "hu": "Kalibrált páratartalom- és hőmérsékletmodul I²C-kimenettel."
+    },
+    "use": {
+     "en": "Room or greenhouse temperature and humidity for climate automations and mould alerts.",
+     "hu": "Szoba- vagy üvegházi hőmérséklet és páratartalom klímaautomatizmusokhoz és penészriasztáshoz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/hyt271/",
+     "t": "ESPHome – HYT271 Temperature & Humidity Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E068",
+   "name": "IT8951 e-paper controller",
+   "chip": "IT8951",
+   "vendor": "ITE Tech",
+   "category": "display-audio-other",
+   "q": [
+    "display"
+   ],
+   "bus": [
+    "spi"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "it8951",
+    "domain": "display",
+    "doc": "https://esphome.io/components/display/it8951/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "E-paper timing controller used on large panels (4.7\" and up) with 16 grey levels and fast partial refresh; needs MOSI and MISO.",
+     "hu": "E-papír-vezérlő nagy (4,7\"-es és nagyobb) panelekhez 16 szürkeárnyalattal és gyors részleges frissítéssel; MOSI és MISO is kell hozzá."
+    },
+    "use": {
+     "en": "Wall-mounted low-power dashboard showing weather, calendar and sensor values.",
+     "hu": "Falra szerelt, kis fogyasztású műszerfal időjárással, naptárral és érzékelőértékekkel."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/display/it8951/",
+     "t": "ESPHome – IT8951 E-Paper Display",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E069",
+   "name": "LM75B",
+   "chip": "LM75B",
+   "vendor": "NXP",
+   "category": "temp-humidity",
+   "q": [
+    "temperature"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x48"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "lm75b",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/lm75b/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Classic digital temperature-to-I²C converter with a configurable over-temperature output.",
+     "hu": "Klasszikus digitális hőmérséklet–I²C átalakító állítható túlmelegedés-kimenettel."
+    },
+    "use": {
+     "en": "Enclosure or electronics cabinet temperature monitoring.",
+     "hu": "Ház- vagy elektronikai szekrény hőmérsékletének figyelése."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/lm75b/",
+     "t": "ESPHome – LM75B Temperature Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E070",
+   "name": "LP5562",
+   "chip": "LP5562",
+   "vendor": "Texas Instruments",
+   "category": "display-audio-other",
+   "q": [
+    "led-light",
+    "pwm-out"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x30"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "lp5562",
+    "domain": "lp5562",
+    "doc": "https://esphome.io/components/output/lp5562/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Four-channel (RGBW) LED driver on I²C with per-channel PWM outputs.",
+     "hu": "Négycsatornás (RGBW) LED-meghajtó I²C-n, csatornánkénti PWM-kimenettel."
+    },
+    "use": {
+     "en": "Small RGBW status or accent lighting.",
+     "hu": "Kis RGBW állapot- vagy hangulatvilágítás."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/output/lp5562/",
+     "t": "ESPHome – LP5562",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E071",
+   "name": "LPS22HB / LPS22HH / LPS22DF",
+   "chip": "LPS22",
+   "vendor": "STMicroelectronics",
+   "category": "temp-humidity",
+   "q": [
+    "pressure",
+    "temperature"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x5D",
+    "0x5C"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "lps22",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/lps22/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Compact MEMS barometric pressure sensors (LPS22HB, HH, DF) with temperature, on I²C.",
+     "hu": "Kompakt MEMS-légnyomásérzékelők (LPS22HB, HH, DF) hőmérséklettel, I²C-n."
+    },
+    "use": {
+     "en": "Local weather station pressure trend.",
+     "hu": "Helyi időjárás-állomás nyomástrendje."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/lps22/",
+     "t": "ESPHome – LPS22 Barometric Pressure Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E072",
+   "name": "M5Stack KMeterISO (K-type)",
+   "chip": null,
+   "vendor": "M5Stack",
+   "category": "temp-humidity",
+   "q": [
+    "temperature"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "kmeteriso",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/kmeteriso/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "K-type thermocouple unit with I²C output, measuring hot or cold probe temperatures.",
+     "hu": "K típusú hőelemes egység I²C-kimenettel, forró vagy hideg szondahőmérséklet méréséhez."
+    },
+    "use": {
+     "en": "Oven, smoker, kiln or boiler flue temperature.",
+     "hu": "Sütő, füstölő, kemence vagy kazánfüstcső hőmérséklete."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/kmeteriso/",
+     "t": "ESPHome – M5Stack KMeterISO I2C K-Type probe temperature sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E073",
+   "name": "M5Stack Unit 8Angle",
+   "chip": null,
+   "vendor": "M5Stack",
+   "category": "light-sound-controls",
+   "q": [
+    "rotation-input",
+    "digital-io",
+    "led-light"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x43"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "m5stack_8angle",
+    "domain": "m5stack_8angle",
+    "doc": "https://esphome.io/components/sensor/m5stack_8angle/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "I²C input unit with eight rotary knobs, one switch and nine individually driven RGB LEDs.",
+     "hu": "I²C-s beviteli egység nyolc forgatógombbal, egy kapcsolóval és kilenc egyenként vezérelhető RGB LED-del."
+    },
+    "use": {
+     "en": "Physical mixer-style panel to set dimmer levels, volumes or thermostat targets.",
+     "hu": "Keverőpult-szerű fizikai panel fényerő, hangerő vagy termosztát-célérték állításához."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/m5stack_8angle/",
+     "t": "ESPHome – M5Stack Unit 8 Angle",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E074",
+   "name": "M5Stack Unit-BLDC motor driver",
+   "chip": null,
+   "vendor": "M5Stack",
+   "category": "garden-water",
+   "q": [
+    "position-output",
+    "rpm"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x65"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "m5stack_unit_bldc",
+    "domain": "m5stack_unit_bldc",
+    "doc": "https://esphome.io/components/m5stack_unit_bldc/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Brushless DC motor driver unit with its own microcontroller; ESPHome sets mode, direction and speed over I²C.",
+     "hu": "Kefe nélküli egyenáramú motor meghajtóegysége saját mikrovezérlővel; az ESPHome I²C-n állítja a módot, az irányt és a sebességet."
+    },
+    "use": {
+     "en": "Quiet fan or small actuator controlled from Home Assistant.",
+     "hu": "Csendes ventilátor vagy kis beavatkozó a Home Assistantból vezérelve."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/m5stack_unit_bldc/",
+     "t": "ESPHome – M5Unit-BLDC",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E075",
+   "name": "MAX31856 thermocouple converter",
+   "chip": "MAX31856",
+   "vendor": "Analog Devices (Maxim)",
+   "category": "temp-humidity",
+   "q": [
+    "temperature"
+   ],
+   "bus": [
+    "spi"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "max31856",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/max31856/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Thermocouple-to-digital converter read over SPI.",
+     "hu": "Hőelem–digitális átalakító, SPI-n olvasható."
+    },
+    "use": {
+     "en": "High-temperature probes for ovens, kilns or heat exchangers.",
+     "hu": "Magas hőmérsékletű szondák sütőhöz, kemencéhez vagy hőcserélőhöz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/max31856/",
+     "t": "ESPHome – MAX31856 Thermocouple Temperature Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E076",
+   "name": "MAX31888",
+   "chip": "MAX31888",
+   "vendor": "Analog Devices",
+   "category": "temp-humidity",
+   "q": [
+    "temperature"
+   ],
+   "bus": [
+    "onewire"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "max31888",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/max31888/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Digital temperature sensor on the 1-Wire bus, set up like other 1-Wire devices with a bus address.",
+     "hu": "Digitális hőmérséklet-érzékelő 1-Wire buszon, a többi 1-Wire eszközhöz hasonlóan buszcímmel konfigurálható."
+    },
+    "use": {
+     "en": "Accurate temperature for a thermostat, fridge/freezer alarm or heating loop.",
+     "hu": "Pontos hőmérséklet termosztáthoz, hűtő/fagyasztó riasztáshoz vagy fűtési körhöz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/max31888/",
+     "t": "ESPHome – MAX31888 Temperature Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E077",
+   "name": "MAX6956",
+   "chip": "MAX6956",
+   "vendor": "Analog Devices (Maxim)",
+   "category": "measurement-bus",
+   "q": [
+    "digital-io",
+    "led-light"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x40"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "max6956",
+    "domain": "max6956",
+    "doc": "https://esphome.io/components/max6956/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "I²C I/O expander with 20 or 28 ports (package-dependent) that can also drive LEDs with constant current; address set by A0/A1.",
+     "hu": "I²C-s I/O-bővítő 20 vagy 28 porttal (tokozástól függően), amely LED-eket is tud állandó árammal hajtani; címét az A0/A1 lábak adják."
+    },
+    "use": {
+     "en": "Status LED panels or many digital inputs on one bus.",
+     "hu": "Állapot-LED-panelek vagy sok digitális bemenet egyetlen buszon."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/max6956/",
+     "t": "ESPHome – MAX6956 I/O Expander",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E078",
+   "name": "MAX7219 7-segment display",
+   "chip": "MAX7219",
+   "vendor": "Analog Devices (Maxim)",
+   "category": "display-audio-other",
+   "q": [
+    "display"
+   ],
+   "bus": [
+    "spi"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "max7219",
+    "domain": "display",
+    "doc": "https://esphome.io/components/display/max7219/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "LED driver for 8-digit 7-segment modules; this ESPHome platform covers the 7-segment wiring only.",
+     "hu": "LED-meghajtó 8 számjegyes 7 szegmenses modulokhoz; ez az ESPHome-platform csak a 7 szegmenses bekötést kezeli."
+    },
+    "use": {
+     "en": "Bright numeric readout such as a clock, counter or power reading.",
+     "hu": "Jól látható számkijelző, például óra, számláló vagy teljesítményérték."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/display/max7219/",
+     "t": "ESPHome – MAX7219 7-Segment Display",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E079",
+   "name": "MAX7219 dot-matrix display",
+   "chip": "MAX7219",
+   "vendor": "Analog Devices (Maxim)",
+   "category": "display-audio-other",
+   "q": [
+    "display"
+   ],
+   "bus": [
+    "spi"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "max7219digit",
+    "domain": "display",
+    "doc": "https://esphome.io/components/display/max7219digit/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Separate ESPHome platform for chained 8×8 LED matrix modules built on the MAX7219, with fonts, images and scrolling text.",
+     "hu": "Külön ESPHome-platform a MAX7219-re épülő, láncolt 8×8-as LED-mátrix modulokhoz, betűkészlettel, képekkel és futó szöveggel."
+    },
+    "use": {
+     "en": "Scrolling notification ticker or clock.",
+     "hu": "Futófényes értesítősáv vagy óra."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/display/max7219digit/",
+     "t": "ESPHome – MAX7219 Digit Display",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E080",
+   "name": "MaxBotix HRXL / XL MaxSonar WR",
+   "chip": "HRXL-MaxSonar-WR",
+   "vendor": "MaxBotix",
+   "category": "presence-distance",
+   "q": [
+    "distance"
+   ],
+   "bus": [
+    "uart"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "hrxl_maxsonar_wr",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/hrxl_maxsonar_wr/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Weather-resistant ultrasonic rangefinders with serial output, measuring roughly 30 cm up to 10 m depending on model.",
+     "hu": "Időjárásálló ultrahangos távolságmérők soros kimenettel, modelltől függően kb. 30 cm és 10 m között mérnek."
+    },
+    "use": {
+     "en": "Outdoor tank, snow depth or car presence measurement.",
+     "hu": "Kültéri tartály-, hómélység- vagy autójelenlét-mérés."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/hrxl_maxsonar_wr/",
+     "t": "ESPHome – HRXL/XL MaxSonar WR Series",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E081",
+   "name": "MCP23S08 / MCP23S17",
+   "chip": "MCP23S08 / MCP23S17",
+   "vendor": "Microchip",
+   "category": "measurement-bus",
+   "q": [
+    "digital-io"
+   ],
+   "bus": [
+    "spi"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "mcp23s17",
+    "domain": "mcp23s17",
+    "doc": "https://esphome.io/components/mcp23sxx/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "SPI versions of the MCP230xx expanders: 8 (MCP23S08) or 16 (MCP23S17) GPIOs with the same feature set as the I²C parts.",
+     "hu": "Az MCP230xx bővítők SPI-s változatai: 8 (MCP23S08) vagy 16 (MCP23S17) GPIO, ugyanazokkal a funkciókkal, mint az I²C-s típusok."
+    },
+    "use": {
+     "en": "Extra digital I/O where the I²C bus is busy or longer, faster wiring is needed.",
+     "hu": "Plusz digitális I/O, ha az I²C-busz foglalt, vagy gyorsabb, hosszabb vezetékezés kell."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/mcp23sxx/",
+     "t": "ESPHome – MCP23Sxx I/O Expander",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E082",
+   "name": "MCP2515 CAN controller",
+   "chip": "MCP2515",
+   "vendor": "Microchip",
+   "category": "measurement-bus",
+   "q": [],
+   "bus": [
+    "spi"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "mcp2515",
+    "domain": "canbus",
+    "doc": "https://esphome.io/components/canbus/mcp2515/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Stand-alone CAN bus controller on SPI that adds a CAN interface; ESPHome recommends the built-in esp32_can where the chip offers it.",
+     "hu": "Önálló CAN-busz-vezérlő SPI-n, amely CAN-interfészt ad; ahol a chipben van beépített vezérlő, az ESPHome az esp32_can használatát ajánlja."
+    },
+    "use": {
+     "en": "Reading heat pumps, solar batteries or vehicle data over CAN.",
+     "hu": "Hőszivattyúk, napelemes akkumulátorok vagy járműadatok olvasása CAN-en."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/canbus/mcp2515/",
+     "t": "ESPHome – MCP2515",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E083",
+   "name": "MCP4461 digital potentiometer",
+   "chip": "MCP4461",
+   "vendor": "Microchip",
+   "category": "measurement-bus",
+   "q": [
+    "pwm-out"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x2C"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "mcp4461",
+    "domain": "mcp4461",
+    "doc": "https://esphome.io/components/output/mcp4461/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Quad 8-bit digital potentiometer/rheostat on I²C exposed as output channels.",
+     "hu": "Négyszeres, 8 bites digitális potenciométer/reosztát I²C-n, kimeneti csatornákként."
+    },
+    "use": {
+     "en": "Replacing a manual potentiometer in an existing device, e.g. fan or amplifier level.",
+     "hu": "Kézi potméter kiváltása meglévő eszközben, például ventilátor- vagy erősítőszint."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/output/mcp4461/",
+     "t": "ESPHome – MCP4461 Component",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E084",
+   "name": "MCP4725 DAC",
+   "chip": "MCP4725",
+   "vendor": "Microchip",
+   "category": "measurement-bus",
+   "q": [
+    "pwm-out"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x60",
+    "0x61"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "mcp4725",
+    "domain": "output",
+    "doc": "https://esphome.io/components/output/mcp4725/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Single-channel 12-bit DAC on I²C that gives a true analog output on any board.",
+     "hu": "Egycsatornás, 12 bites DAC I²C-n, amely bármely panelen valódi analóg kimenetet ad."
+    },
+    "use": {
+     "en": "Analog setpoint for a pump controller or LED driver dimming input.",
+     "hu": "Analóg alapjel szivattyúvezérlőhöz vagy LED-tápegység dimmelő bemenetéhez."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/output/mcp4725/",
+     "t": "ESPHome – MCP4725 Output",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E085",
+   "name": "MCP4728 quad DAC",
+   "chip": "MCP4728",
+   "vendor": "Microchip",
+   "category": "measurement-bus",
+   "q": [
+    "pwm-out"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x60"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "mcp4728",
+    "domain": "mcp4728",
+    "doc": "https://esphome.io/components/output/mcp4728/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Four-channel 12-bit DAC on I²C; each channel is an ESPHome output.",
+     "hu": "Négycsatornás, 12 bites DAC I²C-n; minden csatorna egy ESPHome-kimenet."
+    },
+    "use": {
+     "en": "Several analog control voltages from one small module.",
+     "hu": "Több analóg vezérlőfeszültség egyetlen kis modulról."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/output/mcp4728/",
+     "t": "ESPHome – MCP4728 Component",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E086",
+   "name": "MCP47A1 DAC",
+   "chip": "MCP47A1",
+   "vendor": "Microchip",
+   "category": "measurement-bus",
+   "q": [
+    "pwm-out"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x2E",
+    "0x3E"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "mcp47a1",
+    "domain": "output",
+    "doc": "https://esphome.io/components/output/mcp47a1/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Single-channel 6-bit DAC on I²C for coarse analog output levels.",
+     "hu": "Egycsatornás, 6 bites DAC I²C-n durva analóg kimeneti szintekhez."
+    },
+    "use": {
+     "en": "Simple analog level control where fine resolution is not needed.",
+     "hu": "Egyszerű analóg szintállítás, ahol nincs szükség finom felbontásra."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/output/mcp47a1/",
+     "t": "ESPHome – MCP47A1 Output",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E087",
+   "name": "MCP9600 / MCP9601 thermocouple amplifier",
+   "chip": "MCP9600",
+   "vendor": "Microchip",
+   "category": "temp-humidity",
+   "q": [
+    "temperature"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x67"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "mcp9600",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/mcp9600/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Thermocouple EMF-to-temperature converter on I²C that reports both the probe temperature and the ambient (cold-junction) temperature.",
+     "hu": "Hőelem–hőmérséklet átalakító I²C-n, amely a szonda és a környezet (hidegpont) hőmérsékletét is jelenti."
+    },
+    "use": {
+     "en": "Smoker, pizza oven or boiler flue monitoring.",
+     "hu": "Füstölő, pizzakemence vagy kazánfüstcső figyelése."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/mcp9600/",
+     "t": "ESPHome – MCP9600 Thermocouple Amplifier",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E088",
+   "name": "MCP9808",
+   "chip": "MCP9808",
+   "vendor": "Microchip",
+   "category": "temp-humidity",
+   "q": [
+    "temperature"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x18"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "mcp9808",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/mcp9808/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Digital temperature sensor on I²C.",
+     "hu": "Digitális hőmérséklet-érzékelő I²C-n."
+    },
+    "use": {
+     "en": "Accurate temperature for a thermostat, fridge/freezer alarm or heating loop.",
+     "hu": "Pontos hőmérséklet termosztáthoz, hűtő/fagyasztó riasztáshoz vagy fűtési körhöz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/mcp9808/",
+     "t": "ESPHome – MCP9808 Temperature Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E089",
+   "name": "MPL3115A2",
+   "chip": "MPL3115A2",
+   "vendor": "NXP",
+   "category": "temp-humidity",
+   "q": [
+    "pressure",
+    "temperature"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x60"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "mpl3115a2",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/mpl3115a2/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Barometric pressure/altitude sensor with temperature on I²C.",
+     "hu": "Légnyomás-/magasságérzékelő hőmérséklettel, I²C-n."
+    },
+    "use": {
+     "en": "Barometric pressure trend for a home weather station.",
+     "hu": "Légnyomástrend otthoni időjárás-állomáshoz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/mpl3115a2/",
+     "t": "ESPHome – MPL3115A2 Barometric Pressure/Altitude/Temperature Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E090",
+   "name": "MS8607 PHT sensor",
+   "chip": "MS8607",
+   "vendor": "TE Connectivity",
+   "category": "temp-humidity",
+   "q": [
+    "pressure",
+    "temperature",
+    "humidity"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x76",
+    "0x40"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "ms8607",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/ms8607/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Combined pressure, humidity and temperature sensor that answers on two I²C addresses (0x76 for P/T, 0x40 for humidity).",
+     "hu": "Kombinált nyomás-, páratartalom- és hőmérséklet-érzékelő, amely két I²C-címen válaszol (0x76 nyomás/hőmérséklet, 0x40 páratartalom)."
+    },
+    "use": {
+     "en": "All-in-one indoor climate and weather trend sensor.",
+     "hu": "Egyben beltéri klíma- és időjárástrend-érzékelő."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/ms8607/",
+     "t": "ESPHome – MS8607 Temperature+Pressure+Humidity Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E091",
+   "name": "MY9231 / MY9291 LED driver",
+   "chip": "MY9231 / MY9291",
+   "vendor": "My-Semi",
+   "category": "display-audio-other",
+   "q": [
+    "led-light",
+    "pwm-out"
+   ],
+   "bus": [
+    "gpio"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "my9231",
+    "domain": "output",
+    "doc": "https://esphome.io/components/output/my9231/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Chainable smart-bulb LED drivers on two GPIO lines (DI, DCKI): MY9231 has 3 channels, MY9291 has 4.",
+     "hu": "Láncolható okosizzós LED-meghajtók két GPIO-vonalon (DI, DCKI): a MY9231 3, a MY9291 4 csatornás."
+    },
+    "use": {
+     "en": "Running reflashed smart bulbs locally in Home Assistant with full colour and white control.",
+     "hu": "Átflashelt okosizzók helyi vezérlése a Home Assistantból, teljes szín- és fehérszabályzással."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/output/my9231/",
+     "t": "ESPHome – MY9231/MY9291 LED driver",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E092",
+   "name": "Nextion HMI display",
+   "chip": "Nextion",
+   "vendor": "Itead",
+   "category": "display-audio-other",
+   "q": [
+    "display",
+    "touch"
+   ],
+   "bus": [
+    "uart"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "nextion",
+    "domain": "display",
+    "doc": "https://esphome.io/components/display/nextion/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Serial touch display with its own processor; layouts are designed in the Nextion editor and ESPHome exchanges values and touch events over UART.",
+     "hu": "Saját processzoros soros érintőkijelző; a felületet a Nextion-szerkesztőben kell megtervezni, az ESPHome UART-on cseréli az értékeket és az érintéseket."
+    },
+    "use": {
+     "en": "Wall control panel for lights, heating and scenes.",
+     "hu": "Fali vezérlőpanel világításhoz, fűtéshez és jelenetekhez."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/display/nextion/",
+     "t": "ESPHome – Nextion TFT LCD Display",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E093",
+   "name": "NS2009 resistive touch controller",
+   "chip": "NS2009",
+   "vendor": null,
+   "category": "display-audio-other",
+   "q": [
+    "touch"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x48"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "ns2009",
+    "domain": "touchscreen",
+    "doc": "https://esphome.io/components/touchscreen/ns2009/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Resistive touch-screen controller with an I²C interface, used for example on the Olimex MOD-LCD2.",
+     "hu": "Rezisztív érintőképernyő-vezérlő I²C-interfésszel, például az Olimex MOD-LCD2 kijelzőn."
+    },
+    "use": {
+     "en": "Touch input for an LVGL control panel to switch lights, scenes and climate in Home Assistant.",
+     "hu": "Érintéses bevitel LVGL-es vezérlőpanelhez, amellyel a Home Assistantban fényeket, jeleneteket és klímát kapcsolsz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/touchscreen/ns2009/",
+     "t": "ESPHome – NS2009 Touch Screen Controller",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E094",
+   "name": "NXP PN7150 NFC controller",
+   "chip": "PN7150",
+   "vendor": "NXP",
+   "category": "display-audio-other",
+   "q": [
+    "rfid"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "pn7150",
+    "domain": "pn7150",
+    "doc": "https://esphome.io/components/pn7150/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "NFC controller hub on I²C that reads tag UIDs and can read/write NDEF data; tags can trigger Home Assistant events.",
+     "hu": "I²C-s NFC-vezérlő, amely címkeazonosítókat olvas és NDEF-adatokat írhat/olvashat; a címkék Home Assistant-eseményeket indíthatnak."
+    },
+    "use": {
+     "en": "NFC tags that start scenes, e.g. tap to start a playlist.",
+     "hu": "NFC-címkék jelenetek indításához, például koppintásra elinduló lejátszási lista."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/pn7150/",
+     "t": "ESPHome – PN7150 NFC",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E095",
+   "name": "NXP PN7160 NFC controller",
+   "chip": "PN7160",
+   "vendor": "NXP",
+   "category": "display-audio-other",
+   "q": [
+    "rfid"
+   ],
+   "bus": [
+    "i2c",
+    "spi"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "pn7160_i2c",
+    "domain": "pn7160_i2c",
+    "doc": "https://esphome.io/components/pn7160/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "NFC controller that ESPHome supports over I²C or SPI (pn7160_i2c / pn7160_spi), with tag reading and NDEF writing.",
+     "hu": "NFC-vezérlő, amelyet az ESPHome I²C-n vagy SPI-n (pn7160_i2c / pn7160_spi) kezel, címkeolvasással és NDEF-írással."
+    },
+    "use": {
+     "en": "Access control or tag-based automations at the front door.",
+     "hu": "Beléptetés vagy címkealapú automatizmusok a bejárati ajtónál."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/pn7160/",
+     "t": "ESPHome – PN7160 NFC",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E096",
+   "name": "PCA6416A / PCAL6416A",
+   "chip": "PCA6416A",
+   "vendor": "NXP",
+   "category": "measurement-bus",
+   "q": [
+    "digital-io"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x20"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "pca6416a",
+    "domain": "pca6416a",
+    "doc": "https://esphome.io/components/pca6416a/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "16-pin I²C I/O expander; ESPHome also supports the PCAL6416A variant with internal pull resistors.",
+     "hu": "16 lábas I²C-s I/O-bővítő; az ESPHome a belső felhúzóellenállásokkal bíró PCAL6416A változatot is kezeli."
+    },
+    "use": {
+     "en": "Buttons, door contacts or relay drivers when the ESP32 runs out of pins.",
+     "hu": "Gombok, ajtóérzékelők vagy relémeghajtók, ha az ESP32 lábai elfogynak."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/pca6416a/",
+     "t": "ESPHome – PCA6416A I/O Expander",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E097",
+   "name": "PCA9505 / PCA9506",
+   "chip": "PCA9505",
+   "vendor": "NXP",
+   "category": "measurement-bus",
+   "q": [
+    "digital-io"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x20",
+    "0x21",
+    "0x22",
+    "0x23",
+    "0x24",
+    "0x25",
+    "0x26",
+    "0x27"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "pca9505",
+    "domain": "pca9505",
+    "doc": "https://esphome.io/components/pca9505/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "40-pin I²C I/O expander (PCA9505 or PCA9506); three address pins select 0x20–0x27.",
+     "hu": "40 lábas I²C-s I/O-bővítő (PCA9505 vagy PCA9506); három címláb választ a 0x20–0x27 tartományból."
+    },
+    "use": {
+     "en": "Large switch or LED matrices, e.g. a central panel with dozens of inputs.",
+     "hu": "Nagy kapcsoló- vagy LED-mátrixok, például több tucat bemenetes központi panel."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/pca9505/",
+     "t": "ESPHome – PCA9505 I/O Expander",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E098",
+   "name": "PCA9554 / PCA95xx / TCA95xx family",
+   "chip": "PCA9554",
+   "vendor": null,
+   "category": "measurement-bus",
+   "q": [
+    "digital-io"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x20",
+    "0x21",
+    "0x22",
+    "0x23",
+    "0x24",
+    "0x25",
+    "0x26",
+    "0x27",
+    "0x38",
+    "0x39",
+    "0x3A",
+    "0x3B",
+    "0x3C",
+    "0x3D",
+    "0x3E",
+    "0x3F",
+    "0x41",
+    "0x70",
+    "0x71",
+    "0x72",
+    "0x73"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "pca9554",
+    "domain": "pca9554",
+    "doc": "https://esphome.io/components/pca9554/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "One ESPHome component for a whole family of 4-, 8- and 16-pin I²C expanders (PCA9536/34/38/54/55, TCA9554/9535/9555, PCAL parts); addresses depend on the part.",
+     "hu": "Egyetlen ESPHome-komponens egy teljes 4, 8 és 16 lábas I²C-bővítőcsaládhoz (PCA9536/34/38/54/55, TCA9554/9535/9555, PCAL-típusok); a cím típusfüggő."
+    },
+    "use": {
+     "en": "Extra GPIO on display boards that use these chips for backlight or reset, or for DIY relay panels.",
+     "hu": "Plusz GPIO olyan kijelzős paneleken, ahol ezek a chipek kezelik a háttérvilágítást vagy a resetet, illetve saját relépanelekhez."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/pca9554/",
+     "t": "ESPHome – PCA9554 I/O Expander",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E099",
+   "name": "PCD8544 (Nokia 5110/3310 LCD)",
+   "chip": "PCD8544",
+   "vendor": "NXP (Philips)",
+   "category": "display-audio-other",
+   "q": [
+    "display"
+   ],
+   "bus": [
+    "spi"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "pcd8544",
+    "domain": "display",
+    "doc": "https://esphome.io/components/display/pcd8544/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Monochrome 84×48 LCD controller known from old Nokia phones, connected over 4-wire SPI.",
+     "hu": "A régi Nokia telefonokból ismert monokróm 84×48-as LCD-vezérlő, 4 vezetékes SPI-n."
+    },
+    "use": {
+     "en": "Tiny low-cost readout of a few sensor values.",
+     "hu": "Néhány érzékelőérték apró, olcsó kijelzése."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/display/pcd8544/",
+     "t": "ESPHome – PCD 8544 Display (Nokia 5110/3310)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E100",
+   "name": "PCM5122",
+   "chip": "PCM5122",
+   "vendor": "Texas Instruments",
+   "category": "display-audio-other",
+   "q": [
+    "audio-out"
+   ],
+   "bus": [
+    "i2c",
+    "i2s"
+   ],
+   "addresses": [
+    "0x4D"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "pcm5122",
+    "domain": "audio_dac",
+    "doc": "https://esphome.io/components/audio_dac/pcm5122/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "High-performance stereo audio DAC with I²C control, used for good-quality line or amplifier output.",
+     "hu": "Nagy teljesítményű sztereó hang-DAC I²C-vezérléssel, jó minőségű vonalszintű vagy erősítő felé menő kimenethez."
+    },
+    "use": {
+     "en": "Line-out for a multi-room audio or media-player build.",
+     "hu": "Vonalkimenet több helyiséges hangrendszerhez vagy médialejátszóhoz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/audio_dac/pcm5122/",
+     "t": "ESPHome – PCM5122",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E101",
+   "name": "PI4IOE5V6408",
+   "chip": "PI4IOE5V6408",
+   "vendor": "Diodes Incorporated",
+   "category": "measurement-bus",
+   "q": [
+    "digital-io"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x43"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "pi4ioe5v6408",
+    "domain": "pi4ioe5v6408",
+    "doc": "https://esphome.io/components/pi4ioe5v6408/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Low-voltage 8-bit I²C I/O expander, common on compact M5Stack-style boards for power and peripheral enable lines.",
+     "hu": "Alacsony feszültségű, 8 bites I²C-s I/O-bővítő, gyakori kompakt, M5Stack-szerű paneleken a táp- és perifériaengedélyező vonalakhoz."
+    },
+    "use": {
+     "en": "Switching peripherals on and off or reading a few extra buttons.",
+     "hu": "Perifériák ki-be kapcsolása vagy néhány további gomb beolvasása."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/pi4ioe5v6408/",
+     "t": "ESPHome – PI4IOE5V6408 8-Bit I2C I/O Expander",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E102",
+   "name": "QMP6988",
+   "chip": "QMP6988",
+   "vendor": "QST",
+   "category": "temp-humidity",
+   "q": [
+    "pressure",
+    "temperature"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x70",
+    "0x56"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "qmp6988",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/qmp6988/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Barometric pressure and temperature sensor on I²C (datasheet hosted by M5Stack, which uses it in its environment units).",
+     "hu": "Légnyomás- és hőmérséklet-érzékelő I²C-n (adatlapját az M5Stack tárolja, amely a környezeti egységeiben használja)."
+    },
+    "use": {
+     "en": "Barometric pressure trend for a home weather station.",
+     "hu": "Légnyomástrend otthoni időjárás-állomáshoz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/qmp6988/",
+     "t": "ESPHome – QMP6988 Temperature+Pressure Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E103",
+   "name": "RDM6300 125 kHz RFID reader",
+   "chip": "RDM6300",
+   "vendor": null,
+   "category": "display-audio-other",
+   "q": [
+    "rfid"
+   ],
+   "bus": [
+    "uart"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "rdm6300",
+    "domain": "rdm6300",
+    "doc": "https://esphome.io/components/binary_sensor/rdm6300/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Low-cost 125 kHz RFID reader module that sends tag IDs over UART.",
+     "hu": "Olcsó 125 kHz-es RFID-olvasó modul, amely UART-on küldi a címkeazonosítókat."
+    },
+    "use": {
+     "en": "Keyfob-based arming of an alarm or garage door opening.",
+     "hu": "Kulcstartós riasztóélesítés vagy garázskapu-nyitás."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/binary_sensor/rdm6300/",
+     "t": "ESPHome – RDM6300 NFC/RFID",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E104",
+   "name": "Seeed MR60BHA2 60 GHz breathing & heartbeat radar",
+   "chip": "MR60BHA2",
+   "vendor": "Seeed Studio",
+   "category": "presence-distance",
+   "q": [
+    "presence-static",
+    "distance"
+   ],
+   "bus": [
+    "uart"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "seeed_mr60bha2",
+    "domain": "seeed_mr60bha2",
+    "doc": "https://esphome.io/components/seeed_mr60bha2/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "60 GHz mmWave kit (with XIAO ESP32C6) that reports presence, breathing rate, heart rate and target distance over UART.",
+     "hu": "60 GHz-es mmWave-készlet (XIAO ESP32C6-tal), amely UART-on jelenlétet, légzésszámot, pulzust és céltávolságot jelent."
+    },
+    "use": {
+     "en": "Sleep monitoring and bed occupancy without wearables.",
+     "hu": "Alvásfigyelés és ágyfoglaltság viselhető eszköz nélkül."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/seeed_mr60bha2/",
+     "t": "ESPHome – Seeed Studio MR60BHA2 60GHz mmWave Breathing and Heartbeat Detection Sensor Kit",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E105",
+   "name": "Seeed MR60FDA2 60 GHz fall-detection radar",
+   "chip": "MR60FDA2",
+   "vendor": "Seeed Studio",
+   "category": "presence-distance",
+   "q": [
+    "presence-static"
+   ],
+   "bus": [
+    "uart"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "seeed_mr60fda2",
+    "domain": "seeed_mr60fda2",
+    "doc": "https://esphome.io/components/seeed_mr60fda2/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "60 GHz mmWave kit (with XIAO ESP32C6) that detects presence and falls, connected over UART.",
+     "hu": "60 GHz-es mmWave-készlet (XIAO ESP32C6-tal), amely jelenlétet és elesést érzékel, UART-on csatlakozik."
+    },
+    "use": {
+     "en": "Fall alerts for an elderly relative's bathroom or bedroom.",
+     "hu": "Elesésriasztás idős hozzátartozó fürdőszobájában vagy hálószobájában."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/seeed_mr60fda2/",
+     "t": "ESPHome – Seeed Studio MR60FDA2 60GHz mmWave Fall Detection Sensor Kit",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E106",
+   "name": "Semtech SX126x LoRa transceiver",
+   "chip": "SX1261 / SX1262 / SX1268 / LLCC68",
+   "vendor": "Semtech",
+   "category": "display-audio-other",
+   "q": [],
+   "bus": [
+    "spi",
+    "gpio"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "sx126x",
+    "domain": "sx126x",
+    "doc": "https://esphome.io/components/sx126x/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "LoRa/FSK transceiver family (150–960 MHz) on SPI; ESPHome can use it as a packet transport between nodes.",
+     "hu": "LoRa/FSK adó-vevő család (150–960 MHz) SPI-n; az ESPHome csomóponti csomagtovábbításra használhatja."
+    },
+    "use": {
+     "en": "Long-range links to sensors in a garden, barn or remote building.",
+     "hu": "Nagy hatótávú kapcsolat kerti, istállói vagy távoli épületbeli érzékelőkkel."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sx126x/",
+     "t": "ESPHome – SX126x Component",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E107",
+   "name": "Semtech SX127x LoRa transceiver",
+   "chip": "SX1276 / SX1277 / SX1278 / SX1279",
+   "vendor": "Semtech",
+   "category": "display-audio-other",
+   "q": [],
+   "bus": [
+    "spi",
+    "gpio"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "sx127x",
+    "domain": "sx127x",
+    "doc": "https://esphome.io/components/sx127x/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Older LoRa/FSK transceiver family (137–1020 MHz) on SPI, usable as an ESPHome packet transport.",
+     "hu": "Régebbi LoRa/FSK adó-vevő család (137–1020 MHz) SPI-n, ESPHome-csomagtovábbításra használható."
+    },
+    "use": {
+     "en": "Mailbox or gate notifications over hundreds of metres.",
+     "hu": "Postaláda- vagy kapuértesítés több száz méterről."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sx127x/",
+     "t": "ESPHome – SX127x Component",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E108",
+   "name": "Sensirion STS3x",
+   "chip": "STS30 / STS31 / STS35",
+   "vendor": "Sensirion",
+   "category": "temp-humidity",
+   "q": [
+    "temperature"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x4A"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "sts3x",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/sts3x/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Digital temperature-only sensors (STS30-DIS, STS31-DIS, STS35-DIS) on I²C.",
+     "hu": "Csak hőmérsékletet mérő digitális érzékelők (STS30-DIS, STS31-DIS, STS35-DIS) I²C-n."
+    },
+    "use": {
+     "en": "Accurate temperature for a thermostat, fridge/freezer alarm or heating loop.",
+     "hu": "Pontos hőmérséklet termosztáthoz, hűtő/fagyasztó riasztáshoz vagy fűtési körhöz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/sts3x/",
+     "t": "ESPHome – STS3X Temperature Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E109",
+   "name": "SH1122 OLED",
+   "chip": "SH1122",
+   "vendor": "Sino Wealth",
+   "category": "display-audio-other",
+   "q": [
+    "display"
+   ],
+   "bus": [
+    "spi"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "sh1122_spi",
+    "domain": "display",
+    "doc": "https://esphome.io/components/display/sh1122/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Controller for 256×64 OLED panels with 16 grey levels, connected over 4-wire SPI.",
+     "hu": "Vezérlő 256×64-es, 16 szürkeárnyalatos OLED-panelekhez, 4 vezetékes SPI-n."
+    },
+    "use": {
+     "en": "Wide, high-contrast status bar for a media player or energy display.",
+     "hu": "Széles, nagy kontrasztú állapotsor médialejátszóhoz vagy energiakijelzőhöz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/display/sh1122/",
+     "t": "ESPHome – SH1122 OLED Display",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E110",
+   "name": "SIM800L GSM module",
+   "chip": "SIM800L",
+   "vendor": "SIMCom",
+   "category": "display-audio-other",
+   "q": [],
+   "bus": [
+    "uart"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "sim800l",
+    "domain": "sim800l",
+    "doc": "https://esphome.io/components/sim800l/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "2G GSM modem module for SMS, voice calls, USSD and DTMF detection, connected over UART.",
+     "hu": "2G-s GSM-modemmodul SMS-hez, hanghívásokhoz, USSD-hez és DTMF-felismeréshez, UART-on."
+    },
+    "use": {
+     "en": "SMS alerts or call-to-open gate control where there is no internet (2G network needed).",
+     "hu": "SMS-riasztás vagy hívásra nyíló kapu internet nélkül (2G-hálózat szükséges)."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sim800l/",
+     "t": "ESPHome – Sim800L Component",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E111",
+   "name": "SM16716 LED driver",
+   "chip": "SM16716",
+   "vendor": null,
+   "category": "display-audio-other",
+   "q": [
+    "led-light",
+    "pwm-out"
+   ],
+   "bus": [
+    "gpio"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "sm16716",
+    "domain": "output",
+    "doc": "https://esphome.io/components/output/sm16716/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Chainable LED driver used in some smart bulbs, controlled with two GPIO lines (MOSI and SCLK).",
+     "hu": "Egyes okosizzókban használt, láncolható LED-meghajtó két GPIO-vonallal (MOSI és SCLK)."
+    },
+    "use": {
+     "en": "Running reflashed smart bulbs locally in Home Assistant with full colour and white control.",
+     "hu": "Átflashelt okosizzók helyi vezérlése a Home Assistantból, teljes szín- és fehérszabályzással."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/output/sm16716/",
+     "t": "ESPHome – SM16716 LED driver",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E112",
+   "name": "SM2135 LED driver",
+   "chip": "SM2135",
+   "vendor": null,
+   "category": "display-audio-other",
+   "q": [
+    "led-light",
+    "pwm-out"
+   ],
+   "bus": [
+    "gpio"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "sm2135",
+    "domain": "output",
+    "doc": "https://esphome.io/components/output/sm2135/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Smart-bulb LED driver controlled with two GPIO lines; separate current limits for RGB and white channels.",
+     "hu": "Okosizzós LED-meghajtó két GPIO-vonallal; az RGB- és fehércsatornák áramkorlátja külön állítható."
+    },
+    "use": {
+     "en": "Running reflashed smart bulbs locally in Home Assistant with full colour and white control.",
+     "hu": "Átflashelt okosizzók helyi vezérlése a Home Assistantból, teljes szín- és fehérszabályzással."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/output/sm2135/",
+     "t": "ESPHome – SM2135 LED driver",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E113",
+   "name": "SM2235 LED driver",
+   "chip": "SM2235",
+   "vendor": null,
+   "category": "display-audio-other",
+   "q": [
+    "led-light",
+    "pwm-out"
+   ],
+   "bus": [
+    "gpio"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "sm2235",
+    "domain": "output",
+    "doc": "https://esphome.io/components/output/sm2235/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Smart-bulb LED driver chain on two GPIO lines (data and clock).",
+     "hu": "Okosizzós LED-meghajtólánc két GPIO-vonalon (adat és órajel)."
+    },
+    "use": {
+     "en": "Running reflashed smart bulbs locally in Home Assistant with full colour and white control.",
+     "hu": "Átflashelt okosizzók helyi vezérlése a Home Assistantból, teljes szín- és fehérszabályzással."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/output/sm2235/",
+     "t": "ESPHome – SM2235 LED driver",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E114",
+   "name": "SM2335 LED driver",
+   "chip": "SM2335",
+   "vendor": null,
+   "category": "display-audio-other",
+   "q": [
+    "led-light",
+    "pwm-out"
+   ],
+   "bus": [
+    "gpio"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "sm2335",
+    "domain": "output",
+    "doc": "https://esphome.io/components/output/sm2335/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Smart-bulb LED driver chain on two GPIO lines (data and clock), used in some RGBCW bulbs.",
+     "hu": "Okosizzós LED-meghajtólánc két GPIO-vonalon (adat és órajel), egyes RGBCW izzókban."
+    },
+    "use": {
+     "en": "Running reflashed smart bulbs locally in Home Assistant with full colour and white control.",
+     "hu": "Átflashelt okosizzók helyi vezérlése a Home Assistantból, teljes szín- és fehérszabályzással."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/output/sm2335/",
+     "t": "ESPHome – SM2335 LED driver",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E115",
+   "name": "SN74HC165 shift register (inputs)",
+   "chip": "SN74HC165",
+   "vendor": "Texas Instruments",
+   "category": "measurement-bus",
+   "q": [
+    "digital-io"
+   ],
+   "bus": [
+    "gpio"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "sn74hc165",
+    "domain": "sn74hc165",
+    "doc": "https://esphome.io/components/sn74hc165/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Parallel-in/serial-out shift register used as an input-only expander; chains of chips add 8 inputs each over 3–4 wires.",
+     "hu": "Párhuzamos be-/soros ki léptetőregiszter, csak bemeneti bővítőként; láncba fűzve chipenként 8 bemenetet ad 3–4 vezetéken."
+    },
+    "use": {
+     "en": "Reading many buttons or contacts with few ESP32 pins.",
+     "hu": "Sok gomb vagy érintkező beolvasása kevés ESP32-lábbal."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sn74hc165/",
+     "t": "ESPHome – SN74HC165 I/O Expander (shift register)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E116",
+   "name": "SN74HC595 shift register (outputs)",
+   "chip": "SN74HC595",
+   "vendor": "Texas Instruments",
+   "category": "measurement-bus",
+   "q": [
+    "digital-io"
+   ],
+   "bus": [
+    "gpio",
+    "spi"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "sn74hc595",
+    "domain": "sn74hc595",
+    "doc": "https://esphome.io/components/sn74hc595/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Serial-in/parallel-out shift register used as an output expander; can share the SPI bus and chain for 8 outputs per chip.",
+     "hu": "Soros be-/párhuzamos ki léptetőregiszter kimeneti bővítőként; az SPI-buszon is osztozhat, láncolva chipenként 8 kimenetet ad."
+    },
+    "use": {
+     "en": "Driving relay boards or indicator LEDs from three pins.",
+     "hu": "Relépanelek vagy jelző-LED-ek meghajtása három lábról."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sn74hc595/",
+     "t": "ESPHome – SN74HC595 I/O Expander (shift register)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E117",
+   "name": "Sonoff WTS01 temperature probe",
+   "chip": "WTS01",
+   "vendor": "Sonoff (ITEAD)",
+   "category": "temp-humidity",
+   "q": [
+    "temperature"
+   ],
+   "bus": [
+    "uart"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "wts01",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/wts01/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Temperature probe used by Sonoff TH Origin/Elite thermostats, read over UART.",
+     "hu": "A Sonoff TH Origin/Elite termosztátok hőmérséklet-szondája, UART-on olvasható."
+    },
+    "use": {
+     "en": "Water-heater or aquarium temperature on a reflashed Sonoff TH device.",
+     "hu": "Bojler- vagy akváriumhőmérséklet átflashelt Sonoff TH eszközön."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/wts01/",
+     "t": "ESPHome – WTS01 Temperature Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E118",
+   "name": "SparkFun Qwiic PIR",
+   "chip": "EKMC4607112K / EKMB1107112",
+   "vendor": "SparkFun",
+   "category": "presence-distance",
+   "q": [
+    "motion"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "qwiic_pir",
+    "domain": "binary_sensor",
+    "doc": "https://esphome.io/components/binary_sensor/qwiic_pir/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "PIR motion boards with an I²C (Qwiic) interface, built on Panasonic EKMC4607112K or EKMB1107112 sensors.",
+     "hu": "I²C-s (Qwiic) interfészű PIR mozgásérzékelő panelek Panasonic EKMC4607112K vagy EKMB1107112 érzékelővel."
+    },
+    "use": {
+     "en": "Plug-and-play motion trigger for hallway lights.",
+     "hu": "Csatlakoztatás után működő mozgásindító a folyosói fényekhez."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/binary_sensor/qwiic_pir/",
+     "t": "ESPHome – Qwiic PIR Motion Binary Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E119",
+   "name": "SPD2010 touch controller",
+   "chip": "SPD2010",
+   "vendor": "Solomon Systech",
+   "category": "display-audio-other",
+   "q": [
+    "touch"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x53"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "spd2010",
+    "domain": "touchscreen",
+    "doc": "https://esphome.io/components/touchscreen/spd2010/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Capacitive touch controller for round 412×412 panels such as the Waveshare ESP32-S3-Touch-LCD-1.46.",
+     "hu": "Kapacitív érintésvezérlő 412×412-es kerek panelekhez, például a Waveshare ESP32-S3-Touch-LCD-1.46-hoz."
+    },
+    "use": {
+     "en": "Touch input for an LVGL control panel to switch lights, scenes and climate in Home Assistant.",
+     "hu": "Érintéses bevitel LVGL-es vezérlőpanelhez, amellyel a Home Assistantban fényeket, jeleneteket és klímát kapcsolsz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/touchscreen/spd2010/",
+     "t": "ESPHome – SPD2010 Touchscreen",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E120",
+   "name": "SSD1322 OLED",
+   "chip": "SSD1322",
+   "vendor": "Solomon Systech",
+   "category": "display-audio-other",
+   "q": [
+    "display"
+   ],
+   "bus": [
+    "spi"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "ssd1322_spi",
+    "domain": "display",
+    "doc": "https://esphome.io/components/display/ssd1322/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Greyscale OLED controller (often 256×64 panels) driven over 4-wire SPI.",
+     "hu": "Szürkeárnyalatos OLED-vezérlő (gyakran 256×64-es panelekhez), 4 vezetékes SPI-n."
+    },
+    "use": {
+     "en": "Elegant one-line dashboard for time, weather or now-playing info.",
+     "hu": "Elegáns egysoros műszerfal időhöz, időjáráshoz vagy az épp szóló zenéhez."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/display/ssd1322/",
+     "t": "ESPHome – SSD1322 OLED Display",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E121",
+   "name": "SSD1325 / SSD1327-type OLED (SPI)",
+   "chip": "SSD1325",
+   "vendor": "Solomon Systech",
+   "category": "display-audio-other",
+   "q": [
+    "display"
+   ],
+   "bus": [
+    "spi"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "ssd1325_spi",
+    "domain": "display",
+    "doc": "https://esphome.io/components/display/ssd1325/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Greyscale OLED controller for small panels, supported over 4-wire SPI.",
+     "hu": "Szürkeárnyalatos OLED-vezérlő kis panelekhez, 4 vezetékes SPI-n támogatott."
+    },
+    "use": {
+     "en": "Compact sensor readout with smooth fonts.",
+     "hu": "Kompakt érzékelőkijelző szép betűkkel."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/display/ssd1325/",
+     "t": "ESPHome – SSD1325/7 OLED Display",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E122",
+   "name": "SSD1327 OLED",
+   "chip": "SSD1327",
+   "vendor": "Solomon Systech",
+   "category": "display-audio-other",
+   "q": [
+    "display"
+   ],
+   "bus": [
+    "i2c",
+    "spi"
+   ],
+   "addresses": [
+    "0x3D"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "ssd1327_i2c",
+    "domain": "display",
+    "doc": "https://esphome.io/components/display/ssd1327/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "128×128-class greyscale OLED controller available with I²C (ssd1327_i2c) or SPI (ssd1327_spi) wiring.",
+     "hu": "128×128-as osztályú szürkeárnyalatos OLED-vezérlő I²C-s (ssd1327_i2c) vagy SPI-s (ssd1327_spi) bekötéssel."
+    },
+    "use": {
+     "en": "Square mini dashboard for climate values or icons.",
+     "hu": "Négyzetes mini műszerfal klímaadatokhoz vagy ikonokhoz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/display/ssd1327/",
+     "t": "ESPHome – SSD1327 OLED Display",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E123",
+   "name": "SSD1331 colour OLED",
+   "chip": "SSD1331",
+   "vendor": "Solomon Systech",
+   "category": "display-audio-other",
+   "q": [
+    "display"
+   ],
+   "bus": [
+    "spi"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "ssd1331_spi",
+    "domain": "display",
+    "doc": "https://esphome.io/components/display/ssd1331/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Small full-colour OLED controller (typically 96×64) on 4-wire SPI.",
+     "hu": "Kis, színes OLED-vezérlő (jellemzően 96×64), 4 vezetékes SPI-n."
+    },
+    "use": {
+     "en": "Colour-coded status indicator, e.g. green/amber/red air quality.",
+     "hu": "Színkódolt állapotjelző, például zöld/sárga/piros levegőminőség."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/display/ssd1331/",
+     "t": "ESPHome – SSD1331 OLED Display",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E124",
+   "name": "SSD1351 colour OLED",
+   "chip": "SSD1351",
+   "vendor": "Solomon Systech",
+   "category": "display-audio-other",
+   "q": [
+    "display"
+   ],
+   "bus": [
+    "spi"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "ssd1351_spi",
+    "domain": "display",
+    "doc": "https://esphome.io/components/display/ssd1351/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Full-colour OLED controller for 128×128 and 128×96 panels, connected over 4-wire SPI.",
+     "hu": "Színes OLED-vezérlő 128×128-as és 128×96-os panelekhez, 4 vezetékes SPI-n."
+    },
+    "use": {
+     "en": "Compact colour widget showing graphs or weather icons.",
+     "hu": "Kompakt színes kijelző grafikonokhoz vagy időjárás-ikonokhoz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/display/ssd1351/",
+     "t": "ESPHome – SSD1351 OLED Display",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E125",
+   "name": "ST25R3916 NFC reader",
+   "chip": "ST25R3916 / ST25R3916B",
+   "vendor": "STMicroelectronics",
+   "category": "display-audio-other",
+   "q": [
+    "rfid"
+   ],
+   "bus": [
+    "spi"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "st25r",
+    "domain": "st25r",
+    "doc": "https://esphome.io/components/st25r/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "High-performance NFC reader on SPI that polls for ISO 14443A tags and fires on-tag triggers.",
+     "hu": "Nagy teljesítményű SPI-s NFC-olvasó, amely ISO 14443A címkéket keres és címkeeseményeket indít."
+    },
+    "use": {
+     "en": "Tag-to-trigger automations or user identification.",
+     "hu": "Címkével indított automatizmusok vagy felhasználó-azonosítás."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/st25r/",
+     "t": "ESPHome – ST25R3916 NFC",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E126",
+   "name": "ST7123 touch controller",
+   "chip": "ST7123",
+   "vendor": "Sitronix",
+   "category": "display-audio-other",
+   "q": [
+    "touch"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x55"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "st7123",
+    "domain": "touchscreen",
+    "doc": "https://esphome.io/components/touchscreen/st7123/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Sitronix capacitive touch controller read over I²C, used for example in the newer M5Stack Tab5.",
+     "hu": "Sitronix kapacitív érintésvezérlő I²C-n, például az újabb M5Stack Tab5-ben."
+    },
+    "use": {
+     "en": "Touch input for an LVGL control panel to switch lights, scenes and climate in Home Assistant.",
+     "hu": "Érintéses bevitel LVGL-es vezérlőpanelhez, amellyel a Home Assistantban fényeket, jeleneteket és klímát kapcsolsz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/touchscreen/st7123/",
+     "t": "ESPHome – st7123 Touch Screen Controller",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E127",
+   "name": "ST7305 / ST7306 reflective LCD",
+   "chip": "ST7305",
+   "vendor": "Sitronix",
+   "category": "display-audio-other",
+   "q": [
+    "display"
+   ],
+   "bus": [
+    "spi"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "st7305",
+    "domain": "display",
+    "doc": "https://esphome.io/components/display/st7305/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Controller for reflective 1-bit LCD panels without backlight that keep their image, driven over 4-wire SPI.",
+     "hu": "Vezérlő háttérvilágítás nélküli, képüket megtartó, 1 bites reflektív LCD-panelekhez, 4 vezetékes SPI-n."
+    },
+    "use": {
+     "en": "Always-on, sunlight-readable info panel with very low power draw.",
+     "hu": "Mindig bekapcsolt, napfényben is olvasható, nagyon kis fogyasztású infópanel."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/display/st7305/",
+     "t": "ESPHome – ST7305 Reflective LCD Display",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E128",
+   "name": "ST7567 128×64 LCD",
+   "chip": "ST7567",
+   "vendor": "Sitronix",
+   "category": "display-audio-other",
+   "q": [
+    "display"
+   ],
+   "bus": [
+    "i2c",
+    "spi"
+   ],
+   "addresses": [
+    "0x3F"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "st7567_i2c",
+    "domain": "display",
+    "doc": "https://esphome.io/components/display/st7567/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Monochrome 128×64 graphic LCD controller family (ST7567A/S/G…) usable over I²C or SPI.",
+     "hu": "Monokróm 128×64-es grafikus LCD-vezérlőcsalád (ST7567A/S/G…), I²C-n vagy SPI-n használható."
+    },
+    "use": {
+     "en": "Cheap graphic display for a thermostat or status panel.",
+     "hu": "Olcsó grafikus kijelző termosztáthoz vagy állapotpanelhez."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/display/st7567/",
+     "t": "ESPHome – ST7567 LCD Graphic Display",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E129",
+   "name": "ST7701S RGB display driver",
+   "chip": "ST7701S",
+   "vendor": "Sitronix",
+   "category": "display-audio-other",
+   "q": [
+    "display"
+   ],
+   "bus": [
+    "spi",
+    "gpio"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "st7701s",
+    "domain": "display",
+    "doc": "https://esphome.io/components/display/st7701s/",
+    "status": "deprecated"
+   },
+   "text": {
+    "summary": {
+     "en": "Driver for ST7701S-based panels with a 16-bit parallel RGB interface; needs an ESP32-S3 with PSRAM. ESPHome marks it redundant in favour of mipi_rgb.",
+     "hu": "Meghajtó ST7701S-alapú, 16 bites párhuzamos RGB-interfészes panelekhez; PSRAM-os ESP32-S3 kell hozzá. Az ESPHome elavultnak jelöli, helyette a mipi_rgb ajánlott."
+    },
+    "use": {
+     "en": "Large touch dashboards such as the SenseCAP Indicator (migrate to mipi_rgb).",
+     "hu": "Nagy érintős műszerfalak, például a SenseCAP Indicator (érdemes mipi_rgb-re váltani)."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/display/st7701s/",
+     "t": "ESPHome – ST7701S Display Driver",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E130",
+   "name": "ST7735 TFT",
+   "chip": "ST7735",
+   "vendor": "Sitronix",
+   "category": "display-audio-other",
+   "q": [
+    "display"
+   ],
+   "bus": [
+    "spi"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "st7735",
+    "domain": "display",
+    "doc": "https://esphome.io/components/display/st7735/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Small colour TFT controller (commonly 1.44–1.8\") driven over SPI; the panel model setting selects offsets.",
+     "hu": "Kis színes TFT-vezérlő (gyakran 1,44–1,8\"), SPI-n hajtva; a panelmodell beállítása adja meg az eltolásokat."
+    },
+    "use": {
+     "en": "Low-cost colour readout for a sensor node.",
+     "hu": "Olcsó színes kijelző érzékelőcsomóponthoz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/display/st7735/",
+     "t": "ESPHome – ST7735 Display",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E131",
+   "name": "ST7920 128×64 LCD",
+   "chip": "ST7920",
+   "vendor": "Sitronix",
+   "category": "display-audio-other",
+   "q": [
+    "display"
+   ],
+   "bus": [
+    "spi"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "st7920",
+    "domain": "display",
+    "doc": "https://esphome.io/components/display/st7920/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Monochrome graphic LCD controller (often 128×64 blue/green modules) connected over 3-wire SPI.",
+     "hu": "Monokróm grafikus LCD-vezérlő (gyakran 128×64-es kék/zöld modulok), 3 vezetékes SPI-n."
+    },
+    "use": {
+     "en": "Large-pixel status screen for a workshop or garage controller.",
+     "hu": "Nagy pixeles állapotképernyő műhely- vagy garázsvezérlőhöz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/display/st7920/",
+     "t": "ESPHome – ST7920 LCD Graphic Display",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E132",
+   "name": "STTS22H",
+   "chip": "STTS22H",
+   "vendor": "STMicroelectronics",
+   "category": "temp-humidity",
+   "q": [
+    "temperature"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x38",
+    "0x3C",
+    "0x3E",
+    "0x3F"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "stts22h",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/stts22h/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Low-power temperature sensor with about ±0.5 °C typical accuracy at 25 °C and a −40…+125 °C range.",
+     "hu": "Kis fogyasztású hőmérséklet-érzékelő, 25 °C-on jellemzően ±0,5 °C pontossággal és −40…+125 °C tartománnyal."
+    },
+    "use": {
+     "en": "Accurate temperature for a thermostat, fridge/freezer alarm or heating loop.",
+     "hu": "Pontos hőmérséklet termosztáthoz, hűtő/fagyasztó riasztáshoz vagy fűtési körhöz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/stts22h/",
+     "t": "ESPHome – STTS22H Temperature Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E133",
+   "name": "SX1509",
+   "chip": "SX1509",
+   "vendor": "Semtech",
+   "category": "measurement-bus",
+   "q": [
+    "digital-io",
+    "led-light"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x3E"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "sx1509",
+    "domain": "sx1509",
+    "doc": "https://esphome.io/components/sx1509/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "16-channel I²C I/O expander with a built-in LED driver (PWM) and keypad scanning engine.",
+     "hu": "16 csatornás I²C-s I/O-bővítő beépített LED-meghajtóval (PWM) és billentyűzet-letapogatóval."
+    },
+    "use": {
+     "en": "Keypad entry panel or dimmable indicator LEDs without extra MCU pins.",
+     "hu": "Billentyűzetes beléptető panel vagy dimmelhető jelző-LED-ek külön MCU-lábak nélkül."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sx1509/",
+     "t": "ESPHome – SX1509 16 channel I/O Expander with LED driver and keypad engine",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E134",
+   "name": "TAS2780",
+   "chip": "TAS2780",
+   "vendor": "Texas Instruments",
+   "category": "display-audio-other",
+   "q": [
+    "audio-out"
+   ],
+   "bus": [
+    "i2c",
+    "i2s"
+   ],
+   "addresses": [
+    "0x38"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "tas2780",
+    "domain": "audio_dac",
+    "doc": "https://esphome.io/components/audio_dac/tas2780/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Mono Class-D speaker amplifier with digital I²S/TDM input and I²C control.",
+     "hu": "Monó D osztályú hangszóró-erősítő digitális I²S/TDM-bemenettel és I²C-vezérléssel."
+    },
+    "use": {
+     "en": "Driving a speaker directly from the ESP32 for TTS and alerts.",
+     "hu": "Hangszóró közvetlen meghajtása az ESP32-ről szövegfelolvasáshoz és riasztásokhoz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/audio_dac/tas2780/",
+     "t": "ESPHome – TAS2780",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E135",
+   "name": "TAS5805M / TAS5825M",
+   "chip": "TAS58xx",
+   "vendor": "Texas Instruments",
+   "category": "display-audio-other",
+   "q": [
+    "audio-out"
+   ],
+   "bus": [
+    "i2c",
+    "i2s"
+   ],
+   "addresses": [
+    "0x2D",
+    "0x4C"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "tas58xx",
+    "domain": "audio_dac",
+    "doc": "https://esphome.io/components/audio_dac/tas58xx/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Stereo Class-D amplifier family with I²S input; ESPHome supports the TAS5805M (default 0x2D) and TAS5825M (default 0x4C).",
+     "hu": "Sztereó D osztályú erősítőcsalád I²S-bemenettel; az ESPHome a TAS5805M-et (alapcím 0x2D) és a TAS5825M-et (alapcím 0x4C) támogatja."
+    },
+    "use": {
+     "en": "Powered stereo speaker or amplifier for a Home Assistant media player.",
+     "hu": "Aktív sztereó hangfal vagy erősítő a Home Assistant médialejátszójához."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/audio_dac/tas58xx/",
+     "t": "ESPHome – TAS58xx",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E136",
+   "name": "TC74",
+   "chip": "TC74",
+   "vendor": "Microchip",
+   "category": "temp-humidity",
+   "q": [
+    "temperature"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x48",
+    "0x49",
+    "0x4A",
+    "0x4B",
+    "0x4C",
+    "0x4D",
+    "0x4E",
+    "0x4F"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "tc74",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/tc74/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Simple digital temperature sensor whose I²C address is fixed by the part suffix (TC74A0 = 0x48 … TC74A7 = 0x4F).",
+     "hu": "Egyszerű digitális hőmérséklet-érzékelő, amelynek I²C-címét a típusjel utótagja rögzíti (TC74A0 = 0x48 … TC74A7 = 0x4F)."
+    },
+    "use": {
+     "en": "Cheap temperature points in cabinets or enclosures.",
+     "hu": "Olcsó hőmérsékletmérési pontok szekrényekben vagy dobozokban."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/tc74/",
+     "t": "ESPHome – TC74 Temperature Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E137",
+   "name": "TCA8418 keypad scanner",
+   "chip": "TCA8418",
+   "vendor": "Texas Instruments",
+   "category": "light-sound-controls",
+   "q": [
+    "digital-io"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x34"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "tca8418",
+    "domain": "tca8418",
+    "doc": "https://esphome.io/components/tca8418/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "I²C keypad scan controller with 18 lines (8 rows × 10 columns) and an event FIFO, so the ESP32 does not have to scan the matrix.",
+     "hu": "I²C-s billentyűzet-letapogató 18 vonallal (8 sor × 10 oszlop) és eseménysorral, így az ESP32-nek nem kell a mátrixot pásztáznia."
+    },
+    "use": {
+     "en": "Matrix keypad for an alarm panel or door-code entry.",
+     "hu": "Mátrixbillentyűzet riasztópanelhez vagy ajtókód beviteléhez."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/tca8418/",
+     "t": "ESPHome – TCA8418 Keypad",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E138",
+   "name": "TCA9555",
+   "chip": "TCA9555",
+   "vendor": "Texas Instruments",
+   "category": "measurement-bus",
+   "q": [
+    "digital-io"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x21"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "tca9555",
+    "domain": "tca9555",
+    "doc": "https://esphome.io/components/tca9555/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "16-pin I²C I/O expander with its own ESPHome component (default address 0x21 in the docs).",
+     "hu": "16 lábas I²C-s I/O-bővítő saját ESPHome-komponenssel (a leírás szerinti alapcím 0x21)."
+    },
+    "use": {
+     "en": "Extra inputs and outputs for relays, buttons or sensors with digital outputs.",
+     "hu": "Plusz be- és kimenetek relékhez, gombokhoz vagy digitális kimenetű érzékelőkhöz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/tca9555/",
+     "t": "ESPHome – TCA9555 I/O Expander",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E139",
+   "name": "TE M3200 pressure sensor",
+   "chip": "M3200",
+   "vendor": "TE Connectivity",
+   "category": "temp-humidity",
+   "q": [
+    "pressure",
+    "temperature"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x28"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "tem3200",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/tem3200/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Pressure transducer with a digital I²C output that also reports temperature.",
+     "hu": "Nyomástávadó digitális I²C-kimenettel, amely hőmérsékletet is jelent."
+    },
+    "use": {
+     "en": "Water system, compressor or tank pressure.",
+     "hu": "Vízrendszer, kompresszor vagy tartály nyomása."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/tem3200/",
+     "t": "ESPHome – TE-M3200 Pressure Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E140",
+   "name": "TI CC1101 sub-GHz transceiver",
+   "chip": "CC1101",
+   "vendor": "Texas Instruments",
+   "category": "display-audio-other",
+   "q": [],
+   "bus": [
+    "spi",
+    "gpio"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "cc1101",
+    "domain": "cc1101",
+    "doc": "https://esphome.io/components/cc1101/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Low-power 300–928 MHz radio transceiver; ESPHome configures it over SPI and uses it with remote_receiver/remote_transmitter.",
+     "hu": "Kis fogyasztású 300–928 MHz-es rádió adó-vevő; az ESPHome SPI-n konfigurálja, és a remote_receiver/remote_transmitter komponensekkel használja."
+    },
+    "use": {
+     "en": "Receiving 433/868 MHz remotes and weather sensors or sending RF commands to blinds and sockets.",
+     "hu": "433/868 MHz-es távirányítók és időjárás-érzékelők vétele, vagy RF-parancsok küldése redőnyöknek, aljzatoknak."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/cc1101/",
+     "t": "ESPHome – CC1101 Low-Power Sub-1 GHz RF Transceiver",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E141",
+   "name": "TLC59208F",
+   "chip": "TLC59208F",
+   "vendor": "Texas Instruments",
+   "category": "display-audio-other",
+   "q": [
+    "led-light",
+    "pwm-out"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x20"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "tlc59208f",
+    "domain": "tlc59208f",
+    "doc": "https://esphome.io/components/output/tlc59208f/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Eight-channel 8-bit PWM LED driver on I²C.",
+     "hu": "Nyolccsatornás, 8 bites PWM LED-meghajtó I²C-n."
+    },
+    "use": {
+     "en": "Dimming several LED groups or indicator lamps.",
+     "hu": "Több LED-csoport vagy jelzőlámpa dimmelése."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/output/tlc59208f/",
+     "t": "ESPHome – TLC59208F",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E142",
+   "name": "TLC5947",
+   "chip": "TLC5947",
+   "vendor": "Texas Instruments",
+   "category": "display-audio-other",
+   "q": [
+    "led-light",
+    "pwm-out"
+   ],
+   "bus": [
+    "gpio"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "tlc5947",
+    "domain": "tlc5947",
+    "doc": "https://esphome.io/components/output/tlc5947/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Chainable 24-channel 12-bit PWM LED driver (e.g. the Adafruit breakout) driven by clock/data/latch pins.",
+     "hu": "Láncolható, 24 csatornás, 12 bites PWM LED-meghajtó (pl. Adafruit-panel), órajel/adat/latch lábakkal."
+    },
+    "use": {
+     "en": "Many individually dimmable LED channels for stair or cabinet lighting.",
+     "hu": "Sok egyenként dimmelhető LED-csatorna lépcső- vagy szekrényvilágításhoz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/output/tlc5947/",
+     "t": "ESPHome – TLC5947 LED driver",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E143",
+   "name": "TLC5971",
+   "chip": "TLC5971",
+   "vendor": "Texas Instruments",
+   "category": "display-audio-other",
+   "q": [
+    "led-light",
+    "pwm-out"
+   ],
+   "bus": [
+    "gpio"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "tlc5971",
+    "domain": "tlc5971",
+    "doc": "https://esphome.io/components/output/tlc5971/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Chainable 12-channel 16-bit PWM LED driver with a two-wire clock/data interface.",
+     "hu": "Láncolható, 12 csatornás, 16 bites PWM LED-meghajtó kétvezetékes órajel/adat interfésszel."
+    },
+    "use": {
+     "en": "Smooth, high-resolution dimming of RGB LED groups.",
+     "hu": "RGB LED-csoportok finom, nagy felbontású dimmelése."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/output/tlc5971/",
+     "t": "ESPHome – TLC5971 LED driver",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E144",
+   "name": "TLV320AIC3204",
+   "chip": "TLV320AIC3204",
+   "vendor": "Texas Instruments",
+   "category": "display-audio-other",
+   "q": [
+    "audio-out"
+   ],
+   "bus": [
+    "i2c",
+    "i2s"
+   ],
+   "addresses": [
+    "0x18"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "aic3204",
+    "domain": "audio_dac",
+    "doc": "https://esphome.io/components/audio_dac/aic3204/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Low-power stereo audio codec; ESPHome uses its DAC side to play speaker or media-player audio, with volume control over I²C.",
+     "hu": "Kis fogyasztású sztereó hangkodek; az ESPHome a DAC-oldalát használja hangszóró- vagy médialejátszó-kimenetre, a hangerőt I²C-n szabályozza."
+    },
+    "use": {
+     "en": "Audio output for a media player or voice-assistant answer playback.",
+     "hu": "Hangkimenet médialejátszóhoz vagy a hangasszisztens válaszainak lejátszásához."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/audio_dac/aic3204/",
+     "t": "ESPHome – AIC3204",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E145",
+   "name": "TM1621 segment LCD",
+   "chip": "TM1621",
+   "vendor": "Titan Micro",
+   "category": "display-audio-other",
+   "q": [
+    "display"
+   ],
+   "bus": [
+    "gpio"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "tm1621",
+    "domain": "display",
+    "doc": "https://esphome.io/components/display/tm1621/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Segment-LCD driver used in some Sonoff thermostat and power devices; driven with four GPIO lines (CS, data, read, write).",
+     "hu": "Szegmenses LCD-meghajtó egyes Sonoff termosztát- és fogyasztásmérő eszközökben; négy GPIO-vonallal (CS, adat, olvasás, írás) vezérelhető."
+    },
+    "use": {
+     "en": "Showing temperature/humidity or power on reflashed Sonoff THR/POWR devices.",
+     "hu": "Hőmérséklet/páratartalom vagy teljesítmény kijelzése átflashelt Sonoff THR/POWR eszközökön."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/display/tm1621/",
+     "t": "ESPHome – TM1621 LCD Display",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E146",
+   "name": "TM1638 LED & key module",
+   "chip": "TM1638",
+   "vendor": "Titan Micro",
+   "category": "display-audio-other",
+   "q": [
+    "display",
+    "digital-io"
+   ],
+   "bus": [
+    "gpio"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "tm1638",
+    "domain": "display",
+    "doc": "https://esphome.io/components/display/tm1638/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Driver for modules combining eight 7-segment digits, eight LEDs and eight push-buttons, using three GPIO lines.",
+     "hu": "Meghajtó nyolc 7 szegmenses számjegyet, nyolc LED-et és nyolc nyomógombot egyesítő modulokhoz, három GPIO-vonallal."
+    },
+    "use": {
+     "en": "Simple front panel with digits, indicator LEDs and buttons.",
+     "hu": "Egyszerű előlap számjegyekkel, jelző-LED-ekkel és gombokkal."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/display/tm1638/",
+     "t": "ESPHome – TM1638 7 Segment Display Keypad & LED Module",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E147",
+   "name": "TM1651 battery-level display",
+   "chip": "TM1651",
+   "vendor": "Titan Micro",
+   "category": "display-audio-other",
+   "q": [
+    "display"
+   ],
+   "bus": [
+    "gpio"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "tm1651",
+    "domain": "tm1651",
+    "doc": "https://esphome.io/components/tm1651/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "LED driver used on small battery-gauge bar displays; ESPHome sets level and brightness through actions.",
+     "hu": "Kis akkumulátorszint-sávkijelzőkön használt LED-meghajtó; az ESPHome műveletekkel állítja a szintet és a fényerőt."
+    },
+    "use": {
+     "en": "Bar graph of a battery, tank or progress level.",
+     "hu": "Akkumulátor-, tartály- vagy folyamatszint sávos kijelzése."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/tm1651/",
+     "t": "ESPHome – TM1651 Battery Display",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E148",
+   "name": "TMC2209 stepper driver",
+   "chip": "TMC2209",
+   "vendor": "Analog Devices (Trinamic)",
+   "category": "garden-water",
+   "q": [
+    "position-output"
+   ],
+   "bus": [
+    "uart",
+    "gpio"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "tmc2209",
+    "domain": "stepper",
+    "doc": "https://esphome.io/components/stepper/tmc2209/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Quiet stepper driver configured over a single-wire UART; several drivers can share one bus using different addresses.",
+     "hu": "Halk léptetőmotor-meghajtó egyvezetékes UART-konfigurációval; több meghajtó osztozhat egy buszon eltérő címekkel."
+    },
+    "use": {
+     "en": "Silent motorised curtains or blinds with stall detection.",
+     "hu": "Halk motoros függöny vagy redőny elakadásérzékeléssel."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/stepper/tmc2209/",
+     "t": "ESPHome – TMC2209 Stepper Motor Driver",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E149",
+   "name": "TMP102 / LM75",
+   "chip": "TMP102",
+   "vendor": "Texas Instruments",
+   "category": "temp-humidity",
+   "q": [
+    "temperature"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x48",
+    "0x49",
+    "0x4A",
+    "0x4B"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "tmp102",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/tmp102/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Small digital temperature sensor on I²C; the same ESPHome platform also handles LM75-type sensors.",
+     "hu": "Kis digitális hőmérséklet-érzékelő I²C-n; ugyanez az ESPHome-platform LM75-típusú érzékelőket is kezel."
+    },
+    "use": {
+     "en": "Accurate temperature for a thermostat, fridge/freezer alarm or heating loop.",
+     "hu": "Pontos hőmérséklet termosztáthoz, hűtő/fagyasztó riasztáshoz vagy fűtési körhöz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/tmp102/",
+     "t": "ESPHome – TMP102 Temperature Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E150",
+   "name": "TMP1075",
+   "chip": "TMP1075",
+   "vendor": "Texas Instruments",
+   "category": "temp-humidity",
+   "q": [
+    "temperature"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x48"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "tmp1075",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/tmp1075/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "High-precision I²C temperature sensor, individually tested on a NIST-traceable setup in production.",
+     "hu": "Nagy pontosságú I²C-s hőmérséklet-érzékelő, gyártáskor egyenként NIST-visszavezethető berendezésen tesztelve."
+    },
+    "use": {
+     "en": "Accurate temperature for a thermostat, fridge/freezer alarm or heating loop.",
+     "hu": "Pontos hőmérséklet termosztáthoz, hűtő/fagyasztó riasztáshoz vagy fűtési körhöz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/tmp1075/",
+     "t": "ESPHome – TMP1075 Temperature Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E151",
+   "name": "TOF10120 ToF distance sensor",
+   "chip": "TOF10120",
+   "vendor": null,
+   "category": "presence-distance",
+   "q": [
+    "distance"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x52"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "tof10120",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/tof10120/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Small infrared time-of-flight sensor with a 10–180 cm range on I²C.",
+     "hu": "Kis infravörös repülésiidő-mérő 10–180 cm-es tartománnyal, I²C-n."
+    },
+    "use": {
+     "en": "Touchless switch or object detection on a shelf.",
+     "hu": "Érintés nélküli kapcsoló vagy tárgyérzékelés polcon."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/tof10120/",
+     "t": "ESPHome – TOF10120 Time Of Flight Distance Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E152",
+   "name": "TT21100 touch controller",
+   "chip": "TT21100",
+   "vendor": null,
+   "category": "display-audio-other",
+   "q": [
+    "touch"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "tt21100",
+    "domain": "touchscreen",
+    "doc": "https://esphome.io/components/touchscreen/tt21100/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Capacitive touch controller used in the ESP32-S3-BOX and the Korvo-2 LCD board.",
+     "hu": "Kapacitív érintésvezérlő az ESP32-S3-BOX-ban és a Korvo-2 LCD-panelen."
+    },
+    "use": {
+     "en": "Touch input for an LVGL control panel to switch lights, scenes and climate in Home Assistant.",
+     "hu": "Érintéses bevitel LVGL-es vezérlőpanelhez, amellyel a Home Assistantban fényeket, jeleneteket és klímát kapcsolsz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/touchscreen/tt21100/",
+     "t": "ESPHome – TT21100 Touch Screen Controller",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E153",
+   "name": "TTP229 touch keypad",
+   "chip": "TTP229",
+   "vendor": "Tontek",
+   "category": "light-sound-controls",
+   "q": [
+    "touch"
+   ],
+   "bus": [
+    "i2c",
+    "gpio"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "ttp229_lsf",
+    "domain": "ttp229_lsf",
+    "doc": "https://esphome.io/components/binary_sensor/ttp229/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Capacitive touch keypad chip in two flavours: TTP229-LSF over I²C and TTP229-BSF with a two-wire serial (GPIO) interface.",
+     "hu": "Kapacitív érintős billentyűzet-chip két változatban: TTP229-LSF I²C-n és TTP229-BSF kétvezetékes soros (GPIO) interfésszel."
+    },
+    "use": {
+     "en": "Touch keypad for a code lock or a scene selector.",
+     "hu": "Érintős billentyűzet kódzárhoz vagy jelenetválasztóhoz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/binary_sensor/ttp229/",
+     "t": "ESPHome – TTP229 Capacitive Touch Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E154",
+   "name": "ULN2003 stepper driver",
+   "chip": "ULN2003",
+   "vendor": null,
+   "category": "garden-water",
+   "q": [
+    "position-output"
+   ],
+   "bus": [
+    "gpio"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "uln2003",
+    "domain": "stepper",
+    "doc": "https://esphome.io/components/stepper/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Darlington transistor array for small unipolar stepper motors, driven with four GPIO lines (pin_a–pin_d).",
+     "hu": "Darlington-tranzisztortömb kis unipoláris léptetőmotorokhoz, négy GPIO-vonallal (pin_a–pin_d) hajtva."
+    },
+    "use": {
+     "en": "Low-cost motorised blinds or a rotating display.",
+     "hu": "Olcsó motoros redőny vagy forgó kijelző."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/stepper/",
+     "t": "ESPHome – Stepper Component",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E155",
+   "name": "Useful Sensors Person Sensor (SEN21231)",
+   "chip": "SEN21231",
+   "vendor": "Useful Sensors",
+   "category": "presence-distance",
+   "q": [
+    "presence-static"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x62"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "sen21231",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/sen21231/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Camera module with on-board face detection that reports how many faces look at it and where; I²C address 0x62.",
+     "hu": "Kameramodul beépített arcfelismeréssel, amely jelenti, hány arc néz felé és hol; I²C-címe 0x62."
+    },
+    "use": {
+     "en": "Wake a dashboard or turn on a monitor when someone faces it.",
+     "hu": "Műszerfal felébresztése vagy monitor bekapcsolása, ha valaki ránéz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/sen21231/",
+     "t": "ESPHome – SEN21231 Person Sensor from Useful Sensors",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E156",
+   "name": "Waveshare CH32V003 I/O expander",
+   "chip": "CH32V003",
+   "vendor": "Waveshare",
+   "category": "measurement-bus",
+   "q": [
+    "digital-io",
+    "pwm-out",
+    "analog-input"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x24"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "waveshare_io_ch32v003",
+    "domain": "waveshare_io_ch32v003",
+    "doc": "https://esphome.io/components/waveshare_io_ch32v003/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Waveshare I/O expansion based on a CH32V003 microcontroller running vendor firmware, reachable over I²C at 0x24.",
+     "hu": "Waveshare I/O-bővítés gyári firmware-t futtató CH32V003 mikrovezérlővel, I²C-n a 0x24 címen érhető el."
+    },
+    "use": {
+     "en": "Backlight PWM, extra GPIO or analog reading on Waveshare display boards that include it.",
+     "hu": "Háttérvilágítás-PWM, plusz GPIO vagy analóg mérés azokon a Waveshare kijelzős paneleken, amelyeken rajta van."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/waveshare_io_ch32v003/",
+     "t": "ESPHome – Waveshare CH32V003 I/O Expander",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E157",
+   "name": "WeiKai WK2132 / WK2124 / WK2168 / WK2204 / WK2212",
+   "chip": "WK2xxx",
+   "vendor": "WeiKai Microelectronics",
+   "category": "measurement-bus",
+   "q": [
+    "digital-io"
+   ],
+   "bus": [
+    "i2c",
+    "spi"
+   ],
+   "addresses": [
+    "0x10",
+    "0x30",
+    "0x50",
+    "0x70"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "wk2168_i2c",
+    "domain": "wk2168_i2c",
+    "doc": "https://esphome.io/components/weikai/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "UART expander chips that add 2 or 4 extra serial ports over SPI or I²C; some models also provide 8 GPIO. Over I²C each chip occupies a block of 8 addresses from base 0x10, 0x30, 0x50 or 0x70.",
+     "hu": "UART-bővítő chipek, amelyek SPI-n vagy I²C-n 2 vagy 4 további soros portot adnak; egyes típusok 8 GPIO-t is. I²C-n chipenként 8 egymást követő címet foglal 0x10, 0x30, 0x50 vagy 0x70 kezdettel."
+    },
+    "use": {
+     "en": "Connecting several UART sensors (radar, CO₂, PM) to one ESP32.",
+     "hu": "Több UART-os érzékelő (radar, CO₂, PM) csatlakoztatása egyetlen ESP32-höz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/weikai/",
+     "t": "ESPHome – WeiKai SPI/I²C UART/IO Expander",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E158",
+   "name": "WL-134 pet tag reader",
+   "chip": "WL-134",
+   "vendor": null,
+   "category": "display-audio-other",
+   "q": [
+    "rfid"
+   ],
+   "bus": [
+    "uart"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "wl_134",
+    "domain": "text_sensor",
+    "doc": "https://esphome.io/components/text_sensor/wl_134/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Reader module for animal transponder (pet microchip) tags; ESPHome exposes the last read code as a text sensor.",
+     "hu": "Állatjelölő transzponder (kisállat-mikrochip) olvasómodul; az ESPHome a legutóbb olvasott kódot szövegérzékelőként adja."
+    },
+    "use": {
+     "en": "Detect which cat used the cat flap or feeder.",
+     "hu": "Annak felismerése, melyik macska használta a macskaajtót vagy az etetőt."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/text_sensor/wl_134/",
+     "t": "ESPHome – WL-134 Pet Tag Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E159",
+   "name": "X9C digital potentiometer",
+   "chip": "X9C102 / X9C103 / X9C503 / X9C104",
+   "vendor": "Renesas (Intersil)",
+   "category": "measurement-bus",
+   "q": [
+    "pwm-out"
+   ],
+   "bus": [
+    "gpio"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "x9c",
+    "domain": "output",
+    "doc": "https://esphome.io/components/output/x9c/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Digital potentiometer family (1 kΩ–100 kΩ) with 100 wiper positions, controlled with a three-wire up/down interface.",
+     "hu": "Digitális potenciométer-család (1 kΩ–100 kΩ) 100 csúszkaállással, háromvezetékes fel/le interfésszel."
+    },
+    "use": {
+     "en": "Replacing a knob in an existing device, e.g. a fan speed or amplifier volume pot.",
+     "hu": "Meglévő eszköz forgatógombjának kiváltása, például ventilátor- vagy hangerő-potméter."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/output/x9c/",
+     "t": "ESPHome – X9C Potentiometer Output",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E160",
+   "name": "XIDIBEI XDB401 pressure transducer",
+   "chip": "XDB401",
+   "vendor": "XIDIBEI",
+   "category": "temp-humidity",
+   "q": [
+    "pressure",
+    "temperature"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x7F"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "xdb401",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/xdb401/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Pressure transducer sold in 1–100 bar ranges; ESPHome supports the I²C output variant and reports pressure in Pa plus temperature.",
+     "hu": "1–100 bar tartományokban kapható nyomástávadó; az ESPHome az I²C-kimenetű változatot támogatja, Pa-ban jelenti a nyomást és a hőmérsékletet."
+    },
+    "use": {
+     "en": "Domestic water or heating-circuit pressure alarm.",
+     "hu": "Háztartási víz- vagy fűtőköri nyomásriasztás."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/xdb401/",
+     "t": "ESPHome – XIDIBEI XDB401 Pressure Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E161",
+   "name": "XL9535",
+   "chip": "XL9535",
+   "vendor": null,
+   "category": "measurement-bus",
+   "q": [
+    "digital-io"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x20"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "xl9535",
+    "domain": "xl9535",
+    "doc": "https://esphome.io/components/xl9535/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "16-pin I²C I/O expander found on some ESP32 display boards; pins behave like internal GPIO in ESPHome.",
+     "hu": "16 lábas I²C-s I/O-bővítő, egyes ESP32-es kijelzős paneleken található; a lábai az ESPHome-ban belső GPIO-ként viselkednek."
+    },
+    "use": {
+     "en": "Spare GPIO on display boards, e.g. for relays or a buzzer.",
+     "hu": "Tartalék GPIO kijelzős paneleken, például relékhez vagy zümmerhez."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/xl9535/",
+     "t": "ESPHome – XL9535 I/O Expander",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E162",
+   "name": "XPT2046 resistive touch controller",
+   "chip": "XPT2046",
+   "vendor": null,
+   "category": "display-audio-other",
+   "q": [
+    "touch"
+   ],
+   "bus": [
+    "spi"
+   ],
+   "addresses": [],
+   "supply": null,
+   "esphome": {
+    "platform": "xpt2046",
+    "domain": "touchscreen",
+    "doc": "https://esphome.io/components/touchscreen/xpt2046/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "Resistive touch controller on the SPI bus, found on many inexpensive TFT modules.",
+     "hu": "SPI-s rezisztív érintésvezérlő, sok olcsó TFT-modulon megtalálható."
+    },
+    "use": {
+     "en": "Touch input for an LVGL control panel to switch lights, scenes and climate in Home Assistant.",
+     "hu": "Érintéses bevitel LVGL-es vezérlőpanelhez, amellyel a Home Assistantban fényeket, jeleneteket és klímát kapcsolsz."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/touchscreen/xpt2046/",
+     "t": "ESPHome – XPT2046 Touch Screen Controller (Updated version)",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E163",
+   "name": "Zio Qwiic ultrasonic distance sensor",
+   "chip": null,
+   "vendor": "Zio",
+   "category": "presence-distance",
+   "q": [
+    "distance"
+   ],
+   "bus": [
+    "i2c"
+   ],
+   "addresses": [
+    "0x00"
+   ],
+   "supply": null,
+   "esphome": {
+    "platform": "zio_ultrasonic",
+    "domain": "sensor",
+    "doc": "https://esphome.io/components/sensor/zio_ultrasonic/",
+    "status": "active"
+   },
+   "text": {
+    "summary": {
+     "en": "HC-SR04-based ultrasonic sensor with an I²C interface, so no trigger/echo timing is needed on the ESP32.",
+     "hu": "HC-SR04-alapú ultrahangos érzékelő I²C-interfésszel, így az ESP32-nek nem kell trigger/echo időzítést végeznie."
+    },
+    "use": {
+     "en": "Bin fill level or desk-presence detection.",
+     "hu": "Kukatelítettség vagy íróasztal-jelenlét érzékelése."
+    }
+   },
+   "src": [
+    {
+     "u": "https://esphome.io/components/sensor/zio_ultrasonic/",
+     "t": "ESPHome – Zio Ultrasonic Distance Sensor",
+     "st": "ver",
+     "d": "2026-12-16",
+     "f": [
+      "bus",
+      "q",
+      "esphome",
+      "addresses",
+      "vendor"
+     ]
+    }
+   ]
+  }
+ ]
+}

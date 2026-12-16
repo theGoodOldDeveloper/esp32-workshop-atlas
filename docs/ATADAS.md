@@ -1,6 +1,50 @@
 # Átadási jelentés – ESP32 • Home Assistant műhelyatlasz
 
-Dátum: 2026-12-15 · Adatverzió: `2026.12.15-8e4d7079d5` · Repó: https://github.com/theGoodOldDeveloper/esp32-workshop-atlas
+Dátum: 2026-12-16 (v2.0.0) · Adatverzió: `2026.12.16-cfb38a2fc3` · Repó: https://github.com/theGoodOldDeveloper/esp32-workshop-atlas
+
+## 0. Második kiadás (v2.0.0)
+
+**Változások**
+
+- **Kiadvány:** a 138 oldalas második kiadás került be: az útmutató 65–138. oldala, az új betűrendes mutató (566 tétel, a 130. oldaltól) és 76 megtisztított SVG-illusztráció. Az oldalakon a kódok (M/R/X/B/D/P) az atlasz oldalaira mutatnak.
+- **Adatbázis:**
+  - 235 panel, 145 kijelző és 285 modul, ebből 184 rövid adatlap.
+  - A B201–B224, D001–D024 és X001–X027 kódok stabilak, a meglévő slugok nem változtak.
+- **Panelek oldal:** kódra, névre és paraméterre is kereső szűrhető lista. A szűrők az URL-ben vannak, és nyelvváltás után is megmaradnak.
+- **Kijelzők (`/displays`):**
+  - Méret, felbontás, képarány, érintés, interfész, lapka, PSRAM, hálózat, PoE, mért méret szerint szűrhető.
+  - „Ismeretlen is” kapcsoló, és 2–4 kijelző összehasonlítása „csak a különbségek” móddal.
+  - Az érintés sehol nem „tesztelt”, az azonosítatlan kijelzőprofil „nincs azonosítva”.
+- **Beépítés (`/mounting`):**
+  - A négy méret és a résszámoló (192,96 × 110,76 + 0,30 mm/oldal → 193,56 × 111,36), próbatestként jelölve.
+  - Mérőlap, FreeCAD-lépések, szoftverlehetőségek és a DOOMester négy mintaterve.
+- **Feladat szerinti választó (`/choose`):** hat kidolgozott válasz. Mindegyikben indoklás, kompatibilis eszközök, kiegészítők, bekötés, korlátok, ellenőrzés és `esphome config`-gal validált YAML. A modulkereső is jelzi, ha van illeszkedő válasz.
+- **Integrációk:** a rövid adatlapokon az ESPHome, ZHA, Zigbee2MQTT, MQTT, Matter és HomeKit külön szerepel; ami nincs igazolva, az „nincs ellenőrizve” jelölést kap.
+- **Tömeges import (`npm run intake`):**
+  - Normalizálás, séma, duplikátumszűrés és mezőnkénti változásjelentés.
+  - Hiányzó kép, dokumentum és rajz jelentése, linkellenőrzés.
+  - Csak a jóváhagyott rekordok kerülnek ki.
+- **PDF (`npm run pdf`):**
+  - HU és EN adatbázis-PDF kattintható, oldalszámos tartalomjegyzékkel.
+  - Benne vannak a válaszok YAML-lel, a panelek, a kijelzők, a modulok bekötési táblával és vázlattal, és oldalszámos betűrendes mutató.
+  - Kimenet: `out/pdf/` (gitignore, nem publikus). HU 273, EN 272 oldal.
+- **Statisztika és hiányok:** az `/about` oldalon eszközstatisztika, a hiányzó adatok listája a `docs/STATISZTIKA-ES-HIANYOK.md` fájlban (`npm run report`).
+- **Téma:** sötét az alapértelmezett, a világos téma kapcsolóval választható, és a választás megmarad.
+- **Offline:** az új oldalak is bekerültek az offline gyorsítótárba. Adattakarékos módban a háttér-előtöltés elmarad.
+
+**Tesztek (v2)**
+
+| Teszt | Eredmény |
+|---|---|
+| `npm run check` (import, validálás, TypeScript, ESLint, Vitest) | import rendben; validálás: 0 hiba, 27 figyelmeztetés; **95/95** egységteszt |
+| Újraimport | bájtra azonos kimenet, duplikált azonosító nincs |
+| ESPHome `esphome config` 2026.11.3 | **20/20** (8 projekt, 6 kiadványrészlet, 6 válasz) |
+| `npm run build` | sikeres, 1731 statikus oldal |
+| `npm run test:e2e` | **52/52** (asztali és 360 px, mindkét nyelv, offline; új: téma, panelkereső, kijelző-összehasonlítás, beépítés, választó, kiadványoldal-hivatkozások) |
+| `npm run check:links` | 1680 oldal, 2691 belső cél, mind rendben |
+| PDF-mutató szúrópróba | 40-40 véletlen tétel mindkét nyelven a jelzett oldalon |
+
+**Visszaállítás.** Az előző kiadás a `v1.0.0` taggel érhető el. A VPS-en futtasd: `git fetch --tags && git checkout v1.0.0 && docker compose up -d --build`. Visszatérés az új kiadásra: `git checkout main && git pull && docker compose up -d --build`. Helyi mentés készült a repón kívül (`backups/atlas-v2-2026-12-16.tar.gz`); nem része a repónak.
 
 ## 1. Gyors indítás
 

@@ -5,6 +5,8 @@ import { keres, type Talalat } from "../src/lib/ekezet.ts";
 import { megjegyzesReszek } from "../src/lib/megjegyzes.ts";
 import { labCsere, yamlSzoveg } from "../src/lib/yaml-csere.ts";
 import type { Erzekelo, Panel, Par } from "../src/lib/sema.ts";
+import { ut, masikUt } from "../src/lib/ut.ts";
+import { fordito, type Szotar } from "../src/lib/fordit.ts";
 import { PANEL_SZUROK, panelSzuroi } from "../src/lib/szurok.ts";
 
 const json = (f: string) => JSON.parse(readFileSync(new URL(`../${f}`, import.meta.url), "utf8"));
@@ -21,6 +23,36 @@ test("a kereső ékezet nélkül és hétköznapi szavakkal is talál", () => {
   assert.equal(elso("vezetékes"), "/panelek/wt32-eth01");
   for (const k of ["mozgás", "páratartalom", "paratartalom", "hőmérő"]) assert.match(elso(k)!, /^\/erzekelok\//, k);
   assert.deepEqual(keres(index, "qqqq"), []);
+});
+
+test("az angol kereső hétköznapi angol szavakkal talál", () => {
+  const en = json("public/search.json") as Talalat[], elso = (k: string) => keres(en, k)[0]?.u;
+  assert.equal(elso("yellow display"), "/kijelzok/cyd-2432s028");
+  assert.equal(elso("ld 2410"), "/erzekelok/ld2410");
+  assert.equal(elso("relay"), "/erzekelok/rele-modul");
+  for (const k of ["motion", "humidity", "thermometer", "water leak"]) assert.match(elso(k)!, /^\/erzekelok\//, k);
+  assert.deepEqual(en.map((x) => x.u), index.map((x) => x.u));
+});
+
+test("minden címnek megvan a másik nyelvű párja, oda és vissza", () => {
+  for (const u of ["/", "/regi-esp8266", ...index.map((x) => x.u), "/bekotes/esp32-devkit/rele-modul"]) {
+    assert.equal(masikUt(ut("hu", u.split("#")[0]!)), ut("en", u.split("#")[0]!));
+    assert.equal(masikUt(ut("en", u.split("#")[0]!)), ut("hu", u.split("#")[0]!));
+  }
+  assert.equal(ut("en", "/regi-esp8266#esp-01s"), "/en/old-esp8266#esp-01s");
+  assert.equal(ut("en", "/erzekelok/talajnedvesseg"), "/en/sensors/soil-moisture");
+});
+
+test("az angol példákban csak a nevek mások: a lábak, a beállítások és a sorok azonosak", () => {
+  const f = fordito(json("src/adatok/angol.json") as Szotar);
+  for (const e of erzekelok) {
+    const hu = readFileSync(new URL(`../src/adatok/${e.yaml!.fajl}`, import.meta.url), "utf8"), en = f.yaml(hu);
+    const vaz = (y: string) => y.split("\n").map((s) => s.replace(/".*"|: [a-z_]+$/, "").trim());
+    assert.deepEqual(vaz(en), vaz(hu), e.id);
+    const nevek = [...en.matchAll(/name: "(.+)"/g)].map((m) => m[1]);
+    assert.equal(new Set(nevek).size, nevek.length, `${e.id}: két azonos név`);
+  }
+  assert.deepEqual([...f.hianyzik], []);
 });
 
 test("a megjegyzés szövegéből nem vész el semmi", () => {

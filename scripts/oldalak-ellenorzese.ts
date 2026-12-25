@@ -1,6 +1,7 @@
 // A kész out/ mappa ellenőrzése: minden belső hivatkozás, horgony, kép és szkript létezik-e. npm run linkek
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
+import { ut as cimUt, NYELVEK } from "../src/lib/ut.ts";
 
 const OUT = resolve("out");
 const fajlok = (d: string): string[] => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? fajlok(join(d, e.name)) : [join(d, e.name)]));
@@ -30,9 +31,9 @@ for (const f of html) {
   }
   for (const m of t.matchAll(/<img [^>]*>/g)) if (!/ alt="[^"]+"/.test(m[0])) hibak.add(`${hol}: kép leírás nélkül`);
 }
-for (const u of JSON.parse(readFileSync(join(OUT, "kereso.json"), "utf8")) as { u: string }[]) {
-  const [ut, h] = u.u.split("#") as [string, string?], cel = celja(`/hu${ut}`);
-  if (!cel || (h && !horgonyok(cel).has(h))) hibak.add(`kereső: ${u.u}`);
+for (const ny of NYELVEK) for (const u of JSON.parse(readFileSync(join(OUT, ny === "hu" ? "kereso.json" : "search.json"), "utf8")) as { u: string }[]) {
+  const [ut, h] = cimUt(ny, u.u).split("#") as [string, string?], cel = celja(ut);
+  if (!cel || (h && !horgonyok(cel).has(h))) hibak.add(`kereső (${ny}): ${u.u}`);
 }
 console.log(`${html.length} oldal, ${db} belső hivatkozás és kép, ${kivul.size} külső webhely, ${hibak.size} hiba.`);
 if (hibak.size) { console.error([...hibak].slice(0, 40).join("\n")); process.exit(1); }

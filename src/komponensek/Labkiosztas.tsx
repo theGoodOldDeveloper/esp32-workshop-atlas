@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import type { Gpio, Lab } from "@/lib/sema";
-import { ALLAPOT, TIPUS } from "@/lib/tipusok";
+import { SZ } from "@/lib/szovegek";
+import type { Nyelv } from "@/lib/ut";
 
 export type LabkiosztasAdat = {
   nev: string; usb: "fent" | "lent" | null;
@@ -11,11 +12,14 @@ export type LabkiosztasAdat = {
 };
 const gpioNev = (g: Gpio) => (typeof g === "number" ? `GPIO${g}` : g);
 const labNev = (l: Lab) => (l.gpio === null ? l.felirat : gpioNev(l.gpio));
-const fajta = (l: Lab) => l.allapot ?? (l.tipus as keyof typeof TIPUS);
-const szo = (l: Lab) => (l.allapot ? ALLAPOT[l.allapot] : l.tipus === "tap" ? l.megjegyzes : TIPUS[l.tipus as keyof typeof TIPUS]);
-const JELEK = [["szabad", "szabad"], ["feltetellel", "feltétellel"], ["kerulendo", "ne használd"], ["tap", "táp"], ["fold", "föld"], ["vezerlo", "vezérlő"]] as const;
+const fajta = (l: Lab) => l.allapot ?? (l.tipus as Tipus);
+type Tipus = keyof (typeof SZ)["hu"]["tipus"];
 
-export function Labkiosztas({ adat }: { adat: LabkiosztasAdat }) {
+export function Labkiosztas({ ny, adat }: { ny: Nyelv; adat: LabkiosztasAdat }) {
+  const sz = SZ[ny];
+  const allapota = (l: Lab) => (l.allapot ? sz.allapot[l.allapot] : sz.tipus[l.tipus as Tipus]);
+  const szo = (l: Lab) => (l.tipus === "tap" ? l.megjegyzes : allapota(l));
+  const jelek = Object.entries({ ...sz.allapot, ...sz.tipus }).filter(([k]) => k !== "nc");
   const oszlopok = [adat.bal, adat.jobb, ...adat.csatlakozok.map((c) => c.labak)];
   const [valasztott, setValasztott] = useState<[number, number] | null>(null);
   const [raallt, setRaallt] = useState<[number, number] | null>(null);
@@ -64,9 +68,9 @@ export function Labkiosztas({ adat }: { adat: LabkiosztasAdat }) {
 
   return (
     <div className="lk grid gap-4 lg:grid-cols-[1fr_17rem]">
-      <p className="csak-kepernyo -mb-1 font-sans text-halk lg:hidden">Koppints egy lábra, és kiírja, mire használható.</p>
+      <p className="csak-kepernyo -mb-1 font-sans text-halk lg:hidden">{sz.koppints}</p>
       <div className="szonyeg min-w-0 px-2 py-4 sm:p-6">
-        <ul className="mb-5 flex flex-wrap gap-1.5 text-sm" aria-label="Jelmagyarázat">{JELEK.map(([k, n]) => <li key={k} className={`lab lab-${k}`}>{n}</li>)}</ul>
+        <ul className="mb-5 flex flex-wrap gap-1.5 text-sm" aria-label={sz.jelmagyarazat}>{jelek.map(([k, n]) => <li key={k} className={`lab lab-${k}`}>{n}</li>)}</ul>
         {(adat.bal.length > 0 || adat.jobb.length > 0) && <>
           {(adat.balCim || adat.jobbCim) && <div className="mb-3 flex justify-between text-sm text-halk"><span>{adat.balCim}</span><span>{adat.jobbCim ?? adat.balCim}</span></div>}
           <div className={`lk-panel ${adat.usb === "fent" ? "mt-3" : ""} ${adat.usb === "lent" ? "mb-3" : ""}`}>
@@ -74,8 +78,8 @@ export function Labkiosztas({ adat }: { adat: LabkiosztasAdat }) {
               <span className="lk-nev">{adat.nev}</span>
               {adat.usb && <span className={`lk-usb ${adat.usb === "fent" ? "-top-2" : "-bottom-2"}`}>USB</span>}
             </div>
-            <ul className="lk-bal min-w-0" aria-label="Bal oldal">{adat.bal.map((l, i) => sor(l, 0, i))}</ul>
-            <ul className="lk-jobb min-w-0" aria-label="Jobb oldal">{adat.jobb.map((l, i) => sor(l, 1, i))}</ul>
+            <ul className="lk-bal min-w-0" aria-label={sz.bal}>{adat.bal.map((l, i) => sor(l, 0, i))}</ul>
+            <ul className="lk-jobb min-w-0" aria-label={sz.jobb}>{adat.jobb.map((l, i) => sor(l, 1, i))}</ul>
           </div>
         </>}
         {adat.csatlakozok.length > 0 && <div className="mt-6 grid gap-x-8 gap-y-6 first:mt-0 sm:grid-cols-2">
@@ -84,14 +88,14 @@ export function Labkiosztas({ adat }: { adat: LabkiosztasAdat }) {
       </div>
       <div ref={doboz} className={`csak-kepernyo self-start rounded-xl border border-vonal bg-lap px-4 py-3 font-sans lg:sticky lg:top-4 lg:bottom-auto lg:min-h-52 lg:shadow-none ${lab ? "sticky bottom-2 z-10 shadow-lg" : "max-lg:hidden"}`} aria-live="polite">
         {lab ? <>
-          <p className="flex flex-wrap items-center gap-2"><b className="font-cim text-2xl font-semibold leading-none">{labNev(lab)}</b><span className={`lab lab-${fajta(lab)} text-sm`}>{lab.allapot ? ALLAPOT[lab.allapot] : TIPUS[lab.tipus as keyof typeof TIPUS]}</span></p>
+          <p className="flex flex-wrap items-center gap-2"><b className="font-cim text-2xl font-semibold leading-none">{labNev(lab)}</b><span className={`lab lab-${fajta(lab)} text-sm`}>{allapota(lab)}</span></p>
           <dl className="mt-2 text-[0.98rem] leading-snug">
-            {lab.felirat !== labNev(lab) && <div><dt className="inline text-halk">Felirat a panelen: </dt><dd className="inline">{lab.felirat}</dd></div>}
-            {lab.funkciok.length > 0 && <div><dt className="inline text-halk">Tudja: </dt><dd className="inline">{lab.funkciok.join(", ")}</dd></div>}
-            {lab.gpio !== null && Object.entries(adat.ajanlott).some(([, g]) => g === lab.gpio) && <div><dt className="inline text-halk">Ajánlott erre: </dt><dd className="inline">{Object.entries(adat.ajanlott).filter(([, g]) => g === lab.gpio).map(([n]) => n).join(", ")}</dd></div>}
-            {lab.megjegyzes && <div><dt className="inline text-halk">Megjegyzés: </dt><dd className="inline">{lab.megjegyzes}</dd></div>}
+            {lab.felirat !== labNev(lab) && <div><dt className="inline text-halk">{sz.feliratPanelen}: </dt><dd className="inline">{lab.felirat}</dd></div>}
+            {lab.funkciok.length > 0 && <div><dt className="inline text-halk">{sz.tudja}: </dt><dd className="inline">{lab.funkciok.join(", ")}</dd></div>}
+            {lab.gpio !== null && Object.entries(adat.ajanlott).some(([, g]) => g === lab.gpio) && <div><dt className="inline text-halk">{sz.ajanlott}: </dt><dd className="inline">{Object.entries(adat.ajanlott).filter(([, g]) => g === lab.gpio).map(([n]) => n).join(", ")}</dd></div>}
+            {lab.megjegyzes && <div><dt className="inline text-halk">{sz.megjegyzes}: </dt><dd className="inline">{lab.megjegyzes}</dd></div>}
           </dl>
-        </> : <p className="text-halk">Kattints egy lábra, és itt látod, mire használható. Billentyűzettel a nyilakkal lépkedhetsz.</p>}
+        </> : <p className="text-halk">{sz.kattints}</p>}
       </div>
     </div>
   );

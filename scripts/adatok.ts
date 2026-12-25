@@ -7,6 +7,9 @@ import { fileURLToPath } from "node:url";
 import { Fajlok, type Erzekelo, type Gpio, type Kijelzo, type Lab, type Panel, type PanelLabak } from "../src/lib/sema.ts";
 import { megjegyzesReszek } from "../src/lib/megjegyzes.ts";
 import { labCsere, yamlSzoveg } from "../src/lib/yaml-csere.ts";
+import { elteroSzamok, fordito, type Szotar } from "../src/lib/fordit.ts";
+import { SZ } from "../src/lib/szovegek.ts";
+import type { Nyelv } from "../src/lib/ut.ts";
 import { keresoSzoveg } from "../src/lib/ekezet.ts";
 import kulcsszavak from "../src/lib/kulcsszavak.json" with { type: "json" };
 
@@ -124,6 +127,23 @@ function ellenoriz(adatMappa: string, kepGyoker: string, yamlGyoker: string) {
   for (const e of Object.keys(kulcsszavak.erzekelo)) if (!erz.has(e)) hiba("kulcsszavak.json", `ismeretlen érzékelő: ${e}`);
   return { d, parok, csoportok };
 }
+
+/** Az angol szótár teljes-e: minden adat és minden példa végigmegy ugyanazon a fordítón, amit az oldal használ. */
+function angolEllenorzes(d: ReturnType<typeof betolt>, szotarFajl: string, yamlGyoker: string) {
+  const sz = JSON.parse(olvas(szotarFajl)) as Szotar, f = fordito(sz);
+  const a = f.mely(d);
+  for (const sor of Object.values(d.kompatibilitas)) for (const p of Object.values(sor)) {
+    const r = megjegyzesReszek(p.megjegyzes);
+    for (const x of r.figyelmeztetes) f.t(x.szoveg);
+    if (r.kell) f.t(r.kell);
+  }
+  for (const y of fajlok(join(yamlGyoker, "yaml"))) f.yaml(olvas(y));
+  for (const h of f.hianyzik) hiba("angol.json", `nincs angol párja: ${h}`);
+  for (const [h, x] of elteroSzamok(sz)) hiba("angol.json", `eltérő szám: ${h} → ${x}`);
+  for (const [h, x] of Object.entries(sz.szovegek)) if (/[őűŐŰ]|\b(és|vagy|kell|nincs)\b/.test(x)) hiba("angol.json", `magyarul maradt: ${h}`);
+  for (const e of d.erzekelok.eszkozok) if (!sz.keresoszavak[e.id]) hiba("angol.json", `nincs keresőszó: ${e.id}`);
+  return { a, sz };
+}
 const eid = (e: Erzekelo) => e.id;
 
 function befejez(): never {
@@ -163,22 +183,24 @@ async function kepekKeszitese(kepek: string[]) {
   writeFileSync(join(ADAT, "kepmeta.json"), JSON.stringify(meta, null, 1) + "\n");
 }
 
-function keresoIndex(d: ReturnType<typeof ellenoriz>["d"]) {
+function keresoIndex(ny: Nyelv, fajl: string, d: ReturnType<typeof betolt>, szavak: Record<string, string>) {
+  const s = SZ[ny];
   const sor = (tipus: string, utv: string, e: Panel | Kijelzo | Erzekelo, extra: string) => ({
     t: tipus, u: `/${utv}${e.id}`, n: e.nev, a: e.alcim, s: keresoSzoveg(extra),
     k: keresoSzoveg([...e.mire_jo, ...e.parameterek.flatMap((p) => p.ertek === "–" ? [] : [p.nev, p.ertek])].join(" ")),
   });
   const index = [
-    ...d.panelek.map((p) => sor("Panel", "panelek/", p, p.labak.valtozatok.map((v) => v.nev).join(" "))),
-    ...d.esp8266.map((p) => sor("Régi panel", "regi-esp8266#", p, "régi")),
-    ...d.kijelzok.eszkozok.map((k) => sor("Kijelző", "kijelzok/", k, d.kijelzok.csoportok[k.csoport]!)),
-    ...d.erzekelok.eszkozok.map((e) => sor("Érzékelő", "erzekelok/", e, `${d.erzekelok.kategoriak[e.kategoria]} ${kulcsszavak.erzekelo[e.id as keyof typeof kulcsszavak.erzekelo]}`)),
+    ...d.panelek.map((p) => sor(s.panel, "panelek/", p, p.labak.valtozatok.map((v) => v.nev).join(" "))),
+    ...d.esp8266.map((p) => sor(ny === "hu" ? "Régi panel" : "Old board", "regi-esp8266#", p, ny === "hu" ? "régi" : "old")),
+    ...d.kijelzok.eszkozok.map((k) => sor(ny === "hu" ? "Kijelző" : "Display", "kijelzok/", k, d.kijelzok.csoportok[k.csoport]!)),
+    ...d.erzekelok.eszkozok.map((e) => sor(s.erzekelo, "erzekelok/", e, `${d.erzekelok.kategoriak[e.kategoria]} ${szavak[e.id]}`)),
   ];
-  writeFileSync(join(GYOKER, "public/kereso.json"), JSON.stringify(index));
+  writeFileSync(join(GYOKER, "public", fajl), JSON.stringify(index));
 }
 
 if (CSAK) {
   const { d, parok } = ellenoriz(ADAT, join(GYOKER, "public"), ADAT);
+  angolEllenorzes(d, join(ADAT, "angol.json"), ADAT);
   const meta = JSON.parse(olvas(join(ADAT, "kepmeta.json"))) as Record<string, KepMeta>;
   for (const k of Object.keys(d.kepek).filter((k) => k.endsWith(".webp"))) {
     if (!meta[k]) hiba("kepmeta.json", `hiányzik: ${k}`);
@@ -188,14 +210,18 @@ if (CSAK) {
   console.log(`Az adatok rendben: ${d.panelek.length} panel, ${d.kijelzok.eszkozok.length} kijelző, ${d.erzekelok.eszkozok.length} érzékelő, ${parok} pár, ${Object.keys(d.kepek).length} kép.`);
 } else {
   if (!existsSync(FORRAS) || !statSync(FORRAS).isDirectory()) { console.error(`Nincs meg az adatcsomag: ${FORRAS}`); process.exit(1); }
+  const SZOTAR = join(FORRAS, "_generator/angol.json");
   const { d, parok } = ellenoriz(join(FORRAS, "adatok"), FORRAS, FORRAS);
+  const { a, sz } = angolEllenorzes(d, SZOTAR, FORRAS);
   if (hibak.length) befejez(); // hibás adat nem írja felül a jót
   rmSync(ADAT, { recursive: true, force: true }); rmSync(KEPEK, { recursive: true, force: true });
   mkdirSync(ADAT, { recursive: true });
   for (const f of Object.keys(Fajlok)) cpSync(join(FORRAS, "adatok", `${f}.json`), join(ADAT, `${f}.json`));
+  cpSync(SZOTAR, join(ADAT, "angol.json"));
   cpSync(join(FORRAS, "yaml"), join(ADAT, "yaml"), { recursive: true });
   cpSync(join(FORRAS, "kepek"), KEPEK, { recursive: true });
   await kepekKeszitese(Object.keys(d.kepek).filter((k) => k.endsWith(".webp")));
-  keresoIndex(d);
+  keresoIndex("hu", "kereso.json", d, kulcsszavak.erzekelo);
+  keresoIndex("en", "search.json", a, sz.keresoszavak);
   console.log(`Átmásolva és ellenőrizve: ${d.panelek.length} panel, ${d.kijelzok.eszkozok.length} kijelző, ${d.erzekelok.eszkozok.length} érzékelő, ${d.esp8266.length} régi panel, ${parok} pár, ${Object.keys(d.kepek).length} kép.`);
 }

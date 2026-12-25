@@ -7,31 +7,43 @@ import kijelzokJson from "@/adatok/kijelzok.json";
 import erzekelokJson from "@/adatok/erzekelok.json";
 import esp8266Json from "@/adatok/esp8266.json";
 import kompatJson from "@/adatok/kompatibilitas.json";
+import kepekJson from "@/adatok/kepek.json";
 import metaJson from "@/adatok/kepmeta.json";
+import angolJson from "@/adatok/angol.json";
 import type { Erzekelo, Gpio, Kep, Kijelzo, KijelzoModul, KijelzoPanel, Lab, ModulLab, Panel, PanelLabak, Par } from "./sema.ts";
+import { fordito, type Szotar } from "./fordit.ts";
 import { megjegyzesReszek } from "./megjegyzes.ts";
+import { SZ } from "./szovegek.ts";
+import type { Nyelv } from "./ut.ts";
 import { gpioNev } from "./yaml-csere.ts";
 import type { FotoAdat, Rajz, RajzSor } from "./tipusok.ts";
 
-export const panelek = panelekJson as unknown as Panel[];
-export const kijelzok = kijelzokJson.eszkozok as unknown as Kijelzo[];
-export const kijelzoCsoportok = kijelzokJson.csoportok as Record<Kijelzo["csoport"], string>;
-export const erzekelok = erzekelokJson.eszkozok as unknown as Erzekelo[];
-export const kategoriak = erzekelokJson.kategoriak as Record<string, string>;
-export const regiPanelek = esp8266Json as unknown as Panel[];
-const kompat = kompatJson as unknown as Record<string, Record<string, Par>>;
+type Eszkozok = { csoportok: Record<string, string>; eszkozok: unknown };
+const nyersKompat = kompatJson as unknown as Record<string, Record<string, Par>>;
+const szotar = angolJson as unknown as Szotar;
+const angol = fordito(szotar);
+/** Az adatok egy szövege a kért nyelven. */
+export const szoveg = (ny: Nyelv, s: string) => (ny === "en" ? angol.t(s) : s);
 
 export type Alaplap = Panel | KijelzoPanel;
-export const kijelzosPanelek = kijelzok.filter((k): k is KijelzoPanel => k.tipus === "panel");
-/** Minden, amire érzékelő köthető, a választólisták sorrendjében. */
-export const alaplapok: Alaplap[] = [...panelek, ...kijelzosPanelek, ...regiPanelek].filter((p) => p.id in kompat);
-export const alaplapCsoportok = [
-  { cim: "Panelek", lista: alaplapok.filter((p) => panelek.includes(p as Panel)) },
-  { cim: "Kijelzős panelek", lista: alaplapok.filter((p) => "tipus" in p) },
-  { cim: "Régi ESP8266", lista: alaplapok.filter((p) => regiPanelek.includes(p as Panel)) },
-];
+function keszit(ny: Nyelv) {
+  const f = <T,>(x: unknown): T => (ny === "en" ? angol.mely(x) : x) as T, s = SZ[ny];
+  const panelek = f<Panel[]>(panelekJson), kijelzok = f<Kijelzo[]>((kijelzokJson as Eszkozok).eszkozok), regiPanelek = f<Panel[]>(esp8266Json);
+  /** Minden, amire érzékelő köthető, a választólisták sorrendjében. */
+  const csoportok = [{ cim: s.panelek, lista: panelek as Alaplap[] }, { cim: s.kijelzosPanelek, lista: kijelzok.filter((k): k is KijelzoPanel => k.tipus === "panel") as Alaplap[] }, { cim: s.regi, lista: regiPanelek as Alaplap[] }]
+    .map((c) => ({ cim: c.cim, lista: c.lista.filter((p) => p.id in nyersKompat) }));
+  return {
+    panelek, kijelzok, regiPanelek,
+    kijelzoCsoportok: f<Record<Kijelzo["csoport"], string>>(kijelzokJson.csoportok),
+    erzekelok: f<Erzekelo[]>(erzekelokJson.eszkozok), kategoriak: f<Record<string, string>>(erzekelokJson.kategoriak),
+    kepek: f<Record<string, Omit<Kep, "fajl">>>(kepekJson),
+    alaplapCsoportok: csoportok, alaplapok: csoportok.flatMap((c) => c.lista),
+  };
+}
+const kesz = { hu: keszit("hu"), en: keszit("en") };
+export const adat = (ny: Nyelv) => kesz[ny];
 
-export const panelUtja = (p: Alaplap) => ("tipus" in p ? `/kijelzok/${p.id}` : regiPanelek.includes(p) ? `/regi-esp8266#${p.id}` : `/panelek/${p.id}`);
+export const panelUtja = (p: Alaplap) => ("tipus" in p ? `/kijelzok/${p.id}` : p.chip === "ESP8266" ? `/regi-esp8266#${p.id}` : `/panelek/${p.id}`);
 export const bekotesUtja = (panel: string, erzekelo: string) => `/bekotes/${panel}/${erzekelo}`;
 
 export function keres1<T extends { id: string }>(lista: T[], id: string): T {
@@ -40,12 +52,18 @@ export function keres1<T extends { id: string }>(lista: T[], id: string): T {
   return e;
 }
 
-export const par = (panel: string, erzekelo: string): Par | undefined => kompat[panel]?.[erzekelo];
+/** A `megjegyzes` mindig magyar, mert a szövegéből olvassuk ki a részeit: kiíráskor kell fordítani. */
+export function par(ny: Nyelv, panel: string, erzekelo: string): Par | undefined {
+  const p = nyersKompat[panel]?.[erzekelo];
+  return p && ny === "en" ? { ...p, bekotes: angol.mely(p.bekotes) } : p;
+}
+export const parAllapota = (panel: string, erzekelo: string) => nyersKompat[panel]?.[erzekelo]?.allapot;
 
 /** Az ESPHome-példa; ahol az ESP8266 mást kíván, ott annak a saját változata. */
-export function peldaYaml(e: { yaml: { fajl: string; esp8266?: string } | null }, chip?: string): string | null {
+export function peldaYaml(ny: Nyelv, e: { yaml: { fajl: string; esp8266?: string } | null }, chip?: string): string | null {
   if (!e.yaml) return null;
-  return readFileSync(join(process.cwd(), "src/adatok", (chip === "ESP8266" && e.yaml.esp8266) || e.yaml.fajl), "utf8");
+  const y = readFileSync(join(process.cwd(), "src/adatok", (chip === "ESP8266" && e.yaml.esp8266) || e.yaml.fajl), "utf8");
+  return ny === "en" ? angol.yaml(y) : y;
 }
 
 // --- képek ---
@@ -67,64 +85,65 @@ export function fotoAdat(k: Kep | undefined): FotoAdat | null {
 // --- lábak ---
 export const osszesLab = (l: PanelLabak): Lab[] => [...l.bal, ...l.jobb, ...l.csatlakozok.flatMap((c) => c.labak)];
 
-function helye(l: PanelLabak, keresett: (x: Lab) => boolean): { lab: Lab; hely: string } | null {
+function helye(ny: Nyelv, l: PanelLabak, keresett: (x: Lab) => boolean): { lab: Lab; hely: string } | null {
+  const s = SZ[ny];
   const sorok: [string, Lab[]][] = [
-    [l.bal_cim ? `bal oldal, ${l.bal_cim}` : "bal oldal", l.bal],
-    [l.jobb_cim ? `jobb oldal, ${l.jobb_cim}` : "jobb oldal", l.jobb],
+    [l.bal_cim ? `${s.balKis}, ${l.bal_cim}` : s.balKis, l.bal],
+    [l.jobb_cim ? `${s.jobbKis}, ${l.jobb_cim}` : s.jobbKis, l.jobb],
     ...l.csatlakozok.map((c): [string, Lab[]] => [c.nev.replace(/ \(.*\)$/, ""), c.labak]),
   ];
   for (const [nev, lista] of sorok) {
     const i = lista.findIndex(keresett);
-    if (i >= 0) return { lab: lista[i]!, hely: `${nev}, ${i + 1}.\u00a0láb` };
+    if (i >= 0) return { lab: lista[i]!, hely: `${nev}, ${s.hanyadik(i + 1)}` };
   }
   return null;
 }
 
 const TAP: Record<string, (l: Lab) => boolean> = {
-  "3V3": (l) => l.tipus === "tap" && l.megjegyzes.startsWith("3,3 V"),
+  "3V3": (l) => l.tipus === "tap" && /^3[,.]3 V/.test(l.megjegyzes),
   "5V": (l) => l.tipus === "tap" && l.megjegyzes.startsWith("5 V"),
   GND: (l) => l.tipus === "fold",
 };
 
-function rajzSorok(modulLabak: ModulLab[], bekotes: Par["bekotes"], labak: PanelLabak): RajzSor[] {
+function rajzSorok(ny: Nyelv, modulLabak: ModulLab[], bekotes: Par["bekotes"], labak: PanelLabak): RajzSor[] {
   const ismert = osszesLab(labak).length > 0;
   return modulLabak.map((m): RajzSor => {
     const b = bekotes.find((x) => x.modul === m.nev);
-    if (!m.szerep || !b) return { modul: m.nev, szerep: null, szabadon: m.hova, cel: null };
+    if (!m.szerep || !b) return { modul: m.nev, szerep: null, szabadon: m.hova, ures: m.hova === szoveg(ny, "szabadon marad"), cel: null };
     const kozos = { modul: m.nev, szerep: m.szerep, ...(m.kozbe ? { kozbe: m.kozbe } : {}) };
     if (b.gpio === null) {
-      const t = helye(labak, TAP[b.panel]!);
+      const t = helye(ny, labak, TAP[b.panel]!);
       if (t) return { ...kozos, cel: { nev: t.lab.felirat, hely: t.hely, alatta: ["GND", "3V3", "5V"].includes(t.lab.felirat) ? null : t.lab.megjegyzes, allapot: null } };
-      return { ...kozos, cel: { nev: b.panel === "5V" && ismert ? "külön 5 V" : b.panel, hely: null, alatta: null, allapot: null } };
+      return { ...kozos, cel: { nev: b.panel === "5V" && ismert ? SZ[ny].kulon5V : b.panel, hely: null, alatta: null, allapot: null } };
     }
     const g: Gpio = b.gpio;
-    const t = helye(labak, (l) => l.gpio === g && l.felirat === b.panel) ?? helye(labak, (l) => l.gpio === g);
+    const t = helye(ny, labak, (l) => l.gpio === g && l.felirat === b.panel) ?? helye(ny, labak, (l) => l.gpio === g);
     const nev = gpioNev(g);
-    return { ...kozos, cel: { nev, hely: t?.hely ?? null, alatta: b.panel !== nev ? `felirat: ${b.panel}` : null, allapot: t?.lab.allapot ?? null } };
+    return { ...kozos, cel: { nev, hely: t?.hely ?? null, alatta: b.panel !== nev ? `${SZ[ny].felirat}: ${b.panel}` : null, allapot: t?.lab.allapot ?? null } };
   });
 }
 
-export function bekotesRajz(p: Alaplap, e: Erzekelo): Rajz {
-  const q = par(p.id, e.id);
+export function bekotesRajz(ny: Nyelv, p: Alaplap, e: Erzekelo): Rajz {
+  const q = par(ny, p.id, e.id);
   if (!q) throw new Error(`Nincs adat: ${p.id} + ${e.id}`);
   const { figyelmeztetes, kell } = megjegyzesReszek(q.megjegyzes);
-  return { allapot: q.allapot, sorok: q.allapot === "nem" ? [] : rajzSorok(e.labak, q.bekotes, p.labak), figyelmeztetes, kell, usb: p.labak.usb_helye };
+  return { allapot: q.allapot, sorok: q.allapot === "nem" ? [] : rajzSorok(ny, e.labak, q.bekotes, p.labak), figyelmeztetes: figyelmeztetes.map((f) => ({ ...f, szoveg: szoveg(ny, f.szoveg) })), kell: kell && szoveg(ny, kell), usb: p.labak.usb_helye };
 }
 
 /** A kijelzőmodulokhoz csak az ESP32 DevKit bekötése ismert. */
-export function devkitRajz(m: KijelzoModul): Rajz {
-  const devkit = keres1(panelek, "esp32-devkit");
+export function devkitRajz(ny: Nyelv, m: KijelzoModul): Rajz {
+  const devkit = keres1(adat(ny).panelek, "esp32-devkit");
   const bekotes = m.labak.filter((l) => l.szerep).map((l) => ({ modul: l.nev, panel: l.gpio_devkit === null ? l.szerep! : osszesLab(devkit.labak).find((x) => x.gpio === l.gpio_devkit)!.felirat, gpio: l.gpio_devkit }));
-  return { allapot: "jo", sorok: rajzSorok(m.labak, bekotes, devkit.labak), figyelmeztetes: [], kell: m.kell_hozza ?? null, usb: devkit.labak.usb_helye };
+  return { allapot: "jo", sorok: rajzSorok(ny, m.labak, bekotes, devkit.labak), figyelmeztetes: [], kell: m.kell_hozza ?? null, usb: devkit.labak.usb_helye };
 }
 
 /** Relés Guition: az adat a szövegben jelzi, hogy a panel hálózati feszültséget kap. */
-export const halozati = (e: { halozati_feszultseg?: true; figyelj: string[] }) => e.halozati_feszultseg === true || e.figyelj.some((f) => /\b230 V/.test(f) && /villanyszerelő/.test(f));
+export const halozati = (e: { halozati_feszultseg?: true; figyelj: string[] }) => e.halozati_feszultseg === true || e.figyelj.some((f) => /\b230 V/.test(f) && /villanyszerelő|electrician/.test(f));
 
-export function foAdatok(e: Panel | Kijelzo | Erzekelo): { nev: string; ertek: string }[] {
-  const nevek = "kategoria" in e ? ["Busz", "Táp"] : "tipus" in e ? ["Átló", "Felbontás", "Érintés"] : ["Processzor", "Bluetooth", "USB"];
-  const v = nevek.flatMap((n) => e.parameterek.find((p) => p.nev === n && p.ertek !== "–") ?? []);
-  if ("kategoria" in e) { const h = e.parameterek.find((p) => !["Busz", "Táp", "ESPHome-platform"].includes(p.nev)); if (h) v.push(h); }
+export function foAdatok(ny: Nyelv, e: Panel | Kijelzo | Erzekelo): { nev: string; ertek: string }[] {
+  const nevek = "kategoria" in e ? ["Busz", "Táp"] : "tipus" in e ? ["Átló", "Felbontás", "Érintés"] : ["Processzor", "Bluetooth", "USB"], sz = (n: string) => szoveg(ny, n);
+  const v = nevek.flatMap((n) => e.parameterek.find((p) => p.nev === sz(n) && p.ertek !== "–") ?? []);
+  if ("kategoria" in e) { const h = e.parameterek.find((p) => !["Busz", "Táp", "ESPHome-platform"].map(sz).includes(p.nev)); if (h) v.push(h); }
   return v;
 }
 

@@ -1,0 +1,6 @@
+sensor:
+  - platform: ultrasonic
+    trigger_pin: GPIO26
+    echo_pin: GPIO27
+    name: "Távolság"
+    update_interval: 10s

@@ -1,0 +1,14 @@
+switch:
+  - platform: gpio
+    pin:
+      number: GPIO26
+      inverted: true
+    id: rele
+    restore_mode: ALWAYS_OFF
+button:
+  - platform: template
+    name: "Garázskapu"
+    on_press:
+      - switch.turn_on: rele
+      - delay: 500ms
+      - switch.turn_off: rele

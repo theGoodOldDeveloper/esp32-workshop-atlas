@@ -1,0 +1,12 @@
+spi:
+  clk_pin: GPIO18
+  mosi_pin: GPIO23
+display:
+  - platform: max7219digit
+    cs_pin:
+      number: GPIO5
+      ignore_strapping_warning: true
+    num_chips: 4
+    intensity: 4
+    lambda: |-
+      it.line(0, 0, 31, 7);

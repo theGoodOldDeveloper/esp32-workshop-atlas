@@ -1,0 +1,17 @@
+spi:
+  clk_pin: GPIO18
+  mosi_pin: GPIO23
+display:
+  - platform: epaper_spi
+    model: Waveshare-7.5in-V2
+    cs_pin:
+      number: GPIO5
+      ignore_strapping_warning: true
+    dc_pin: GPIO27
+    reset_pin: GPIO26
+    busy_pin:
+      number: GPIO25
+      inverted: true
+    update_interval: 60min
+    lambda: |-
+      it.filled_circle(it.get_width() / 2, it.get_height() / 2, 40);

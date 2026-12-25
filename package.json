@@ -1,0 +1,37 @@
+{
+  "name": "esp32-howto",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "adatok": "node scripts/adatok.ts",
+    "ellenoriz": "node scripts/adatok.ts --csak-ellenorzes",
+    "dev": "next dev",
+    "prebuild": "npm run ellenoriz",
+    "build": "next build",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"teszt/*.test.ts\"",
+    "linkek": "node scripts/oldalak-ellenorzese.ts",
+    "kiszolgal": "node scripts/kiszolgal.ts"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3"
+  }
+}

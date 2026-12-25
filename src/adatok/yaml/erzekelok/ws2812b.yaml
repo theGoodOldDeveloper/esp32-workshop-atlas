@@ -1,0 +1,7 @@
+light:
+  - platform: esp32_rmt_led_strip
+    chipset: ws2812
+    channel_colors: GRB
+    pin: GPIO26
+    num_leds: 30
+    name: "LED-szalag"

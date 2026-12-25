@@ -1,0 +1,13 @@
+sensor:
+  - platform: pulse_counter
+    pin: GPIO26
+    name: "Vízátfolyás"
+    unit_of_measurement: "L/min"
+    accuracy_decimals: 1
+    filters:
+      - multiply: 0.00222
+    total:
+      name: "Összes víz"
+      unit_of_measurement: "L"
+      filters:
+        - multiply: 0.00222

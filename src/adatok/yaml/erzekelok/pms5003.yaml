@@ -1,0 +1,12 @@
+uart:
+  rx_pin: GPIO16
+  tx_pin: GPIO17
+  baud_rate: 9600
+sensor:
+  - platform: pmsx003
+    type: PMSX003
+    pm_2_5:
+      name: "PM2.5"
+    pm_10_0:
+      name: "PM10"
+    update_interval: 300s

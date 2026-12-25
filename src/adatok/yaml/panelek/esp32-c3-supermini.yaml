@@ -1,0 +1,2 @@
+logger:
+  hardware_uart: USB_SERIAL_JTAG

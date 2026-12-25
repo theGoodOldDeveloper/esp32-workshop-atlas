@@ -1,0 +1,30 @@
+psram:
+  mode: octal
+  speed: 80MHz
+spi:
+  type: octal
+  clk_pin: GPIO8
+  data_pins:
+    - GPIO39
+    - GPIO40
+    - GPIO41
+    - GPIO42
+    - number: GPIO45
+      ignore_strapping_warning: true
+    - number: GPIO46
+      ignore_strapping_warning: true
+    - GPIO47
+    - GPIO48
+display:
+  - platform: mipi_spi
+    model: T-DISPLAY-S3
+    show_test_card: true
+output:
+  - platform: ledc
+    pin: GPIO38
+    id: hatterfeny
+light:
+  - platform: monochromatic
+    output: hatterfeny
+    name: Háttérfény
+    restore_mode: ALWAYS_ON

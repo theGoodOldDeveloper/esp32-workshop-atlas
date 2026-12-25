@@ -1,0 +1,15 @@
+uart:
+  rx_pin: GPIO16
+  tx_pin: GPIO17
+  baud_rate: 256000
+  parity: NONE
+  stop_bits: 1
+ld2450:
+binary_sensor:
+  - platform: ld2450
+    has_target:
+      name: "Jelenlét"
+sensor:
+  - platform: ld2450
+    target_count:
+      name: "Emberek száma"

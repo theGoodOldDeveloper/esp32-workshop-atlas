@@ -1,0 +1,27 @@
+# Az Nginx Proxy Manager (NPM) intézi a HTTPS-t, és ide továbbít.
+# 1. cp .env.example .env, ha a hálózat neve vagy a port eltér
+# 2. docker compose up -d --build
+# 3. NPM: Forward Hostname "esp32-howto", Forward Port 80
+services:
+  esp32-howto:
+    build: .
+    image: esp32-howto:latest
+    container_name: esp32-howto
+    restart: unless-stopped
+    # Csak a gépről érhető el, ellenőrzéshez. Az NPM a közös hálózaton éri el.
+    ports:
+      - "127.0.0.1:${PORT:-3010}:80"
+    networks:
+      - proxy
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
+
+networks:
+  proxy:
+    name: ${NPM_NETWORK:-npm_default}
+    external: true

@@ -1,0 +1,19 @@
+uart:
+  rx_pin: GPIO16
+  tx_pin: GPIO17
+  baud_rate: 256000
+  parity: NONE
+  stop_bits: 1
+ld2410:
+binary_sensor:
+  - platform: ld2410
+    has_target:
+      name: "Jelenlét"
+    has_moving_target:
+      name: "Mozgó célpont"
+    has_still_target:
+      name: "Álló célpont"
+sensor:
+  - platform: ld2410
+    detection_distance:
+      name: "Távolság"

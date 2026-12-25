@@ -1,0 +1,9 @@
+uart:
+  rx_pin: GPIO16
+  tx_pin: GPIO17
+  baud_rate: 115200
+display:
+  - platform: nextion
+    id: nx
+    lambda: |-
+      it.set_component_text("t0", "Szia!");

@@ -1,0 +1,944 @@
+{
+ "kepek/panelek/esp32-devkit/foto.webp": {
+  "felirat": "ESP32 DevKit (30 lábú, DOIT V1)",
+  "forras_url": "https://www.espboards.dev/esp32/esp32-30pin-devkit-generic/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 1600,
+  "magassag": 1600
+ },
+ "kepek/panelek/esp32-devkit/espboards-labkiosztas.svg": {
+  "felirat": "ESP32 DevKit (30 lábú, DOIT V1) részletes lábkiosztás (angol)",
+  "forras_url": "https://www.espboards.dev/esp32/esp32-30pin-devkit-generic/",
+  "jogtulajdonos": "ESPBoards",
+  "licenc": "CC BY-NC 4.0"
+ },
+ "kepek/panelek/esp32-devkit/foto-v2.webp": {
+  "felirat": "38 lábú DevKit és Espressif ESP32-DevKitC V4",
+  "forras_url": "https://www.espboards.dev/esp32/esp32-devkitc/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 800,
+  "magassag": 800
+ },
+ "kepek/panelek/esp32-devkit/espboards-labkiosztas-v2.svg": {
+  "felirat": "38 lábú DevKit és Espressif ESP32-DevKitC V4 részletes lábkiosztás (angol)",
+  "forras_url": "https://www.espboards.dev/esp32/esp32-devkitc/",
+  "jogtulajdonos": "ESPBoards",
+  "licenc": "CC BY-NC 4.0"
+ },
+ "kepek/panelek/esp32-devkit/foto-v3.webp": {
+  "felirat": "NodeMCU-32S",
+  "forras_url": "https://www.espboards.dev/esp32/nodemcu-32s/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 552,
+  "magassag": 552
+ },
+ "kepek/panelek/esp32-devkit/espboards-labkiosztas-v3.svg": {
+  "felirat": "NodeMCU-32S részletes lábkiosztás (angol)",
+  "forras_url": "https://www.espboards.dev/esp32/nodemcu-32s/",
+  "jogtulajdonos": "ESPBoards",
+  "licenc": "CC BY-NC 4.0"
+ },
+ "kepek/panelek/esp32-s3-devkitc-1/foto.webp": {
+  "felirat": "ESP32-S3-DevKitC-1",
+  "forras_url": "https://www.espboards.dev/esp32/esp32-s3-devkitc-1/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 800,
+  "magassag": 800
+ },
+ "kepek/panelek/esp32-s3-devkitc-1/espboards-labkiosztas.svg": {
+  "felirat": "ESP32-S3-DevKitC-1 részletes lábkiosztás (angol)",
+  "forras_url": "https://www.espboards.dev/esp32/esp32-s3-devkitc-1/",
+  "jogtulajdonos": "ESPBoards",
+  "licenc": "CC BY-NC 4.0"
+ },
+ "kepek/panelek/esp32-c3-supermini/foto.webp": {
+  "felirat": "ESP32-C3 SuperMini",
+  "forras_url": "https://www.espboards.dev/esp32/esp32-c3-super-mini/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 894,
+  "magassag": 894
+ },
+ "kepek/panelek/esp32-c3-supermini/espboards-labkiosztas.svg": {
+  "felirat": "ESP32-C3 SuperMini részletes lábkiosztás (angol)",
+  "forras_url": "https://www.espboards.dev/esp32/esp32-c3-super-mini/",
+  "jogtulajdonos": "ESPBoards",
+  "licenc": "CC BY-NC 4.0"
+ },
+ "kepek/panelek/esp32-c3-supermini/foto-v2.webp": {
+  "felirat": "C3 SuperMini Plus (piros)",
+  "forras_url": "https://www.espboards.dev/esp32/esp32-c3-super-mini-plus/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 482,
+  "magassag": 482
+ },
+ "kepek/panelek/esp32-c3-supermini/espboards-labkiosztas-v2.svg": {
+  "felirat": "C3 SuperMini Plus (piros) részletes lábkiosztás (angol)",
+  "forras_url": "https://www.espboards.dev/esp32/esp32-c3-super-mini-plus/",
+  "jogtulajdonos": "ESPBoards",
+  "licenc": "CC BY-NC 4.0"
+ },
+ "kepek/panelek/esp32-c6/foto.webp": {
+  "felirat": "ESP32-C6 DevKitC-1",
+  "forras_url": "https://www.espboards.dev/esp32/esp32-c6-devkitc-1/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 800,
+  "magassag": 800
+ },
+ "kepek/panelek/esp32-c6/espboards-labkiosztas.svg": {
+  "felirat": "ESP32-C6 DevKitC-1 részletes lábkiosztás (angol)",
+  "forras_url": "https://www.espboards.dev/esp32/esp32-c6-devkitc-1/",
+  "jogtulajdonos": "ESPBoards",
+  "licenc": "CC BY-NC 4.0"
+ },
+ "kepek/panelek/esp32-c6/foto-v2.webp": {
+  "felirat": "ESP32-C6 SuperMini",
+  "forras_url": "https://www.espboards.dev/esp32/esp32-c6-super-mini/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 800,
+  "magassag": 800
+ },
+ "kepek/panelek/esp32-c6/espboards-labkiosztas-v2.svg": {
+  "felirat": "ESP32-C6 SuperMini részletes lábkiosztás (angol)",
+  "forras_url": "https://www.espboards.dev/esp32/esp32-c6-super-mini/",
+  "jogtulajdonos": "ESPBoards",
+  "licenc": "CC BY-NC 4.0"
+ },
+ "kepek/panelek/d1-mini32/foto.webp": {
+  "felirat": "D1 Mini ESP32 (Wemos, MH-ET Live)",
+  "forras_url": "https://www.espboards.dev/esp32/d1-mini32/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 627,
+  "magassag": 627
+ },
+ "kepek/panelek/d1-mini32/espboards-labkiosztas.svg": {
+  "felirat": "D1 Mini ESP32 (Wemos, MH-ET Live) részletes lábkiosztás (angol)",
+  "forras_url": "https://www.espboards.dev/esp32/d1-mini32/",
+  "jogtulajdonos": "ESPBoards",
+  "licenc": "CC BY-NC 4.0"
+ },
+ "kepek/panelek/xiao-esp32c3/foto.webp": {
+  "felirat": "Seeed XIAO ESP32C3",
+  "forras_url": "https://www.espboards.dev/esp32/xiao-esp32c3/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 444,
+  "magassag": 444
+ },
+ "kepek/panelek/xiao-esp32c3/espboards-labkiosztas.svg": {
+  "felirat": "Seeed XIAO ESP32C3 részletes lábkiosztás (angol)",
+  "forras_url": "https://www.espboards.dev/esp32/xiao-esp32c3/",
+  "jogtulajdonos": "ESPBoards",
+  "licenc": "CC BY-NC 4.0"
+ },
+ "kepek/panelek/m5stack-atom/foto.webp": {
+  "felirat": "M5Stack Atom Lite / Atom Echo",
+  "forras_url": "https://www.espboards.dev/esp32/m5stack-atom/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 804,
+  "magassag": 804
+ },
+ "kepek/panelek/lolin-s2-mini/foto.webp": {
+  "felirat": "LOLIN S2 Mini",
+  "forras_url": "https://www.espboards.dev/esp32/lolin-s2-mini/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 1600,
+  "magassag": 1600
+ },
+ "kepek/panelek/lolin-s2-mini/espboards-labkiosztas.svg": {
+  "felirat": "LOLIN S2 Mini részletes lábkiosztás (angol)",
+  "forras_url": "https://www.espboards.dev/esp32/lolin-s2-mini/",
+  "jogtulajdonos": "ESPBoards",
+  "licenc": "CC BY-NC 4.0"
+ },
+ "kepek/panelek/xiao-esp32s3/foto.webp": {
+  "felirat": "Seeed XIAO ESP32S3 / S3 Sense",
+  "forras_url": "https://www.espboards.dev/esp32/xiao-esp32s3/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 768,
+  "magassag": 765
+ },
+ "kepek/panelek/xiao-esp32s3/espboards-labkiosztas.svg": {
+  "felirat": "Seeed XIAO ESP32S3 / S3 Sense részletes lábkiosztás (angol)",
+  "forras_url": "https://www.espboards.dev/esp32/xiao-esp32s3/",
+  "jogtulajdonos": "ESPBoards",
+  "licenc": "CC BY-NC 4.0"
+ },
+ "kepek/panelek/xiao-esp32s3/foto-v2.webp": {
+  "felirat": "XIAO ESP32S3 Sense",
+  "forras_url": "https://www.espboards.dev/esp32/xiao-esp32s3-sense/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 600,
+  "magassag": 593
+ },
+ "kepek/panelek/xiao-esp32s3/espboards-labkiosztas-v2.svg": {
+  "felirat": "XIAO ESP32S3 Sense részletes lábkiosztás (angol)",
+  "forras_url": "https://www.espboards.dev/esp32/xiao-esp32s3-sense/",
+  "jogtulajdonos": "ESPBoards",
+  "licenc": "CC BY-NC 4.0"
+ },
+ "kepek/panelek/esp32-cam/foto.webp": {
+  "felirat": "AI-Thinker ESP32-CAM",
+  "forras_url": "https://www.espboards.dev/esp32/esp32cam/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 764,
+  "magassag": 764
+ },
+ "kepek/panelek/esp32-cam/espboards-labkiosztas.svg": {
+  "felirat": "AI-Thinker ESP32-CAM részletes lábkiosztás (angol)",
+  "forras_url": "https://www.espboards.dev/esp32/esp32cam/",
+  "jogtulajdonos": "ESPBoards",
+  "licenc": "CC BY-NC 4.0"
+ },
+ "kepek/panelek/xiao-esp32c6/foto.webp": {
+  "felirat": "Seeed XIAO ESP32C6",
+  "forras_url": "https://www.espboards.dev/esp32/xiao-esp32c6/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 600,
+  "magassag": 600
+ },
+ "kepek/panelek/xiao-esp32c6/espboards-labkiosztas.svg": {
+  "felirat": "Seeed XIAO ESP32C6 részletes lábkiosztás (angol)",
+  "forras_url": "https://www.espboards.dev/esp32/xiao-esp32c6/",
+  "jogtulajdonos": "ESPBoards",
+  "licenc": "CC BY-NC 4.0"
+ },
+ "kepek/panelek/esp32-s3-supermini/foto.webp": {
+  "felirat": "ESP32-S3 SuperMini / S3-Zero",
+  "forras_url": "https://www.espboards.dev/esp32/esp32-s3-super-mini/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 496,
+  "magassag": 496
+ },
+ "kepek/panelek/esp32-s3-supermini/espboards-labkiosztas.svg": {
+  "felirat": "ESP32-S3 SuperMini / S3-Zero részletes lábkiosztás (angol)",
+  "forras_url": "https://www.espboards.dev/esp32/esp32-s3-super-mini/",
+  "jogtulajdonos": "ESPBoards",
+  "licenc": "CC BY-NC 4.0"
+ },
+ "kepek/panelek/esp32-s3-supermini/foto-v2.webp": {
+  "felirat": "Waveshare ESP32-S3-Zero",
+  "forras_url": "https://www.espboards.dev/esp32/esp32-s3-zero/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 800,
+  "magassag": 800
+ },
+ "kepek/panelek/esp32-s3-supermini/espboards-labkiosztas-v2.svg": {
+  "felirat": "Waveshare ESP32-S3-Zero részletes lábkiosztás (angol)",
+  "forras_url": "https://www.espboards.dev/esp32/esp32-s3-zero/",
+  "jogtulajdonos": "ESPBoards",
+  "licenc": "CC BY-NC 4.0"
+ },
+ "kepek/panelek/olimex-esp32-poe-iso/foto.webp": {
+  "felirat": "Olimex ESP32-POE-ISO",
+  "forras_url": "https://www.espboards.dev/esp32/esp32-poe-iso/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 597,
+  "magassag": 582
+ },
+ "kepek/panelek/m5stack-atoms3/foto.webp": {
+  "felirat": "M5Stack AtomS3 / AtomS3 Lite",
+  "forras_url": "https://www.espboards.dev/esp32/m5stack-atoms3/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 788,
+  "magassag": 788
+ },
+ "kepek/panelek/wt32-eth01/foto.webp": {
+  "felirat": "WT32-ETH01",
+  "forras_url": "https://www.espboards.dev/esp32/wt32-eth01/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 884,
+  "magassag": 884
+ },
+ "kepek/panelek/wt32-eth01/espboards-labkiosztas.svg": {
+  "felirat": "WT32-ETH01 részletes lábkiosztás (angol)",
+  "forras_url": "https://www.espboards.dev/esp32/wt32-eth01/",
+  "jogtulajdonos": "ESPBoards",
+  "licenc": "CC BY-NC 4.0"
+ },
+ "kepek/kijelzok/esp32-s3-box-3/foto.webp": {
+  "felirat": "ESP32-S3-BOX-3",
+  "forras_url": "https://www.adafruit.com/product/5835",
+  "jogtulajdonos": "Adafruit",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 970,
+  "magassag": 728
+ },
+ "kepek/kijelzok/guition-4848s040/foto.webp": {
+  "felirat": "Guition ESP32-S3-4848S040",
+  "forras_url": "https://devices.esphome.io/devices/Guition-ESP32-S3-4848S040/",
+  "jogtulajdonos": "ESPHome Devices közösség",
+  "licenc": "GPL-3.0 (a tároló licence)",
+  "szelesseg": 800,
+  "magassag": 600
+ },
+ "kepek/kijelzok/cyd-2432s028/foto.webp": {
+  "felirat": "CYD, a „sárga kijelző” (ESP32-2432S028R)",
+  "forras_url": "https://www.espboards.dev/esp32/cyd-esp32-2432s028/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 804,
+  "magassag": 804
+ },
+ "kepek/kijelzok/cyd-2432s028/espboards-labkiosztas.svg": {
+  "felirat": "CYD, a „sárga kijelző” (ESP32-2432S028R) részletes lábkiosztás (angol)",
+  "forras_url": "https://www.espboards.dev/esp32/cyd-esp32-2432s028/",
+  "jogtulajdonos": "ESPBoards",
+  "licenc": "CC BY-NC 4.0"
+ },
+ "kepek/kijelzok/cyd-3248s035/foto.webp": {
+  "felirat": "CYD 3,5\" (ESP32-3248S035)",
+  "forras_url": "https://www.espboards.dev/esp32/cyd-esp32-3248s035/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 600,
+  "magassag": 600
+ },
+ "kepek/kijelzok/cyd-3248s035/espboards-labkiosztas.svg": {
+  "felirat": "CYD 3,5\" (ESP32-3248S035) részletes lábkiosztás (angol)",
+  "forras_url": "https://www.espboards.dev/esp32/cyd-esp32-3248s035/",
+  "jogtulajdonos": "ESPBoards",
+  "licenc": "CC BY-NC 4.0"
+ },
+ "kepek/kijelzok/guition-jc3248w535/foto.webp": {
+  "felirat": "Guition JC3248W535",
+  "forras_url": "https://www.atomic14.com/esp32/boards/guition-jc3248w535/",
+  "jogtulajdonos": "atomic14 / Guition",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 640,
+  "magassag": 640
+ },
+ "kepek/kijelzok/wt32-sc01-plus/foto.webp": {
+  "felirat": "WT32-SC01 Plus",
+  "forras_url": "https://www.espboards.dev/esp32/wt32-sc01-plus/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 1400,
+  "magassag": 1050
+ },
+ "kepek/kijelzok/sunton-8048s043/foto.webp": {
+  "felirat": "Sunton ESP32-8048S043C",
+  "forras_url": "https://devices.esphome.io/devices/Sunton-ESP32-8048S043C/",
+  "jogtulajdonos": "ESPHome Devices közösség",
+  "licenc": "GPL-3.0 (a tároló licence)",
+  "szelesseg": 398,
+  "magassag": 248
+ },
+ "kepek/kijelzok/waveshare-s3-touch-lcd-7/foto.webp": {
+  "felirat": "Waveshare ESP32-S3-Touch-LCD-7",
+  "forras_url": "https://www.waveshare.com/esp32-s3-touch-lcd-7.htm",
+  "jogtulajdonos": "Waveshare",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 1600,
+  "magassag": 1200
+ },
+ "kepek/kijelzok/waveshare-p4-touch-lcd-34c/foto.webp": {
+  "felirat": "Waveshare ESP32-P4-WIFI6-Touch-LCD-3.4C",
+  "forras_url": "https://www.espboards.dev/esp32/waveshare-esp32-p4-wifi6-touch-lcd-3-4c/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 1200,
+  "magassag": 1200
+ },
+ "kepek/kijelzok/waveshare-p4-touch-lcd-34c/espboards-labkiosztas.svg": {
+  "felirat": "Waveshare ESP32-P4-WIFI6-Touch-LCD-3.4C részletes lábkiosztás (angol)",
+  "forras_url": "https://www.espboards.dev/esp32/waveshare-esp32-p4-wifi6-touch-lcd-3-4c/",
+  "jogtulajdonos": "ESPBoards",
+  "licenc": "CC BY-NC 4.0"
+ },
+ "kepek/kijelzok/esp32-p4-function-ev/foto.webp": {
+  "felirat": "Espressif ESP32-P4-Function-EV-Board",
+  "forras_url": "https://www.espboards.dev/esp32/espressif-esp32-p4-function-ev-board/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 1600,
+  "magassag": 1297
+ },
+ "kepek/kijelzok/esp32-p4-function-ev/espboards-labkiosztas.svg": {
+  "felirat": "Espressif ESP32-P4-Function-EV-Board részletes lábkiosztás (angol)",
+  "forras_url": "https://www.espboards.dev/esp32/espressif-esp32-p4-function-ev-board/",
+  "jogtulajdonos": "ESPBoards",
+  "licenc": "CC BY-NC 4.0"
+ },
+ "kepek/kijelzok/m5stack-dial/foto.webp": {
+  "felirat": "M5Stack Dial",
+  "forras_url": "https://www.espboards.dev/esp32/m5stack-dial/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 1200,
+  "magassag": 1200
+ },
+ "kepek/kijelzok/nextion/foto.webp": {
+  "felirat": "Nextion kijelző (pl. NX3224T028)",
+  "forras_url": "https://esphome.io/components/display/nextion/",
+  "jogtulajdonos": "ESPHome dokumentáció",
+  "licenc": "CC BY-NC-SA 4.0",
+  "szelesseg": 1600,
+  "magassag": 900
+ },
+ "kepek/kijelzok/lilygo-t-display-s3/foto.webp": {
+  "felirat": "LilyGO T-Display-S3",
+  "forras_url": "https://www.espboards.dev/esp32/lilygo-t-display-s3/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 868,
+  "magassag": 1038
+ },
+ "kepek/kijelzok/ttgo-t-display/foto.webp": {
+  "felirat": "LilyGO TTGO T-Display",
+  "forras_url": "https://www.espboards.dev/esp32/lilygo-ttgo-t-display-1-14/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 600,
+  "magassag": 600
+ },
+ "kepek/kijelzok/ssd1306-oled/foto.webp": {
+  "felirat": "SSD1306 OLED, 0,96\"",
+  "forras_url": "https://esphome.io/components/display/ssd1306/",
+  "jogtulajdonos": "ESPHome dokumentáció",
+  "licenc": "CC BY-NC-SA 4.0",
+  "szelesseg": 1600,
+  "magassag": 900
+ },
+ "kepek/kijelzok/sh1106-oled/foto.webp": {
+  "felirat": "SH1106 OLED, 1,3\"",
+  "forras_url": "https://www.adafruit.com/product/5228",
+  "jogtulajdonos": "Adafruit",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 970,
+  "magassag": 728
+ },
+ "kepek/kijelzok/st7789-tft/foto.webp": {
+  "felirat": "ST7789 TFT modul, 1,3–2,0\"",
+  "forras_url": "https://www.waveshare.com/2inch-lcd-module.htm",
+  "jogtulajdonos": "Waveshare",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 1440,
+  "magassag": 1080
+ },
+ "kepek/kijelzok/ili9341-tft/foto.webp": {
+  "felirat": "ILI9341 TFT modul, 2,4–3,2\"",
+  "forras_url": "https://esphome.io/components/display/mipi_spi/",
+  "jogtulajdonos": "ESPHome dokumentáció",
+  "licenc": "CC BY-NC-SA 4.0",
+  "szelesseg": 1010,
+  "magassag": 1010
+ },
+ "kepek/kijelzok/gc9a01-kerek/foto.webp": {
+  "felirat": "GC9A01 kerek kijelző, 1,28\"",
+  "forras_url": "https://www.waveshare.com/1.28inch-lcd-module.htm",
+  "jogtulajdonos": "Waveshare",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 1600,
+  "magassag": 1200
+ },
+ "kepek/kijelzok/lcd-1602-2004/foto.webp": {
+  "felirat": "Karakteres LCD 16×2 / 20×4, I²C háttal",
+  "forras_url": "https://esphome.io/components/display/lcd_display/",
+  "jogtulajdonos": "ESPHome dokumentáció",
+  "licenc": "CC BY-NC-SA 4.0",
+  "szelesseg": 1600,
+  "magassag": 900
+ },
+ "kepek/kijelzok/tm1637/foto.webp": {
+  "felirat": "TM1637 négyjegyű kijelző",
+  "forras_url": "https://esphome.io/components/display/tm1637/",
+  "jogtulajdonos": "ESPHome dokumentáció",
+  "licenc": "CC BY-NC-SA 4.0",
+  "szelesseg": 467,
+  "magassag": 375
+ },
+ "kepek/kijelzok/max7219-matrix/foto.webp": {
+  "felirat": "MAX7219 LED-mátrix (4 modulos)",
+  "forras_url": "https://esphome.io/components/display/max7219digit/",
+  "jogtulajdonos": "ESPHome dokumentáció",
+  "licenc": "CC BY-NC-SA 4.0",
+  "szelesseg": 1600,
+  "magassag": 900
+ },
+ "kepek/kijelzok/reterminal-e1001/foto.webp": {
+  "felirat": "Seeed reTerminal E1001",
+  "forras_url": "https://www.espboards.dev/esp32/reterminal-e1001/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 1400,
+  "magassag": 1050
+ },
+ "kepek/kijelzok/reterminal-e1001/espboards-labkiosztas.svg": {
+  "felirat": "Seeed reTerminal E1001 részletes lábkiosztás (angol)",
+  "forras_url": "https://www.espboards.dev/esp32/reterminal-e1001/",
+  "jogtulajdonos": "ESPBoards",
+  "licenc": "CC BY-NC 4.0"
+ },
+ "kepek/kijelzok/reterminal-e1002/foto.webp": {
+  "felirat": "Seeed reTerminal E1002",
+  "forras_url": "https://www.espboards.dev/esp32/reterminal-e1002/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 1400,
+  "magassag": 1050
+ },
+ "kepek/kijelzok/reterminal-e1002/espboards-labkiosztas.svg": {
+  "felirat": "Seeed reTerminal E1002 részletes lábkiosztás (angol)",
+  "forras_url": "https://www.espboards.dev/esp32/reterminal-e1002/",
+  "jogtulajdonos": "ESPBoards",
+  "licenc": "CC BY-NC 4.0"
+ },
+ "kepek/kijelzok/crowpanel-epaper-42/foto.webp": {
+  "felirat": "Elecrow CrowPanel E-Paper 4,2\"",
+  "forras_url": "https://www.espboards.dev/esp32/elecrow-crowpanel-epaper-4-2/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 900,
+  "magassag": 829
+ },
+ "kepek/kijelzok/crowpanel-epaper-42/espboards-labkiosztas.svg": {
+  "felirat": "Elecrow CrowPanel E-Paper 4,2\" részletes lábkiosztás (angol)",
+  "forras_url": "https://www.espboards.dev/esp32/elecrow-crowpanel-epaper-4-2/",
+  "jogtulajdonos": "ESPBoards",
+  "licenc": "CC BY-NC 4.0"
+ },
+ "kepek/kijelzok/lilygo-t5-47/foto.webp": {
+  "felirat": "LilyGO T5 4,7\" (S3, V2.3)",
+  "forras_url": "https://www.espboards.dev/esp32/lilygo-t5-4-7-epaper-v2-3/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 1059,
+  "magassag": 1059
+ },
+ "kepek/kijelzok/waveshare-epaper-29/foto.webp": {
+  "felirat": "Waveshare e-papír modul, 2,9\"",
+  "forras_url": "https://www.waveshare.com/2.9inch-e-paper-module.htm",
+  "jogtulajdonos": "Waveshare",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 1440,
+  "magassag": 1080
+ },
+ "kepek/kijelzok/waveshare-epaper-42/foto.webp": {
+  "felirat": "Waveshare e-papír modul, 4,2\"",
+  "forras_url": "https://www.waveshare.com/4.2inch-e-paper-module.htm",
+  "jogtulajdonos": "Waveshare",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 1600,
+  "magassag": 1200
+ },
+ "kepek/kijelzok/waveshare-epaper-75/foto.webp": {
+  "felirat": "Waveshare e-papír 7,5\" V2",
+  "forras_url": "https://www.waveshare.com/7.5inch-e-paper-hat.htm",
+  "jogtulajdonos": "Waveshare",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 1600,
+  "magassag": 1200
+ },
+ "kepek/kijelzok/waveshare-epaper-driver/foto.webp": {
+  "felirat": "Waveshare e-Paper ESP32 Driver Board",
+  "forras_url": "https://www.waveshare.com/e-paper-esp32-driver-board.htm",
+  "jogtulajdonos": "Waveshare",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 1600,
+  "magassag": 1200
+ },
+ "kepek/esp8266/nodemcu-esp8266/foto.webp": {
+  "felirat": "NodeMCU (V2 / V3)",
+  "forras_url": "https://commons.wikimedia.org/wiki/File:NodeMCU_DEVKIT_1.0.jpg",
+  "jogtulajdonos": "Vowstar",
+  "licenc": "CC BY-SA 4.0",
+  "szelesseg": 1280,
+  "magassag": 853
+ },
+ "kepek/esp8266/d1-mini-esp8266/foto.webp": {
+  "felirat": "LOLIN D1 mini",
+  "forras_url": "https://www.wemos.cc/en/latest/d1/d1_mini.html",
+  "jogtulajdonos": "Wemos",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 1600,
+  "magassag": 1600
+ },
+ "kepek/esp8266/esp-01s/foto.webp": {
+  "felirat": "ESP-01 / ESP-01S",
+  "forras_url": "https://commons.wikimedia.org/wiki/File:ESP-01.jpg",
+  "jogtulajdonos": "SparkFun Electronics",
+  "licenc": "CC BY 2.0",
+  "szelesseg": 600,
+  "magassag": 600
+ },
+ "kepek/erzekelok/dht22/foto.webp": {
+  "felirat": "DHT22 (AM2302)",
+  "forras_url": "https://esphome.io/components/sensor/dht/",
+  "jogtulajdonos": "ESPHome dokumentáció",
+  "licenc": "CC BY-NC-SA 4.0",
+  "szelesseg": 1600,
+  "magassag": 900
+ },
+ "kepek/erzekelok/sht40/foto.webp": {
+  "felirat": "SHT40 / SHT41 / SHT45",
+  "forras_url": "https://esphome.io/components/sensor/sht4x/",
+  "jogtulajdonos": "ESPHome dokumentáció",
+  "licenc": "CC BY-NC-SA 4.0",
+  "szelesseg": 663,
+  "magassag": 476
+ },
+ "kepek/erzekelok/sht31/foto.webp": {
+  "felirat": "SHT30 / SHT31 / SHT35",
+  "forras_url": "https://esphome.io/components/sensor/sht3xd/",
+  "jogtulajdonos": "ESPHome dokumentáció",
+  "licenc": "CC BY-NC-SA 4.0",
+  "szelesseg": 300,
+  "magassag": 240
+ },
+ "kepek/erzekelok/aht20/foto.webp": {
+  "felirat": "AHT20 / AHT21",
+  "forras_url": "https://www.espboards.dev/sensors/aht20/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 789,
+  "magassag": 789
+ },
+ "kepek/erzekelok/bme280/foto.webp": {
+  "felirat": "BME280",
+  "forras_url": "https://esphome.io/components/sensor/bme280/",
+  "jogtulajdonos": "ESPHome dokumentáció",
+  "licenc": "CC BY-NC-SA 4.0",
+  "szelesseg": 1600,
+  "magassag": 900
+ },
+ "kepek/erzekelok/bmp280/foto.webp": {
+  "felirat": "BMP280",
+  "forras_url": "https://esphome.io/components/sensor/bmp280/",
+  "jogtulajdonos": "ESPHome dokumentáció",
+  "licenc": "CC BY-NC-SA 4.0",
+  "szelesseg": 1196,
+  "magassag": 673
+ },
+ "kepek/erzekelok/ds18b20/foto.webp": {
+  "felirat": "DS18B20 (vízálló szonda)",
+  "forras_url": "https://www.espboards.dev/sensors/ds18b20/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 624,
+  "magassag": 624
+ },
+ "kepek/erzekelok/bme680/foto.webp": {
+  "felirat": "BME680 / BME688",
+  "forras_url": "https://esphome.io/components/sensor/bme680/",
+  "jogtulajdonos": "ESPHome dokumentáció",
+  "licenc": "CC BY-NC-SA 4.0",
+  "szelesseg": 1600,
+  "magassag": 900
+ },
+ "kepek/erzekelok/scd41/foto.webp": {
+  "felirat": "SCD40 / SCD41",
+  "forras_url": "https://www.adafruit.com/product/5190",
+  "jogtulajdonos": "Adafruit",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 970,
+  "magassag": 728
+ },
+ "kepek/erzekelok/mh-z19/foto.webp": {
+  "felirat": "MH-Z19B / C",
+  "forras_url": "https://esphome.io/components/sensor/mhz19/",
+  "jogtulajdonos": "ESPHome dokumentáció",
+  "licenc": "CC BY-NC-SA 4.0",
+  "szelesseg": 1600,
+  "magassag": 900
+ },
+ "kepek/erzekelok/sgp40/foto.webp": {
+  "felirat": "SGP40 / SGP41",
+  "forras_url": "https://www.adafruit.com/product/4829",
+  "jogtulajdonos": "Adafruit",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 970,
+  "magassag": 728
+ },
+ "kepek/erzekelok/pms5003/foto.webp": {
+  "felirat": "PMS5003 / PMS7003",
+  "forras_url": "https://esphome.io/components/sensor/pmsx003/",
+  "jogtulajdonos": "ESPHome dokumentáció",
+  "licenc": "CC BY-NC-SA 4.0",
+  "szelesseg": 659,
+  "magassag": 559
+ },
+ "kepek/erzekelok/ens160/foto.webp": {
+  "felirat": "ENS160 + AHT21",
+  "forras_url": "https://www.espboards.dev/sensors/ens160/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 804,
+  "magassag": 804
+ },
+ "kepek/erzekelok/hc-sr501/foto.webp": {
+  "felirat": "HC-SR501 PIR",
+  "forras_url": "https://www.adafruit.com/product/189",
+  "jogtulajdonos": "Adafruit",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 970,
+  "magassag": 728
+ },
+ "kepek/erzekelok/am312/foto.webp": {
+  "felirat": "AM312 mini PIR",
+  "forras_url": "https://www.adafruit.com/product/4871",
+  "jogtulajdonos": "Adafruit",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 970,
+  "magassag": 728
+ },
+ "kepek/erzekelok/ld2410/foto.webp": {
+  "felirat": "LD2410 / LD2410C",
+  "forras_url": "https://www.espboards.dev/sensors/ld2410c/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 590,
+  "magassag": 589
+ },
+ "kepek/erzekelok/ld2450/foto.webp": {
+  "felirat": "LD2450",
+  "forras_url": "https://www.espboards.dev/sensors/ld2450/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 800,
+  "magassag": 800
+ },
+ "kepek/erzekelok/ld2420/foto.webp": {
+  "felirat": "LD2420",
+  "forras_url": "https://www.espboards.dev/sensors/ld2420/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 717,
+  "magassag": 717
+ },
+ "kepek/erzekelok/rcwl-0516/foto.webp": {
+  "felirat": "RCWL-0516",
+  "forras_url": "https://github.com/jdesbonnet/RCWL-0516",
+  "jogtulajdonos": "jdesbonnet/RCWL-0516",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 320,
+  "magassag": 320
+ },
+ "kepek/erzekelok/hc-sr04/foto.webp": {
+  "felirat": "HC-SR04",
+  "forras_url": "https://esphome.io/components/sensor/ultrasonic/",
+  "jogtulajdonos": "ESPHome dokumentáció",
+  "licenc": "CC BY-NC-SA 4.0",
+  "szelesseg": 1600,
+  "magassag": 924
+ },
+ "kepek/erzekelok/jsn-sr04t/foto.webp": {
+  "felirat": "JSN-SR04T",
+  "forras_url": "https://www.espboards.dev/sensors/jsn-sr04t/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 664,
+  "magassag": 664
+ },
+ "kepek/erzekelok/a02yyuw/foto.webp": {
+  "felirat": "A02YYUW",
+  "forras_url": "https://esphome.io/components/sensor/a02yyuw/",
+  "jogtulajdonos": "ESPHome dokumentáció",
+  "licenc": "CC BY-NC-SA 4.0",
+  "szelesseg": 600,
+  "magassag": 600
+ },
+ "kepek/erzekelok/vl53l0x/foto.webp": {
+  "felirat": "VL53L0X",
+  "forras_url": "https://esphome.io/components/sensor/vl53l0x/",
+  "jogtulajdonos": "ESPHome dokumentáció",
+  "licenc": "CC BY-NC-SA 4.0",
+  "szelesseg": 1600,
+  "magassag": 1217
+ },
+ "kepek/erzekelok/vl53l1x/foto.webp": {
+  "felirat": "VL53L1X",
+  "forras_url": "https://www.espboards.dev/sensors/vl53l1x/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 740,
+  "magassag": 740
+ },
+ "kepek/erzekelok/bh1750/foto.webp": {
+  "felirat": "BH1750 (GY-302)",
+  "forras_url": "https://esphome.io/components/sensor/bh1750/",
+  "jogtulajdonos": "ESPHome dokumentáció",
+  "licenc": "CC BY-NC-SA 4.0",
+  "szelesseg": 1600,
+  "magassag": 900
+ },
+ "kepek/erzekelok/veml7700/foto.webp": {
+  "felirat": "VEML7700",
+  "forras_url": "https://esphome.io/components/sensor/veml7700/",
+  "jogtulajdonos": "ESPHome dokumentáció",
+  "licenc": "CC BY-NC-SA 4.0",
+  "szelesseg": 200,
+  "magassag": 200
+ },
+ "kepek/erzekelok/talajnedvesseg/foto.webp": {
+  "felirat": "Kapacitív talajnedvesség-mérő",
+  "forras_url": "https://www.dfrobot.com/product-1385.html",
+  "jogtulajdonos": "DFRobot",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 1560,
+  "magassag": 1040
+ },
+ "kepek/erzekelok/vizszivargas/foto.webp": {
+  "felirat": "Vízszivárgás-érzékelő",
+  "forras_url": "https://www.adafruit.com/product/4965",
+  "jogtulajdonos": "Adafruit",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 970,
+  "magassag": 728
+ },
+ "kepek/erzekelok/yf-s201/foto.webp": {
+  "felirat": "YF-S201 átfolyásmérő",
+  "forras_url": "https://www.adafruit.com/product/828",
+  "jogtulajdonos": "Adafruit",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 970,
+  "magassag": 728
+ },
+ "kepek/erzekelok/hx711/foto.webp": {
+  "felirat": "HX711 + mérőcella",
+  "forras_url": "https://esphome.io/components/sensor/hx711/",
+  "jogtulajdonos": "ESPHome dokumentáció",
+  "licenc": "CC BY-NC-SA 4.0",
+  "szelesseg": 600,
+  "magassag": 425
+ },
+ "kepek/erzekelok/ina219/foto.webp": {
+  "felirat": "INA219 / INA226",
+  "forras_url": "https://esphome.io/components/sensor/ina219/",
+  "jogtulajdonos": "ESPHome dokumentáció",
+  "licenc": "CC BY-NC-SA 4.0",
+  "szelesseg": 1600,
+  "magassag": 900
+ },
+ "kepek/erzekelok/pzem-004t/foto.webp": {
+  "felirat": "PZEM-004T V3",
+  "forras_url": "https://esphome.io/components/sensor/pzemac/",
+  "jogtulajdonos": "ESPHome dokumentáció",
+  "licenc": "CC BY-NC-SA 4.0",
+  "szelesseg": 1600,
+  "magassag": 687
+ },
+ "kepek/erzekelok/sct-013/foto.webp": {
+  "felirat": "SCT-013 áramváltó",
+  "forras_url": "https://www.sparkfun.com/products/11005",
+  "jogtulajdonos": "SparkFun Electronics",
+  "licenc": "CC BY 2.0",
+  "szelesseg": 600,
+  "magassag": 600
+ },
+ "kepek/erzekelok/reed/foto.webp": {
+  "felirat": "Reed nyitásérzékelő (MC-38)",
+  "forras_url": "https://www.adafruit.com/product/375",
+  "jogtulajdonos": "Adafruit",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 970,
+  "magassag": 728
+ },
+ "kepek/erzekelok/mpu6050/foto.webp": {
+  "felirat": "MPU6050",
+  "forras_url": "https://esphome.io/components/sensor/mpu6050/",
+  "jogtulajdonos": "ESPHome dokumentáció",
+  "licenc": "CC BY-NC-SA 4.0",
+  "szelesseg": 1600,
+  "magassag": 981
+ },
+ "kepek/erzekelok/pn532/foto.webp": {
+  "felirat": "PN532 NFC-olvasó",
+  "forras_url": "https://www.espboards.dev/sensors/pn532/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 381,
+  "magassag": 381
+ },
+ "kepek/erzekelok/rc522/foto.webp": {
+  "felirat": "RC522 RFID-olvasó",
+  "forras_url": "https://www.espboards.dev/sensors/rc522/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 579,
+  "magassag": 579
+ },
+ "kepek/erzekelok/ir-vevo/foto.webp": {
+  "felirat": "Infra vevő (TSOP38238, VS1838B)",
+  "forras_url": "https://www.sparkfun.com/products/10266",
+  "jogtulajdonos": "SparkFun Electronics",
+  "licenc": "CC BY 2.0",
+  "szelesseg": 600,
+  "magassag": 600
+ },
+ "kepek/erzekelok/ky-040/foto.webp": {
+  "felirat": "KY-040 tekerő (rotary encoder)",
+  "forras_url": "https://esphome.io/components/sensor/rotary_encoder/",
+  "jogtulajdonos": "ESPHome dokumentáció",
+  "licenc": "CC BY-NC-SA 4.0",
+  "szelesseg": 300,
+  "magassag": 240
+ },
+ "kepek/erzekelok/rele-modul/foto.webp": {
+  "felirat": "Relémodul (1 csatornás)",
+  "forras_url": "https://www.espboards.dev/sensors/ky-019/",
+  "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 645,
+  "magassag": 645
+ },
+ "kepek/erzekelok/ws2812b/foto.webp": {
+  "felirat": "WS2812B LED-szalag",
+  "forras_url": "https://www.adafruit.com/product/1376",
+  "jogtulajdonos": "Adafruit",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 970,
+  "magassag": 728
+ },
+ "kepek/erzekelok/ads1115/foto.webp": {
+  "felirat": "ADS1115 analóg bővítő",
+  "forras_url": "https://esphome.io/components/sensor/ads1115/",
+  "jogtulajdonos": "ESPHome dokumentáció",
+  "licenc": "CC BY-NC-SA 4.0",
+  "szelesseg": 1600,
+  "magassag": 900
+ },
+ "kepek/erzekelok/max98357a/foto.webp": {
+  "felirat": "MAX98357A erősítő",
+  "forras_url": "https://www.adafruit.com/product/3006",
+  "jogtulajdonos": "Adafruit",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 970,
+  "magassag": 728
+ },
+ "kepek/panelek/m5stack-atom/foto-echo.webp": {
+  "felirat": "M5Stack Atom Echo",
+  "forras_url": "https://docs.m5stack.com/en/atom/atomecho",
+  "jogtulajdonos": "M5Stack",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 1200,
+  "magassag": 1200
+ },
+ "kepek/erzekelok/hx711/foto-merocella.webp": {
+  "felirat": "Mérőcella (5 kg)",
+  "forras_url": "https://www.adafruit.com/product/4541",
+  "jogtulajdonos": "Adafruit",
+  "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+  "szelesseg": 970,
+  "magassag": 728
+ }
+}

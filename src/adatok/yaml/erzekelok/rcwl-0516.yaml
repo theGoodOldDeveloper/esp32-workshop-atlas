@@ -1,0 +1,5 @@
+binary_sensor:
+  - platform: gpio
+    pin: GPIO26
+    name: "Mozgás"
+    device_class: motion

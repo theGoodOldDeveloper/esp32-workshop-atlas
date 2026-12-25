@@ -1,0 +1,23 @@
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+sensor:
+  - platform: aht10
+    variant: AHT20
+    temperature:
+      id: ho
+      name: "Hőmérséklet"
+    humidity:
+      id: para
+      name: "Páratartalom"
+  - platform: ens160_i2c
+    address: 0x53
+    tvoc:
+      name: "TVOC"
+    eco2:
+      name: "Számított eCO₂"
+    aqi:
+      name: "Levegőminőség"
+    compensation:
+      temperature: ho
+      humidity: para

@@ -1,0 +1,7 @@
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+sensor:
+  - platform: veml7700
+    address: 0x10
+    ambient_light: "Fényerő"

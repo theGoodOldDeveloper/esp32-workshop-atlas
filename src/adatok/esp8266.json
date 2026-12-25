@@ -1,0 +1,794 @@
+[
+ {
+  "id": "nodemcu-esp8266",
+  "nev": "NodeMCU (V2 / V3)",
+  "alcim": "Az ESP8266 klasszikusa.",
+  "chip": "ESP8266",
+  "meret": "48 × 26 mm (V2), 58 × 31 mm (V3)",
+  "meret_forras": "tipikus klón",
+  "parameterek": [
+   {
+    "nev": "Chip",
+    "ertek": "ESP8266"
+   },
+   {
+    "nev": "Processzor",
+    "ertek": "1 mag, Xtensa L106, 80/160 MHz"
+   },
+   {
+    "nev": "Wi-Fi",
+    "ertek": "Wi-Fi 4 (2,4 GHz)"
+   },
+   {
+    "nev": "Bluetooth",
+    "ertek": "nincs Bluetooth"
+   },
+   {
+    "nev": "Egyéb rádió, extra",
+    "ertek": "kb. 40 KB szabad RAM, nincs hardveres titkosítás-gyorsítás"
+   },
+   {
+    "nev": "Modul",
+    "ertek": "ESP-12E/F"
+   },
+   {
+    "nev": "Flash",
+    "ertek": "4 MB"
+   },
+   {
+    "nev": "PSRAM",
+    "ertek": "nincs"
+   },
+   {
+    "nev": "USB",
+    "ertek": "micro-USB, CP2102 (V2) vagy CH340 (V3)"
+   },
+   {
+    "nev": "Táp",
+    "ertek": "USB vagy VIN láb"
+   },
+   {
+    "nev": "LED, gomb",
+    "ertek": "GPIO2 (fordított logika)"
+   },
+   {
+    "nev": "Jelszint",
+    "ertek": "3,3 V"
+   },
+   {
+    "nev": "ESPHome board",
+    "ertek": "nodemcuv2"
+   }
+  ],
+  "mire_jo": [
+   "Meglévő panel felhasználása egyszerű érzékelőhöz",
+   "Relé, gomb, hőmérő"
+  ],
+  "hogyan": [
+   "ESPHome-ban az esp8266 platformot és a nodemcuv2 boardot add meg.",
+   "A D-feliratok nem GPIO-számok: D1 = GPIO5, D2 = GPIO4."
+  ],
+  "tippek": [
+   "A D1, D2, D5, D6 és D7 a gondtalan láb.",
+   "A V3 szélesebb, a próbapanelen mellette nem marad szabad lyuk."
+  ],
+  "figyelj": [
+   "Az A0 bemenet a panelen 0–3,3 V-ot vár, a csupasz modulon csak 0–1 V-ot.",
+   "A 6–11 lábhoz ne nyúlj."
+  ],
+  "labak": {
+   "usb_helye": "lent",
+   "bal": [
+    {
+     "gpio": "A0",
+     "felirat": "A0",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": null,
+     "felirat": "RSV",
+     "tipus": "nc",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "nincs bekötve"
+    },
+    {
+     "gpio": null,
+     "felirat": "RSV",
+     "tipus": "nc",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "nincs bekötve"
+    },
+    {
+     "gpio": 10,
+     "felirat": "SD3",
+     "tipus": "gpio",
+     "allapot": "kerulendo",
+     "funkciok": [],
+     "megjegyzes": "a belső flash használja, ne nyúlj hozzá"
+    },
+    {
+     "gpio": 9,
+     "felirat": "SD2",
+     "tipus": "gpio",
+     "allapot": "kerulendo",
+     "funkciok": [],
+     "megjegyzes": "a belső flash használja, ne nyúlj hozzá"
+    },
+    {
+     "gpio": 8,
+     "felirat": "SD1",
+     "tipus": "gpio",
+     "allapot": "kerulendo",
+     "funkciok": [],
+     "megjegyzes": "a belső flash használja, ne nyúlj hozzá"
+    },
+    {
+     "gpio": 11,
+     "felirat": "CMD",
+     "tipus": "gpio",
+     "allapot": "kerulendo",
+     "funkciok": [],
+     "megjegyzes": "a belső flash használja, ne nyúlj hozzá"
+    },
+    {
+     "gpio": 7,
+     "felirat": "SD0",
+     "tipus": "gpio",
+     "allapot": "kerulendo",
+     "funkciok": [],
+     "megjegyzes": "a belső flash használja, ne nyúlj hozzá"
+    },
+    {
+     "gpio": 6,
+     "felirat": "CLK",
+     "tipus": "gpio",
+     "allapot": "kerulendo",
+     "funkciok": [],
+     "megjegyzes": "a belső flash használja, ne nyúlj hozzá"
+    },
+    {
+     "gpio": null,
+     "felirat": "GND",
+     "tipus": "fold",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "föld"
+    },
+    {
+     "gpio": null,
+     "felirat": "3V3",
+     "tipus": "tap",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "3,3 V"
+    },
+    {
+     "gpio": null,
+     "felirat": "EN",
+     "tipus": "vezerlo",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "reset (alacsonyan áll a chip)"
+    },
+    {
+     "gpio": null,
+     "felirat": "RST",
+     "tipus": "vezerlo",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "reset (alacsonyan áll a chip)"
+    },
+    {
+     "gpio": null,
+     "felirat": "GND",
+     "tipus": "fold",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "föld"
+    },
+    {
+     "gpio": null,
+     "felirat": "VIN",
+     "tipus": "tap",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "5 V bemenet"
+    }
+   ],
+   "jobb": [
+    {
+     "gpio": 16,
+     "felirat": "D0",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [],
+     "megjegyzes": "mélyalvásból ébresztésre való, megszakítást nem tud"
+    },
+    {
+     "gpio": 5,
+     "felirat": "D1",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 4,
+     "felirat": "D2",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 0,
+     "felirat": "D3",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [],
+     "megjegyzes": "BOOT láb: induláskor alacsonyan letöltő mód"
+    },
+    {
+     "gpio": 2,
+     "felirat": "D4",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [],
+     "megjegyzes": "beépített LED; induláskor magas legyen"
+    },
+    {
+     "gpio": null,
+     "felirat": "3V3",
+     "tipus": "tap",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "3,3 V"
+    },
+    {
+     "gpio": null,
+     "felirat": "GND",
+     "tipus": "fold",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "föld"
+    },
+    {
+     "gpio": 14,
+     "felirat": "D5",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 12,
+     "felirat": "D6",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 13,
+     "felirat": "D7",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 15,
+     "felirat": "D8",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [],
+     "megjegyzes": "induláskor alacsony legyen"
+    },
+    {
+     "gpio": 3,
+     "felirat": "RX",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "UART0 RX"
+     ],
+     "megjegyzes": "soros napló és feltöltés"
+    },
+    {
+     "gpio": 1,
+     "felirat": "TX",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "UART0 TX"
+     ],
+     "megjegyzes": "soros napló és feltöltés"
+    },
+    {
+     "gpio": null,
+     "felirat": "GND",
+     "tipus": "fold",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "föld"
+    },
+    {
+     "gpio": null,
+     "felirat": "3V3",
+     "tipus": "tap",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "3,3 V"
+    }
+   ],
+   "csatlakozok": [],
+   "abra": "abrak/esp8266/nodemcu-esp8266.svg",
+   "valtozatok": []
+  },
+  "ajanlott_labak": {
+   "I²C SDA": 4,
+   "I²C SCL": 5,
+   "soros RX": 14,
+   "soros TX": 12,
+   "szabad digitális 1": 14,
+   "szabad digitális 2": 12,
+   "szabad digitális 3": 13,
+   "analóg": "A0",
+   "SPI CLK": 14,
+   "SPI MISO": 12,
+   "SPI MOSI": 13,
+   "SPI CS": 15
+  },
+  "kepek": [
+   {
+    "fajl": "kepek/esp8266/nodemcu-esp8266/foto.webp",
+    "felirat": "NodeMCU (V2 / V3)",
+    "forras_url": "https://commons.wikimedia.org/wiki/File:NodeMCU_DEVKIT_1.0.jpg",
+    "jogtulajdonos": "Vowstar",
+    "licenc": "CC BY-SA 4.0",
+    "szelesseg": 1280,
+    "magassag": 853
+   }
+  ],
+  "yaml": null,
+  "leiras": "leirasok/esp8266/nodemcu-esp8266.md",
+  "forrasok": [
+   "https://esphome.io/components/esp8266/"
+  ]
+ },
+ {
+  "id": "d1-mini-esp8266",
+  "nev": "LOLIN D1 mini",
+  "alcim": "A leggyakoribb ESP8266 otthoni konfigokban.",
+  "chip": "ESP8266",
+  "meret": "34,2 × 25,6 mm",
+  "meret_forras": "Wemos",
+  "parameterek": [
+   {
+    "nev": "Chip",
+    "ertek": "ESP8266"
+   },
+   {
+    "nev": "Processzor",
+    "ertek": "1 mag, Xtensa L106, 80/160 MHz"
+   },
+   {
+    "nev": "Wi-Fi",
+    "ertek": "Wi-Fi 4 (2,4 GHz)"
+   },
+   {
+    "nev": "Bluetooth",
+    "ertek": "nincs Bluetooth"
+   },
+   {
+    "nev": "Egyéb rádió, extra",
+    "ertek": "kb. 40 KB szabad RAM, nincs hardveres titkosítás-gyorsítás"
+   },
+   {
+    "nev": "Modul",
+    "ertek": "ESP-12F vagy ESP8266EX a panelen"
+   },
+   {
+    "nev": "Flash",
+    "ertek": "4 MB"
+   },
+   {
+    "nev": "PSRAM",
+    "ertek": "nincs"
+   },
+   {
+    "nev": "USB",
+    "ertek": "micro-USB vagy USB-C, CH340"
+   },
+   {
+    "nev": "Táp",
+    "ertek": "USB vagy 5V láb"
+   },
+   {
+    "nev": "LED, gomb",
+    "ertek": "GPIO2 (fordított logika)"
+   },
+   {
+    "nev": "Jelszint",
+    "ertek": "3,3 V"
+   },
+   {
+    "nev": "ESPHome board",
+    "ertek": "d1_mini"
+   }
+  ],
+  "mire_jo": [
+   "Egy-két érzékelős csomópont",
+   "Meglévő shieldes projekt életben tartása"
+  ],
+  "hogyan": [
+   "ESPHome board: d1_mini.",
+   "I²C: D2 (SDA, GPIO4) és D1 (SCL, GPIO5).",
+   "Mélyalváshoz kösd össze a D0-t az RST-vel."
+  ],
+  "tippek": [
+   "Ha Bluetooth is kellene, a D1 Mini ESP32 a belső lábsorával ráillik ugyanarra a shieldre."
+  ],
+  "figyelj": [
+   "Két soros érzékelő már sok neki.",
+   "Titkosított API mellett kevés a memóriája: 15–20 entitás fölött válts ESP32-re."
+  ],
+  "labak": {
+   "usb_helye": "lent",
+   "bal": [
+    {
+     "gpio": null,
+     "felirat": "RST",
+     "tipus": "vezerlo",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "reset (alacsonyan áll a chip)"
+    },
+    {
+     "gpio": "A0",
+     "felirat": "A0",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 16,
+     "felirat": "D0",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [],
+     "megjegyzes": "mélyalvásból ébresztésre való, megszakítást nem tud"
+    },
+    {
+     "gpio": 14,
+     "felirat": "D5",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 12,
+     "felirat": "D6",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 13,
+     "felirat": "D7",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 15,
+     "felirat": "D8",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [],
+     "megjegyzes": "induláskor alacsony legyen"
+    },
+    {
+     "gpio": null,
+     "felirat": "3V3",
+     "tipus": "tap",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "3,3 V"
+    }
+   ],
+   "jobb": [
+    {
+     "gpio": 1,
+     "felirat": "TX",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "UART0 TX"
+     ],
+     "megjegyzes": "soros napló és feltöltés"
+    },
+    {
+     "gpio": 3,
+     "felirat": "RX",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "UART0 RX"
+     ],
+     "megjegyzes": "soros napló és feltöltés"
+    },
+    {
+     "gpio": 5,
+     "felirat": "D1",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 4,
+     "felirat": "D2",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 0,
+     "felirat": "D3",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [],
+     "megjegyzes": "BOOT láb: induláskor alacsonyan letöltő mód"
+    },
+    {
+     "gpio": 2,
+     "felirat": "D4",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [],
+     "megjegyzes": "beépített LED; induláskor magas legyen"
+    },
+    {
+     "gpio": null,
+     "felirat": "GND",
+     "tipus": "fold",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "föld"
+    },
+    {
+     "gpio": null,
+     "felirat": "5V",
+     "tipus": "tap",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "5 V"
+    }
+   ],
+   "csatlakozok": [],
+   "abra": "abrak/esp8266/d1-mini-esp8266.svg",
+   "valtozatok": []
+  },
+  "ajanlott_labak": {
+   "I²C SDA": 4,
+   "I²C SCL": 5,
+   "soros RX": 14,
+   "soros TX": 12,
+   "szabad digitális 1": 14,
+   "szabad digitális 2": 12,
+   "szabad digitális 3": 13,
+   "analóg": "A0",
+   "SPI CLK": 14,
+   "SPI MISO": 12,
+   "SPI MOSI": 13,
+   "SPI CS": 15
+  },
+  "kepek": [
+   {
+    "fajl": "kepek/esp8266/d1-mini-esp8266/foto.webp",
+    "felirat": "LOLIN D1 mini",
+    "forras_url": "https://www.wemos.cc/en/latest/d1/d1_mini.html",
+    "jogtulajdonos": "Wemos",
+    "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+    "szelesseg": 1600,
+    "magassag": 1600
+   }
+  ],
+  "yaml": null,
+  "leiras": "leirasok/esp8266/d1-mini-esp8266.md",
+  "forrasok": [
+   "https://www.wemos.cc/en/latest/d1/d1_mini.html",
+   "https://esphome.io/components/esp8266/"
+  ]
+ },
+ {
+  "id": "esp-01s",
+  "nev": "ESP-01 / ESP-01S",
+  "alcim": "Nyolclábú apróság relémodulhoz.",
+  "chip": "ESP8266",
+  "meret": "24,8 × 14,3 mm",
+  "meret_forras": "AI-Thinker",
+  "parameterek": [
+   {
+    "nev": "Chip",
+    "ertek": "ESP8266"
+   },
+   {
+    "nev": "Processzor",
+    "ertek": "1 mag, Xtensa L106, 80/160 MHz"
+   },
+   {
+    "nev": "Wi-Fi",
+    "ertek": "Wi-Fi 4 (2,4 GHz)"
+   },
+   {
+    "nev": "Bluetooth",
+    "ertek": "nincs Bluetooth"
+   },
+   {
+    "nev": "Egyéb rádió, extra",
+    "ertek": "kb. 40 KB szabad RAM, nincs hardveres titkosítás-gyorsítás"
+   },
+   {
+    "nev": "Modul",
+    "ertek": "ESP8266EX"
+   },
+   {
+    "nev": "Flash",
+    "ertek": "1 MB (01S), régi 01-en 512 KB is lehet"
+   },
+   {
+    "nev": "PSRAM",
+    "ertek": "nincs"
+   },
+   {
+    "nev": "USB",
+    "ertek": "nincs; soros adapter kell"
+   },
+   {
+    "nev": "Táp",
+    "ertek": "csak 3,3 V, legalább 300 mA"
+   },
+   {
+    "nev": "LED, gomb",
+    "ertek": "GPIO2 (01S, fordított logika)"
+   },
+   {
+    "nev": "Jelszint",
+    "ertek": "3,3 V"
+   },
+   {
+    "nev": "ESPHome board",
+    "ertek": "esp01_1m"
+   }
+  ],
+  "mire_jo": [
+   "Kész relé- vagy hőmérőtalp az ESP-01-hez"
+  ],
+  "hogyan": [
+   "Feltöltéshez GPIO0 földre, majd tápot rá.",
+   "ESPHome board: esp01_1m."
+  ],
+  "tippek": [
+   "Új projekthez ne ezt vedd: egy C3 SuperMini hasonló árban sokkal többet tud."
+  ],
+  "figyelj": [
+   "5 V azonnal tönkreteszi.",
+   "1 MB flash mellett az OTA-frissítés szűkös, a konfigot tartsd kicsin."
+  ],
+  "labak": {
+   "usb_helye": null,
+   "bal": [
+    {
+     "gpio": null,
+     "felirat": "GND",
+     "tipus": "fold",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "föld"
+    },
+    {
+     "gpio": 2,
+     "felirat": "GPIO2",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [],
+     "megjegyzes": "induláskor magas legyen"
+    },
+    {
+     "gpio": 0,
+     "felirat": "GPIO0",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [],
+     "megjegyzes": "BOOT láb: induláskor alacsonyan letöltő mód"
+    },
+    {
+     "gpio": 3,
+     "felirat": "RX",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "UART0 RX"
+     ],
+     "megjegyzes": "soros napló és feltöltés"
+    }
+   ],
+   "jobb": [
+    {
+     "gpio": 1,
+     "felirat": "TX",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "UART0 TX"
+     ],
+     "megjegyzes": "soros napló és feltöltés"
+    },
+    {
+     "gpio": null,
+     "felirat": "EN",
+     "tipus": "vezerlo",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "reset (alacsonyan áll a chip)"
+    },
+    {
+     "gpio": null,
+     "felirat": "RST",
+     "tipus": "vezerlo",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "reset (alacsonyan áll a chip)"
+    },
+    {
+     "gpio": null,
+     "felirat": "3V3",
+     "tipus": "tap",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "3,3 V"
+    }
+   ],
+   "csatlakozok": [],
+   "abra": "abrak/esp8266/esp-01s.svg",
+   "valtozatok": []
+  },
+  "ajanlott_labak": {
+   "I²C SDA": 0,
+   "I²C SCL": 2,
+   "szabad digitális 1": 2
+  },
+  "kepek": [
+   {
+    "fajl": "kepek/esp8266/esp-01s/foto.webp",
+    "felirat": "ESP-01 / ESP-01S",
+    "forras_url": "https://commons.wikimedia.org/wiki/File:ESP-01.jpg",
+    "jogtulajdonos": "SparkFun Electronics",
+    "licenc": "CC BY 2.0",
+    "szelesseg": 600,
+    "magassag": 600
+   }
+  ],
+  "yaml": null,
+  "leiras": "leirasok/esp8266/esp-01s.md",
+  "forrasok": [
+   "https://esphome.io/components/esp8266/"
+  ]
+ }
+]

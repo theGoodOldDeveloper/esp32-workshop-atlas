@@ -1,0 +1,14 @@
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+sensor:
+  - platform: bme680
+    address: 0x76
+    temperature:
+      name: "Hőmérséklet"
+    humidity:
+      name: "Páratartalom"
+    pressure:
+      name: "Légnyomás"
+    gas_resistance:
+      name: "Gázellenállás"

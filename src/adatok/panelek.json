@@ -1,0 +1,6095 @@
+[
+ {
+  "id": "esp32-devkit",
+  "nev": "ESP32 DevKit (30 lábú, DOIT V1)",
+  "alcim": "Az alapdarab: a legtöbb leírás és példa erre készült.",
+  "chip": "ESP32",
+  "meret": "51,5 × 28,3 mm",
+  "meret_forras": "mért, tipikus klón",
+  "parameterek": [
+   {
+    "nev": "Chip",
+    "ertek": "ESP32"
+   },
+   {
+    "nev": "Processzor",
+    "ertek": "2 mag, Xtensa LX6, 240 MHz"
+   },
+   {
+    "nev": "Wi-Fi",
+    "ertek": "Wi-Fi 4 (2,4 GHz)"
+   },
+   {
+    "nev": "Bluetooth",
+    "ertek": "Bluetooth Classic + BLE 4.2"
+   },
+   {
+    "nev": "Egyéb rádió, extra",
+    "ertek": "–"
+   },
+   {
+    "nev": "Modul",
+    "ertek": "ESP-WROOM-32"
+   },
+   {
+    "nev": "Flash",
+    "ertek": "4 MB"
+   },
+   {
+    "nev": "PSRAM",
+    "ertek": "nincs"
+   },
+   {
+    "nev": "USB",
+    "ertek": "micro-USB vagy USB-C, CP2102 vagy CH340 soros chippel"
+   },
+   {
+    "nev": "Táp",
+    "ertek": "USB 5 V vagy VIN láb; a 3V3 láb kimenet"
+   },
+   {
+    "nev": "LED, gomb",
+    "ertek": "GPIO2 (kék)"
+   },
+   {
+    "nev": "Jelszint",
+    "ertek": "3,3 V"
+   },
+   {
+    "nev": "ESPHome board",
+    "ertek": "esp32dev"
+   }
+  ],
+  "mire_jo": [
+   "Szobai szenzorcsomópont több érzékelővel",
+   "Relés vezérlés, bejárati és garázskapu-állapot",
+   "Bluetooth proxy olcsón",
+   "Tanulás és próbapanel"
+  ],
+  "hogyan": [
+   "Dugd USB-re, és töltsd fel az első firmware-t a böngészőből (web.esphome.io).",
+   "Utána már Wi-Fi-n frissíthető.",
+   "I²C érzékelőnek a 21 (SDA) és 22 (SCL) az alapértelmezett pár.",
+   "Végleges beépítéshez forraszd, ne a próbapanelt csavarozd a falra."
+  ],
+  "tippek": [
+   "A 30 lábú változat könnyebben elfér próbapanelen, a 38 lábúnál csak az egyik oldalon marad szabad lyuk.",
+   "Analóg mérésre a 32–39 lábakat használd.",
+   "A 34–39 lábak jók nyomógombnak vagy PIR-nek, de külső felhúzó kell hozzájuk."
+  ],
+  "figyelj": [
+   "A lábak 3,3 V-osak. 5 V-os jelet feszültségosztón vagy szintillesztőn át köss be.",
+   "Ha nem indul egy modullal, nézd meg, nincs-e valami a GPIO12-n.",
+   "Egyes klónokon feltöltéskor nyomva kell tartani a BOOT gombot."
+  ],
+  "labak": {
+   "usb_helye": "fent",
+   "bal": [
+    {
+     "gpio": null,
+     "felirat": "3V3",
+     "tipus": "tap",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "3,3 V"
+    },
+    {
+     "gpio": null,
+     "felirat": "GND",
+     "tipus": "fold",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "föld"
+    },
+    {
+     "gpio": 15,
+     "felirat": "D15",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "ADC2_CH3",
+      "érintés"
+     ],
+     "megjegyzes": "induláskor magas; alacsonyan elnémul a boot napló; analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+    },
+    {
+     "gpio": 2,
+     "felirat": "D2",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "ADC2_CH2",
+      "érintés"
+     ],
+     "megjegyzes": "a beépített LED is ezen van; induláskor alacsonyan vagy szabadon kell lennie a feltöltéshez; analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+    },
+    {
+     "gpio": 4,
+     "felirat": "D4",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC2_CH0",
+      "érintés"
+     ],
+     "megjegyzes": "analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+    },
+    {
+     "gpio": 16,
+     "felirat": "RX2",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 17,
+     "felirat": "TX2",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 5,
+     "felirat": "D5",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [],
+     "megjegyzes": "induláskor magas szintet vár"
+    },
+    {
+     "gpio": 18,
+     "felirat": "D18",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 19,
+     "felirat": "D19",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 21,
+     "felirat": "D21",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 3,
+     "felirat": "RX0",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "UART0 RX"
+     ],
+     "megjegyzes": "soros napló és feltöltés"
+    },
+    {
+     "gpio": 1,
+     "felirat": "TX0",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "UART0 TX"
+     ],
+     "megjegyzes": "soros napló és feltöltés"
+    },
+    {
+     "gpio": 22,
+     "felirat": "D22",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 23,
+     "felirat": "D23",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    }
+   ],
+   "jobb": [
+    {
+     "gpio": null,
+     "felirat": "VIN",
+     "tipus": "tap",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "5 V bemenet"
+    },
+    {
+     "gpio": null,
+     "felirat": "GND",
+     "tipus": "fold",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "föld"
+    },
+    {
+     "gpio": 13,
+     "felirat": "D13",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC2_CH4",
+      "érintés"
+     ],
+     "megjegyzes": "analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+    },
+    {
+     "gpio": 12,
+     "felirat": "D12",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "ADC2_CH5",
+      "érintés"
+     ],
+     "megjegyzes": "induláskor alacsonyan kell lennie, különben rossz flash-feszültséget választ és nem indul; analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+    },
+    {
+     "gpio": 14,
+     "felirat": "D14",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC2_CH6",
+      "érintés"
+     ],
+     "megjegyzes": "analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+    },
+    {
+     "gpio": 27,
+     "felirat": "D27",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC2_CH7",
+      "érintés"
+     ],
+     "megjegyzes": "analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+    },
+    {
+     "gpio": 26,
+     "felirat": "D26",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC2_CH9",
+      "DAC"
+     ],
+     "megjegyzes": "analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+    },
+    {
+     "gpio": 25,
+     "felirat": "D25",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC2_CH8",
+      "DAC"
+     ],
+     "megjegyzes": "analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+    },
+    {
+     "gpio": 33,
+     "felirat": "D33",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH5",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 32,
+     "felirat": "D32",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH4",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 35,
+     "felirat": "D35",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "ADC1_CH7"
+     ],
+     "megjegyzes": "csak bemenet, belső felhúzó nincs"
+    },
+    {
+     "gpio": 34,
+     "felirat": "D34",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "ADC1_CH6"
+     ],
+     "megjegyzes": "csak bemenet, belső felhúzó nincs"
+    },
+    {
+     "gpio": 39,
+     "felirat": "VN",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "ADC1_CH3"
+     ],
+     "megjegyzes": "csak bemenet, belső felhúzó nincs"
+    },
+    {
+     "gpio": 36,
+     "felirat": "VP",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "ADC1_CH0"
+     ],
+     "megjegyzes": "csak bemenet, belső felhúzó nincs"
+    },
+    {
+     "gpio": null,
+     "felirat": "EN",
+     "tipus": "vezerlo",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "reset (alacsonyan áll a chip)"
+    }
+   ],
+   "csatlakozok": [],
+   "abra": "abrak/panelek/esp32-devkit.svg",
+   "valtozatok": [
+    {
+     "nev": "38 lábú DevKit és Espressif ESP32-DevKitC V4",
+     "meret": "54,4 × 27,9 mm (DevKitC V4)",
+     "megj": "Kivezeti a GPIO0-t és a flash lábait (6–11) is; ez utóbbiakhoz ne nyúlj.",
+     "bal": [
+      {
+       "gpio": 6,
+       "felirat": "CLK",
+       "tipus": "gpio",
+       "allapot": "kerulendo",
+       "funkciok": [],
+       "megjegyzes": "a belső flash használja, ne nyúlj hozzá"
+      },
+      {
+       "gpio": 7,
+       "felirat": "D0",
+       "tipus": "gpio",
+       "allapot": "kerulendo",
+       "funkciok": [],
+       "megjegyzes": "a belső flash használja, ne nyúlj hozzá"
+      },
+      {
+       "gpio": 8,
+       "felirat": "D1",
+       "tipus": "gpio",
+       "allapot": "kerulendo",
+       "funkciok": [],
+       "megjegyzes": "a belső flash használja, ne nyúlj hozzá"
+      },
+      {
+       "gpio": 15,
+       "felirat": "GPIO15",
+       "tipus": "gpio",
+       "allapot": "feltetellel",
+       "funkciok": [
+        "ADC2_CH3",
+        "érintés"
+       ],
+       "megjegyzes": "induláskor magas; alacsonyan elnémul a boot napló; analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+      },
+      {
+       "gpio": 2,
+       "felirat": "GPIO2",
+       "tipus": "gpio",
+       "allapot": "feltetellel",
+       "funkciok": [
+        "ADC2_CH2",
+        "érintés"
+       ],
+       "megjegyzes": "a beépített LED is ezen van; induláskor alacsonyan vagy szabadon kell lennie a feltöltéshez; analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+      },
+      {
+       "gpio": 0,
+       "felirat": "GPIO0",
+       "tipus": "gpio",
+       "allapot": "feltetellel",
+       "funkciok": [
+        "ADC2_CH1",
+        "érintés"
+       ],
+       "megjegyzes": "BOOT láb: induláskor alacsonyan letöltő mód; analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+      },
+      {
+       "gpio": 4,
+       "felirat": "GPIO4",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [
+        "ADC2_CH0",
+        "érintés"
+       ],
+       "megjegyzes": "analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+      },
+      {
+       "gpio": 16,
+       "felirat": "GPIO16",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [],
+       "megjegyzes": ""
+      },
+      {
+       "gpio": 17,
+       "felirat": "GPIO17",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [],
+       "megjegyzes": ""
+      },
+      {
+       "gpio": 5,
+       "felirat": "GPIO5",
+       "tipus": "gpio",
+       "allapot": "feltetellel",
+       "funkciok": [],
+       "megjegyzes": "induláskor magas szintet vár"
+      },
+      {
+       "gpio": 18,
+       "felirat": "GPIO18",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [],
+       "megjegyzes": ""
+      },
+      {
+       "gpio": 19,
+       "felirat": "GPIO19",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [],
+       "megjegyzes": ""
+      },
+      {
+       "gpio": null,
+       "felirat": "GND",
+       "tipus": "fold",
+       "allapot": null,
+       "funkciok": [],
+       "megjegyzes": "föld"
+      },
+      {
+       "gpio": 21,
+       "felirat": "GPIO21",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [],
+       "megjegyzes": ""
+      },
+      {
+       "gpio": 3,
+       "felirat": "GPIO3",
+       "tipus": "gpio",
+       "allapot": "feltetellel",
+       "funkciok": [
+        "UART0 RX"
+       ],
+       "megjegyzes": "soros napló és feltöltés"
+      },
+      {
+       "gpio": 1,
+       "felirat": "GPIO1",
+       "tipus": "gpio",
+       "allapot": "feltetellel",
+       "funkciok": [
+        "UART0 TX"
+       ],
+       "megjegyzes": "soros napló és feltöltés"
+      },
+      {
+       "gpio": 22,
+       "felirat": "GPIO22",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [],
+       "megjegyzes": ""
+      },
+      {
+       "gpio": 23,
+       "felirat": "GPIO23",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [],
+       "megjegyzes": ""
+      },
+      {
+       "gpio": null,
+       "felirat": "GND",
+       "tipus": "fold",
+       "allapot": null,
+       "funkciok": [],
+       "megjegyzes": "föld"
+      }
+     ],
+     "jobb": [
+      {
+       "gpio": null,
+       "felirat": "5V",
+       "tipus": "tap",
+       "allapot": null,
+       "funkciok": [],
+       "megjegyzes": "5 V"
+      },
+      {
+       "gpio": 11,
+       "felirat": "CMD",
+       "tipus": "gpio",
+       "allapot": "kerulendo",
+       "funkciok": [],
+       "megjegyzes": "a belső flash használja, ne nyúlj hozzá"
+      },
+      {
+       "gpio": 10,
+       "felirat": "D3",
+       "tipus": "gpio",
+       "allapot": "kerulendo",
+       "funkciok": [],
+       "megjegyzes": "a belső flash használja, ne nyúlj hozzá"
+      },
+      {
+       "gpio": 9,
+       "felirat": "D2",
+       "tipus": "gpio",
+       "allapot": "kerulendo",
+       "funkciok": [],
+       "megjegyzes": "a belső flash használja, ne nyúlj hozzá"
+      },
+      {
+       "gpio": 13,
+       "felirat": "GPIO13",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [
+        "ADC2_CH4",
+        "érintés"
+       ],
+       "megjegyzes": "analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+      },
+      {
+       "gpio": null,
+       "felirat": "GND",
+       "tipus": "fold",
+       "allapot": null,
+       "funkciok": [],
+       "megjegyzes": "föld"
+      },
+      {
+       "gpio": 12,
+       "felirat": "GPIO12",
+       "tipus": "gpio",
+       "allapot": "feltetellel",
+       "funkciok": [
+        "ADC2_CH5",
+        "érintés"
+       ],
+       "megjegyzes": "induláskor alacsonyan kell lennie, különben rossz flash-feszültséget választ és nem indul; analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+      },
+      {
+       "gpio": 14,
+       "felirat": "GPIO14",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [
+        "ADC2_CH6",
+        "érintés"
+       ],
+       "megjegyzes": "analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+      },
+      {
+       "gpio": 27,
+       "felirat": "GPIO27",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [
+        "ADC2_CH7",
+        "érintés"
+       ],
+       "megjegyzes": "analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+      },
+      {
+       "gpio": 26,
+       "felirat": "GPIO26",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [
+        "ADC2_CH9",
+        "DAC"
+       ],
+       "megjegyzes": "analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+      },
+      {
+       "gpio": 25,
+       "felirat": "GPIO25",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [
+        "ADC2_CH8",
+        "DAC"
+       ],
+       "megjegyzes": "analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+      },
+      {
+       "gpio": 33,
+       "felirat": "GPIO33",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [
+        "ADC1_CH5",
+        "érintés"
+       ],
+       "megjegyzes": ""
+      },
+      {
+       "gpio": 32,
+       "felirat": "GPIO32",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [
+        "ADC1_CH4",
+        "érintés"
+       ],
+       "megjegyzes": ""
+      },
+      {
+       "gpio": 35,
+       "felirat": "GPIO35",
+       "tipus": "gpio",
+       "allapot": "feltetellel",
+       "funkciok": [
+        "ADC1_CH7"
+       ],
+       "megjegyzes": "csak bemenet, belső felhúzó nincs"
+      },
+      {
+       "gpio": 34,
+       "felirat": "GPIO34",
+       "tipus": "gpio",
+       "allapot": "feltetellel",
+       "funkciok": [
+        "ADC1_CH6"
+       ],
+       "megjegyzes": "csak bemenet, belső felhúzó nincs"
+      },
+      {
+       "gpio": 39,
+       "felirat": "GPIO39",
+       "tipus": "gpio",
+       "allapot": "feltetellel",
+       "funkciok": [
+        "ADC1_CH3"
+       ],
+       "megjegyzes": "csak bemenet, belső felhúzó nincs"
+      },
+      {
+       "gpio": 36,
+       "felirat": "GPIO36",
+       "tipus": "gpio",
+       "allapot": "feltetellel",
+       "funkciok": [
+        "ADC1_CH0"
+       ],
+       "megjegyzes": "csak bemenet, belső felhúzó nincs"
+      },
+      {
+       "gpio": null,
+       "felirat": "EN",
+       "tipus": "vezerlo",
+       "allapot": null,
+       "funkciok": [],
+       "megjegyzes": "reset (alacsonyan áll a chip)"
+      },
+      {
+       "gpio": null,
+       "felirat": "3V3",
+       "tipus": "tap",
+       "allapot": null,
+       "funkciok": [],
+       "megjegyzes": "3,3 V"
+      }
+     ],
+     "usb_helye": "fent",
+     "abra": "abrak/panelek/esp32-devkit-v2.svg"
+    },
+    {
+     "nev": "NodeMCU-32S",
+     "meret": "kb. 48–55 × 25,4 mm",
+     "megj": "38 lábú, a sorrend megegyezik a DevKitC-vel. ESPHome board: nodemcu-32s."
+    }
+   ]
+  },
+  "ajanlott_labak": {
+   "I²C SDA": 21,
+   "I²C SCL": 22,
+   "soros RX": 16,
+   "soros TX": 17,
+   "szabad digitális 1": 26,
+   "szabad digitális 2": 27,
+   "szabad digitális 3": 25,
+   "analóg": 34,
+   "SPI CLK": 18,
+   "SPI MISO": 19,
+   "SPI MOSI": 23,
+   "SPI CS": 5
+  },
+  "kepek": [
+   {
+    "fajl": "kepek/panelek/esp32-devkit/foto.webp",
+    "felirat": "ESP32 DevKit (30 lábú, DOIT V1)",
+    "forras_url": "https://www.espboards.dev/esp32/esp32-30pin-devkit-generic/",
+    "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+    "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+    "szelesseg": 1600,
+    "magassag": 1600
+   },
+   {
+    "fajl": "kepek/panelek/esp32-devkit/espboards-labkiosztas.svg",
+    "felirat": "ESP32 DevKit (30 lábú, DOIT V1) részletes lábkiosztás (angol)",
+    "forras_url": "https://www.espboards.dev/esp32/esp32-30pin-devkit-generic/",
+    "jogtulajdonos": "ESPBoards",
+    "licenc": "CC BY-NC 4.0"
+   },
+   {
+    "fajl": "kepek/panelek/esp32-devkit/foto-v2.webp",
+    "felirat": "38 lábú DevKit és Espressif ESP32-DevKitC V4",
+    "forras_url": "https://www.espboards.dev/esp32/esp32-devkitc/",
+    "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+    "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+    "szelesseg": 800,
+    "magassag": 800
+   },
+   {
+    "fajl": "kepek/panelek/esp32-devkit/espboards-labkiosztas-v2.svg",
+    "felirat": "38 lábú DevKit és Espressif ESP32-DevKitC V4 részletes lábkiosztás (angol)",
+    "forras_url": "https://www.espboards.dev/esp32/esp32-devkitc/",
+    "jogtulajdonos": "ESPBoards",
+    "licenc": "CC BY-NC 4.0"
+   },
+   {
+    "fajl": "kepek/panelek/esp32-devkit/foto-v3.webp",
+    "felirat": "NodeMCU-32S",
+    "forras_url": "https://www.espboards.dev/esp32/nodemcu-32s/",
+    "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+    "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+    "szelesseg": 552,
+    "magassag": 552
+   },
+   {
+    "fajl": "kepek/panelek/esp32-devkit/espboards-labkiosztas-v3.svg",
+    "felirat": "NodeMCU-32S részletes lábkiosztás (angol)",
+    "forras_url": "https://www.espboards.dev/esp32/nodemcu-32s/",
+    "jogtulajdonos": "ESPBoards",
+    "licenc": "CC BY-NC 4.0"
+   }
+  ],
+  "yaml": null,
+  "leiras": "leirasok/panelek/esp32-devkit.md",
+  "forrasok": [
+   "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html",
+   "https://documentation.espressif.com/esp32_datasheet_en.pdf"
+  ]
+ },
+ {
+  "id": "esp32-s3-devkitc-1",
+  "nev": "ESP32-S3-DevKitC-1",
+  "alcim": "Az erős általános panel hanghoz, kamerához és kijelzőhöz.",
+  "chip": "ESP32-S3",
+  "meret": "kb. 62,7 × 25,4 mm",
+  "meret_forras": "Espressif rajz",
+  "parameterek": [
+   {
+    "nev": "Chip",
+    "ertek": "ESP32-S3"
+   },
+   {
+    "nev": "Processzor",
+    "ertek": "2 mag, Xtensa LX7, 240 MHz"
+   },
+   {
+    "nev": "Wi-Fi",
+    "ertek": "Wi-Fi 4 (2,4 GHz)"
+   },
+   {
+    "nev": "Bluetooth",
+    "ertek": "BLE 5"
+   },
+   {
+    "nev": "Egyéb rádió, extra",
+    "ertek": "natív USB, vektorutasítások (helyi ébresztőszó)"
+   },
+   {
+    "nev": "Modul",
+    "ertek": "ESP32-S3-WROOM-1"
+   },
+   {
+    "nev": "Flash",
+    "ertek": "8 vagy 16 MB (N8, N16)"
+   },
+   {
+    "nev": "PSRAM",
+    "ertek": "0, 2 vagy 8 MB (R2, R8)"
+   },
+   {
+    "nev": "USB",
+    "ertek": "két USB: UART és natív USB"
+   },
+   {
+    "nev": "Táp",
+    "ertek": "USB vagy 5V láb"
+   },
+   {
+    "nev": "LED, gomb",
+    "ertek": "RGB LED: GPIO38 (v1.1) vagy GPIO48 (v1.0 és a legtöbb klón)"
+   },
+   {
+    "nev": "Jelszint",
+    "ertek": "3,3 V"
+   },
+   {
+    "nev": "ESPHome board",
+    "ertek": "esp32-s3-devkitc-1"
+   }
+  ],
+  "mire_jo": [
+   "Helyi ébresztőszavas hangasszisztens (micro_wake_word)",
+   "Kamera és nagyobb színes kijelző",
+   "Bluetooth proxy, ahol más feladat is fut mellette",
+   "Sok érzékelős központi csomópont"
+  ],
+  "hogyan": [
+   "Vásárláskor az N16R8 jelölést keresd: 16 MB flash, 8 MB PSRAM.",
+   "R8-nál az ESPHome-ban octal módú PSRAM-ot állíts be, R2-nél quad módút.",
+   "Az első feltöltéshez a UART feliratú USB-t használd.",
+   "I²C-nek a 8 (SDA) és 9 (SCL) jó választás."
+  ],
+  "tippek": [
+   "Ha csak egyfajta panelt tartanál otthon, ez legyen az.",
+   "Az ADC1 lábai: 1–10. Ezek Wi-Fi mellett is mérnek."
+  ],
+  "figyelj": [
+   "R8-as panelen a 35, 36 és 37 láb a PSRAM-é, akkor is, ha ki van vezetve.",
+   "A klónok gyakran más LED-lábat használnak, mint az eredeti.",
+   "Az 5V láb egyes klónokon csak átkötés után ad ki feszültséget."
+  ],
+  "labak": {
+   "usb_helye": "lent",
+   "bal": [
+    {
+     "gpio": null,
+     "felirat": "3V3",
+     "tipus": "tap",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "3,3 V"
+    },
+    {
+     "gpio": null,
+     "felirat": "3V3",
+     "tipus": "tap",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "3,3 V"
+    },
+    {
+     "gpio": null,
+     "felirat": "RST",
+     "tipus": "vezerlo",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "reset (alacsonyan áll a chip)"
+    },
+    {
+     "gpio": 4,
+     "felirat": "GPIO4",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH3",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 5,
+     "felirat": "GPIO5",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH4",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 6,
+     "felirat": "GPIO6",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH5",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 7,
+     "felirat": "GPIO7",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH6",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 15,
+     "felirat": "GPIO15",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC2_CH4"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 16,
+     "felirat": "GPIO16",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC2_CH5"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 17,
+     "felirat": "GPIO17",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC2_CH6"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 18,
+     "felirat": "GPIO18",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC2_CH7"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 8,
+     "felirat": "GPIO8",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH7",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 3,
+     "felirat": "GPIO3",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "ADC1_CH2",
+      "érintés"
+     ],
+     "megjegyzes": "JTAG forrás választó, általában gond nélkül használható"
+    },
+    {
+     "gpio": 46,
+     "felirat": "GPIO46",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [],
+     "megjegyzes": "boot mód, induláskor alacsonyan legyen"
+    },
+    {
+     "gpio": 9,
+     "felirat": "GPIO9",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH8",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 10,
+     "felirat": "GPIO10",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH9",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 11,
+     "felirat": "GPIO11",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC2_CH0",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 12,
+     "felirat": "GPIO12",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC2_CH1",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 13,
+     "felirat": "GPIO13",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC2_CH2",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 14,
+     "felirat": "GPIO14",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC2_CH3",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": null,
+     "felirat": "5V",
+     "tipus": "tap",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "5 V"
+    },
+    {
+     "gpio": null,
+     "felirat": "GND",
+     "tipus": "fold",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "föld"
+    }
+   ],
+   "jobb": [
+    {
+     "gpio": null,
+     "felirat": "GND",
+     "tipus": "fold",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "föld"
+    },
+    {
+     "gpio": 43,
+     "felirat": "TX",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "UART0 TX"
+     ],
+     "megjegyzes": "soros napló és feltöltés"
+    },
+    {
+     "gpio": 44,
+     "felirat": "RX",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "UART0 RX"
+     ],
+     "megjegyzes": "soros napló és feltöltés"
+    },
+    {
+     "gpio": 1,
+     "felirat": "GPIO1",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH0",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 2,
+     "felirat": "GPIO2",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH1",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 42,
+     "felirat": "GPIO42",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 41,
+     "felirat": "GPIO41",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 40,
+     "felirat": "GPIO40",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 39,
+     "felirat": "GPIO39",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 38,
+     "felirat": "GPIO38",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [],
+     "megjegyzes": "RGB LED a v1.1 panelen"
+    },
+    {
+     "gpio": 37,
+     "felirat": "GPIO37",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [],
+     "megjegyzes": "8 MB-os (R8) PSRAM-nál foglalt"
+    },
+    {
+     "gpio": 36,
+     "felirat": "GPIO36",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [],
+     "megjegyzes": "8 MB-os (R8) PSRAM-nál foglalt"
+    },
+    {
+     "gpio": 35,
+     "felirat": "GPIO35",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [],
+     "megjegyzes": "8 MB-os (R8) PSRAM-nál foglalt"
+    },
+    {
+     "gpio": 0,
+     "felirat": "GPIO0",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [],
+     "megjegyzes": "BOOT láb: induláskor alacsonyan letöltő mód"
+    },
+    {
+     "gpio": 45,
+     "felirat": "GPIO45",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [],
+     "megjegyzes": "flash-feszültség választó, ne húzd magasra induláskor"
+    },
+    {
+     "gpio": 48,
+     "felirat": "GPIO48",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [],
+     "megjegyzes": "RGB LED a v1.0 panelen és sok klónon"
+    },
+    {
+     "gpio": 47,
+     "felirat": "GPIO47",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 21,
+     "felirat": "GPIO21",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 20,
+     "felirat": "GPIO20",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "ADC2_CH9",
+      "USB D+"
+     ],
+     "megjegyzes": "a natív USB használja"
+    },
+    {
+     "gpio": 19,
+     "felirat": "GPIO19",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "ADC2_CH8",
+      "USB D−"
+     ],
+     "megjegyzes": "a natív USB használja"
+    },
+    {
+     "gpio": null,
+     "felirat": "GND",
+     "tipus": "fold",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "föld"
+    },
+    {
+     "gpio": null,
+     "felirat": "GND",
+     "tipus": "fold",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "föld"
+    }
+   ],
+   "csatlakozok": [],
+   "abra": "abrak/panelek/esp32-s3-devkitc-1.svg",
+   "valtozatok": []
+  },
+  "ajanlott_labak": {
+   "I²C SDA": 8,
+   "I²C SCL": 9,
+   "soros RX": 18,
+   "soros TX": 17,
+   "szabad digitális 1": 4,
+   "szabad digitális 2": 5,
+   "szabad digitális 3": 6,
+   "analóg": 1,
+   "SPI CLK": 12,
+   "SPI MISO": 13,
+   "SPI MOSI": 11,
+   "SPI CS": 10
+  },
+  "kepek": [
+   {
+    "fajl": "kepek/panelek/esp32-s3-devkitc-1/foto.webp",
+    "felirat": "ESP32-S3-DevKitC-1",
+    "forras_url": "https://www.espboards.dev/esp32/esp32-s3-devkitc-1/",
+    "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+    "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+    "szelesseg": 800,
+    "magassag": 800
+   },
+   {
+    "fajl": "kepek/panelek/esp32-s3-devkitc-1/espboards-labkiosztas.svg",
+    "felirat": "ESP32-S3-DevKitC-1 részletes lábkiosztás (angol)",
+    "forras_url": "https://www.espboards.dev/esp32/esp32-s3-devkitc-1/",
+    "jogtulajdonos": "ESPBoards",
+    "licenc": "CC BY-NC 4.0"
+   }
+  ],
+  "yaml": {
+   "fajl": "yaml/panelek/esp32-s3-devkitc-1.yaml",
+   "ellenorizve": "esphome config, 2026.12.2"
+  },
+  "leiras": "leirasok/panelek/esp32-s3-devkitc-1.md",
+  "forrasok": [
+   "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/index.html"
+  ]
+ },
+ {
+  "id": "esp32-c3-supermini",
+  "nev": "ESP32-C3 SuperMini",
+  "alcim": "Bélyegnyi, olcsó panel egy-két érzékelőhöz.",
+  "chip": "ESP32-C3",
+  "meret": "22,5 × 18 mm",
+  "meret_forras": "mért, tipikus klón",
+  "parameterek": [
+   {
+    "nev": "Chip",
+    "ertek": "ESP32-C3"
+   },
+   {
+    "nev": "Processzor",
+    "ertek": "1 mag, RISC-V, 160 MHz"
+   },
+   {
+    "nev": "Wi-Fi",
+    "ertek": "Wi-Fi 4 (2,4 GHz)"
+   },
+   {
+    "nev": "Bluetooth",
+    "ertek": "BLE 5"
+   },
+   {
+    "nev": "Egyéb rádió, extra",
+    "ertek": "natív USB"
+   },
+   {
+    "nev": "Modul",
+    "ertek": "ESP32-C3FH4 (chip a panelen)"
+   },
+   {
+    "nev": "Flash",
+    "ertek": "4 MB"
+   },
+   {
+    "nev": "PSRAM",
+    "ertek": "nincs"
+   },
+   {
+    "nev": "USB",
+    "ertek": "USB-C, natív USB"
+   },
+   {
+    "nev": "Táp",
+    "ertek": "USB-C vagy 5V láb"
+   },
+   {
+    "nev": "LED, gomb",
+    "ertek": "GPIO8 (kék, fordított logika)"
+   },
+   {
+    "nev": "Jelszint",
+    "ertek": "3,3 V"
+   },
+   {
+    "nev": "ESPHome board",
+    "ertek": "esp32-c3-devkitm-1"
+   }
+  ],
+  "mire_jo": [
+   "Egy érzékelős szobai csomópont",
+   "Nyitásérzékelő, gomb, relé",
+   "Kis Bluetooth proxy",
+   "Beépítés dobozba, kapcsoló mögé kisfeszültségű részre"
+  ],
+  "hogyan": [
+   "A legtöbb leírás a 8 és 9 lábat adja I²C-nek. Ez működik, de mindkettő boot láb; a 6 (SDA) és 7 (SCL) gondtalanabb.",
+   "Ha nem látja a gép, tartsd nyomva a BOOT gombot, miközben bedugod.",
+   "ESPHome-ban a naplóhoz a hardware_uart legyen USB_SERIAL_JTAG."
+  ],
+  "tippek": [
+   "Nézd meg a jelerősséget a végleges helyén, mielőtt lezárod a dobozt.",
+   "A Plus változatra rendes antenna csavarozható."
+  ],
+  "figyelj": [
+   "Gyenge az antennája. Több sorozatnál az elrendezés miatt rossz a hatótáv; a wifi alatt az output_power 8.5dB sok példányon segít.",
+   "Kevés a láb: I²C és SPI egyszerre csak átgondolt kiosztással fér el.",
+   "Az 5 V-os érzékelő táplálható róla, de a jele 3,3 V-os legyen."
+  ],
+  "labak": {
+   "usb_helye": "fent",
+   "bal": [
+    {
+     "gpio": 5,
+     "felirat": "GPIO5",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC2"
+     ],
+     "megjegyzes": "analóg mérésre nem megbízható (ADC2)"
+    },
+    {
+     "gpio": 6,
+     "felirat": "GPIO6",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 7,
+     "felirat": "GPIO7",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 8,
+     "felirat": "GPIO8",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [],
+     "megjegyzes": "a beépített LED is ezen van; induláskor magas legyen"
+    },
+    {
+     "gpio": 9,
+     "felirat": "GPIO9",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [],
+     "megjegyzes": "BOOT láb: induláskor alacsonyan letöltő mód"
+    },
+    {
+     "gpio": 10,
+     "felirat": "GPIO10",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 20,
+     "felirat": "RX",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "UART0 RX"
+     ],
+     "megjegyzes": "soros napló és feltöltés"
+    },
+    {
+     "gpio": 21,
+     "felirat": "TX",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "UART0 TX"
+     ],
+     "megjegyzes": "soros napló és feltöltés"
+    }
+   ],
+   "jobb": [
+    {
+     "gpio": null,
+     "felirat": "5V",
+     "tipus": "tap",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "5 V"
+    },
+    {
+     "gpio": null,
+     "felirat": "GND",
+     "tipus": "fold",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "föld"
+    },
+    {
+     "gpio": null,
+     "felirat": "3V3",
+     "tipus": "tap",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "3,3 V"
+    },
+    {
+     "gpio": 4,
+     "felirat": "GPIO4",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH4"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 3,
+     "felirat": "GPIO3",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH3"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 2,
+     "felirat": "GPIO2",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "ADC1_CH2"
+     ],
+     "megjegyzes": "induláskor magas legyen"
+    },
+    {
+     "gpio": 1,
+     "felirat": "GPIO1",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH1"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 0,
+     "felirat": "GPIO0",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH0"
+     ],
+     "megjegyzes": ""
+    }
+   ],
+   "csatlakozok": [],
+   "abra": "abrak/panelek/esp32-c3-supermini.svg",
+   "valtozatok": [
+    {
+     "nev": "C3 SuperMini Plus (piros)",
+     "meret": "22,5 × 18 mm",
+     "megj": "Azonos lábsor, külső antenna csatlakozóval és RGB LED-del a GPIO8-on."
+    }
+   ]
+  },
+  "ajanlott_labak": {
+   "I²C SDA": 6,
+   "I²C SCL": 7,
+   "soros RX": 20,
+   "soros TX": 21,
+   "szabad digitális 1": 10,
+   "szabad digitális 2": 3,
+   "szabad digitális 3": 1,
+   "analóg": 0,
+   "SPI CLK": 4,
+   "SPI MISO": 5,
+   "SPI MOSI": 6,
+   "SPI CS": 7
+  },
+  "kepek": [
+   {
+    "fajl": "kepek/panelek/esp32-c3-supermini/foto.webp",
+    "felirat": "ESP32-C3 SuperMini",
+    "forras_url": "https://www.espboards.dev/esp32/esp32-c3-super-mini/",
+    "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+    "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+    "szelesseg": 894,
+    "magassag": 894
+   },
+   {
+    "fajl": "kepek/panelek/esp32-c3-supermini/espboards-labkiosztas.svg",
+    "felirat": "ESP32-C3 SuperMini részletes lábkiosztás (angol)",
+    "forras_url": "https://www.espboards.dev/esp32/esp32-c3-super-mini/",
+    "jogtulajdonos": "ESPBoards",
+    "licenc": "CC BY-NC 4.0"
+   },
+   {
+    "fajl": "kepek/panelek/esp32-c3-supermini/foto-v2.webp",
+    "felirat": "C3 SuperMini Plus (piros)",
+    "forras_url": "https://www.espboards.dev/esp32/esp32-c3-super-mini-plus/",
+    "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+    "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+    "szelesseg": 482,
+    "magassag": 482
+   },
+   {
+    "fajl": "kepek/panelek/esp32-c3-supermini/espboards-labkiosztas-v2.svg",
+    "felirat": "C3 SuperMini Plus (piros) részletes lábkiosztás (angol)",
+    "forras_url": "https://www.espboards.dev/esp32/esp32-c3-super-mini-plus/",
+    "jogtulajdonos": "ESPBoards",
+    "licenc": "CC BY-NC 4.0"
+   }
+  ],
+  "yaml": {
+   "fajl": "yaml/panelek/esp32-c3-supermini.yaml",
+   "ellenorizve": "esphome config, 2026.12.2"
+  },
+  "leiras": "leirasok/panelek/esp32-c3-supermini.md",
+  "forrasok": [
+   "https://documentation.espressif.com/esp32-c3_datasheet_en.pdf",
+   "https://www.espboards.dev/esp32/esp32-c3-super-mini/"
+  ]
+ },
+ {
+  "id": "esp32-c6",
+  "nev": "ESP32-C6 DevKitC-1",
+  "alcim": "Wi-Fi 6, Thread és Zigbee egy panelen.",
+  "chip": "ESP32-C6",
+  "meret": "51,8 × 25,4 mm",
+  "meret_forras": "ESPBoards",
+  "parameterek": [
+   {
+    "nev": "Chip",
+    "ertek": "ESP32-C6"
+   },
+   {
+    "nev": "Processzor",
+    "ertek": "1 mag, RISC-V, 160 MHz + kis fogyasztású mag"
+   },
+   {
+    "nev": "Wi-Fi",
+    "ertek": "Wi-Fi 6 (2,4 GHz)"
+   },
+   {
+    "nev": "Bluetooth",
+    "ertek": "BLE 5"
+   },
+   {
+    "nev": "Egyéb rádió, extra",
+    "ertek": "Thread / Zigbee rádió (802.15.4), natív USB"
+   },
+   {
+    "nev": "Modul",
+    "ertek": "ESP32-C6-WROOM-1"
+   },
+   {
+    "nev": "Flash",
+    "ertek": "8 MB"
+   },
+   {
+    "nev": "PSRAM",
+    "ertek": "nincs"
+   },
+   {
+    "nev": "USB",
+    "ertek": "két USB-C: UART és natív USB"
+   },
+   {
+    "nev": "Táp",
+    "ertek": "USB-C vagy 5V láb"
+   },
+   {
+    "nev": "LED, gomb",
+    "ertek": "RGB LED: GPIO8"
+   },
+   {
+    "nev": "Jelszint",
+    "ertek": "3,3 V"
+   },
+   {
+    "nev": "ESPHome board",
+    "ertek": "esp32-c6-devkitc-1"
+   }
+  ],
+  "mire_jo": [
+   "Matter over Thread vagy Zigbee kísérlet",
+   "Elemes Thread érzékelő",
+   "Wi-Fi 6-os szenzorcsomópont",
+   "Bluetooth proxy"
+  ],
+  "hogyan": [
+   "ESPHome-ban az esp-idf keretrendszert használd.",
+   "I²C: 6 (SDA) és 7 (SCL), analóg: 0–6.",
+   "Threadhez kell egy határrouter a HA mellé (például Home Assistant Connect ZBT)."
+  ],
+  "tippek": [
+   "A Wi-Fi 6 csak 2,4 GHz-en megy; 5 GHz-hez ESP32-C5 kell.",
+   "Új, elemes Thread projekthez jobb alap, mint a klasszikus ESP32."
+  ],
+  "figyelj": [
+   "A Zigbee és a Thread ugyanazt a rádiót használja, egyszerre egyikre tervezz.",
+   "Nincs benne PSRAM, nagy kijelzőhöz S3 kell."
+  ],
+  "labak": {
+   "usb_helye": "lent",
+   "bal": [
+    {
+     "gpio": null,
+     "felirat": "3V3",
+     "tipus": "tap",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "3,3 V"
+    },
+    {
+     "gpio": null,
+     "felirat": "RST",
+     "tipus": "vezerlo",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "reset (alacsonyan áll a chip)"
+    },
+    {
+     "gpio": 4,
+     "felirat": "GPIO4",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "ADC1_CH4"
+     ],
+     "megjegyzes": "SDIO időzítés, általában gond nélkül használható"
+    },
+    {
+     "gpio": 5,
+     "felirat": "GPIO5",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "ADC1_CH5"
+     ],
+     "megjegyzes": "SDIO időzítés, általában gond nélkül használható"
+    },
+    {
+     "gpio": 6,
+     "felirat": "GPIO6",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH6"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 7,
+     "felirat": "GPIO7",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 0,
+     "felirat": "GPIO0",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH0"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 1,
+     "felirat": "GPIO1",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH1"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 8,
+     "felirat": "GPIO8",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [],
+     "megjegyzes": "RGB LED; induláskor magas legyen"
+    },
+    {
+     "gpio": 10,
+     "felirat": "GPIO10",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 11,
+     "felirat": "GPIO11",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 2,
+     "felirat": "GPIO2",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH2"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 3,
+     "felirat": "GPIO3",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH3"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": null,
+     "felirat": "5V",
+     "tipus": "tap",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "5 V"
+    },
+    {
+     "gpio": null,
+     "felirat": "GND",
+     "tipus": "fold",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "föld"
+    },
+    {
+     "gpio": null,
+     "felirat": "NC",
+     "tipus": "nc",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "nincs bekötve"
+    }
+   ],
+   "jobb": [
+    {
+     "gpio": null,
+     "felirat": "GND",
+     "tipus": "fold",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "föld"
+    },
+    {
+     "gpio": 16,
+     "felirat": "TX",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "UART0 TX"
+     ],
+     "megjegyzes": "soros napló és feltöltés"
+    },
+    {
+     "gpio": 17,
+     "felirat": "RX",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "UART0 RX"
+     ],
+     "megjegyzes": "soros napló és feltöltés"
+    },
+    {
+     "gpio": 15,
+     "felirat": "GPIO15",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [],
+     "megjegyzes": "JTAG forrás választó"
+    },
+    {
+     "gpio": 23,
+     "felirat": "GPIO23",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 22,
+     "felirat": "GPIO22",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 21,
+     "felirat": "GPIO21",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 20,
+     "felirat": "GPIO20",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 19,
+     "felirat": "GPIO19",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 18,
+     "felirat": "GPIO18",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 9,
+     "felirat": "GPIO9",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [],
+     "megjegyzes": "BOOT láb: induláskor alacsonyan letöltő mód"
+    },
+    {
+     "gpio": null,
+     "felirat": "GND",
+     "tipus": "fold",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "föld"
+    },
+    {
+     "gpio": 13,
+     "felirat": "GPIO13",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "USB D+"
+     ],
+     "megjegyzes": "a natív USB használja"
+    },
+    {
+     "gpio": 12,
+     "felirat": "GPIO12",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "USB D−"
+     ],
+     "megjegyzes": "a natív USB használja"
+    },
+    {
+     "gpio": null,
+     "felirat": "GND",
+     "tipus": "fold",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "föld"
+    },
+    {
+     "gpio": null,
+     "felirat": "NC",
+     "tipus": "nc",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "nincs bekötve"
+    }
+   ],
+   "csatlakozok": [],
+   "abra": "abrak/panelek/esp32-c6.svg",
+   "valtozatok": [
+    {
+     "nev": "ESP32-C6 SuperMini",
+     "meret": "25,6 × 18 mm",
+     "megj": "4 MB flash. A 12, 13, 21, 22 és 23 a hátoldali forrpontokon van. LED: GPIO15, RGB LED: GPIO8.",
+     "bal": [
+      {
+       "gpio": 16,
+       "felirat": "TX",
+       "tipus": "gpio",
+       "allapot": "feltetellel",
+       "funkciok": [
+        "UART0 TX"
+       ],
+       "megjegyzes": "soros napló és feltöltés"
+      },
+      {
+       "gpio": 17,
+       "felirat": "RX",
+       "tipus": "gpio",
+       "allapot": "feltetellel",
+       "funkciok": [
+        "UART0 RX"
+       ],
+       "megjegyzes": "soros napló és feltöltés"
+      },
+      {
+       "gpio": 0,
+       "felirat": "GPIO0",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [
+        "ADC1_CH0"
+       ],
+       "megjegyzes": ""
+      },
+      {
+       "gpio": 1,
+       "felirat": "GPIO1",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [
+        "ADC1_CH1"
+       ],
+       "megjegyzes": ""
+      },
+      {
+       "gpio": 2,
+       "felirat": "GPIO2",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [
+        "ADC1_CH2"
+       ],
+       "megjegyzes": ""
+      },
+      {
+       "gpio": 3,
+       "felirat": "GPIO3",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [
+        "ADC1_CH3"
+       ],
+       "megjegyzes": ""
+      },
+      {
+       "gpio": 4,
+       "felirat": "GPIO4",
+       "tipus": "gpio",
+       "allapot": "feltetellel",
+       "funkciok": [
+        "ADC1_CH4"
+       ],
+       "megjegyzes": "SDIO időzítés, általában gond nélkül használható"
+      },
+      {
+       "gpio": 5,
+       "felirat": "GPIO5",
+       "tipus": "gpio",
+       "allapot": "feltetellel",
+       "funkciok": [
+        "ADC1_CH5"
+       ],
+       "megjegyzes": "SDIO időzítés, általában gond nélkül használható"
+      },
+      {
+       "gpio": 6,
+       "felirat": "GPIO6",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [
+        "ADC1_CH6"
+       ],
+       "megjegyzes": ""
+      },
+      {
+       "gpio": 7,
+       "felirat": "GPIO7",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [],
+       "megjegyzes": ""
+      }
+     ],
+     "jobb": [
+      {
+       "gpio": null,
+       "felirat": "5V",
+       "tipus": "tap",
+       "allapot": null,
+       "funkciok": [],
+       "megjegyzes": "5 V"
+      },
+      {
+       "gpio": null,
+       "felirat": "GND",
+       "tipus": "fold",
+       "allapot": null,
+       "funkciok": [],
+       "megjegyzes": "föld"
+      },
+      {
+       "gpio": null,
+       "felirat": "3V3",
+       "tipus": "tap",
+       "allapot": null,
+       "funkciok": [],
+       "megjegyzes": "3,3 V"
+      },
+      {
+       "gpio": 20,
+       "felirat": "GPIO20",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [],
+       "megjegyzes": ""
+      },
+      {
+       "gpio": 19,
+       "felirat": "GPIO19",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [],
+       "megjegyzes": ""
+      },
+      {
+       "gpio": 18,
+       "felirat": "GPIO18",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [],
+       "megjegyzes": ""
+      },
+      {
+       "gpio": 15,
+       "felirat": "GPIO15",
+       "tipus": "gpio",
+       "allapot": "feltetellel",
+       "funkciok": [],
+       "megjegyzes": "JTAG forrás választó"
+      },
+      {
+       "gpio": 14,
+       "felirat": "GPIO14",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [],
+       "megjegyzes": ""
+      },
+      {
+       "gpio": 9,
+       "felirat": "GPIO9",
+       "tipus": "gpio",
+       "allapot": "feltetellel",
+       "funkciok": [],
+       "megjegyzes": "BOOT láb: induláskor alacsonyan letöltő mód"
+      },
+      {
+       "gpio": 8,
+       "felirat": "GPIO8",
+       "tipus": "gpio",
+       "allapot": "feltetellel",
+       "funkciok": [],
+       "megjegyzes": "RGB LED; induláskor magas legyen"
+      }
+     ],
+     "usb_helye": "fent",
+     "abra": "abrak/panelek/esp32-c6-v2.svg"
+    }
+   ]
+  },
+  "ajanlott_labak": {
+   "I²C SDA": 6,
+   "I²C SCL": 7,
+   "soros RX": 19,
+   "soros TX": 18,
+   "szabad digitális 1": 20,
+   "szabad digitális 2": 1,
+   "szabad digitális 3": 2,
+   "analóg": 0,
+   "SPI CLK": 6,
+   "SPI MISO": 2,
+   "SPI MOSI": 7,
+   "SPI CS": 3
+  },
+  "kepek": [
+   {
+    "fajl": "kepek/panelek/esp32-c6/foto.webp",
+    "felirat": "ESP32-C6 DevKitC-1",
+    "forras_url": "https://www.espboards.dev/esp32/esp32-c6-devkitc-1/",
+    "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+    "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+    "szelesseg": 800,
+    "magassag": 800
+   },
+   {
+    "fajl": "kepek/panelek/esp32-c6/espboards-labkiosztas.svg",
+    "felirat": "ESP32-C6 DevKitC-1 részletes lábkiosztás (angol)",
+    "forras_url": "https://www.espboards.dev/esp32/esp32-c6-devkitc-1/",
+    "jogtulajdonos": "ESPBoards",
+    "licenc": "CC BY-NC 4.0"
+   },
+   {
+    "fajl": "kepek/panelek/esp32-c6/foto-v2.webp",
+    "felirat": "ESP32-C6 SuperMini",
+    "forras_url": "https://www.espboards.dev/esp32/esp32-c6-super-mini/",
+    "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+    "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+    "szelesseg": 800,
+    "magassag": 800
+   },
+   {
+    "fajl": "kepek/panelek/esp32-c6/espboards-labkiosztas-v2.svg",
+    "felirat": "ESP32-C6 SuperMini részletes lábkiosztás (angol)",
+    "forras_url": "https://www.espboards.dev/esp32/esp32-c6-super-mini/",
+    "jogtulajdonos": "ESPBoards",
+    "licenc": "CC BY-NC 4.0"
+   }
+  ],
+  "yaml": null,
+  "leiras": "leirasok/panelek/esp32-c6.md",
+  "forrasok": [
+   "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c6/esp32-c6-devkitc-1/index.html"
+  ]
+ },
+ {
+  "id": "d1-mini32",
+  "nev": "D1 Mini ESP32 (Wemos, MH-ET Live)",
+  "alcim": "A D1 mini mérete, ESP32 tudással.",
+  "chip": "ESP32",
+  "meret": "39 × 31 mm",
+  "meret_forras": "ESPBoards",
+  "parameterek": [
+   {
+    "nev": "Chip",
+    "ertek": "ESP32"
+   },
+   {
+    "nev": "Processzor",
+    "ertek": "2 mag, Xtensa LX6, 240 MHz"
+   },
+   {
+    "nev": "Wi-Fi",
+    "ertek": "Wi-Fi 4 (2,4 GHz)"
+   },
+   {
+    "nev": "Bluetooth",
+    "ertek": "Bluetooth Classic + BLE 4.2"
+   },
+   {
+    "nev": "Egyéb rádió, extra",
+    "ertek": "–"
+   },
+   {
+    "nev": "Modul",
+    "ertek": "ESP-WROOM-32"
+   },
+   {
+    "nev": "Flash",
+    "ertek": "4 MB"
+   },
+   {
+    "nev": "PSRAM",
+    "ertek": "nincs"
+   },
+   {
+    "nev": "USB",
+    "ertek": "micro-USB vagy USB-C"
+   },
+   {
+    "nev": "Táp",
+    "ertek": "USB vagy 5V láb"
+   },
+   {
+    "nev": "LED, gomb",
+    "ertek": "GPIO2 (kék)"
+   },
+   {
+    "nev": "Jelszint",
+    "ertek": "3,3 V"
+   },
+   {
+    "nev": "ESPHome board",
+    "ertek": "wemos_d1_mini32"
+   }
+  ],
+  "mire_jo": [
+   "Meglévő D1 mini kiegészítők (shieldek) újrahasznosítása",
+   "Kompakt szenzordoboz",
+   "Bluetooth proxy kis helyen"
+  ],
+  "hogyan": [
+   "A belső lábsor megegyezik a D1 minivel: a legtöbb shield ráillik.",
+   "Csak a belső sort forraszd be, ha shieldhez használod."
+  ],
+  "tippek": [
+   "Jó csere egy ESP8266-os D1 mini helyére, ha Bluetooth is kell."
+  ],
+  "figyelj": [
+   "A belső sor GPIO-számai mások, mint az ESP8266-os D1 minin: a konfigot át kell írni.",
+   "A sok láb miatt könnyű elszámolni a sort, forrasztás előtt nézd meg kétszer."
+  ],
+  "labak": {
+   "usb_helye": "lent",
+   "bal": [
+    {
+     "gpio": null,
+     "felirat": "RST",
+     "tipus": "vezerlo",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "reset (alacsonyan áll a chip)"
+    },
+    {
+     "gpio": 36,
+     "felirat": "SVP",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "ADC1_CH0"
+     ],
+     "megjegyzes": "csak bemenet, belső felhúzó nincs"
+    },
+    {
+     "gpio": 26,
+     "felirat": "GPIO26",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC2_CH9",
+      "DAC"
+     ],
+     "megjegyzes": "analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+    },
+    {
+     "gpio": 18,
+     "felirat": "GPIO18",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 19,
+     "felirat": "GPIO19",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 23,
+     "felirat": "GPIO23",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 5,
+     "felirat": "GPIO5",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [],
+     "megjegyzes": "induláskor magas szintet vár"
+    },
+    {
+     "gpio": null,
+     "felirat": "3V3",
+     "tipus": "tap",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "3,3 V"
+    },
+    {
+     "gpio": 13,
+     "felirat": "TCK",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC2_CH4",
+      "érintés"
+     ],
+     "megjegyzes": "analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+    },
+    {
+     "gpio": 10,
+     "felirat": "SD3",
+     "tipus": "gpio",
+     "allapot": "kerulendo",
+     "funkciok": [],
+     "megjegyzes": "a belső flash használja, ne nyúlj hozzá"
+    }
+   ],
+   "jobb": [
+    {
+     "gpio": 1,
+     "felirat": "TXD",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "UART0 TX"
+     ],
+     "megjegyzes": "soros napló és feltöltés"
+    },
+    {
+     "gpio": 3,
+     "felirat": "RXD",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "UART0 RX"
+     ],
+     "megjegyzes": "soros napló és feltöltés"
+    },
+    {
+     "gpio": 22,
+     "felirat": "GPIO22",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 21,
+     "felirat": "GPIO21",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 17,
+     "felirat": "GPIO17",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 16,
+     "felirat": "GPIO16",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": null,
+     "felirat": "GND",
+     "tipus": "fold",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "föld"
+    },
+    {
+     "gpio": null,
+     "felirat": "5V",
+     "tipus": "tap",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "5 V"
+    },
+    {
+     "gpio": 15,
+     "felirat": "TDO",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "ADC2_CH3",
+      "érintés"
+     ],
+     "megjegyzes": "induláskor magas; alacsonyan elnémul a boot napló; analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+    },
+    {
+     "gpio": 7,
+     "felirat": "SD0",
+     "tipus": "gpio",
+     "allapot": "kerulendo",
+     "funkciok": [],
+     "megjegyzes": "a belső flash használja, ne nyúlj hozzá"
+    }
+   ],
+   "csatlakozok": [
+    {
+     "nev": "Külső sor, bal oldal",
+     "labak": [
+      {
+       "gpio": null,
+       "felirat": "GND",
+       "tipus": "fold",
+       "allapot": null,
+       "funkciok": [],
+       "megjegyzes": "föld"
+      },
+      {
+       "gpio": null,
+       "felirat": "NC",
+       "tipus": "nc",
+       "allapot": null,
+       "funkciok": [],
+       "megjegyzes": "nincs bekötve"
+      },
+      {
+       "gpio": 39,
+       "felirat": "SVN",
+       "tipus": "gpio",
+       "allapot": "feltetellel",
+       "funkciok": [
+        "ADC1_CH3"
+       ],
+       "megjegyzes": "csak bemenet, belső felhúzó nincs"
+      },
+      {
+       "gpio": 35,
+       "felirat": "GPIO35",
+       "tipus": "gpio",
+       "allapot": "feltetellel",
+       "funkciok": [
+        "ADC1_CH7"
+       ],
+       "megjegyzes": "csak bemenet, belső felhúzó nincs"
+      },
+      {
+       "gpio": 33,
+       "felirat": "GPIO33",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [
+        "ADC1_CH5",
+        "érintés"
+       ],
+       "megjegyzes": ""
+      },
+      {
+       "gpio": 34,
+       "felirat": "GPIO34",
+       "tipus": "gpio",
+       "allapot": "feltetellel",
+       "funkciok": [
+        "ADC1_CH6"
+       ],
+       "megjegyzes": "csak bemenet, belső felhúzó nincs"
+      },
+      {
+       "gpio": 14,
+       "felirat": "TMS",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [
+        "ADC2_CH6",
+        "érintés"
+       ],
+       "megjegyzes": "analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+      },
+      {
+       "gpio": null,
+       "felirat": "NC",
+       "tipus": "nc",
+       "allapot": null,
+       "funkciok": [],
+       "megjegyzes": "nincs bekötve"
+      },
+      {
+       "gpio": 9,
+       "felirat": "SD2",
+       "tipus": "gpio",
+       "allapot": "kerulendo",
+       "funkciok": [],
+       "megjegyzes": "a belső flash használja, ne nyúlj hozzá"
+      },
+      {
+       "gpio": 11,
+       "felirat": "CMD",
+       "tipus": "gpio",
+       "allapot": "kerulendo",
+       "funkciok": [],
+       "megjegyzes": "a belső flash használja, ne nyúlj hozzá"
+      }
+     ]
+    },
+    {
+     "nev": "Külső sor, jobb oldal",
+     "labak": [
+      {
+       "gpio": null,
+       "felirat": "GND",
+       "tipus": "fold",
+       "allapot": null,
+       "funkciok": [],
+       "megjegyzes": "föld"
+      },
+      {
+       "gpio": 27,
+       "felirat": "GPIO27",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [
+        "ADC2_CH7",
+        "érintés"
+       ],
+       "megjegyzes": "analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+      },
+      {
+       "gpio": 25,
+       "felirat": "GPIO25",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [
+        "ADC2_CH8",
+        "DAC"
+       ],
+       "megjegyzes": "analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+      },
+      {
+       "gpio": 32,
+       "felirat": "GPIO32",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [
+        "ADC1_CH4",
+        "érintés"
+       ],
+       "megjegyzes": ""
+      },
+      {
+       "gpio": 12,
+       "felirat": "TDI",
+       "tipus": "gpio",
+       "allapot": "feltetellel",
+       "funkciok": [
+        "ADC2_CH5",
+        "érintés"
+       ],
+       "megjegyzes": "induláskor alacsonyan kell lennie, különben rossz flash-feszültséget választ és nem indul; analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+      },
+      {
+       "gpio": 4,
+       "felirat": "GPIO4",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [
+        "ADC2_CH0",
+        "érintés"
+       ],
+       "megjegyzes": "analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+      },
+      {
+       "gpio": 0,
+       "felirat": "GPIO0",
+       "tipus": "gpio",
+       "allapot": "feltetellel",
+       "funkciok": [
+        "ADC2_CH1",
+        "érintés"
+       ],
+       "megjegyzes": "BOOT láb: induláskor alacsonyan letöltő mód; analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+      },
+      {
+       "gpio": 2,
+       "felirat": "GPIO2",
+       "tipus": "gpio",
+       "allapot": "feltetellel",
+       "funkciok": [
+        "ADC2_CH2",
+        "érintés"
+       ],
+       "megjegyzes": "a beépített LED is ezen van; induláskor alacsonyan vagy szabadon kell lennie a feltöltéshez; analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+      },
+      {
+       "gpio": 8,
+       "felirat": "SD1",
+       "tipus": "gpio",
+       "allapot": "kerulendo",
+       "funkciok": [],
+       "megjegyzes": "a belső flash használja, ne nyúlj hozzá"
+      },
+      {
+       "gpio": 6,
+       "felirat": "CLK",
+       "tipus": "gpio",
+       "allapot": "kerulendo",
+       "funkciok": [],
+       "megjegyzes": "a belső flash használja, ne nyúlj hozzá"
+      }
+     ]
+    }
+   ],
+   "bal_cim": "belső sor",
+   "abra": "abrak/panelek/d1-mini32.svg",
+   "valtozatok": []
+  },
+  "ajanlott_labak": {
+   "I²C SDA": 21,
+   "I²C SCL": 22,
+   "soros RX": 16,
+   "soros TX": 17,
+   "szabad digitális 1": 26,
+   "szabad digitális 2": 27,
+   "szabad digitális 3": 25,
+   "analóg": 34,
+   "SPI CLK": 18,
+   "SPI MISO": 19,
+   "SPI MOSI": 23,
+   "SPI CS": 5
+  },
+  "kepek": [
+   {
+    "fajl": "kepek/panelek/d1-mini32/foto.webp",
+    "felirat": "D1 Mini ESP32 (Wemos, MH-ET Live)",
+    "forras_url": "https://www.espboards.dev/esp32/d1-mini32/",
+    "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+    "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+    "szelesseg": 627,
+    "magassag": 627
+   },
+   {
+    "fajl": "kepek/panelek/d1-mini32/espboards-labkiosztas.svg",
+    "felirat": "D1 Mini ESP32 (Wemos, MH-ET Live) részletes lábkiosztás (angol)",
+    "forras_url": "https://www.espboards.dev/esp32/d1-mini32/",
+    "jogtulajdonos": "ESPBoards",
+    "licenc": "CC BY-NC 4.0"
+   }
+  ],
+  "yaml": null,
+  "leiras": "leirasok/panelek/d1-mini32.md",
+  "forrasok": [
+   "https://www.espboards.dev/esp32/d1-mini32/"
+  ]
+ },
+ {
+  "id": "xiao-esp32c3",
+  "nev": "Seeed XIAO ESP32C3",
+  "alcim": "Apró, akkutöltős panel elemes érzékelőhöz.",
+  "chip": "ESP32-C3",
+  "meret": "21 × 17,8 mm",
+  "meret_forras": "Seeed",
+  "parameterek": [
+   {
+    "nev": "Chip",
+    "ertek": "ESP32-C3"
+   },
+   {
+    "nev": "Processzor",
+    "ertek": "1 mag, RISC-V, 160 MHz"
+   },
+   {
+    "nev": "Wi-Fi",
+    "ertek": "Wi-Fi 4 (2,4 GHz)"
+   },
+   {
+    "nev": "Bluetooth",
+    "ertek": "BLE 5"
+   },
+   {
+    "nev": "Egyéb rádió, extra",
+    "ertek": "natív USB"
+   },
+   {
+    "nev": "Modul",
+    "ertek": "ESP32-C3 (chip a panelen)"
+   },
+   {
+    "nev": "Flash",
+    "ertek": "4 MB"
+   },
+   {
+    "nev": "PSRAM",
+    "ertek": "nincs"
+   },
+   {
+    "nev": "USB",
+    "ertek": "USB-C, natív USB"
+   },
+   {
+    "nev": "Táp",
+    "ertek": "USB-C vagy 3,7 V LiPo a hátoldali forrponton, beépített töltővel"
+   },
+   {
+    "nev": "LED, gomb",
+    "ertek": "csak töltésjelző, felhasználói LED nincs"
+   },
+   {
+    "nev": "Jelszint",
+    "ertek": "3,3 V"
+   },
+   {
+    "nev": "ESPHome board",
+    "ertek": "seeed_xiao_esp32c3"
+   }
+  ],
+  "mire_jo": [
+   "Akkus hőmérséklet- vagy nyitásérzékelő",
+   "Viselhető vagy nagyon kis helyre szánt eszköz",
+   "Kis Bluetooth proxy külső antennával"
+  ],
+  "hogyan": [
+   "Csavarozd fel a mellékelt antennát: anélkül alig van hatótáv.",
+   "Alvó üzemhez a deep_sleep komponenst használd.",
+   "I²C: D4 (SDA, GPIO6) és D5 (SCL, GPIO7)."
+  ],
+  "tippek": [
+   "Saját, dokumentált gyártói panel, kevesebb a meglepetés, mint a SuperMininél.",
+   "Az akku feszültségét nem méri: két ellenállással kösd egy ADC1 lábra."
+  ],
+  "figyelj": [
+   "A D0, D8 és D9 boot láb.",
+   "Az akku polaritására nincs védelem, forrasztás előtt mérd ki."
+  ],
+  "labak": {
+   "usb_helye": "fent",
+   "bal": [
+    {
+     "gpio": 2,
+     "felirat": "D0",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "ADC1_CH2"
+     ],
+     "megjegyzes": "induláskor magas legyen"
+    },
+    {
+     "gpio": 3,
+     "felirat": "D1",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH3"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 4,
+     "felirat": "D2",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH4"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 5,
+     "felirat": "D3",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC2"
+     ],
+     "megjegyzes": "analóg mérésre nem megbízható (ADC2)"
+    },
+    {
+     "gpio": 6,
+     "felirat": "D4",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 7,
+     "felirat": "D5",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 21,
+     "felirat": "D6",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "UART0 TX"
+     ],
+     "megjegyzes": "soros napló és feltöltés"
+    }
+   ],
+   "jobb": [
+    {
+     "gpio": null,
+     "felirat": "5V",
+     "tipus": "tap",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "5 V"
+    },
+    {
+     "gpio": null,
+     "felirat": "GND",
+     "tipus": "fold",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "föld"
+    },
+    {
+     "gpio": null,
+     "felirat": "3V3",
+     "tipus": "tap",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "3,3 V"
+    },
+    {
+     "gpio": 10,
+     "felirat": "D10",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 9,
+     "felirat": "D9",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [],
+     "megjegyzes": "BOOT láb: induláskor alacsonyan letöltő mód"
+    },
+    {
+     "gpio": 8,
+     "felirat": "D8",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [],
+     "megjegyzes": "induláskor magas legyen"
+    },
+    {
+     "gpio": 20,
+     "felirat": "D7",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "UART0 RX"
+     ],
+     "megjegyzes": "soros napló és feltöltés"
+    }
+   ],
+   "csatlakozok": [
+    {
+     "nev": "Hátoldal",
+     "labak": [
+      {
+       "gpio": null,
+       "felirat": "BAT+",
+       "tipus": "tap",
+       "allapot": null,
+       "funkciok": [],
+       "megjegyzes": "akku +"
+      },
+      {
+       "gpio": null,
+       "felirat": "BAT−",
+       "tipus": "tap",
+       "allapot": null,
+       "funkciok": [],
+       "megjegyzes": "akku −"
+      }
+     ]
+    }
+   ],
+   "abra": "abrak/panelek/xiao-esp32c3.svg",
+   "valtozatok": []
+  },
+  "ajanlott_labak": {
+   "I²C SDA": 6,
+   "I²C SCL": 7,
+   "soros RX": 20,
+   "soros TX": 21,
+   "szabad digitális 1": 10,
+   "szabad digitális 2": 4,
+   "szabad digitális 3": 5,
+   "analóg": 3,
+   "SPI CLK": 8,
+   "SPI MISO": 9,
+   "SPI MOSI": 10,
+   "SPI CS": 5
+  },
+  "kepek": [
+   {
+    "fajl": "kepek/panelek/xiao-esp32c3/foto.webp",
+    "felirat": "Seeed XIAO ESP32C3",
+    "forras_url": "https://www.espboards.dev/esp32/xiao-esp32c3/",
+    "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+    "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+    "szelesseg": 444,
+    "magassag": 444
+   },
+   {
+    "fajl": "kepek/panelek/xiao-esp32c3/espboards-labkiosztas.svg",
+    "felirat": "Seeed XIAO ESP32C3 részletes lábkiosztás (angol)",
+    "forras_url": "https://www.espboards.dev/esp32/xiao-esp32c3/",
+    "jogtulajdonos": "ESPBoards",
+    "licenc": "CC BY-NC 4.0"
+   }
+  ],
+  "yaml": null,
+  "leiras": "leirasok/panelek/xiao-esp32c3.md",
+  "forrasok": [
+   "https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/"
+  ]
+ },
+ {
+  "id": "m5stack-atom",
+  "nev": "M5Stack Atom Lite / Atom Echo",
+  "alcim": "Dobozolt, kész kocka: a legegyszerűbb Bluetooth proxy.",
+  "chip": "ESP32",
+  "meret": "24 × 24 × 9,5 mm (Lite), 24 × 24 × 17 mm (Echo)",
+  "meret_forras": "M5Stack",
+  "parameterek": [
+   {
+    "nev": "Chip",
+    "ertek": "ESP32"
+   },
+   {
+    "nev": "Processzor",
+    "ertek": "2 mag, Xtensa LX6, 240 MHz"
+   },
+   {
+    "nev": "Wi-Fi",
+    "ertek": "Wi-Fi 4 (2,4 GHz)"
+   },
+   {
+    "nev": "Bluetooth",
+    "ertek": "Bluetooth Classic + BLE 4.2"
+   },
+   {
+    "nev": "Egyéb rádió, extra",
+    "ertek": "–"
+   },
+   {
+    "nev": "Modul",
+    "ertek": "ESP32-PICO-D4"
+   },
+   {
+    "nev": "Flash",
+    "ertek": "4 MB"
+   },
+   {
+    "nev": "PSRAM",
+    "ertek": "nincs"
+   },
+   {
+    "nev": "USB",
+    "ertek": "USB-C soros chippel"
+   },
+   {
+    "nev": "Táp",
+    "ertek": "USB-C 5 V"
+   },
+   {
+    "nev": "LED, gomb",
+    "ertek": "RGB LED: GPIO27; gomb: GPIO39; infra adó: GPIO12"
+   },
+   {
+    "nev": "Jelszint",
+    "ertek": "3,3 V"
+   },
+   {
+    "nev": "ESPHome board",
+    "ertek": "m5stack-atom"
+   }
+  ],
+  "mire_jo": [
+   "Bluetooth proxy szobánként",
+   "Asztali gomb, állapotjelző LED",
+   "Infra távirányító adó",
+   "Echo: kis hangasszisztens kipróbálásra"
+  ],
+  "hogyan": [
+   "Bluetooth proxyhoz van kész hivatalos firmware: böngészőből, konfig nélkül feltölthető.",
+   "Érzékelőt a Grove csatlakozóra köss, forrasztás nélkül."
+  ],
+  "tippek": [
+   "Nem kell doboz, kétoldalas ragasztóval felrakható.",
+   "Új hangasszisztenshez inkább S3-as eszközt vegyél: az Echo mikrofonja és hangszórója gyenge."
+  ],
+  "figyelj": [
+   "A Grove csatlakozó 5 V-ot ad, a jelek viszont 3,3 V-osak.",
+   "Az Echón csak a 21, 25, 26 és 32 láb szabad.",
+   "A GPIO39 gomb csak bemenet."
+  ],
+  "labak": {
+   "usb_helye": null,
+   "bal": [
+    {
+     "gpio": null,
+     "felirat": "3V3",
+     "tipus": "tap",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "3,3 V"
+    },
+    {
+     "gpio": 22,
+     "felirat": "GPIO22",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [],
+     "megjegyzes": "az Echón a hangrész foglalja (I²S)"
+    },
+    {
+     "gpio": 19,
+     "felirat": "GPIO19",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [],
+     "megjegyzes": "az Echón a hangrész foglalja (I²S)"
+    },
+    {
+     "gpio": 23,
+     "felirat": "GPIO23",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [],
+     "megjegyzes": "az Echón a hangrész foglalja (I²S)"
+    },
+    {
+     "gpio": 33,
+     "felirat": "GPIO33",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "ADC1_CH5",
+      "érintés"
+     ],
+     "megjegyzes": "az Echón a hangrész foglalja (I²S)"
+    }
+   ],
+   "jobb": [
+    {
+     "gpio": 21,
+     "felirat": "GPIO21",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 25,
+     "felirat": "GPIO25",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC2_CH8",
+      "DAC"
+     ],
+     "megjegyzes": "analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+    },
+    {
+     "gpio": null,
+     "felirat": "5V",
+     "tipus": "tap",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "5 V"
+    },
+    {
+     "gpio": null,
+     "felirat": "GND",
+     "tipus": "fold",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "föld"
+    }
+   ],
+   "csatlakozok": [
+    {
+     "nev": "Grove csatlakozó",
+     "labak": [
+      {
+       "gpio": 26,
+       "felirat": "SDA / G26",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [
+        "ADC2_CH9",
+        "DAC"
+       ],
+       "megjegyzes": "analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+      },
+      {
+       "gpio": 32,
+       "felirat": "SCL / G32",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [
+        "ADC1_CH4",
+        "érintés"
+       ],
+       "megjegyzes": ""
+      },
+      {
+       "gpio": null,
+       "felirat": "5V",
+       "tipus": "tap",
+       "allapot": null,
+       "funkciok": [],
+       "megjegyzes": "5 V"
+      },
+      {
+       "gpio": null,
+       "felirat": "GND",
+       "tipus": "fold",
+       "allapot": null,
+       "funkciok": [],
+       "megjegyzes": "föld"
+      }
+     ]
+    }
+   ],
+   "bal_cim": "alsó csatlakozó",
+   "abra": "abrak/panelek/m5stack-atom.svg",
+   "valtozatok": []
+  },
+  "ajanlott_labak": {
+   "I²C SDA": 26,
+   "I²C SCL": 32,
+   "soros RX": 32,
+   "soros TX": 26,
+   "szabad digitális 1": 21,
+   "szabad digitális 2": 25,
+   "szabad digitális 3": 33,
+   "analóg": 33,
+   "SPI CLK": 23,
+   "SPI MISO": 33,
+   "SPI MOSI": 19,
+   "SPI CS": 22
+  },
+  "kepek": [
+   {
+    "fajl": "kepek/panelek/m5stack-atom/foto.webp",
+    "felirat": "M5Stack Atom Lite / Atom Echo",
+    "forras_url": "https://www.espboards.dev/esp32/m5stack-atom/",
+    "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+    "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+    "szelesseg": 804,
+    "magassag": 804
+   },
+   {
+    "fajl": "kepek/panelek/m5stack-atom/foto-echo.webp",
+    "felirat": "M5Stack Atom Echo",
+    "forras_url": "https://docs.m5stack.com/en/atom/atomecho",
+    "jogtulajdonos": "M5Stack",
+    "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+    "szelesseg": 1200,
+    "magassag": 1200
+   }
+  ],
+  "yaml": null,
+  "leiras": "leirasok/panelek/m5stack-atom.md",
+  "forrasok": [
+   "https://docs.m5stack.com/en/core/ATOM%20Lite",
+   "https://docs.m5stack.com/en/atom/atomecho",
+   "https://github.com/esphome/bluetooth-proxies"
+  ]
+ },
+ {
+  "id": "lolin-s2-mini",
+  "nev": "LOLIN S2 Mini",
+  "alcim": "Olcsó, sok lábú, natív USB-s panel Bluetooth nélkül.",
+  "chip": "ESP32-S2",
+  "meret": "34,3 × 25,4 mm",
+  "meret_forras": "Wemos",
+  "parameterek": [
+   {
+    "nev": "Chip",
+    "ertek": "ESP32-S2"
+   },
+   {
+    "nev": "Processzor",
+    "ertek": "1 mag, Xtensa LX7, 240 MHz"
+   },
+   {
+    "nev": "Wi-Fi",
+    "ertek": "Wi-Fi 4 (2,4 GHz)"
+   },
+   {
+    "nev": "Bluetooth",
+    "ertek": "nincs Bluetooth"
+   },
+   {
+    "nev": "Egyéb rádió, extra",
+    "ertek": "natív USB"
+   },
+   {
+    "nev": "Modul",
+    "ertek": "ESP32-S2FN4R2 (chip a panelen)"
+   },
+   {
+    "nev": "Flash",
+    "ertek": "4 MB"
+   },
+   {
+    "nev": "PSRAM",
+    "ertek": "2 MB"
+   },
+   {
+    "nev": "USB",
+    "ertek": "USB-C, natív USB"
+   },
+   {
+    "nev": "Táp",
+    "ertek": "USB-C vagy VBUS láb"
+   },
+   {
+    "nev": "LED, gomb",
+    "ertek": "GPIO15 (kék)"
+   },
+   {
+    "nev": "Jelszint",
+    "ertek": "3,3 V"
+   },
+   {
+    "nev": "ESPHome board",
+    "ertek": "lolin_s2_mini"
+   }
+  ],
+  "mire_jo": [
+   "Wi-Fi-s szenzorcsomópont, ahol nem kell Bluetooth",
+   "Billentyűzet vagy USB eszköz emulálása",
+   "Olcsó, sok bemenetes gyűjtő"
+  ],
+  "hogyan": [
+   "Első feltöltéshez tartsd nyomva a 0 gombot, nyomd meg az RST-t, majd engedd el a 0-t.",
+   "I²C alapértelmezés: 33 (SDA) és 35 (SCL)."
+  ],
+  "tippek": [
+   "Új projekthez hasonló árban a C3 vagy az S3 mini sokoldalúbb."
+  ],
+  "figyelj": [
+   "Nincs benne Bluetooth, tehát BLE proxynak nem jó.",
+   "Egymagos: hangasszisztensnek nem való."
+  ],
+  "labak": {
+   "usb_helye": "lent",
+   "bal": [
+    {
+     "gpio": 1,
+     "felirat": "GPIO1",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH0",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 2,
+     "felirat": "GPIO2",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH1",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 4,
+     "felirat": "GPIO4",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH3",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 6,
+     "felirat": "GPIO6",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH5",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 8,
+     "felirat": "GPIO8",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH7",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 10,
+     "felirat": "GPIO10",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH9",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 13,
+     "felirat": "GPIO13",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC2_CH2",
+      "érintés"
+     ],
+     "megjegyzes": "analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+    },
+    {
+     "gpio": 14,
+     "felirat": "GPIO14",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC2_CH3",
+      "érintés"
+     ],
+     "megjegyzes": "analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+    }
+   ],
+   "jobb": [
+    {
+     "gpio": 40,
+     "felirat": "GPIO40",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 38,
+     "felirat": "GPIO38",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 36,
+     "felirat": "GPIO36",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 34,
+     "felirat": "GPIO34",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 21,
+     "felirat": "GPIO21",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 17,
+     "felirat": "GPIO17",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC2_CH6",
+      "DAC"
+     ],
+     "megjegyzes": "analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+    },
+    {
+     "gpio": null,
+     "felirat": "GND",
+     "tipus": "fold",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "föld"
+    },
+    {
+     "gpio": 15,
+     "felirat": "GPIO15",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "ADC2_CH4"
+     ],
+     "megjegyzes": "a beépített LED is ezen van; analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+    }
+   ],
+   "csatlakozok": [
+    {
+     "nev": "Külső sor, bal oldal",
+     "labak": [
+      {
+       "gpio": null,
+       "felirat": "EN",
+       "tipus": "vezerlo",
+       "allapot": null,
+       "funkciok": [],
+       "megjegyzes": "reset (alacsonyan áll a chip)"
+      },
+      {
+       "gpio": 3,
+       "felirat": "GPIO3",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [
+        "ADC1_CH2",
+        "érintés"
+       ],
+       "megjegyzes": ""
+      },
+      {
+       "gpio": 5,
+       "felirat": "GPIO5",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [
+        "ADC1_CH4",
+        "érintés"
+       ],
+       "megjegyzes": ""
+      },
+      {
+       "gpio": 7,
+       "felirat": "GPIO7",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [
+        "ADC1_CH6",
+        "érintés"
+       ],
+       "megjegyzes": ""
+      },
+      {
+       "gpio": 9,
+       "felirat": "GPIO9",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [
+        "ADC1_CH8",
+        "érintés"
+       ],
+       "megjegyzes": ""
+      },
+      {
+       "gpio": 11,
+       "felirat": "GPIO11",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [
+        "ADC2_CH0",
+        "érintés"
+       ],
+       "megjegyzes": "analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+      },
+      {
+       "gpio": 12,
+       "felirat": "GPIO12",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [
+        "ADC2_CH1",
+        "érintés"
+       ],
+       "megjegyzes": "analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+      },
+      {
+       "gpio": null,
+       "felirat": "3V3",
+       "tipus": "tap",
+       "allapot": null,
+       "funkciok": [],
+       "megjegyzes": "3,3 V"
+      }
+     ]
+    },
+    {
+     "nev": "Külső sor, jobb oldal",
+     "labak": [
+      {
+       "gpio": 39,
+       "felirat": "GPIO39",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [],
+       "megjegyzes": ""
+      },
+      {
+       "gpio": 37,
+       "felirat": "GPIO37",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [],
+       "megjegyzes": ""
+      },
+      {
+       "gpio": 35,
+       "felirat": "GPIO35",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [],
+       "megjegyzes": ""
+      },
+      {
+       "gpio": 33,
+       "felirat": "GPIO33",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [],
+       "megjegyzes": ""
+      },
+      {
+       "gpio": 18,
+       "felirat": "GPIO18",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [
+        "ADC2_CH7",
+        "DAC"
+       ],
+       "megjegyzes": "analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+      },
+      {
+       "gpio": 16,
+       "felirat": "GPIO16",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [
+        "ADC2_CH5"
+       ],
+       "megjegyzes": "analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+      },
+      {
+       "gpio": null,
+       "felirat": "GND",
+       "tipus": "fold",
+       "allapot": null,
+       "funkciok": [],
+       "megjegyzes": "föld"
+      },
+      {
+       "gpio": null,
+       "felirat": "VBUS",
+       "tipus": "tap",
+       "allapot": null,
+       "funkciok": [],
+       "megjegyzes": "5 V"
+      }
+     ]
+    }
+   ],
+   "bal_cim": "belső sor",
+   "abra": "abrak/panelek/lolin-s2-mini.svg",
+   "valtozatok": []
+  },
+  "ajanlott_labak": {
+   "I²C SDA": 33,
+   "I²C SCL": 35,
+   "soros RX": 18,
+   "soros TX": 16,
+   "szabad digitális 1": 5,
+   "szabad digitális 2": 7,
+   "szabad digitális 3": 9,
+   "analóg": 3,
+   "SPI CLK": 7,
+   "SPI MISO": 9,
+   "SPI MOSI": 11,
+   "SPI CS": 12
+  },
+  "kepek": [
+   {
+    "fajl": "kepek/panelek/lolin-s2-mini/foto.webp",
+    "felirat": "LOLIN S2 Mini",
+    "forras_url": "https://www.espboards.dev/esp32/lolin-s2-mini/",
+    "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+    "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+    "szelesseg": 1600,
+    "magassag": 1600
+   },
+   {
+    "fajl": "kepek/panelek/lolin-s2-mini/espboards-labkiosztas.svg",
+    "felirat": "LOLIN S2 Mini részletes lábkiosztás (angol)",
+    "forras_url": "https://www.espboards.dev/esp32/lolin-s2-mini/",
+    "jogtulajdonos": "ESPBoards",
+    "licenc": "CC BY-NC 4.0"
+   }
+  ],
+  "yaml": null,
+  "leiras": "leirasok/panelek/lolin-s2-mini.md",
+  "forrasok": [
+   "https://www.wemos.cc/en/latest/s2/s2_mini.html"
+  ]
+ },
+ {
+  "id": "xiao-esp32s3",
+  "nev": "Seeed XIAO ESP32S3 / S3 Sense",
+  "alcim": "S3 teljesítmény bélyegméretben, Sense változatban kamerával.",
+  "chip": "ESP32-S3",
+  "meret": "21 × 17,8 mm (Sense kamerával kb. 21 × 17,8 × 15 mm)",
+  "meret_forras": "Seeed",
+  "parameterek": [
+   {
+    "nev": "Chip",
+    "ertek": "ESP32-S3"
+   },
+   {
+    "nev": "Processzor",
+    "ertek": "2 mag, Xtensa LX7, 240 MHz"
+   },
+   {
+    "nev": "Wi-Fi",
+    "ertek": "Wi-Fi 4 (2,4 GHz)"
+   },
+   {
+    "nev": "Bluetooth",
+    "ertek": "BLE 5"
+   },
+   {
+    "nev": "Egyéb rádió, extra",
+    "ertek": "natív USB, vektorutasítások (helyi ébresztőszó)"
+   },
+   {
+    "nev": "Modul",
+    "ertek": "ESP32-S3R8 (chip a panelen)"
+   },
+   {
+    "nev": "Flash",
+    "ertek": "8 MB"
+   },
+   {
+    "nev": "PSRAM",
+    "ertek": "8 MB"
+   },
+   {
+    "nev": "USB",
+    "ertek": "USB-C, natív USB"
+   },
+   {
+    "nev": "Táp",
+    "ertek": "USB-C vagy 3,7 V LiPo a hátoldalon, beépített töltővel"
+   },
+   {
+    "nev": "LED, gomb",
+    "ertek": "GPIO21 (fordított logika)"
+   },
+   {
+    "nev": "Jelszint",
+    "ertek": "3,3 V"
+   },
+   {
+    "nev": "ESPHome board",
+    "ertek": "seeed_xiao_esp32s3"
+   }
+  ],
+  "mire_jo": [
+   "Apró kamera vagy madáretető-figyelő",
+   "Hangasszisztens saját mikrofonnal",
+   "Akkus csomópont, amihez kell a PSRAM"
+  ],
+  "hogyan": [
+   "Az antennát mindig csatlakoztasd.",
+   "A Sense-nél a mikrofon PDM típusú, az ESPHome-ban pdm: true kell.",
+   "I²C: D4 (SDA, GPIO5) és D5 (SCL, GPIO6)."
+  ],
+  "tippek": [
+   "Ha csak kamera kell, a Sense sokkal megbízhatóbb, mint egy ESP32-CAM."
+  ],
+  "figyelj": [
+   "Kamera és Wi-Fi mellett melegszik, hagyj neki levegőt.",
+   "Ha a Sense-en SD-kártyát használsz, a D8–D10 már foglalt."
+  ],
+  "labak": {
+   "usb_helye": "fent",
+   "bal": [
+    {
+     "gpio": 1,
+     "felirat": "D0",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH0",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 2,
+     "felirat": "D1",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH1",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 3,
+     "felirat": "D2",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "ADC1_CH2",
+      "érintés"
+     ],
+     "megjegyzes": "JTAG forrás választó, általában gond nélkül használható"
+    },
+    {
+     "gpio": 4,
+     "felirat": "D3",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH3",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 5,
+     "felirat": "D4",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH4",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 6,
+     "felirat": "D5",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH5",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 43,
+     "felirat": "D6",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "UART0 TX"
+     ],
+     "megjegyzes": "soros napló és feltöltés"
+    }
+   ],
+   "jobb": [
+    {
+     "gpio": null,
+     "felirat": "5V",
+     "tipus": "tap",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "5 V"
+    },
+    {
+     "gpio": null,
+     "felirat": "GND",
+     "tipus": "fold",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "föld"
+    },
+    {
+     "gpio": null,
+     "felirat": "3V3",
+     "tipus": "tap",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "3,3 V"
+    },
+    {
+     "gpio": 9,
+     "felirat": "D10",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH8",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 8,
+     "felirat": "D9",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH7",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 7,
+     "felirat": "D8",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH6",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 44,
+     "felirat": "D7",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "UART0 RX"
+     ],
+     "megjegyzes": "soros napló és feltöltés"
+    }
+   ],
+   "csatlakozok": [
+    {
+     "nev": "Hátoldal",
+     "labak": [
+      {
+       "gpio": null,
+       "felirat": "BAT+",
+       "tipus": "tap",
+       "allapot": null,
+       "funkciok": [],
+       "megjegyzes": "akku +"
+      },
+      {
+       "gpio": null,
+       "felirat": "BAT−",
+       "tipus": "tap",
+       "allapot": null,
+       "funkciok": [],
+       "megjegyzes": "akku −"
+      }
+     ]
+    }
+   ],
+   "abra": "abrak/panelek/xiao-esp32s3.svg",
+   "valtozatok": [
+    {
+     "nev": "XIAO ESP32S3 Sense",
+     "meret": "kb. 21 × 17,8 × 15 mm",
+     "megj": "Kamera (OV2640 vagy OV3660), PDM mikrofon (órajel 42, adat 41) és microSD a feltéten. A microSD a 7, 8, 9 és 21 lábat használja."
+    }
+   ]
+  },
+  "ajanlott_labak": {
+   "I²C SDA": 5,
+   "I²C SCL": 6,
+   "soros RX": 44,
+   "soros TX": 43,
+   "szabad digitális 1": 2,
+   "szabad digitális 2": 4,
+   "szabad digitális 3": 9,
+   "analóg": 1,
+   "SPI CLK": 7,
+   "SPI MISO": 8,
+   "SPI MOSI": 9,
+   "SPI CS": 4
+  },
+  "kepek": [
+   {
+    "fajl": "kepek/panelek/xiao-esp32s3/foto.webp",
+    "felirat": "Seeed XIAO ESP32S3 / S3 Sense",
+    "forras_url": "https://www.espboards.dev/esp32/xiao-esp32s3/",
+    "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+    "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+    "szelesseg": 768,
+    "magassag": 765
+   },
+   {
+    "fajl": "kepek/panelek/xiao-esp32s3/espboards-labkiosztas.svg",
+    "felirat": "Seeed XIAO ESP32S3 / S3 Sense részletes lábkiosztás (angol)",
+    "forras_url": "https://www.espboards.dev/esp32/xiao-esp32s3/",
+    "jogtulajdonos": "ESPBoards",
+    "licenc": "CC BY-NC 4.0"
+   },
+   {
+    "fajl": "kepek/panelek/xiao-esp32s3/foto-v2.webp",
+    "felirat": "XIAO ESP32S3 Sense",
+    "forras_url": "https://www.espboards.dev/esp32/xiao-esp32s3-sense/",
+    "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+    "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+    "szelesseg": 600,
+    "magassag": 593
+   },
+   {
+    "fajl": "kepek/panelek/xiao-esp32s3/espboards-labkiosztas-v2.svg",
+    "felirat": "XIAO ESP32S3 Sense részletes lábkiosztás (angol)",
+    "forras_url": "https://www.espboards.dev/esp32/xiao-esp32s3-sense/",
+    "jogtulajdonos": "ESPBoards",
+    "licenc": "CC BY-NC 4.0"
+   }
+  ],
+  "yaml": {
+   "fajl": "yaml/panelek/xiao-esp32s3.yaml",
+   "ellenorizve": "esphome config, 2026.12.2"
+  },
+  "leiras": "leirasok/panelek/xiao-esp32s3.md",
+  "forrasok": [
+   "https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/"
+  ]
+ },
+ {
+  "id": "esp32-cam",
+  "nev": "AI-Thinker ESP32-CAM",
+  "alcim": "A legolcsóbb kamera, sok kompromisszummal.",
+  "chip": "ESP32",
+  "meret": "40,5 × 27 mm",
+  "meret_forras": "AI-Thinker",
+  "parameterek": [
+   {
+    "nev": "Chip",
+    "ertek": "ESP32"
+   },
+   {
+    "nev": "Processzor",
+    "ertek": "2 mag, Xtensa LX6, 240 MHz"
+   },
+   {
+    "nev": "Wi-Fi",
+    "ertek": "Wi-Fi 4 (2,4 GHz)"
+   },
+   {
+    "nev": "Bluetooth",
+    "ertek": "Bluetooth Classic + BLE 4.2"
+   },
+   {
+    "nev": "Egyéb rádió, extra",
+    "ertek": "–"
+   },
+   {
+    "nev": "Modul",
+    "ertek": "ESP32-S modul"
+   },
+   {
+    "nev": "Flash",
+    "ertek": "4 MB"
+   },
+   {
+    "nev": "PSRAM",
+    "ertek": "4 MB (a chipen 8 MB is lehet)"
+   },
+   {
+    "nev": "USB",
+    "ertek": "nincs; USB-s talp (MB) vagy soros adapter kell"
+   },
+   {
+    "nev": "Táp",
+    "ertek": "5V láb, legalább 1 A-es tápról"
+   },
+   {
+    "nev": "LED, gomb",
+    "ertek": "fehér vaku: GPIO4; piros LED: GPIO33 (fordított)"
+   },
+   {
+    "nev": "Jelszint",
+    "ertek": "3,3 V"
+   },
+   {
+    "nev": "ESPHome board",
+    "ertek": "esp32cam"
+   }
+  ],
+  "mire_jo": [
+   "Mérőóra vagy postaláda állapotképe",
+   "Időnkénti pillanatkép a HA-ba",
+   "Kísérletezés kamerával"
+  ],
+  "hogyan": [
+   "Az MB jelű USB-s talppal együtt vedd meg, így nem kell soros adapter.",
+   "ESPHome-ban az esp32_camera komponens kell, PSRAM-mal.",
+   "Folyamatos videó helyett kis képfrissítéssel használd."
+  ],
+  "tippek": [
+   "SD-kártya nélkül a 2, 4, 12, 13, 14 és 15 láb felszabadul.",
+   "A képminőség nagyon függ a fénytől."
+  ],
+  "figyelj": [
+   "Gyenge tápról újraindul („brownout”): rövid, vastag USB-kábel kell.",
+   "Analóg mérésre nincs használható láb Wi-Fi mellett.",
+   "A kamera 11 lábat elvisz, emellé egy-két egyszerű érzékelő fér."
+  ],
+  "labak": {
+   "usb_helye": null,
+   "bal": [
+    {
+     "gpio": null,
+     "felirat": "5V",
+     "tipus": "tap",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "5 V"
+    },
+    {
+     "gpio": null,
+     "felirat": "GND",
+     "tipus": "fold",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "föld"
+    },
+    {
+     "gpio": 12,
+     "felirat": "GPIO12",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "ADC2_CH5",
+      "érintés"
+     ],
+     "megjegyzes": "SD-kártya; induláskor alacsony legyen; induláskor alacsonyan kell lennie, különben rossz flash-feszültséget választ és nem indul; analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+    },
+    {
+     "gpio": 13,
+     "felirat": "GPIO13",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "ADC2_CH4",
+      "érintés"
+     ],
+     "megjegyzes": "SD-kártya; analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+    },
+    {
+     "gpio": 15,
+     "felirat": "GPIO15",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "ADC2_CH3",
+      "érintés"
+     ],
+     "megjegyzes": "SD-kártya; induláskor magas; alacsonyan elnémul a boot napló; analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+    },
+    {
+     "gpio": 14,
+     "felirat": "GPIO14",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "ADC2_CH6",
+      "érintés"
+     ],
+     "megjegyzes": "SD-kártya; analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+    },
+    {
+     "gpio": 2,
+     "felirat": "GPIO2",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "ADC2_CH2",
+      "érintés"
+     ],
+     "megjegyzes": "SD-kártya; induláskor alacsonyan vagy szabadon kell lennie a feltöltéshez; analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+    },
+    {
+     "gpio": 4,
+     "felirat": "GPIO4",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "ADC2_CH0",
+      "érintés"
+     ],
+     "megjegyzes": "vaku LED és SD-kártya; analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+    }
+   ],
+   "jobb": [
+    {
+     "gpio": null,
+     "felirat": "3V3",
+     "tipus": "tap",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "3,3 V"
+    },
+    {
+     "gpio": 16,
+     "felirat": "GPIO16",
+     "tipus": "gpio",
+     "allapot": "kerulendo",
+     "funkciok": [],
+     "megjegyzes": "PSRAM használja"
+    },
+    {
+     "gpio": 0,
+     "felirat": "GPIO0",
+     "tipus": "gpio",
+     "allapot": "kerulendo",
+     "funkciok": [
+      "ADC2_CH1",
+      "érintés"
+     ],
+     "megjegyzes": "kamera órajel és BOOT láb; BOOT láb: induláskor alacsonyan letöltő mód; analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+    },
+    {
+     "gpio": null,
+     "felirat": "GND",
+     "tipus": "fold",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "föld"
+    },
+    {
+     "gpio": null,
+     "felirat": "VCC",
+     "tipus": "tap",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "3,3 V"
+    },
+    {
+     "gpio": 3,
+     "felirat": "U0R",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "UART0 RX"
+     ],
+     "megjegyzes": "soros napló és feltöltés"
+    },
+    {
+     "gpio": 1,
+     "felirat": "U0T",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "UART0 TX"
+     ],
+     "megjegyzes": "soros napló és feltöltés"
+    },
+    {
+     "gpio": null,
+     "felirat": "GND",
+     "tipus": "fold",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "föld"
+    }
+   ],
+   "csatlakozok": [],
+   "abra": "abrak/panelek/esp32-cam.svg",
+   "valtozatok": []
+  },
+  "ajanlott_labak": {
+   "I²C SDA": 14,
+   "I²C SCL": 15,
+   "soros RX": 13,
+   "soros TX": 14,
+   "szabad digitális 1": 13,
+   "szabad digitális 2": 14,
+   "szabad digitális 3": 2
+  },
+  "kepek": [
+   {
+    "fajl": "kepek/panelek/esp32-cam/foto.webp",
+    "felirat": "AI-Thinker ESP32-CAM",
+    "forras_url": "https://www.espboards.dev/esp32/esp32cam/",
+    "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+    "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+    "szelesseg": 764,
+    "magassag": 764
+   },
+   {
+    "fajl": "kepek/panelek/esp32-cam/espboards-labkiosztas.svg",
+    "felirat": "AI-Thinker ESP32-CAM részletes lábkiosztás (angol)",
+    "forras_url": "https://www.espboards.dev/esp32/esp32cam/",
+    "jogtulajdonos": "ESPBoards",
+    "licenc": "CC BY-NC 4.0"
+   }
+  ],
+  "yaml": {
+   "fajl": "yaml/panelek/esp32-cam.yaml",
+   "ellenorizve": "esphome config, 2026.12.2"
+  },
+  "leiras": "leirasok/panelek/esp32-cam.md",
+  "forrasok": [
+   "https://www.espboards.dev/esp32/esp32cam/",
+   "https://esphome.io/components/esp32_camera/"
+  ]
+ },
+ {
+  "id": "xiao-esp32c6",
+  "nev": "Seeed XIAO ESP32C6",
+  "alcim": "Akkus Thread és Zigbee érzékelőhöz.",
+  "chip": "ESP32-C6",
+  "meret": "21 × 17,8 mm",
+  "meret_forras": "Seeed",
+  "parameterek": [
+   {
+    "nev": "Chip",
+    "ertek": "ESP32-C6"
+   },
+   {
+    "nev": "Processzor",
+    "ertek": "1 mag, RISC-V, 160 MHz + kis fogyasztású mag"
+   },
+   {
+    "nev": "Wi-Fi",
+    "ertek": "Wi-Fi 6 (2,4 GHz)"
+   },
+   {
+    "nev": "Bluetooth",
+    "ertek": "BLE 5"
+   },
+   {
+    "nev": "Egyéb rádió, extra",
+    "ertek": "Thread / Zigbee rádió (802.15.4), natív USB"
+   },
+   {
+    "nev": "Modul",
+    "ertek": "ESP32-C6FH4 (chip a panelen)"
+   },
+   {
+    "nev": "Flash",
+    "ertek": "4 MB"
+   },
+   {
+    "nev": "PSRAM",
+    "ertek": "nincs"
+   },
+   {
+    "nev": "USB",
+    "ertek": "USB-C, natív USB"
+   },
+   {
+    "nev": "Táp",
+    "ertek": "USB-C vagy 3,7 V LiPo a hátoldalon, beépített töltővel"
+   },
+   {
+    "nev": "LED, gomb",
+    "ertek": "GPIO15 (sárga, fordított logika)"
+   },
+   {
+    "nev": "Jelszint",
+    "ertek": "3,3 V"
+   },
+   {
+    "nev": "ESPHome board",
+    "ertek": "seeed_xiao_esp32c6"
+   }
+  ],
+  "mire_jo": [
+   "Elemes Thread vagy Zigbee szenzor",
+   "Nagyon kicsi Wi-Fi 6-os csomópont"
+  ],
+  "hogyan": [
+   "I²C: D4 (SDA, GPIO22) és D5 (SCL, GPIO23).",
+   "Beépített kerámia antennája van; a külső antennára a GPIO3 (alacsony) és a GPIO14 (magas) kapcsol át."
+  ],
+  "tippek": [
+   "Elemes projektnél alvó üzemet és ritka mérést tervezz."
+  ],
+  "figyelj": [
+   "Csak a D0–D2 tud analógot mérni.",
+   "A Zigbee és a Wi-Fi együtt növeli a fogyasztást."
+  ],
+  "labak": {
+   "usb_helye": "fent",
+   "bal": [
+    {
+     "gpio": 0,
+     "felirat": "D0",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH0"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 1,
+     "felirat": "D1",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH1"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 2,
+     "felirat": "D2",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH2"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 21,
+     "felirat": "D3",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 22,
+     "felirat": "D4",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 23,
+     "felirat": "D5",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 16,
+     "felirat": "D6",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "UART0 TX"
+     ],
+     "megjegyzes": "soros napló és feltöltés"
+    }
+   ],
+   "jobb": [
+    {
+     "gpio": null,
+     "felirat": "5V",
+     "tipus": "tap",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "5 V"
+    },
+    {
+     "gpio": null,
+     "felirat": "GND",
+     "tipus": "fold",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "föld"
+    },
+    {
+     "gpio": null,
+     "felirat": "3V3",
+     "tipus": "tap",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "3,3 V"
+    },
+    {
+     "gpio": 18,
+     "felirat": "D10",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 20,
+     "felirat": "D9",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 19,
+     "felirat": "D8",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 17,
+     "felirat": "D7",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "UART0 RX"
+     ],
+     "megjegyzes": "soros napló és feltöltés"
+    }
+   ],
+   "csatlakozok": [
+    {
+     "nev": "Hátoldal",
+     "labak": [
+      {
+       "gpio": null,
+       "felirat": "BAT+",
+       "tipus": "tap",
+       "allapot": null,
+       "funkciok": [],
+       "megjegyzes": "akku +"
+      },
+      {
+       "gpio": null,
+       "felirat": "BAT−",
+       "tipus": "tap",
+       "allapot": null,
+       "funkciok": [],
+       "megjegyzes": "akku −"
+      }
+     ]
+    }
+   ],
+   "abra": "abrak/panelek/xiao-esp32c6.svg",
+   "valtozatok": []
+  },
+  "ajanlott_labak": {
+   "I²C SDA": 22,
+   "I²C SCL": 23,
+   "soros RX": 17,
+   "soros TX": 16,
+   "szabad digitális 1": 21,
+   "szabad digitális 2": 2,
+   "szabad digitális 3": 1,
+   "analóg": 0,
+   "SPI CLK": 19,
+   "SPI MISO": 20,
+   "SPI MOSI": 18,
+   "SPI CS": 21
+  },
+  "kepek": [
+   {
+    "fajl": "kepek/panelek/xiao-esp32c6/foto.webp",
+    "felirat": "Seeed XIAO ESP32C6",
+    "forras_url": "https://www.espboards.dev/esp32/xiao-esp32c6/",
+    "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+    "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+    "szelesseg": 600,
+    "magassag": 600
+   },
+   {
+    "fajl": "kepek/panelek/xiao-esp32c6/espboards-labkiosztas.svg",
+    "felirat": "Seeed XIAO ESP32C6 részletes lábkiosztás (angol)",
+    "forras_url": "https://www.espboards.dev/esp32/xiao-esp32c6/",
+    "jogtulajdonos": "ESPBoards",
+    "licenc": "CC BY-NC 4.0"
+   }
+  ],
+  "yaml": null,
+  "leiras": "leirasok/panelek/xiao-esp32c6.md",
+  "forrasok": [
+   "https://wiki.seeedstudio.com/xiao_esp32c6_getting_started/"
+  ]
+ },
+ {
+  "id": "esp32-s3-supermini",
+  "nev": "ESP32-S3 SuperMini / S3-Zero",
+  "alcim": "S3 a C3 SuperMini méretében.",
+  "chip": "ESP32-S3",
+  "meret": "23,5 × 18 mm",
+  "meret_forras": "Waveshare (S3-Zero)",
+  "parameterek": [
+   {
+    "nev": "Chip",
+    "ertek": "ESP32-S3"
+   },
+   {
+    "nev": "Processzor",
+    "ertek": "2 mag, Xtensa LX7, 240 MHz"
+   },
+   {
+    "nev": "Wi-Fi",
+    "ertek": "Wi-Fi 4 (2,4 GHz)"
+   },
+   {
+    "nev": "Bluetooth",
+    "ertek": "BLE 5"
+   },
+   {
+    "nev": "Egyéb rádió, extra",
+    "ertek": "natív USB, vektorutasítások (helyi ébresztőszó)"
+   },
+   {
+    "nev": "Modul",
+    "ertek": "ESP32-S3FH4R2 (chip a panelen)"
+   },
+   {
+    "nev": "Flash",
+    "ertek": "4 MB"
+   },
+   {
+    "nev": "PSRAM",
+    "ertek": "2 MB"
+   },
+   {
+    "nev": "USB",
+    "ertek": "USB-C, natív USB"
+   },
+   {
+    "nev": "Táp",
+    "ertek": "USB-C vagy 5V láb; a SuperMinin akku forrpont is van"
+   },
+   {
+    "nev": "LED, gomb",
+    "ertek": "RGB LED: GPIO48 (SuperMini), GPIO21 (S3-Zero)"
+   },
+   {
+    "nev": "Jelszint",
+    "ertek": "3,3 V"
+   },
+   {
+    "nev": "ESPHome board",
+    "ertek": "esp32-s3-devkitc-1"
+   }
+  ],
+  "mire_jo": [
+   "Bluetooth proxy, ami mellett érzékelő is fut",
+   "Kis hangos projekt",
+   "C3 SuperMini kiváltása, ha kevés a teljesítmény"
+  ],
+  "hogyan": [
+   "ESPHome-ban az esp32-s3-devkitc-1 board jó hozzá, 4 MB flash-méret megadásával.",
+   "A PSRAM quad módú.",
+   "A SuperMini hátoldalán forrpontként további lábak vannak: 14–18, 21, 33–42 és 45–48."
+  ],
+  "tippek": [
+   "Ha teheted, a Waveshare S3-Zerót válaszd: van hozzá kapcsolási rajz."
+  ],
+  "figyelj": [
+   "A két panel lábsora egymás tükörképe, a bekötést ne vidd át egyikről a másikra.",
+   "A SuperMini klónjai között eltérő a minőség és az antenna.",
+   "Csak 4 MB a flash: nagy hangos konfig szűkös lehet."
+  ],
+  "labak": {
+   "usb_helye": "fent",
+   "bal": [
+    {
+     "gpio": 43,
+     "felirat": "TX",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "UART0 TX"
+     ],
+     "megjegyzes": "soros napló és feltöltés"
+    },
+    {
+     "gpio": 44,
+     "felirat": "RX",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "UART0 RX"
+     ],
+     "megjegyzes": "soros napló és feltöltés"
+    },
+    {
+     "gpio": 1,
+     "felirat": "GPIO1",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH0",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 2,
+     "felirat": "GPIO2",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH1",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 3,
+     "felirat": "GPIO3",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "ADC1_CH2",
+      "érintés"
+     ],
+     "megjegyzes": "JTAG forrás választó, általában gond nélkül használható"
+    },
+    {
+     "gpio": 4,
+     "felirat": "GPIO4",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH3",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 5,
+     "felirat": "GPIO5",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH4",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 6,
+     "felirat": "GPIO6",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH5",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 7,
+     "felirat": "GPIO7",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH6",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    }
+   ],
+   "jobb": [
+    {
+     "gpio": null,
+     "felirat": "5V",
+     "tipus": "tap",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "5 V"
+    },
+    {
+     "gpio": null,
+     "felirat": "GND",
+     "tipus": "fold",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "föld"
+    },
+    {
+     "gpio": null,
+     "felirat": "3V3",
+     "tipus": "tap",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "3,3 V"
+    },
+    {
+     "gpio": 13,
+     "felirat": "GPIO13",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC2_CH2",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 12,
+     "felirat": "GPIO12",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC2_CH1",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 11,
+     "felirat": "GPIO11",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC2_CH0",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 10,
+     "felirat": "GPIO10",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH9",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 9,
+     "felirat": "GPIO9",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH8",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 8,
+     "felirat": "GPIO8",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH7",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    }
+   ],
+   "csatlakozok": [],
+   "abra": "abrak/panelek/esp32-s3-supermini.svg",
+   "valtozatok": [
+    {
+     "nev": "Waveshare ESP32-S3-Zero",
+     "meret": "23,5 × 18 mm",
+     "megj": "Dokumentált gyártói panel, tükrözött lábsorral.",
+     "bal": [
+      {
+       "gpio": null,
+       "felirat": "5V",
+       "tipus": "tap",
+       "allapot": null,
+       "funkciok": [],
+       "megjegyzes": "5 V"
+      },
+      {
+       "gpio": null,
+       "felirat": "GND",
+       "tipus": "fold",
+       "allapot": null,
+       "funkciok": [],
+       "megjegyzes": "föld"
+      },
+      {
+       "gpio": null,
+       "felirat": "3V3",
+       "tipus": "tap",
+       "allapot": null,
+       "funkciok": [],
+       "megjegyzes": "3,3 V"
+      },
+      {
+       "gpio": 1,
+       "felirat": "GPIO1",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [
+        "ADC1_CH0",
+        "érintés"
+       ],
+       "megjegyzes": ""
+      },
+      {
+       "gpio": 2,
+       "felirat": "GPIO2",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [
+        "ADC1_CH1",
+        "érintés"
+       ],
+       "megjegyzes": ""
+      },
+      {
+       "gpio": 3,
+       "felirat": "GPIO3",
+       "tipus": "gpio",
+       "allapot": "feltetellel",
+       "funkciok": [
+        "ADC1_CH2",
+        "érintés"
+       ],
+       "megjegyzes": "JTAG forrás választó, általában gond nélkül használható"
+      },
+      {
+       "gpio": 4,
+       "felirat": "GPIO4",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [
+        "ADC1_CH3",
+        "érintés"
+       ],
+       "megjegyzes": ""
+      },
+      {
+       "gpio": 5,
+       "felirat": "GPIO5",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [
+        "ADC1_CH4",
+        "érintés"
+       ],
+       "megjegyzes": ""
+      },
+      {
+       "gpio": 6,
+       "felirat": "GPIO6",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [
+        "ADC1_CH5",
+        "érintés"
+       ],
+       "megjegyzes": ""
+      }
+     ],
+     "jobb": [
+      {
+       "gpio": 43,
+       "felirat": "TX",
+       "tipus": "gpio",
+       "allapot": "feltetellel",
+       "funkciok": [
+        "UART0 TX"
+       ],
+       "megjegyzes": "soros napló és feltöltés"
+      },
+      {
+       "gpio": 44,
+       "felirat": "RX",
+       "tipus": "gpio",
+       "allapot": "feltetellel",
+       "funkciok": [
+        "UART0 RX"
+       ],
+       "megjegyzes": "soros napló és feltöltés"
+      },
+      {
+       "gpio": 13,
+       "felirat": "GPIO13",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [
+        "ADC2_CH2",
+        "érintés"
+       ],
+       "megjegyzes": ""
+      },
+      {
+       "gpio": 12,
+       "felirat": "GPIO12",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [
+        "ADC2_CH1",
+        "érintés"
+       ],
+       "megjegyzes": ""
+      },
+      {
+       "gpio": 11,
+       "felirat": "GPIO11",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [
+        "ADC2_CH0",
+        "érintés"
+       ],
+       "megjegyzes": ""
+      },
+      {
+       "gpio": 10,
+       "felirat": "GPIO10",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [
+        "ADC1_CH9",
+        "érintés"
+       ],
+       "megjegyzes": ""
+      },
+      {
+       "gpio": 9,
+       "felirat": "GPIO9",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [
+        "ADC1_CH8",
+        "érintés"
+       ],
+       "megjegyzes": ""
+      },
+      {
+       "gpio": 8,
+       "felirat": "GPIO8",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [
+        "ADC1_CH7",
+        "érintés"
+       ],
+       "megjegyzes": ""
+      },
+      {
+       "gpio": 7,
+       "felirat": "GPIO7",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [
+        "ADC1_CH6",
+        "érintés"
+       ],
+       "megjegyzes": ""
+      }
+     ],
+     "usb_helye": "fent",
+     "abra": "abrak/panelek/esp32-s3-supermini-v2.svg"
+    }
+   ]
+  },
+  "ajanlott_labak": {
+   "I²C SDA": 8,
+   "I²C SCL": 9,
+   "soros RX": 44,
+   "soros TX": 43,
+   "szabad digitális 1": 4,
+   "szabad digitális 2": 5,
+   "szabad digitális 3": 6,
+   "analóg": 1,
+   "SPI CLK": 12,
+   "SPI MISO": 13,
+   "SPI MOSI": 11,
+   "SPI CS": 10
+  },
+  "kepek": [
+   {
+    "fajl": "kepek/panelek/esp32-s3-supermini/foto.webp",
+    "felirat": "ESP32-S3 SuperMini / S3-Zero",
+    "forras_url": "https://www.espboards.dev/esp32/esp32-s3-super-mini/",
+    "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+    "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+    "szelesseg": 496,
+    "magassag": 496
+   },
+   {
+    "fajl": "kepek/panelek/esp32-s3-supermini/espboards-labkiosztas.svg",
+    "felirat": "ESP32-S3 SuperMini / S3-Zero részletes lábkiosztás (angol)",
+    "forras_url": "https://www.espboards.dev/esp32/esp32-s3-super-mini/",
+    "jogtulajdonos": "ESPBoards",
+    "licenc": "CC BY-NC 4.0"
+   },
+   {
+    "fajl": "kepek/panelek/esp32-s3-supermini/foto-v2.webp",
+    "felirat": "Waveshare ESP32-S3-Zero",
+    "forras_url": "https://www.espboards.dev/esp32/esp32-s3-zero/",
+    "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+    "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+    "szelesseg": 800,
+    "magassag": 800
+   },
+   {
+    "fajl": "kepek/panelek/esp32-s3-supermini/espboards-labkiosztas-v2.svg",
+    "felirat": "Waveshare ESP32-S3-Zero részletes lábkiosztás (angol)",
+    "forras_url": "https://www.espboards.dev/esp32/esp32-s3-zero/",
+    "jogtulajdonos": "ESPBoards",
+    "licenc": "CC BY-NC 4.0"
+   }
+  ],
+  "yaml": {
+   "fajl": "yaml/panelek/esp32-s3-supermini.yaml",
+   "ellenorizve": "esphome config, 2026.12.2"
+  },
+  "leiras": "leirasok/panelek/esp32-s3-supermini.md",
+  "forrasok": [
+   "https://www.waveshare.com/wiki/ESP32-S3-Zero",
+   "https://www.espboards.dev/esp32/esp32-s3-super-mini/"
+  ]
+ },
+ {
+  "id": "olimex-esp32-poe-iso",
+  "nev": "Olimex ESP32-POE-ISO",
+  "alcim": "Egy kábel: hálózat és táp. A legstabilabb csomópont.",
+  "chip": "ESP32",
+  "meret": "98 × 28 mm (a nem izolált ESP32-POE kisebb, kb. 80 × 28 mm)",
+  "meret_forras": "Olimex",
+  "parameterek": [
+   {
+    "nev": "Chip",
+    "ertek": "ESP32"
+   },
+   {
+    "nev": "Processzor",
+    "ertek": "2 mag, Xtensa LX6, 240 MHz"
+   },
+   {
+    "nev": "Wi-Fi",
+    "ertek": "Wi-Fi 4 (2,4 GHz)"
+   },
+   {
+    "nev": "Bluetooth",
+    "ertek": "Bluetooth Classic + BLE 4.2"
+   },
+   {
+    "nev": "Egyéb rádió, extra",
+    "ertek": "–"
+   },
+   {
+    "nev": "Modul",
+    "ertek": "ESP32-WROOM-32E vagy WROVER-E"
+   },
+   {
+    "nev": "Flash",
+    "ertek": "4 vagy 16 MB"
+   },
+   {
+    "nev": "PSRAM",
+    "ertek": "nincs; WROVER változatnál 8 MB"
+   },
+   {
+    "nev": "USB",
+    "ertek": "micro-USB (csak programozásra)"
+   },
+   {
+    "nev": "Táp",
+    "ertek": "PoE (IEEE 802.3af), micro-USB vagy LiPo beépített töltővel"
+   },
+   {
+    "nev": "LED, gomb",
+    "ertek": "csak állapotjelzők; gomb: GPIO34"
+   },
+   {
+    "nev": "Jelszint",
+    "ertek": "3,3 V"
+   },
+   {
+    "nev": "ESPHome board",
+    "ertek": "esp32-poe-iso"
+   }
+  ],
+  "mire_jo": [
+   "Bluetooth proxy ott, ahol gyenge a Wi-Fi",
+   "Fali, padláson vagy elosztóban futó állandó csomópont",
+   "Több érzékelős központ, amihez nem kell konnektor"
+  ],
+  "hogyan": [
+   "ESPHome-ban wifi helyett ethernet: LAN8720, mdc 23, mdio 18, órajel 17 (kimenet), táp 12.",
+   "A UEXT csatlakozón I²C: 13 (SDA) és 16 (SCL).",
+   "Kész hivatalos Bluetooth proxy firmware is van hozzá."
+  ],
+  "tippek": [
+   "Az ISO változatot vedd: a PoE-t leválasztja, így egyszerre lehet rajta PoE és USB."
+  ],
+  "figyelj": [
+   "A sima (nem ISO) ESP32-POE-n programozás közben húzd ki a PoE-t, mert tönkreteheti a géped USB-portját.",
+   "WROVER változatnál a 16 és 17 a PSRAM-é, ott más az I²C és az Ethernet órajel lába.",
+   "Az EXT1 és EXT2 sorrendjét bekötés előtt vesd össze a panel feliratával.",
+   "A PoE átalakító 2 W-ot tud: LED-szalagot ne róla táplálj."
+  ],
+  "labak": {
+   "usb_helye": null,
+   "bal": [
+    {
+     "gpio": null,
+     "felirat": "5V",
+     "tipus": "tap",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "5 V"
+    },
+    {
+     "gpio": null,
+     "felirat": "3V3",
+     "tipus": "tap",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "3,3 V"
+    },
+    {
+     "gpio": null,
+     "felirat": "GND",
+     "tipus": "fold",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "föld"
+    },
+    {
+     "gpio": null,
+     "felirat": "EN",
+     "tipus": "vezerlo",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "reset (alacsonyan áll a chip)"
+    },
+    {
+     "gpio": 0,
+     "felirat": "GPIO0",
+     "tipus": "gpio",
+     "allapot": "kerulendo",
+     "funkciok": [
+      "ADC2_CH1",
+      "érintés"
+     ],
+     "megjegyzes": "Ethernet órajel-választás és BOOT; BOOT láb: induláskor alacsonyan letöltő mód; analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+    },
+    {
+     "gpio": 1,
+     "felirat": "GPIO1",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "UART0 TX"
+     ],
+     "megjegyzes": "soros napló és feltöltés"
+    },
+    {
+     "gpio": 2,
+     "felirat": "GPIO2",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "ADC2_CH2",
+      "érintés"
+     ],
+     "megjegyzes": "SD-kártya; induláskor alacsonyan vagy szabadon kell lennie a feltöltéshez; analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+    },
+    {
+     "gpio": 3,
+     "felirat": "GPIO3",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "UART0 RX"
+     ],
+     "megjegyzes": "soros napló és feltöltés"
+    },
+    {
+     "gpio": 4,
+     "felirat": "GPIO4",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC2_CH0",
+      "érintés"
+     ],
+     "megjegyzes": "analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+    },
+    {
+     "gpio": 5,
+     "felirat": "GPIO5",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [],
+     "megjegyzes": "induláskor magas szintet vár"
+    }
+   ],
+   "jobb": [
+    {
+     "gpio": 39,
+     "felirat": "GPIO39",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "ADC1_CH3"
+     ],
+     "megjegyzes": "külső táp figyelése; csak bemenet, belső felhúzó nincs"
+    },
+    {
+     "gpio": 36,
+     "felirat": "GPIO36",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "ADC1_CH0"
+     ],
+     "megjegyzes": "csak bemenet, belső felhúzó nincs"
+    },
+    {
+     "gpio": 35,
+     "felirat": "GPIO35",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "ADC1_CH7"
+     ],
+     "megjegyzes": "akkufeszültség mérése; csak bemenet, belső felhúzó nincs"
+    },
+    {
+     "gpio": 34,
+     "felirat": "GPIO34",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "ADC1_CH6"
+     ],
+     "megjegyzes": "beépített gomb; csak bemenet, belső felhúzó nincs"
+    },
+    {
+     "gpio": 33,
+     "felirat": "GPIO33",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH5",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 32,
+     "felirat": "GPIO32",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH4",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 16,
+     "felirat": "GPIO16",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 15,
+     "felirat": "GPIO15",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "ADC2_CH3",
+      "érintés"
+     ],
+     "megjegyzes": "SD-kártya; induláskor magas; alacsonyan elnémul a boot napló; analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+    },
+    {
+     "gpio": 14,
+     "felirat": "GPIO14",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "ADC2_CH6",
+      "érintés"
+     ],
+     "megjegyzes": "SD-kártya; analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+    },
+    {
+     "gpio": 13,
+     "felirat": "GPIO13",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC2_CH4",
+      "érintés"
+     ],
+     "megjegyzes": "analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+    }
+   ],
+   "csatlakozok": [],
+   "bal_cim": "EXT1",
+   "jobb_cim": "EXT2",
+   "abra": "abrak/panelek/olimex-esp32-poe-iso.svg",
+   "valtozatok": []
+  },
+  "ajanlott_labak": {
+   "I²C SDA": 13,
+   "I²C SCL": 16,
+   "soros RX": 36,
+   "soros TX": 4,
+   "szabad digitális 1": 32,
+   "szabad digitális 2": 33,
+   "szabad digitális 3": 14,
+   "analóg": 36,
+   "SPI CLK": 14,
+   "SPI MISO": 15,
+   "SPI MOSI": 2,
+   "SPI CS": 5
+  },
+  "kepek": [
+   {
+    "fajl": "kepek/panelek/olimex-esp32-poe-iso/foto.webp",
+    "felirat": "Olimex ESP32-POE-ISO",
+    "forras_url": "https://www.espboards.dev/esp32/esp32-poe-iso/",
+    "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+    "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+    "szelesseg": 597,
+    "magassag": 582
+   }
+  ],
+  "yaml": {
+   "fajl": "yaml/panelek/olimex-esp32-poe-iso.yaml",
+   "ellenorizve": "esphome config, 2026.12.2"
+  },
+  "leiras": "leirasok/panelek/olimex-esp32-poe-iso.md",
+  "forrasok": [
+   "https://www.olimex.com/Products/IoT/ESP32/ESP32-POE-ISO/open-source-hardware",
+   "https://github.com/OLIMEX/ESP32-POE-ISO"
+  ]
+ },
+ {
+  "id": "m5stack-atoms3",
+  "nev": "M5Stack AtomS3 / AtomS3 Lite",
+  "alcim": "S3-as kész kocka, kijelzős változatban is.",
+  "chip": "ESP32-S3",
+  "meret": "24 × 24 × 12,9 mm (AtomS3), 24 × 24 × 9,5 mm (Lite)",
+  "meret_forras": "M5Stack",
+  "parameterek": [
+   {
+    "nev": "Chip",
+    "ertek": "ESP32-S3"
+   },
+   {
+    "nev": "Processzor",
+    "ertek": "2 mag, Xtensa LX7, 240 MHz"
+   },
+   {
+    "nev": "Wi-Fi",
+    "ertek": "Wi-Fi 4 (2,4 GHz)"
+   },
+   {
+    "nev": "Bluetooth",
+    "ertek": "BLE 5"
+   },
+   {
+    "nev": "Egyéb rádió, extra",
+    "ertek": "natív USB, vektorutasítások (helyi ébresztőszó)"
+   },
+   {
+    "nev": "Modul",
+    "ertek": "ESP32-S3FN8"
+   },
+   {
+    "nev": "Flash",
+    "ertek": "8 MB"
+   },
+   {
+    "nev": "PSRAM",
+    "ertek": "nincs (az AtomS3R-ben 8 MB)"
+   },
+   {
+    "nev": "USB",
+    "ertek": "USB-C, natív USB"
+   },
+   {
+    "nev": "Táp",
+    "ertek": "USB-C 5 V"
+   },
+   {
+    "nev": "LED, gomb",
+    "ertek": "Lite: RGB LED GPIO35; gomb: GPIO41; infra adó: GPIO4"
+   },
+   {
+    "nev": "Jelszint",
+    "ertek": "3,3 V"
+   },
+   {
+    "nev": "ESPHome board",
+    "ertek": "m5stack-atoms3"
+   }
+  ],
+  "mire_jo": [
+   "Bluetooth proxy",
+   "Kijelzős változat: mini állapotjelző, 0,85 colos, 128 × 128 képpont",
+   "Asztali gomb"
+  ],
+  "hogyan": [
+   "Bluetooth proxyhoz van kész hivatalos firmware.",
+   "Grove-os érzékelő forrasztás nélkül ráköthető."
+  ],
+  "tippek": [
+   "Ha nem kell kijelző, a Lite olcsóbb és laposabb."
+  ],
+  "figyelj": [
+   "A kijelzős és a Lite változat konfigja nem cserélhető fel.",
+   "A Grove tápja 5 V."
+  ],
+  "labak": {
+   "usb_helye": null,
+   "bal": [
+    {
+     "gpio": null,
+     "felirat": "3V3",
+     "tipus": "tap",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "3,3 V"
+    },
+    {
+     "gpio": 5,
+     "felirat": "GPIO5",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH4",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 6,
+     "felirat": "GPIO6",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH5",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 7,
+     "felirat": "GPIO7",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH6",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 8,
+     "felirat": "GPIO8",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH7",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    }
+   ],
+   "jobb": [
+    {
+     "gpio": 39,
+     "felirat": "GPIO39",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 38,
+     "felirat": "GPIO38",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": null,
+     "felirat": "5V",
+     "tipus": "tap",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "5 V"
+    },
+    {
+     "gpio": null,
+     "felirat": "GND",
+     "tipus": "fold",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "föld"
+    }
+   ],
+   "csatlakozok": [
+    {
+     "nev": "Grove csatlakozó",
+     "labak": [
+      {
+       "gpio": 2,
+       "felirat": "SDA / G2",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [
+        "ADC1_CH1",
+        "érintés"
+       ],
+       "megjegyzes": ""
+      },
+      {
+       "gpio": 1,
+       "felirat": "SCL / G1",
+       "tipus": "gpio",
+       "allapot": "szabad",
+       "funkciok": [
+        "ADC1_CH0",
+        "érintés"
+       ],
+       "megjegyzes": ""
+      },
+      {
+       "gpio": null,
+       "felirat": "5V",
+       "tipus": "tap",
+       "allapot": null,
+       "funkciok": [],
+       "megjegyzes": "5 V"
+      },
+      {
+       "gpio": null,
+       "felirat": "GND",
+       "tipus": "fold",
+       "allapot": null,
+       "funkciok": [],
+       "megjegyzes": "föld"
+      }
+     ]
+    }
+   ],
+   "bal_cim": "alsó csatlakozó",
+   "abra": "abrak/panelek/m5stack-atoms3.svg",
+   "valtozatok": []
+  },
+  "ajanlott_labak": {
+   "I²C SDA": 2,
+   "I²C SCL": 1,
+   "soros RX": 5,
+   "soros TX": 6,
+   "szabad digitális 1": 7,
+   "szabad digitális 2": 8,
+   "szabad digitális 3": 38,
+   "analóg": 8,
+   "SPI CLK": 7,
+   "SPI MISO": 8,
+   "SPI MOSI": 6,
+   "SPI CS": 5
+  },
+  "kepek": [
+   {
+    "fajl": "kepek/panelek/m5stack-atoms3/foto.webp",
+    "felirat": "M5Stack AtomS3 / AtomS3 Lite",
+    "forras_url": "https://www.espboards.dev/esp32/m5stack-atoms3/",
+    "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+    "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+    "szelesseg": 788,
+    "magassag": 788
+   }
+  ],
+  "yaml": null,
+  "leiras": "leirasok/panelek/m5stack-atoms3.md",
+  "forrasok": [
+   "https://docs.m5stack.com/en/core/AtomS3%20Lite",
+   "https://docs.m5stack.com/en/core/AtomS3",
+   "https://github.com/esphome/bluetooth-proxies"
+  ]
+ },
+ {
+  "id": "wt32-eth01",
+  "nev": "WT32-ETH01",
+  "alcim": "A legolcsóbb vezetékes ESP32.",
+  "chip": "ESP32",
+  "meret": "kb. 55 × 25,4 mm",
+  "meret_forras": "Wireless-Tag",
+  "parameterek": [
+   {
+    "nev": "Chip",
+    "ertek": "ESP32"
+   },
+   {
+    "nev": "Processzor",
+    "ertek": "2 mag, Xtensa LX6, 240 MHz"
+   },
+   {
+    "nev": "Wi-Fi",
+    "ertek": "Wi-Fi 4 (2,4 GHz)"
+   },
+   {
+    "nev": "Bluetooth",
+    "ertek": "Bluetooth Classic + BLE 4.2"
+   },
+   {
+    "nev": "Egyéb rádió, extra",
+    "ertek": "–"
+   },
+   {
+    "nev": "Modul",
+    "ertek": "WT32-S1 (ESP32)"
+   },
+   {
+    "nev": "Flash",
+    "ertek": "4 MB"
+   },
+   {
+    "nev": "PSRAM",
+    "ertek": "nincs"
+   },
+   {
+    "nev": "USB",
+    "ertek": "nincs; soros adapter kell"
+   },
+   {
+    "nev": "Táp",
+    "ertek": "5V vagy 3V3 láb, egyszerre csak az egyik"
+   },
+   {
+    "nev": "LED, gomb",
+    "ertek": "csak állapotjelzők"
+   },
+   {
+    "nev": "Jelszint",
+    "ertek": "3,3 V"
+   },
+   {
+    "nev": "ESPHome board",
+    "ertek": "wt32-eth01"
+   }
+  ],
+  "mire_jo": [
+   "Vezetékes Bluetooth proxy",
+   "Fix helyű csomópont, ahol van hálózati kábel, de nem jó a Wi-Fi"
+  ],
+  "hogyan": [
+   "Az első feltöltéshez 3,3 V-os soros adapter kell; közben a GPIO0-t kösd földre.",
+   "ESPHome-ban: LAN8720, mdc 23, mdio 18, órajel 0 (bemenet), cím 1, táp 16.",
+   "Később hálózaton át frissíthető."
+  ],
+  "tippek": [
+   "Van hozzá kész hivatalos Bluetooth proxy konfig."
+  ],
+  "figyelj": [
+   "Nem PoE-s: külön táp kell hozzá.",
+   "A soros adapter 3,3 V-os jelszintű legyen.",
+   "A GPIO12 és a GPIO2 boot láb, érzékelőnek mást válassz."
+  ],
+  "labak": {
+   "usb_helye": null,
+   "bal": [
+    {
+     "gpio": null,
+     "felirat": "GND",
+     "tipus": "fold",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "föld"
+    },
+    {
+     "gpio": 2,
+     "felirat": "GPIO2",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "ADC2_CH2",
+      "érintés"
+     ],
+     "megjegyzes": "induláskor alacsonyan vagy szabadon kell lennie a feltöltéshez; analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+    },
+    {
+     "gpio": 4,
+     "felirat": "GPIO4",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC2_CH0",
+      "érintés"
+     ],
+     "megjegyzes": "analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+    },
+    {
+     "gpio": 35,
+     "felirat": "GPIO35",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "ADC1_CH7"
+     ],
+     "megjegyzes": "csak bemenet, belső felhúzó nincs"
+    },
+    {
+     "gpio": 12,
+     "felirat": "GPIO12",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "ADC2_CH5",
+      "érintés"
+     ],
+     "megjegyzes": "induláskor alacsonyan kell lennie, különben rossz flash-feszültséget választ és nem indul; analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+    },
+    {
+     "gpio": 14,
+     "felirat": "GPIO14",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC2_CH6",
+      "érintés"
+     ],
+     "megjegyzes": "analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+    },
+    {
+     "gpio": 15,
+     "felirat": "GPIO15",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "ADC2_CH3",
+      "érintés"
+     ],
+     "megjegyzes": "induláskor magas; alacsonyan elnémul a boot napló; analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+    },
+    {
+     "gpio": 36,
+     "felirat": "GPIO36",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "ADC1_CH0"
+     ],
+     "megjegyzes": "csak bemenet, belső felhúzó nincs"
+    },
+    {
+     "gpio": 39,
+     "felirat": "GPIO39",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "ADC1_CH3"
+     ],
+     "megjegyzes": "csak bemenet, belső felhúzó nincs"
+    },
+    {
+     "gpio": null,
+     "felirat": "GND",
+     "tipus": "fold",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "föld"
+    },
+    {
+     "gpio": 0,
+     "felirat": "GPIO0",
+     "tipus": "gpio",
+     "allapot": "kerulendo",
+     "funkciok": [
+      "ADC2_CH1",
+      "érintés"
+     ],
+     "megjegyzes": "Ethernet órajel bemenet és BOOT láb; BOOT láb: induláskor alacsonyan letöltő mód; analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+    },
+    {
+     "gpio": 3,
+     "felirat": "RX0",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "UART0 RX"
+     ],
+     "megjegyzes": "soros napló és feltöltés"
+    },
+    {
+     "gpio": 1,
+     "felirat": "TX0",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [
+      "UART0 TX"
+     ],
+     "megjegyzes": "soros napló és feltöltés"
+    }
+   ],
+   "jobb": [
+    {
+     "gpio": null,
+     "felirat": "LINK",
+     "tipus": "vezerlo",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": null,
+     "felirat": "5V",
+     "tipus": "tap",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "5 V"
+    },
+    {
+     "gpio": null,
+     "felirat": "GND",
+     "tipus": "fold",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "föld"
+    },
+    {
+     "gpio": null,
+     "felirat": "3V3",
+     "tipus": "tap",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "3,3 V"
+    },
+    {
+     "gpio": null,
+     "felirat": "GND",
+     "tipus": "fold",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "föld"
+    },
+    {
+     "gpio": 17,
+     "felirat": "TXD",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 5,
+     "felirat": "RXD",
+     "tipus": "gpio",
+     "allapot": "feltetellel",
+     "funkciok": [],
+     "megjegyzes": "induláskor magas szintet vár"
+    },
+    {
+     "gpio": 33,
+     "felirat": "485_EN",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH5",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": 32,
+     "felirat": "CFG",
+     "tipus": "gpio",
+     "allapot": "szabad",
+     "funkciok": [
+      "ADC1_CH4",
+      "érintés"
+     ],
+     "megjegyzes": ""
+    },
+    {
+     "gpio": null,
+     "felirat": "EN",
+     "tipus": "vezerlo",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "reset (alacsonyan áll a chip)"
+    },
+    {
+     "gpio": null,
+     "felirat": "3V3",
+     "tipus": "tap",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "3,3 V"
+    },
+    {
+     "gpio": null,
+     "felirat": "GND",
+     "tipus": "fold",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "föld"
+    },
+    {
+     "gpio": null,
+     "felirat": "EN",
+     "tipus": "vezerlo",
+     "allapot": null,
+     "funkciok": [],
+     "megjegyzes": "reset (alacsonyan áll a chip)"
+    }
+   ],
+   "csatlakozok": [],
+   "abra": "abrak/panelek/wt32-eth01.svg",
+   "valtozatok": []
+  },
+  "ajanlott_labak": {
+   "I²C SDA": 33,
+   "I²C SCL": 32,
+   "soros RX": 5,
+   "soros TX": 17,
+   "szabad digitális 1": 4,
+   "szabad digitális 2": 14,
+   "szabad digitális 3": 15,
+   "analóg": 36,
+   "SPI CLK": 14,
+   "SPI MISO": 35,
+   "SPI MOSI": 15,
+   "SPI CS": 4
+  },
+  "kepek": [
+   {
+    "fajl": "kepek/panelek/wt32-eth01/foto.webp",
+    "felirat": "WT32-ETH01",
+    "forras_url": "https://www.espboards.dev/esp32/wt32-eth01/",
+    "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+    "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+    "szelesseg": 884,
+    "magassag": 884
+   },
+   {
+    "fajl": "kepek/panelek/wt32-eth01/espboards-labkiosztas.svg",
+    "felirat": "WT32-ETH01 részletes lábkiosztás (angol)",
+    "forras_url": "https://www.espboards.dev/esp32/wt32-eth01/",
+    "jogtulajdonos": "ESPBoards",
+    "licenc": "CC BY-NC 4.0"
+   }
+  ],
+  "yaml": {
+   "fajl": "yaml/panelek/wt32-eth01.yaml",
+   "ellenorizve": "esphome config, 2026.12.2"
+  },
+  "leiras": "leirasok/panelek/wt32-eth01.md",
+  "forrasok": [
+   "https://www.espboards.dev/esp32/wt32-eth01/",
+   "https://github.com/esphome/bluetooth-proxies"
+  ]
+ }
+]

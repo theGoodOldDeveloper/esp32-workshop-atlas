@@ -1,0 +1,10 @@
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+sensor:
+  - platform: sht3xd
+    address: 0x44
+    temperature:
+      name: "Hőmérséklet"
+    humidity:
+      name: "Páratartalom"

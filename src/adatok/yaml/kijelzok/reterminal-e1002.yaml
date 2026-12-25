@@ -1,0 +1,11 @@
+psram:
+  mode: octal
+spi:
+  clk_pin: GPIO7
+  mosi_pin: GPIO9
+display:
+  - platform: epaper_spi
+    model: Seeed-reTerminal-E1002
+    update_interval: 60min
+    lambda: |-
+      it.filled_circle(it.get_width() / 2, it.get_height() / 2, 50, Color(255, 0, 0));

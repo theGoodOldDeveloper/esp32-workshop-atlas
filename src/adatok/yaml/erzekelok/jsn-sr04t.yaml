@@ -1,0 +1,7 @@
+sensor:
+  - platform: ultrasonic
+    trigger_pin: GPIO26
+    echo_pin: GPIO27
+    name: "Vízszint távolsága"
+    pulse_time: 20us
+    update_interval: 60s

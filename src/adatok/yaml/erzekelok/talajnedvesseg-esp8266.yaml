@@ -1,0 +1,14 @@
+sensor:
+  - platform: adc
+    pin: GPIO34
+    name: "Talajnedvesség"
+    update_interval: 60s
+    unit_of_measurement: "%"
+    filters:
+      - multiply: 3.3
+      - calibrate_linear:
+          - 2.8 -> 0
+          - 1.2 -> 100
+      - clamp:
+          min_value: 0
+          max_value: 100

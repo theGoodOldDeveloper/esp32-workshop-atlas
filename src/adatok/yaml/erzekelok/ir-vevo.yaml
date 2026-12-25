@@ -1,0 +1,8 @@
+remote_receiver:
+  pin:
+    number: GPIO26
+    inverted: true
+    mode:
+      input: true
+      pullup: true
+  dump: all

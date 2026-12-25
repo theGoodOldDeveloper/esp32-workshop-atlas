@@ -1,0 +1,15 @@
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+sensor:
+  - platform: ina219
+    address: 0x40
+    shunt_resistance: 0.1 ohm
+    max_voltage: 26.0V
+    max_current: 3.2A
+    current:
+      name: "Áram"
+    power:
+      name: "Teljesítmény"
+    bus_voltage:
+      name: "Feszültség"

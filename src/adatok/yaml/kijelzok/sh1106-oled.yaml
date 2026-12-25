@@ -1,0 +1,9 @@
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+display:
+  - platform: ssd1306_i2c
+    model: "SH1106 128x64"
+    address: 0x3C
+    lambda: |-
+      it.rectangle(0, 0, 128, 64);

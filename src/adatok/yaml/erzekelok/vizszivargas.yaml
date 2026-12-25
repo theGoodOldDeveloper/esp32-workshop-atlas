@@ -1,0 +1,10 @@
+binary_sensor:
+  - platform: gpio
+    pin:
+      number: GPIO26
+      mode:
+        input: true
+        pullup: true
+      inverted: true
+    name: "Vízszivárgás"
+    device_class: moisture

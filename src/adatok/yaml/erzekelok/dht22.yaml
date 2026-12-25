@@ -1,0 +1,9 @@
+sensor:
+  - platform: dht
+    pin: GPIO26
+    model: DHT22
+    temperature:
+      name: "Hőmérséklet"
+    humidity:
+      name: "Páratartalom"
+    update_interval: 60s

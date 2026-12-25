@@ -1,0 +1,6 @@
+uart:
+  rx_pin: GPIO16
+  baud_rate: 9600
+sensor:
+  - platform: a02yyuw
+    name: "Vízszint távolsága"

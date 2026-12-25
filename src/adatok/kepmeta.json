@@ -1,0 +1,1116 @@
+{
+ "kepek/panelek/esp32-devkit/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 1200,
+  "magassag": 628,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   1200
+  ]
+ },
+ "kepek/panelek/esp32-devkit/foto-v2.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 347,
+  "magassag": 692,
+  "szelessegek": [
+   320,
+   347
+  ]
+ },
+ "kepek/panelek/esp32-devkit/foto-v3.webp": {
+  "hatter": "#fefefe",
+  "kitolt": false,
+  "szelesseg": 370,
+  "magassag": 262,
+  "szelessegek": [
+   320,
+   370
+  ]
+ },
+ "kepek/panelek/esp32-s3-devkitc-1/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 248,
+  "magassag": 696,
+  "szelessegek": [
+   248
+  ]
+ },
+ "kepek/panelek/esp32-c3-supermini/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 730,
+  "magassag": 656,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   730
+  ]
+ },
+ "kepek/panelek/esp32-c3-supermini/foto-v2.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 290,
+  "magassag": 391,
+  "szelessegek": [
+   290
+  ]
+ },
+ "kepek/panelek/esp32-c6/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 306,
+  "magassag": 701,
+  "szelessegek": [
+   306
+  ]
+ },
+ "kepek/panelek/esp32-c6/foto-v2.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 414,
+  "magassag": 633,
+  "szelessegek": [
+   320,
+   414
+  ]
+ },
+ "kepek/panelek/d1-mini32/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 413,
+  "magassag": 480,
+  "szelessegek": [
+   320,
+   413
+  ]
+ },
+ "kepek/panelek/xiao-esp32c3/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 196,
+  "magassag": 247,
+  "szelessegek": [
+   196
+  ]
+ },
+ "kepek/panelek/m5stack-atom/foto.webp": {
+  "hatter": "#fefefe",
+  "kitolt": false,
+  "szelesseg": 609,
+  "magassag": 633,
+  "szelessegek": [
+   320,
+   480,
+   609
+  ]
+ },
+ "kepek/panelek/lolin-s2-mini/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 820,
+  "magassag": 1062,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   820
+  ]
+ },
+ "kepek/panelek/xiao-esp32s3/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 593,
+  "magassag": 476,
+  "szelessegek": [
+   320,
+   480,
+   593
+  ]
+ },
+ "kepek/panelek/xiao-esp32s3/foto-v2.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 538,
+  "magassag": 468,
+  "szelessegek": [
+   320,
+   480,
+   538
+  ]
+ },
+ "kepek/panelek/esp32-cam/foto.webp": {
+  "hatter": "#ecede8",
+  "kitolt": false,
+  "szelesseg": 764,
+  "magassag": 600,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   764
+  ]
+ },
+ "kepek/panelek/xiao-esp32c6/foto.webp": {
+  "hatter": "#f9fbfc",
+  "kitolt": false,
+  "szelesseg": 454,
+  "magassag": 393,
+  "szelessegek": [
+   320,
+   454
+  ]
+ },
+ "kepek/panelek/esp32-s3-supermini/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 382,
+  "magassag": 277,
+  "szelessegek": [
+   320,
+   382
+  ]
+ },
+ "kepek/panelek/esp32-s3-supermini/foto-v2.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 612,
+  "magassag": 518,
+  "szelessegek": [
+   320,
+   480,
+   612
+  ]
+ },
+ "kepek/panelek/olimex-esp32-poe-iso/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 520,
+  "magassag": 249,
+  "szelessegek": [
+   320,
+   480,
+   520
+  ]
+ },
+ "kepek/panelek/m5stack-atoms3/foto.webp": {
+  "hatter": "#fefefe",
+  "kitolt": false,
+  "szelesseg": 560,
+  "magassag": 626,
+  "szelessegek": [
+   320,
+   480,
+   560
+  ]
+ },
+ "kepek/panelek/wt32-eth01/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 748,
+  "magassag": 396,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   748
+  ]
+ },
+ "kepek/kijelzok/esp32-s3-box-3/foto.webp": {
+  "hatter": "#353535",
+  "kitolt": true,
+  "szelesseg": 970,
+  "magassag": 728,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   970
+  ]
+ },
+ "kepek/kijelzok/guition-4848s040/foto.webp": {
+  "hatter": "#adb2b1",
+  "kitolt": true,
+  "szelesseg": 800,
+  "magassag": 600,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   800
+  ]
+ },
+ "kepek/kijelzok/cyd-2432s028/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 639,
+  "magassag": 588,
+  "szelessegek": [
+   320,
+   480,
+   639
+  ]
+ },
+ "kepek/kijelzok/cyd-3248s035/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 591,
+  "magassag": 303,
+  "szelessegek": [
+   320,
+   480,
+   591
+  ]
+ },
+ "kepek/kijelzok/guition-jc3248w535/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 515,
+  "magassag": 341,
+  "szelessegek": [
+   320,
+   480,
+   515
+  ]
+ },
+ "kepek/kijelzok/wt32-sc01-plus/foto.webp": {
+  "hatter": "#fefefe",
+  "kitolt": false,
+  "szelesseg": 948,
+  "magassag": 711,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   948
+  ]
+ },
+ "kepek/kijelzok/sunton-8048s043/foto.webp": {
+  "hatter": "#f1f5f7",
+  "kitolt": false,
+  "szelesseg": 388,
+  "magassag": 240,
+  "szelessegek": [
+   320,
+   388
+  ]
+ },
+ "kepek/kijelzok/waveshare-s3-touch-lcd-7/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 1200,
+  "magassag": 695,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   1200
+  ]
+ },
+ "kepek/kijelzok/waveshare-p4-touch-lcd-34c/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 1000,
+  "magassag": 1000,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   1000
+  ]
+ },
+ "kepek/kijelzok/esp32-p4-function-ev/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 1200,
+  "magassag": 992,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   1200
+  ]
+ },
+ "kepek/kijelzok/m5stack-dial/foto.webp": {
+  "hatter": "#bec5af",
+  "kitolt": true,
+  "szelesseg": 1200,
+  "magassag": 1200,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   1200
+  ]
+ },
+ "kepek/kijelzok/nextion/foto.webp": {
+  "hatter": "#f6f9fb",
+  "kitolt": false,
+  "szelesseg": 1200,
+  "magassag": 749,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   1200
+  ]
+ },
+ "kepek/kijelzok/lilygo-t-display-s3/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 700,
+  "magassag": 919,
+  "szelessegek": [
+   320,
+   480,
+   700
+  ]
+ },
+ "kepek/kijelzok/ttgo-t-display/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 513,
+  "magassag": 321,
+  "szelessegek": [
+   320,
+   480,
+   513
+  ]
+ },
+ "kepek/kijelzok/ssd1306-oled/foto.webp": {
+  "hatter": "#e3e3e1",
+  "kitolt": true,
+  "szelesseg": 1200,
+  "magassag": 675,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   1200
+  ]
+ },
+ "kepek/kijelzok/sh1106-oled/foto.webp": {
+  "hatter": "#696969",
+  "kitolt": true,
+  "szelesseg": 970,
+  "magassag": 728,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   970
+  ]
+ },
+ "kepek/kijelzok/st7789-tft/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 953,
+  "magassag": 806,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   953
+  ]
+ },
+ "kepek/kijelzok/ili9341-tft/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 777,
+  "magassag": 698,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   777
+  ]
+ },
+ "kepek/kijelzok/gc9a01-kerek/foto.webp": {
+  "hatter": "#fefefe",
+  "kitolt": false,
+  "szelesseg": 901,
+  "magassag": 910,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   901
+  ]
+ },
+ "kepek/kijelzok/lcd-1602-2004/foto.webp": {
+  "hatter": "#fffefa",
+  "kitolt": false,
+  "szelesseg": 1200,
+  "magassag": 624,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   1200
+  ]
+ },
+ "kepek/kijelzok/tm1637/foto.webp": {
+  "hatter": "#fefdfe",
+  "kitolt": false,
+  "szelesseg": 440,
+  "magassag": 326,
+  "szelessegek": [
+   320,
+   440
+  ]
+ },
+ "kepek/kijelzok/max7219-matrix/foto.webp": {
+  "hatter": "#e2e2e0",
+  "kitolt": true,
+  "szelesseg": 1200,
+  "magassag": 675,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   1200
+  ]
+ },
+ "kepek/kijelzok/reterminal-e1001/foto.webp": {
+  "hatter": "#ececed",
+  "kitolt": false,
+  "szelesseg": 931,
+  "magassag": 636,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   931
+  ]
+ },
+ "kepek/kijelzok/reterminal-e1002/foto.webp": {
+  "hatter": "#ececed",
+  "kitolt": false,
+  "szelesseg": 943,
+  "magassag": 646,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   943
+  ]
+ },
+ "kepek/kijelzok/crowpanel-epaper-42/foto.webp": {
+  "hatter": "#bdc4b5",
+  "kitolt": true,
+  "szelesseg": 900,
+  "magassag": 829,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   900
+  ]
+ },
+ "kepek/kijelzok/lilygo-t5-47/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 794,
+  "magassag": 440,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   794
+  ]
+ },
+ "kepek/kijelzok/waveshare-epaper-29/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 1200,
+  "magassag": 697,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   1200
+  ]
+ },
+ "kepek/kijelzok/waveshare-epaper-42/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 1009,
+  "magassag": 768,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   1009
+  ]
+ },
+ "kepek/kijelzok/waveshare-epaper-75/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 1200,
+  "magassag": 823,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   1200
+  ]
+ },
+ "kepek/kijelzok/waveshare-epaper-driver/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 1120,
+  "magassag": 905,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   1120
+  ]
+ },
+ "kepek/esp8266/nodemcu-esp8266/foto.webp": {
+  "hatter": "#a1a1a5",
+  "kitolt": true,
+  "szelesseg": 1200,
+  "magassag": 800,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   1200
+  ]
+ },
+ "kepek/esp8266/d1-mini-esp8266/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 1187,
+  "magassag": 1520,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   1187
+  ]
+ },
+ "kepek/esp8266/esp-01s/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 574,
+  "magassag": 550,
+  "szelessegek": [
+   320,
+   480,
+   574
+  ]
+ },
+ "kepek/erzekelok/dht22/foto.webp": {
+  "hatter": "#e4e2de",
+  "kitolt": true,
+  "szelesseg": 1200,
+  "magassag": 675,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   1200
+  ]
+ },
+ "kepek/erzekelok/sht40/foto.webp": {
+  "hatter": "#555555",
+  "kitolt": true,
+  "szelesseg": 663,
+  "magassag": 476,
+  "szelessegek": [
+   320,
+   480,
+   663
+  ]
+ },
+ "kepek/erzekelok/sht31/foto.webp": {
+  "hatter": "#ececec",
+  "kitolt": false,
+  "szelesseg": 264,
+  "magassag": 210,
+  "szelessegek": [
+   264
+  ]
+ },
+ "kepek/erzekelok/aht20/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 553,
+  "magassag": 380,
+  "szelessegek": [
+   320,
+   480,
+   553
+  ]
+ },
+ "kepek/erzekelok/bme280/foto.webp": {
+  "hatter": "#e6e7e9",
+  "kitolt": true,
+  "szelesseg": 1200,
+  "magassag": 675,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   1200
+  ]
+ },
+ "kepek/erzekelok/bmp280/foto.webp": {
+  "hatter": "#e6eaed",
+  "kitolt": true,
+  "szelesseg": 1196,
+  "magassag": 673,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   1196
+  ]
+ },
+ "kepek/erzekelok/ds18b20/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 454,
+  "magassag": 345,
+  "szelessegek": [
+   320,
+   454
+  ]
+ },
+ "kepek/erzekelok/bme680/foto.webp": {
+  "hatter": "#dbdddc",
+  "kitolt": true,
+  "szelesseg": 1200,
+  "magassag": 675,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   1200
+  ]
+ },
+ "kepek/erzekelok/scd41/foto.webp": {
+  "hatter": "#a7a7a7",
+  "kitolt": true,
+  "szelesseg": 970,
+  "magassag": 728,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   970
+  ]
+ },
+ "kepek/erzekelok/mh-z19/foto.webp": {
+  "hatter": "#ecece9",
+  "kitolt": true,
+  "szelesseg": 1200,
+  "magassag": 675,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   1200
+  ]
+ },
+ "kepek/erzekelok/sgp40/foto.webp": {
+  "hatter": "#9d9d9d",
+  "kitolt": true,
+  "szelesseg": 970,
+  "magassag": 728,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   970
+  ]
+ },
+ "kepek/erzekelok/pms5003/foto.webp": {
+  "hatter": "#525253",
+  "kitolt": true,
+  "szelesseg": 659,
+  "magassag": 559,
+  "szelessegek": [
+   320,
+   480,
+   659
+  ]
+ },
+ "kepek/erzekelok/ens160/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 567,
+  "magassag": 447,
+  "szelessegek": [
+   320,
+   480,
+   567
+  ]
+ },
+ "kepek/erzekelok/hc-sr501/foto.webp": {
+  "hatter": "#656565",
+  "kitolt": true,
+  "szelesseg": 970,
+  "magassag": 728,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   970
+  ]
+ },
+ "kepek/erzekelok/am312/foto.webp": {
+  "hatter": "#515151",
+  "kitolt": true,
+  "szelesseg": 970,
+  "magassag": 728,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   970
+  ]
+ },
+ "kepek/erzekelok/ld2410/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 422,
+  "magassag": 319,
+  "szelessegek": [
+   320,
+   422
+  ]
+ },
+ "kepek/erzekelok/ld2450/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 634,
+  "magassag": 587,
+  "szelessegek": [
+   320,
+   480,
+   634
+  ]
+ },
+ "kepek/erzekelok/ld2420/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 597,
+  "magassag": 532,
+  "szelessegek": [
+   320,
+   480,
+   597
+  ]
+ },
+ "kepek/erzekelok/rcwl-0516/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 271,
+  "magassag": 292,
+  "szelessegek": [
+   271
+  ]
+ },
+ "kepek/erzekelok/hc-sr04/foto.webp": {
+  "hatter": "#d8e0e6",
+  "kitolt": true,
+  "szelesseg": 1200,
+  "magassag": 693,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   1200
+  ]
+ },
+ "kepek/erzekelok/jsn-sr04t/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 399,
+  "magassag": 512,
+  "szelessegek": [
+   320,
+   399
+  ]
+ },
+ "kepek/erzekelok/a02yyuw/foto.webp": {
+  "hatter": "#545450",
+  "kitolt": true,
+  "szelesseg": 600,
+  "magassag": 600,
+  "szelessegek": [
+   320,
+   480,
+   600
+  ]
+ },
+ "kepek/erzekelok/vl53l0x/foto.webp": {
+  "hatter": "#dfe2e5",
+  "kitolt": true,
+  "szelesseg": 1200,
+  "magassag": 913,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   1200
+  ]
+ },
+ "kepek/erzekelok/vl53l1x/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 599,
+  "magassag": 435,
+  "szelessegek": [
+   320,
+   480,
+   599
+  ]
+ },
+ "kepek/erzekelok/bh1750/foto.webp": {
+  "hatter": "#d5d7d6",
+  "kitolt": true,
+  "szelesseg": 1200,
+  "magassag": 675,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   1200
+  ]
+ },
+ "kepek/erzekelok/veml7700/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 176,
+  "magassag": 172,
+  "szelessegek": [
+   176
+  ]
+ },
+ "kepek/erzekelok/talajnedvesseg/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 906,
+  "magassag": 773,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   906
+  ]
+ },
+ "kepek/erzekelok/vizszivargas/foto.webp": {
+  "hatter": "#3b3b3b",
+  "kitolt": true,
+  "szelesseg": 970,
+  "magassag": 728,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   970
+  ]
+ },
+ "kepek/erzekelok/yf-s201/foto.webp": {
+  "hatter": "#5f6261",
+  "kitolt": true,
+  "szelesseg": 970,
+  "magassag": 728,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   970
+  ]
+ },
+ "kepek/erzekelok/hx711/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 566,
+  "magassag": 391,
+  "szelessegek": [
+   320,
+   480,
+   566
+  ]
+ },
+ "kepek/erzekelok/ina219/foto.webp": {
+  "hatter": "#d9dbdf",
+  "kitolt": true,
+  "szelesseg": 1200,
+  "magassag": 675,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   1200
+  ]
+ },
+ "kepek/erzekelok/pzem-004t/foto.webp": {
+  "hatter": "#4e774d",
+  "kitolt": true,
+  "szelesseg": 1200,
+  "magassag": 515,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   1200
+  ]
+ },
+ "kepek/erzekelok/sct-013/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 547,
+  "magassag": 429,
+  "szelessegek": [
+   320,
+   480,
+   547
+  ]
+ },
+ "kepek/erzekelok/reed/foto.webp": {
+  "hatter": "#404040",
+  "kitolt": true,
+  "szelesseg": 970,
+  "magassag": 728,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   970
+  ]
+ },
+ "kepek/erzekelok/mpu6050/foto.webp": {
+  "hatter": "#c3c9d1",
+  "kitolt": true,
+  "szelesseg": 1200,
+  "magassag": 736,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   1200
+  ]
+ },
+ "kepek/erzekelok/pn532/foto.webp": {
+  "hatter": "#e8e8eb",
+  "kitolt": true,
+  "szelesseg": 381,
+  "magassag": 381,
+  "szelessegek": [
+   320,
+   381
+  ]
+ },
+ "kepek/erzekelok/rc522/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 479,
+  "magassag": 307,
+  "szelessegek": [
+   320,
+   479
+  ]
+ },
+ "kepek/erzekelok/ir-vevo/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 592,
+  "magassag": 591,
+  "szelessegek": [
+   320,
+   480,
+   592
+  ]
+ },
+ "kepek/erzekelok/ky-040/foto.webp": {
+  "hatter": "#eef0f4",
+  "kitolt": false,
+  "szelesseg": 218,
+  "magassag": 231,
+  "szelessegek": [
+   218
+  ]
+ },
+ "kepek/erzekelok/rele-modul/foto.webp": {
+  "hatter": "#ffffff",
+  "kitolt": false,
+  "szelesseg": 493,
+  "magassag": 458,
+  "szelessegek": [
+   320,
+   480,
+   493
+  ]
+ },
+ "kepek/erzekelok/ws2812b/foto.webp": {
+  "hatter": "#383938",
+  "kitolt": true,
+  "szelesseg": 970,
+  "magassag": 728,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   970
+  ]
+ },
+ "kepek/erzekelok/ads1115/foto.webp": {
+  "hatter": "#dcdedd",
+  "kitolt": true,
+  "szelesseg": 1200,
+  "magassag": 675,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   1200
+  ]
+ },
+ "kepek/erzekelok/max98357a/foto.webp": {
+  "hatter": "#939393",
+  "kitolt": true,
+  "szelesseg": 970,
+  "magassag": 728,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   970
+  ]
+ },
+ "kepek/panelek/m5stack-atom/foto-echo.webp": {
+  "hatter": "#fefefe",
+  "kitolt": false,
+  "szelesseg": 1143,
+  "magassag": 1147,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   1143
+  ]
+ },
+ "kepek/erzekelok/hx711/foto-merocella.webp": {
+  "hatter": "#2b2b2b",
+  "kitolt": true,
+  "szelesseg": 970,
+  "magassag": 728,
+  "szelessegek": [
+   320,
+   480,
+   720,
+   970
+  ]
+ }
+}

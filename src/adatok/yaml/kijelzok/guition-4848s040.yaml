@@ -1,0 +1,37 @@
+psram:
+  mode: octal
+  speed: 80MHz
+spi:
+  clk_pin: GPIO48
+  mosi_pin: GPIO47
+i2c:
+  sda: GPIO19
+  scl:
+    number: GPIO45
+    ignore_strapping_warning: true
+display:
+  - platform: mipi_rgb
+    model: GUITION-4848S040
+    id: kijelzo
+    auto_clear_enabled: false
+    update_interval: never
+touchscreen:
+  - platform: gt911
+    id: erinto
+    display: kijelzo
+output:
+  - platform: ledc
+    pin: GPIO38
+    id: hatterfeny
+light:
+  - platform: monochromatic
+    output: hatterfeny
+    name: Háttérfény
+    restore_mode: ALWAYS_ON
+lvgl:
+  displays: kijelzo
+  touchscreens: erinto
+  widgets:
+    - label:
+        align: CENTER
+        text: "Szia, HA!"

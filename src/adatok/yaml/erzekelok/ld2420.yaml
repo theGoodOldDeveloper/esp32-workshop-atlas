@@ -1,0 +1,13 @@
+uart:
+  rx_pin: GPIO16
+  tx_pin: GPIO17
+  baud_rate: 115200
+ld2420:
+binary_sensor:
+  - platform: ld2420
+    has_target:
+      name: "Jelenlét"
+sensor:
+  - platform: ld2420
+    moving_distance:
+      name: "Távolság"

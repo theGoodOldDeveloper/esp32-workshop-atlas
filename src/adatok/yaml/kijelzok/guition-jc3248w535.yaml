@@ -1,0 +1,28 @@
+psram:
+  mode: octal
+  speed: 80MHz
+spi:
+  type: quad
+  clk_pin: GPIO47
+  data_pins: [GPIO21, GPIO48, GPIO40, GPIO39]
+i2c:
+  sda: GPIO4
+  scl: GPIO8
+display:
+  - platform: mipi_spi
+    model: JC3248W535
+    id: kijelzo
+    show_test_card: true
+touchscreen:
+  - platform: axs15231
+    id: erinto
+    display: kijelzo
+output:
+  - platform: ledc
+    pin: GPIO1
+    id: hatterfeny
+light:
+  - platform: monochromatic
+    output: hatterfeny
+    name: Háttérfény
+    restore_mode: ALWAYS_ON

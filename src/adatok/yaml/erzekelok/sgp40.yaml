@@ -1,0 +1,7 @@
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+sensor:
+  - platform: sgp4x
+    voc_index:
+      name: "VOC index"

@@ -1,0 +1,7 @@
+one_wire:
+  - platform: gpio
+    pin: GPIO26
+sensor:
+  - platform: dallas_temp
+    name: "Hőmérséklet"
+    update_interval: 60s

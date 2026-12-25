@@ -1,0 +1,9 @@
+i2s_audio:
+  i2s_lrclk_pin: GPIO27
+  i2s_bclk_pin: GPIO26
+microphone:
+  - platform: i2s_audio
+    adc_type: external
+    i2s_din_pin: GPIO25
+    id: mikrofon
+    channel: left

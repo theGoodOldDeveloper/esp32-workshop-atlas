@@ -1,0 +1,21 @@
+spi:
+  clk_pin: GPIO18
+  mosi_pin: GPIO23
+display:
+  - platform: mipi_spi
+    model: ILI9341
+    cs_pin:
+      number: GPIO5
+      ignore_strapping_warning: true
+    dc_pin: GPIO27
+    reset_pin: GPIO26
+    show_test_card: true
+output:
+  - platform: ledc
+    pin: GPIO25
+    id: hatterfeny
+light:
+  - platform: monochromatic
+    output: hatterfeny
+    name: Háttérfény
+    restore_mode: ALWAYS_ON

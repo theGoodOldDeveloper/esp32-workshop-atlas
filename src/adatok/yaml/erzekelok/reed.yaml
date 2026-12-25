@@ -1,0 +1,11 @@
+binary_sensor:
+  - platform: gpio
+    pin:
+      number: GPIO26
+      mode:
+        input: true
+        pullup: true
+    name: "Ajtó"
+    device_class: door
+    filters:
+      - delayed_on_off: 50ms

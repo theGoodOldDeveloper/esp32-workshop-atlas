@@ -1,0 +1,11 @@
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+ads1115:
+  - address: 0x48
+sensor:
+  - platform: ads1115
+    multiplexer: A0_GND
+    gain: 4.096
+    name: "Feszültség A0"
+    update_interval: 30s

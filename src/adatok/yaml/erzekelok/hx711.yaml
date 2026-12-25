@@ -1,0 +1,7 @@
+sensor:
+  - platform: hx711
+    name: "Súly nyers"
+    dout_pin: GPIO26
+    clk_pin: GPIO27
+    gain: 128
+    update_interval: 30s

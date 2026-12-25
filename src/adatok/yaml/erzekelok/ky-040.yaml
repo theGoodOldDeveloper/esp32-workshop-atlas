@@ -1,0 +1,14 @@
+sensor:
+  - platform: rotary_encoder
+    name: "Tekerő"
+    pin_a: GPIO26
+    pin_b: GPIO27
+binary_sensor:
+  - platform: gpio
+    pin:
+      number: GPIO25
+      inverted: true
+      mode:
+        input: true
+        pullup: true
+    name: "Tekerő gomb"

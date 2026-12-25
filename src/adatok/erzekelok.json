@@ -1,0 +1,5894 @@
+{
+ "kategoriak": {
+  "klima": "Hőmérséklet, pára, légnyomás",
+  "levego": "Levegőminőség",
+  "jelenlet": "Mozgás és jelenlét",
+  "tavolsag": "Távolság és szint",
+  "feny": "Fény",
+  "viz": "Víz, kert, súly",
+  "energia": "Áram és energia",
+  "nyitas": "Nyitás és mozgás",
+  "azonositas": "Azonosítás és kezelés",
+  "kiegeszito": "Kiegészítők"
+ },
+ "eszkozok": [
+  {
+   "id": "dht22",
+   "nev": "DHT22 (AM2302)",
+   "alcim": "Mindenhol kapható, de már van jobb.",
+   "meret": "15,1 × 25,1 × 7,7 mm (érzékelő)",
+   "meret_forras": "adatlap",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "egy adatláb"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "3,3–5 V"
+    },
+    {
+     "nev": "Hőmérséklet",
+     "ertek": "−40…80 °C, ±0,5 °C"
+    },
+    {
+     "nev": "Páratartalom",
+     "ertek": "0–100%, ±2–5%"
+    },
+    {
+     "nev": "Leggyorsabb mérés",
+     "ertek": "2 másodpercenként"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "dht"
+    }
+   ],
+   "mire_jo": [
+    "Meglévő érzékelő felhasználása",
+    "Pince, garázs, ahol a fél fok nem számít"
+   ],
+   "hogyan": [
+    "Csupasz (4 lábú) érzékelőnél 4,7–10 kΩ felhúzó kell az adatláb és a 3,3 V közé; modulon már rajta van."
+   ],
+   "tippek": [
+    "Új vásárlásnál az SHT40 hasonló árért sokkal pontosabb.",
+    "A kék DHT11 csak ±2 °C-ot és egész fokokat tud: hagyd ki."
+   ],
+   "figyelj": [
+    "Pár év után elmászik a páratartalom.",
+    "Hosszú kábelen (3–5 m fölött) kimaradozik."
+   ],
+   "labak": [
+    {
+     "nev": "+",
+     "hova": "3,3 V",
+     "szerep": "3V3",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "OUT",
+     "hova": "szabad digitális 1",
+     "szerep": "d1",
+     "gpio_devkit": 26
+    },
+    {
+     "nev": "−",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    }
+   ],
+   "abra": "abrak/erzekelok/dht22.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/erzekelok/dht22/foto.webp",
+     "felirat": "DHT22 (AM2302)",
+     "forras_url": "https://esphome.io/components/sensor/dht/",
+     "jogtulajdonos": "ESPHome dokumentáció",
+     "licenc": "CC BY-NC-SA 4.0",
+     "szelesseg": 1600,
+     "magassag": 900
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/erzekelok/dht22.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/erzekelok/dht22.md",
+   "forrasok": [
+    "https://esphome.io/components/sensor/dht/"
+   ],
+   "kategoria": "klima",
+   "kiemelt": false,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "esp32-cam",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "esp32-s3-box-3",
+    "cyd-2432s028",
+    "cyd-3248s035",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "sunton-8048s043",
+    "waveshare-s3-touch-lcd-7",
+    "waveshare-p4-touch-lcd-34c",
+    "esp32-p4-function-ev",
+    "m5stack-dial",
+    "lilygo-t-display-s3",
+    "ttgo-t-display",
+    "reterminal-e1001",
+    "reterminal-e1002",
+    "crowpanel-epaper-42",
+    "waveshare-epaper-driver",
+    "nodemcu-esp8266",
+    "d1-mini-esp8266",
+    "esp-01s"
+   ],
+   "nem_jo_panelek": {
+    "lilygo-t5-47": "nincs szabad digitális 1 láb"
+   }
+  },
+  {
+   "id": "sht40",
+   "nev": "SHT40 / SHT41 / SHT45",
+   "alcim": "A legjobb általános választás szobahőmérséklethez.",
+   "meret": "25,4 × 17,8 mm (Adafruit), olcsó modul kb. 13 × 11 mm",
+   "meret_forras": "tájékoztató",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "I²C (0x44)"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "3,3 V"
+    },
+    {
+     "nev": "Hőmérséklet",
+     "ertek": "−40…125 °C, ±0,2 °C (SHT45: ±0,1 °C)"
+    },
+    {
+     "nev": "Páratartalom",
+     "ertek": "0–100%, ±1,8% (SHT45: ±1%)"
+    },
+    {
+     "nev": "Fűtőszál",
+     "ertek": "van, páralecsapódás ellen"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "sht4x"
+    }
+   ],
+   "mire_jo": [
+    "Szobahőmérő és páramérő",
+    "Fürdőszobai ventilátor vezérlése",
+    "Filamentszárító doboz"
+   ],
+   "hogyan": [
+    "Bármelyik I²C lábpárra köthető, más I²C érzékelőkkel együtt."
+   ],
+   "tippek": [
+    "Ha egyetlen hőmérőfajtát veszel, ez legyen az."
+   ],
+   "figyelj": [
+    "A legtöbb modul címe fixen 0x44: egy buszra csak egy fér, kettőhöz TCA9548A kell.",
+    "Az ESP32 melege felfelé száll: az érzékelő kerüljön alá vagy külön dobozba."
+   ],
+   "labak": [
+    {
+     "nev": "VCC",
+     "hova": "3,3 V",
+     "szerep": "3V3",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "SCL",
+     "hova": "I²C SCL",
+     "szerep": "scl",
+     "gpio_devkit": 22
+    },
+    {
+     "nev": "SDA",
+     "hova": "I²C SDA",
+     "szerep": "sda",
+     "gpio_devkit": 21
+    }
+   ],
+   "abra": "abrak/erzekelok/sht40.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/erzekelok/sht40/foto.webp",
+     "felirat": "SHT40 / SHT41 / SHT45",
+     "forras_url": "https://esphome.io/components/sensor/sht4x/",
+     "jogtulajdonos": "ESPHome dokumentáció",
+     "licenc": "CC BY-NC-SA 4.0",
+     "szelesseg": 663,
+     "magassag": 476
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/erzekelok/sht40.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/erzekelok/sht40.md",
+   "forrasok": [
+    "https://esphome.io/components/sensor/sht4x/"
+   ],
+   "kategoria": "klima",
+   "kiemelt": true,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "esp32-cam",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "esp32-s3-box-3",
+    "cyd-2432s028",
+    "cyd-3248s035",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "sunton-8048s043",
+    "waveshare-s3-touch-lcd-7",
+    "waveshare-p4-touch-lcd-34c",
+    "esp32-p4-function-ev",
+    "m5stack-dial",
+    "lilygo-t-display-s3",
+    "ttgo-t-display",
+    "reterminal-e1001",
+    "reterminal-e1002",
+    "crowpanel-epaper-42",
+    "lilygo-t5-47",
+    "waveshare-epaper-driver",
+    "nodemcu-esp8266",
+    "d1-mini-esp8266",
+    "esp-01s"
+   ],
+   "nem_jo_panelek": {}
+  },
+  {
+   "id": "sht31",
+   "nev": "SHT30 / SHT31 / SHT35",
+   "alcim": "Bevált, pontos érzékelő, kültéri házban is kapható.",
+   "meret": "kb. 13 × 11 mm",
+   "meret_forras": "tipikus klón",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "I²C (0x44 vagy 0x45)"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "2,4–5,5 V"
+    },
+    {
+     "nev": "Hőmérséklet",
+     "ertek": "−40…125 °C, ±0,2 °C"
+    },
+    {
+     "nev": "Páratartalom",
+     "ertek": "0–100%, ±2%"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "sht3xd"
+    }
+   ],
+   "mire_jo": [
+    "Kültéri vagy pinceklíma, szinterelt fém házas szondával"
+   ],
+   "hogyan": [
+    "Az AD lábbal a cím 0x45-re állítható, így kettő is elfér egy buszon."
+   ],
+   "tippek": [
+    "Kültérre a fém szűrős, kábeles változatot vedd."
+   ],
+   "figyelj": [
+    "Hosszú kábelhez csökkentsd az I²C sebességét (frequency: 50kHz)."
+   ],
+   "labak": [
+    {
+     "nev": "VIN",
+     "hova": "3,3 V",
+     "szerep": "3V3",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "SCL",
+     "hova": "I²C SCL",
+     "szerep": "scl",
+     "gpio_devkit": 22
+    },
+    {
+     "nev": "SDA",
+     "hova": "I²C SDA",
+     "szerep": "sda",
+     "gpio_devkit": 21
+    }
+   ],
+   "abra": "abrak/erzekelok/sht31.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/erzekelok/sht31/foto.webp",
+     "felirat": "SHT30 / SHT31 / SHT35",
+     "forras_url": "https://esphome.io/components/sensor/sht3xd/",
+     "jogtulajdonos": "ESPHome dokumentáció",
+     "licenc": "CC BY-NC-SA 4.0",
+     "szelesseg": 300,
+     "magassag": 240
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/erzekelok/sht31.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/erzekelok/sht31.md",
+   "forrasok": [
+    "https://esphome.io/components/sensor/sht3xd/"
+   ],
+   "kategoria": "klima",
+   "kiemelt": false,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "esp32-cam",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "esp32-s3-box-3",
+    "cyd-2432s028",
+    "cyd-3248s035",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "sunton-8048s043",
+    "waveshare-s3-touch-lcd-7",
+    "waveshare-p4-touch-lcd-34c",
+    "esp32-p4-function-ev",
+    "m5stack-dial",
+    "lilygo-t-display-s3",
+    "ttgo-t-display",
+    "reterminal-e1001",
+    "reterminal-e1002",
+    "crowpanel-epaper-42",
+    "lilygo-t5-47",
+    "waveshare-epaper-driver",
+    "nodemcu-esp8266",
+    "d1-mini-esp8266",
+    "esp-01s"
+   ],
+   "nem_jo_panelek": {}
+  },
+  {
+   "id": "aht20",
+   "nev": "AHT20 / AHT21",
+   "alcim": "Fillérekért elfogadható pontosság.",
+   "meret": "kb. 16 × 11 mm",
+   "meret_forras": "tipikus klón",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "I²C (0x38)"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "2–5,5 V"
+    },
+    {
+     "nev": "Hőmérséklet",
+     "ertek": "−40…85 °C, ±0,3 °C"
+    },
+    {
+     "nev": "Páratartalom",
+     "ertek": "0–100%, ±2%"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "aht10"
+    }
+   ],
+   "mire_jo": [
+    "Sok szoba olcsó mérése"
+   ],
+   "hogyan": [
+    "ESPHome-ban az aht10 platform kezeli, variant: AHT20 beállítással."
+   ],
+   "tippek": [
+    "BMP280-nal egybeépítve is kapható: az a légnyomást is méri."
+   ],
+   "figyelj": [
+    "A lábsorrend modulonként eltér, a feliratot nézd."
+   ],
+   "labak": [
+    {
+     "nev": "VIN",
+     "hova": "3,3 V",
+     "szerep": "3V3",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "SCL",
+     "hova": "I²C SCL",
+     "szerep": "scl",
+     "gpio_devkit": 22
+    },
+    {
+     "nev": "SDA",
+     "hova": "I²C SDA",
+     "szerep": "sda",
+     "gpio_devkit": 21
+    }
+   ],
+   "abra": "abrak/erzekelok/aht20.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/erzekelok/aht20/foto.webp",
+     "felirat": "AHT20 / AHT21",
+     "forras_url": "https://www.espboards.dev/sensors/aht20/",
+     "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 789,
+     "magassag": 789
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/erzekelok/aht20.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/erzekelok/aht20.md",
+   "forrasok": [
+    "https://esphome.io/components/sensor/aht10/"
+   ],
+   "kategoria": "klima",
+   "kiemelt": false,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "esp32-cam",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "esp32-s3-box-3",
+    "cyd-2432s028",
+    "cyd-3248s035",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "sunton-8048s043",
+    "waveshare-s3-touch-lcd-7",
+    "waveshare-p4-touch-lcd-34c",
+    "esp32-p4-function-ev",
+    "m5stack-dial",
+    "lilygo-t-display-s3",
+    "ttgo-t-display",
+    "reterminal-e1001",
+    "reterminal-e1002",
+    "crowpanel-epaper-42",
+    "lilygo-t5-47",
+    "waveshare-epaper-driver",
+    "nodemcu-esp8266",
+    "d1-mini-esp8266",
+    "esp-01s"
+   ],
+   "nem_jo_panelek": {}
+  },
+  {
+   "id": "bme280",
+   "nev": "BME280",
+   "alcim": "Hőmérséklet, pára és légnyomás egy modulon.",
+   "meret": "kb. 15 × 11 mm",
+   "meret_forras": "tipikus klón",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "I²C (0x76 vagy 0x77) vagy SPI"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "3,3 V"
+    },
+    {
+     "nev": "Hőmérséklet",
+     "ertek": "−40…85 °C, ±0,5–1 °C"
+    },
+    {
+     "nev": "Páratartalom",
+     "ertek": "0–100%, ±3%"
+    },
+    {
+     "nev": "Légnyomás",
+     "ertek": "300–1100 hPa, ±1 hPa"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "bme280_i2c"
+    }
+   ],
+   "mire_jo": [
+    "Időjárás-állomás",
+    "Légnyomástrend, időjárás-változás előrejelzése"
+   ],
+   "hogyan": [
+    "I²C-hez négy drót elég, a CSB és az SDO maradhat üresen.",
+    "Az olcsó modulokon a cím általában 0x76."
+   ],
+   "tippek": [
+    "Gyakori átverés: BME280 néven BMP280-at adnak, ami nem mér párát."
+   ],
+   "figyelj": [
+    "Hajlamos 1–2 fokkal többet mutatni az önmelegedés miatt: ritkíts a mérésen vagy adj hozzá offset szűrőt."
+   ],
+   "labak": [
+    {
+     "nev": "VCC",
+     "hova": "3,3 V",
+     "szerep": "3V3",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "SCL",
+     "hova": "I²C SCL",
+     "szerep": "scl",
+     "gpio_devkit": 22
+    },
+    {
+     "nev": "SDA",
+     "hova": "I²C SDA",
+     "szerep": "sda",
+     "gpio_devkit": 21
+    },
+    {
+     "nev": "CSB",
+     "hova": "szabadon marad",
+     "szerep": null,
+     "gpio_devkit": null
+    },
+    {
+     "nev": "SDO",
+     "hova": "szabadon marad",
+     "szerep": null,
+     "gpio_devkit": null
+    }
+   ],
+   "abra": "abrak/erzekelok/bme280.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/erzekelok/bme280/foto.webp",
+     "felirat": "BME280",
+     "forras_url": "https://esphome.io/components/sensor/bme280/",
+     "jogtulajdonos": "ESPHome dokumentáció",
+     "licenc": "CC BY-NC-SA 4.0",
+     "szelesseg": 1600,
+     "magassag": 900
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/erzekelok/bme280.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/erzekelok/bme280.md",
+   "forrasok": [
+    "https://esphome.io/components/sensor/bme280/"
+   ],
+   "kategoria": "klima",
+   "kiemelt": true,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "esp32-cam",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "esp32-s3-box-3",
+    "cyd-2432s028",
+    "cyd-3248s035",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "sunton-8048s043",
+    "waveshare-s3-touch-lcd-7",
+    "waveshare-p4-touch-lcd-34c",
+    "esp32-p4-function-ev",
+    "m5stack-dial",
+    "lilygo-t-display-s3",
+    "ttgo-t-display",
+    "reterminal-e1001",
+    "reterminal-e1002",
+    "crowpanel-epaper-42",
+    "lilygo-t5-47",
+    "waveshare-epaper-driver",
+    "nodemcu-esp8266",
+    "d1-mini-esp8266",
+    "esp-01s"
+   ],
+   "nem_jo_panelek": {}
+  },
+  {
+   "id": "bmp280",
+   "nev": "BMP280",
+   "alcim": "Csak légnyomás és hőmérséklet.",
+   "meret": "kb. 15 × 12 mm",
+   "meret_forras": "tipikus klón",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "I²C (0x76 vagy 0x77) vagy SPI"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "3,3 V"
+    },
+    {
+     "nev": "Hőmérséklet",
+     "ertek": "−40…85 °C, ±1 °C"
+    },
+    {
+     "nev": "Légnyomás",
+     "ertek": "300–1100 hPa, ±1 hPa"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "bmp280_i2c"
+    }
+   ],
+   "mire_jo": [
+    "Légnyomás mérése, ha a pára nem kell"
+   ],
+   "hogyan": [
+    "Bekötése ugyanaz, mint a BME280-é."
+   ],
+   "tippek": [
+    "Az AHT20 + BMP280 kombinált modul jobb vétel."
+   ],
+   "figyelj": [
+    "Páratartalmat nem mér, akármit ír a hirdetés."
+   ],
+   "labak": [
+    {
+     "nev": "VCC",
+     "hova": "3,3 V",
+     "szerep": "3V3",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "SCL",
+     "hova": "I²C SCL",
+     "szerep": "scl",
+     "gpio_devkit": 22
+    },
+    {
+     "nev": "SDA",
+     "hova": "I²C SDA",
+     "szerep": "sda",
+     "gpio_devkit": 21
+    },
+    {
+     "nev": "CSB",
+     "hova": "szabadon marad",
+     "szerep": null,
+     "gpio_devkit": null
+    },
+    {
+     "nev": "SDO",
+     "hova": "szabadon marad",
+     "szerep": null,
+     "gpio_devkit": null
+    }
+   ],
+   "abra": "abrak/erzekelok/bmp280.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/erzekelok/bmp280/foto.webp",
+     "felirat": "BMP280",
+     "forras_url": "https://esphome.io/components/sensor/bmp280/",
+     "jogtulajdonos": "ESPHome dokumentáció",
+     "licenc": "CC BY-NC-SA 4.0",
+     "szelesseg": 1196,
+     "magassag": 673
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/erzekelok/bmp280.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/erzekelok/bmp280.md",
+   "forrasok": [
+    "https://esphome.io/components/sensor/bmp280/"
+   ],
+   "kategoria": "klima",
+   "kiemelt": false,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "esp32-cam",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "esp32-s3-box-3",
+    "cyd-2432s028",
+    "cyd-3248s035",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "sunton-8048s043",
+    "waveshare-s3-touch-lcd-7",
+    "waveshare-p4-touch-lcd-34c",
+    "esp32-p4-function-ev",
+    "m5stack-dial",
+    "lilygo-t-display-s3",
+    "ttgo-t-display",
+    "reterminal-e1001",
+    "reterminal-e1002",
+    "crowpanel-epaper-42",
+    "lilygo-t5-47",
+    "waveshare-epaper-driver",
+    "nodemcu-esp8266",
+    "d1-mini-esp8266",
+    "esp-01s"
+   ],
+   "nem_jo_panelek": {}
+  },
+  {
+   "id": "ds18b20",
+   "nev": "DS18B20 (vízálló szonda)",
+   "alcim": "Folyadékhoz, kültérre, hosszú kábelhez.",
+   "meret": "szonda: 6 × 30–50 mm, kábel 1–3 m",
+   "meret_forras": "tipikus klón",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "1-Wire"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "3,0–5,5 V"
+    },
+    {
+     "nev": "Hőmérséklet",
+     "ertek": "−55…125 °C, ±0,5 °C (−10…85 °C közt)"
+    },
+    {
+     "nev": "Felbontás",
+     "ertek": "9–12 bit"
+    },
+    {
+     "nev": "Egy lábon",
+     "ertek": "több szonda is lehet"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "dallas_temp"
+    }
+   ],
+   "mire_jo": [
+    "Puffertartály, fűtéscső, medence",
+    "Fagyasztó, akvárium",
+    "Talajhőmérséklet"
+   ],
+   "hogyan": [
+    "Kell egy 4,7 kΩ-os felhúzó az adatdrót és a 3,3 V közé.",
+    "Több szondánál a napló kiírja a címüket: az address mezőbe azt írd."
+   ],
+   "tippek": [
+    "Csőre hővezető pasztával és hőszigetelés alá tedd."
+   ],
+   "figyelj": [
+    "Sok a hamis chip, ezek nagy távolságban és szélső hőfokon tévednek.",
+    "A drótok színe eltérhet, bekötés előtt ellenőrizd."
+   ],
+   "labak": [
+    {
+     "nev": "piros (VDD)",
+     "hova": "3,3 V",
+     "szerep": "3V3",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "fekete (GND)",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "sárga (DQ)",
+     "hova": "szabad digitális 1",
+     "szerep": "d1",
+     "gpio_devkit": 26,
+     "kozbe": "4,7 kΩ felhúzóval"
+    }
+   ],
+   "abra": "abrak/erzekelok/ds18b20.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/erzekelok/ds18b20/foto.webp",
+     "felirat": "DS18B20 (vízálló szonda)",
+     "forras_url": "https://www.espboards.dev/sensors/ds18b20/",
+     "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 624,
+     "magassag": 624
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/erzekelok/ds18b20.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/erzekelok/ds18b20.md",
+   "forrasok": [
+    "https://esphome.io/components/sensor/dallas_temp/"
+   ],
+   "kell_hozza": "4,7 kΩ a DQ és a 3V3 közé",
+   "kategoria": "klima",
+   "kiemelt": true,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "esp32-cam",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "esp32-s3-box-3",
+    "cyd-2432s028",
+    "cyd-3248s035",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "sunton-8048s043",
+    "waveshare-s3-touch-lcd-7",
+    "waveshare-p4-touch-lcd-34c",
+    "esp32-p4-function-ev",
+    "m5stack-dial",
+    "lilygo-t-display-s3",
+    "ttgo-t-display",
+    "reterminal-e1001",
+    "reterminal-e1002",
+    "crowpanel-epaper-42",
+    "waveshare-epaper-driver",
+    "nodemcu-esp8266",
+    "d1-mini-esp8266",
+    "esp-01s"
+   ],
+   "nem_jo_panelek": {
+    "lilygo-t5-47": "nincs szabad digitális 1 láb; kell hozzá: 4,7 kΩ a DQ és a 3V3 közé"
+   }
+  },
+  {
+   "id": "bme680",
+   "nev": "BME680 / BME688",
+   "alcim": "Klíma és levegőminőség-becslés egy chipen.",
+   "meret": "kb. 20 × 16 mm",
+   "meret_forras": "tipikus klón",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "I²C (0x76 vagy 0x77) vagy SPI"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "3,3 V"
+    },
+    {
+     "nev": "Mér",
+     "ertek": "hőmérséklet, pára, légnyomás, gázellenállás"
+    },
+    {
+     "nev": "Levegőminőség",
+     "ertek": "becsült index, nem ppm"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "bme680"
+    }
+   ],
+   "mire_jo": [
+    "Konyhai vagy hobbiszobai szagok, oldószerek jelzése"
+   ],
+   "hogyan": [
+    "Az értelmes levegőminőség-indexhez a bme68x_bsec2 komponens kell."
+   ],
+   "tippek": [
+    "Napokig tart, mire beáll az alapszintje."
+   ],
+   "figyelj": [
+    "CO₂-t nem mér, az „eCO₂” csak számított érték.",
+    "A saját fűtése miatt a hőmérsékletet felfelé húzza."
+   ],
+   "labak": [
+    {
+     "nev": "VCC",
+     "hova": "3,3 V",
+     "szerep": "3V3",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "SCL",
+     "hova": "I²C SCL",
+     "szerep": "scl",
+     "gpio_devkit": 22
+    },
+    {
+     "nev": "SDA",
+     "hova": "I²C SDA",
+     "szerep": "sda",
+     "gpio_devkit": 21
+    },
+    {
+     "nev": "SDO",
+     "hova": "szabadon marad",
+     "szerep": null,
+     "gpio_devkit": null
+    },
+    {
+     "nev": "CS",
+     "hova": "szabadon marad",
+     "szerep": null,
+     "gpio_devkit": null
+    }
+   ],
+   "abra": "abrak/erzekelok/bme680.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/erzekelok/bme680/foto.webp",
+     "felirat": "BME680 / BME688",
+     "forras_url": "https://esphome.io/components/sensor/bme680/",
+     "jogtulajdonos": "ESPHome dokumentáció",
+     "licenc": "CC BY-NC-SA 4.0",
+     "szelesseg": 1600,
+     "magassag": 900
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/erzekelok/bme680.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/erzekelok/bme680.md",
+   "forrasok": [
+    "https://esphome.io/components/sensor/bme680/"
+   ],
+   "kategoria": "levego",
+   "kiemelt": false,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "esp32-cam",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "esp32-s3-box-3",
+    "cyd-2432s028",
+    "cyd-3248s035",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "sunton-8048s043",
+    "waveshare-s3-touch-lcd-7",
+    "waveshare-p4-touch-lcd-34c",
+    "esp32-p4-function-ev",
+    "m5stack-dial",
+    "lilygo-t-display-s3",
+    "ttgo-t-display",
+    "reterminal-e1001",
+    "reterminal-e1002",
+    "crowpanel-epaper-42",
+    "lilygo-t5-47",
+    "waveshare-epaper-driver",
+    "nodemcu-esp8266",
+    "d1-mini-esp8266",
+    "esp-01s"
+   ],
+   "nem_jo_panelek": {}
+  },
+  {
+   "id": "scd41",
+   "nev": "SCD40 / SCD41",
+   "alcim": "Valódi CO₂-mérés apró méretben.",
+   "meret": "25,5 × 22,8 × 7,7 mm",
+   "meret_forras": "Adafruit",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "I²C (0x62)"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "3,3–5 V, csúcsban kb. 200 mA"
+    },
+    {
+     "nev": "CO₂ (SCD41)",
+     "ertek": "400–5000 ppm, ±(40 ppm + 5%)"
+    },
+    {
+     "nev": "Emellett",
+     "ertek": "hőmérséklet és páratartalom"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "scd4x"
+    }
+   ],
+   "mire_jo": [
+    "Szellőztetés jelzése hálóban, irodában, tanteremben",
+    "Szellőztető vezérlése"
+   ],
+   "hogyan": [
+    "Tedd ülő fejmagasságba, ne ablak vagy ajtó mellé.",
+    "Kapcsold be az automatikus kalibrációt, és hetente legyen egy alapos szellőztetés."
+   ],
+   "tippek": [
+    "1000 ppm fölött szellőztess: jó kiinduló küszöb."
+   ],
+   "figyelj": [
+    "Állandóan zárt helyen az automatikus kalibráció félreviszi, ott kapcsold ki.",
+    "Gyenge 3,3 V-os tápon újraindul."
+   ],
+   "labak": [
+    {
+     "nev": "VCC",
+     "hova": "3,3 V",
+     "szerep": "3V3",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "SCL",
+     "hova": "I²C SCL",
+     "szerep": "scl",
+     "gpio_devkit": 22
+    },
+    {
+     "nev": "SDA",
+     "hova": "I²C SDA",
+     "szerep": "sda",
+     "gpio_devkit": 21
+    }
+   ],
+   "abra": "abrak/erzekelok/scd41.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/erzekelok/scd41/foto.webp",
+     "felirat": "SCD40 / SCD41",
+     "forras_url": "https://www.adafruit.com/product/5190",
+     "jogtulajdonos": "Adafruit",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 970,
+     "magassag": 728
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/erzekelok/scd41.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/erzekelok/scd41.md",
+   "forrasok": [
+    "https://esphome.io/components/sensor/scd4x/",
+    "https://www.adafruit.com/product/5190"
+   ],
+   "kategoria": "levego",
+   "kiemelt": true,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "esp32-cam",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "esp32-s3-box-3",
+    "cyd-2432s028",
+    "cyd-3248s035",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "sunton-8048s043",
+    "waveshare-s3-touch-lcd-7",
+    "waveshare-p4-touch-lcd-34c",
+    "esp32-p4-function-ev",
+    "m5stack-dial",
+    "lilygo-t-display-s3",
+    "ttgo-t-display",
+    "reterminal-e1001",
+    "reterminal-e1002",
+    "crowpanel-epaper-42",
+    "lilygo-t5-47",
+    "waveshare-epaper-driver",
+    "nodemcu-esp8266",
+    "d1-mini-esp8266",
+    "esp-01s"
+   ],
+   "nem_jo_panelek": {}
+  },
+  {
+   "id": "mh-z19",
+   "nev": "MH-Z19B / C",
+   "alcim": "Bevált, olcsóbb CO₂-mérő.",
+   "meret": "33 × 20 × 9 mm",
+   "meret_forras": "adatlap",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "UART (9600)"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "5 V, csúcsban 150 mA"
+    },
+    {
+     "nev": "CO₂",
+     "ertek": "400–5000 ppm, ±(50 ppm + 5%)"
+    },
+    {
+     "nev": "Bemelegedés",
+     "ertek": "kb. 3 perc"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "mhz19"
+    }
+   ],
+   "mire_jo": [
+    "Fix helyű szobai CO₂-mérő"
+   ],
+   "hogyan": [
+    "Tx és Rx keresztbe. A jele 3,3 V-os, közvetlenül köthető."
+   ],
+   "tippek": [
+    "Friss levegőn a mhz19.calibrate_zero művelettel kalibrálható."
+   ],
+   "figyelj": [
+    "Sok a hamisítvány: a zöld panelesek egy része rosszul mér.",
+    "Állandóan lakott térben kapcsold ki az automatikus alapszintet."
+   ],
+   "labak": [
+    {
+     "nev": "Vin",
+     "hova": "5 V",
+     "szerep": "5V",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "Tx",
+     "hova": "soros RX",
+     "szerep": "rx",
+     "gpio_devkit": 16
+    },
+    {
+     "nev": "Rx",
+     "hova": "soros TX",
+     "szerep": "tx",
+     "gpio_devkit": 17
+    }
+   ],
+   "abra": "abrak/erzekelok/mh-z19.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/erzekelok/mh-z19/foto.webp",
+     "felirat": "MH-Z19B / C",
+     "forras_url": "https://esphome.io/components/sensor/mhz19/",
+     "jogtulajdonos": "ESPHome dokumentáció",
+     "licenc": "CC BY-NC-SA 4.0",
+     "szelesseg": 1600,
+     "magassag": 900
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/erzekelok/mh-z19.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/erzekelok/mh-z19.md",
+   "forrasok": [
+    "https://esphome.io/components/sensor/mhz19/"
+   ],
+   "kategoria": "levego",
+   "kiemelt": false,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "esp32-cam",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "esp32-s3-box-3",
+    "cyd-2432s028",
+    "cyd-3248s035",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "sunton-8048s043",
+    "waveshare-s3-touch-lcd-7",
+    "waveshare-p4-touch-lcd-34c",
+    "esp32-p4-function-ev",
+    "m5stack-dial",
+    "lilygo-t-display-s3",
+    "ttgo-t-display",
+    "reterminal-e1001",
+    "reterminal-e1002",
+    "crowpanel-epaper-42",
+    "lilygo-t5-47",
+    "waveshare-epaper-driver",
+    "nodemcu-esp8266",
+    "d1-mini-esp8266"
+   ],
+   "nem_jo_panelek": {
+    "esp-01s": "a modulnak 5 V kell, az ESP-01S-en nincs ilyen láb"
+   }
+  },
+  {
+   "id": "sgp40",
+   "nev": "SGP40 / SGP41",
+   "alcim": "Illékony anyagok (VOC) relatív indexe.",
+   "meret": "25,4 × 17,8 mm",
+   "meret_forras": "tájékoztató",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "I²C (0x59)"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "3,3–5 V"
+    },
+    {
+     "nev": "VOC-index",
+     "ertek": "0–500, a 100 a szokásos szint"
+    },
+    {
+     "nev": "NOx-index",
+     "ertek": "csak az SGP41-nél"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "sgp4x"
+    }
+   ],
+   "mire_jo": [
+    "Festék, ragasztó, 3D-nyomtató gőzének jelzése"
+   ],
+   "hogyan": [
+    "Pontosabb, ha megkapja egy hőmérő és páramérő adatait (compensation)."
+   ],
+   "tippek": [
+    "Az index a saját megszokott levegődhöz viszonyít, ne ppm-ként kezeld."
+   ],
+   "figyelj": [
+    "Folyamatosan táplálni kell, elemes üzemre nem való."
+   ],
+   "labak": [
+    {
+     "nev": "VCC",
+     "hova": "3,3 V",
+     "szerep": "3V3",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "SCL",
+     "hova": "I²C SCL",
+     "szerep": "scl",
+     "gpio_devkit": 22
+    },
+    {
+     "nev": "SDA",
+     "hova": "I²C SDA",
+     "szerep": "sda",
+     "gpio_devkit": 21
+    }
+   ],
+   "abra": "abrak/erzekelok/sgp40.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/erzekelok/sgp40/foto.webp",
+     "felirat": "SGP40 / SGP41",
+     "forras_url": "https://www.adafruit.com/product/4829",
+     "jogtulajdonos": "Adafruit",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 970,
+     "magassag": 728
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/erzekelok/sgp40.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/erzekelok/sgp40.md",
+   "forrasok": [
+    "https://esphome.io/components/sensor/sgp4x/"
+   ],
+   "kategoria": "levego",
+   "kiemelt": false,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "esp32-cam",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "esp32-s3-box-3",
+    "cyd-2432s028",
+    "cyd-3248s035",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "sunton-8048s043",
+    "waveshare-s3-touch-lcd-7",
+    "waveshare-p4-touch-lcd-34c",
+    "esp32-p4-function-ev",
+    "m5stack-dial",
+    "lilygo-t-display-s3",
+    "ttgo-t-display",
+    "reterminal-e1001",
+    "reterminal-e1002",
+    "crowpanel-epaper-42",
+    "lilygo-t5-47",
+    "waveshare-epaper-driver",
+    "nodemcu-esp8266",
+    "d1-mini-esp8266",
+    "esp-01s"
+   ],
+   "nem_jo_panelek": {}
+  },
+  {
+   "id": "pms5003",
+   "nev": "PMS5003 / PMS7003",
+   "alcim": "Szálló por mérése ventilátoros érzékelővel.",
+   "meret": "50 × 38 × 21 mm",
+   "meret_forras": "adatlap",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "UART (9600)"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "5 V, kb. 100 mA"
+    },
+    {
+     "nev": "Mér",
+     "ertek": "PM1.0, PM2.5, PM10 (µg/m³)"
+    },
+    {
+     "nev": "Élettartam",
+     "ertek": "folyamatos üzemben kb. 3 év"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "pmsx003"
+    }
+   ],
+   "mire_jo": [
+    "Légtisztító vezérlése",
+    "Kültéri füst és szmog figyelése"
+   ],
+   "hogyan": [
+    "A TX jele 3,3 V-os, közvetlenül köthető.",
+    "A ventilátornyílást ne takard el."
+   ],
+   "tippek": [
+    "Mérj 5 percenként: az update_interval alatt a ventilátor is pihenhet, ha a tx_pin be van kötve."
+   ],
+   "figyelj": [
+    "Magas páratartalomnál (köd) túlmér.",
+    "A fotón a PMSA003I látszik, az I²C-s testvére."
+   ],
+   "labak": [
+    {
+     "nev": "VCC",
+     "hova": "5 V",
+     "szerep": "5V",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "SET",
+     "hova": "szabadon marad",
+     "szerep": null,
+     "gpio_devkit": null
+    },
+    {
+     "nev": "RX",
+     "hova": "soros TX",
+     "szerep": "tx",
+     "gpio_devkit": 17
+    },
+    {
+     "nev": "TX",
+     "hova": "soros RX",
+     "szerep": "rx",
+     "gpio_devkit": 16
+    }
+   ],
+   "abra": "abrak/erzekelok/pms5003.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/erzekelok/pms5003/foto.webp",
+     "felirat": "PMS5003 / PMS7003",
+     "forras_url": "https://esphome.io/components/sensor/pmsx003/",
+     "jogtulajdonos": "ESPHome dokumentáció",
+     "licenc": "CC BY-NC-SA 4.0",
+     "szelesseg": 659,
+     "magassag": 559
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/erzekelok/pms5003.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/erzekelok/pms5003.md",
+   "forrasok": [
+    "https://esphome.io/components/sensor/pmsx003/",
+    "https://www.adafruit.com/product/3686"
+   ],
+   "kategoria": "levego",
+   "kiemelt": false,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "esp32-cam",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "esp32-s3-box-3",
+    "cyd-2432s028",
+    "cyd-3248s035",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "sunton-8048s043",
+    "waveshare-s3-touch-lcd-7",
+    "waveshare-p4-touch-lcd-34c",
+    "esp32-p4-function-ev",
+    "m5stack-dial",
+    "lilygo-t-display-s3",
+    "ttgo-t-display",
+    "reterminal-e1001",
+    "reterminal-e1002",
+    "crowpanel-epaper-42",
+    "lilygo-t5-47",
+    "waveshare-epaper-driver",
+    "nodemcu-esp8266",
+    "d1-mini-esp8266"
+   ],
+   "nem_jo_panelek": {
+    "esp-01s": "a modulnak 5 V kell, az ESP-01S-en nincs ilyen láb"
+   }
+  },
+  {
+   "id": "ens160",
+   "nev": "ENS160 + AHT21",
+   "alcim": "Olcsó kombinált levegőminőség-panel.",
+   "meret": "kb. 25 × 18 mm",
+   "meret_forras": "tipikus klón",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "I²C (0x53 vagy 0x52, AHT21: 0x38)"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "3,3 V"
+    },
+    {
+     "nev": "Mér",
+     "ertek": "AQI (1–5), TVOC, számított eCO₂"
+    },
+    {
+     "nev": "Emellett",
+     "ertek": "hőmérséklet, pára (AHT21)"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "ens160_i2c"
+    }
+   ],
+   "mire_jo": [
+    "Tájékoztató levegőminőség olcsón"
+   ],
+   "hogyan": [
+    "Az AHT21 értékeit add meg kompenzációnak."
+   ],
+   "tippek": [
+    "Bekapcsolás után legalább egy órát melegedjen."
+   ],
+   "figyelj": [
+    "Az eCO₂ nem valódi CO₂-mérés, szellőztetést ne erre építs.",
+    "A két chip közel van egymáshoz, a hőmérő ezért felfelé téved."
+   ],
+   "labak": [
+    {
+     "nev": "VIN",
+     "hova": "3,3 V",
+     "szerep": "3V3",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "3V3",
+     "hova": "szabadon marad",
+     "szerep": null,
+     "gpio_devkit": null
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "SCL",
+     "hova": "I²C SCL",
+     "szerep": "scl",
+     "gpio_devkit": 22
+    },
+    {
+     "nev": "SDA",
+     "hova": "I²C SDA",
+     "szerep": "sda",
+     "gpio_devkit": 21
+    },
+    {
+     "nev": "ADD",
+     "hova": "szabadon marad",
+     "szerep": null,
+     "gpio_devkit": null
+    },
+    {
+     "nev": "CS",
+     "hova": "szabadon marad",
+     "szerep": null,
+     "gpio_devkit": null
+    },
+    {
+     "nev": "INT",
+     "hova": "szabadon marad",
+     "szerep": null,
+     "gpio_devkit": null
+    }
+   ],
+   "abra": "abrak/erzekelok/ens160.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/erzekelok/ens160/foto.webp",
+     "felirat": "ENS160 + AHT21",
+     "forras_url": "https://www.espboards.dev/sensors/ens160/",
+     "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 804,
+     "magassag": 804
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/erzekelok/ens160.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/erzekelok/ens160.md",
+   "forrasok": [
+    "https://esphome.io/components/sensor/ens160/"
+   ],
+   "kategoria": "levego",
+   "kiemelt": false,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "esp32-cam",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "esp32-s3-box-3",
+    "cyd-2432s028",
+    "cyd-3248s035",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "sunton-8048s043",
+    "waveshare-s3-touch-lcd-7",
+    "waveshare-p4-touch-lcd-34c",
+    "esp32-p4-function-ev",
+    "m5stack-dial",
+    "lilygo-t-display-s3",
+    "ttgo-t-display",
+    "reterminal-e1001",
+    "reterminal-e1002",
+    "crowpanel-epaper-42",
+    "lilygo-t5-47",
+    "waveshare-epaper-driver",
+    "nodemcu-esp8266",
+    "d1-mini-esp8266",
+    "esp-01s"
+   ],
+   "nem_jo_panelek": {}
+  },
+  {
+   "id": "hc-sr501",
+   "nev": "HC-SR501 PIR",
+   "alcim": "A klasszikus mozgásérzékelő.",
+   "meret": "32 × 24 mm",
+   "meret_forras": "Adafruit",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "digitális kimenet"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "5 V (4,5–20 V)"
+    },
+    {
+     "nev": "Hatótáv",
+     "ertek": "3–7 m, állítható"
+    },
+    {
+     "nev": "Látószög",
+     "ertek": "kb. 110–120°"
+    },
+    {
+     "nev": "Tartási idő",
+     "ertek": "kb. 3 s – 5 perc, potméterrel"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "gpio (binary_sensor)"
+    }
+   ],
+   "mire_jo": [
+    "Folyosó, lépcső, kamra világítása"
+   ],
+   "hogyan": [
+    "A kimenete 3,3 V-os, közvetlenül köthető.",
+    "A tartási időt vedd minimumra, a késleltetést HA-ban állítsd."
+   ],
+   "tippek": [
+    "Bekapcsolás után egy percig ad téves jeleket."
+   ],
+   "figyelj": [
+    "Az ülő embert nem látja, ahhoz mmWave radar kell.",
+    "Az ESP32 antennájához közel téves riasztásokat ad, tartsd távolabb."
+   ],
+   "labak": [
+    {
+     "nev": "VCC",
+     "hova": "5 V",
+     "szerep": "5V",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "OUT",
+     "hova": "szabad digitális 1",
+     "szerep": "d1",
+     "gpio_devkit": 26
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    }
+   ],
+   "abra": "abrak/erzekelok/hc-sr501.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/erzekelok/hc-sr501/foto.webp",
+     "felirat": "HC-SR501 PIR",
+     "forras_url": "https://www.adafruit.com/product/189",
+     "jogtulajdonos": "Adafruit",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 970,
+     "magassag": 728
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/erzekelok/hc-sr501.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/erzekelok/hc-sr501.md",
+   "forrasok": [
+    "https://esphome.io/components/binary_sensor/gpio/",
+    "https://www.adafruit.com/product/189"
+   ],
+   "kategoria": "jelenlet",
+   "kiemelt": true,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "esp32-cam",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "esp32-s3-box-3",
+    "cyd-2432s028",
+    "cyd-3248s035",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "sunton-8048s043",
+    "waveshare-s3-touch-lcd-7",
+    "waveshare-p4-touch-lcd-34c",
+    "esp32-p4-function-ev",
+    "m5stack-dial",
+    "lilygo-t-display-s3",
+    "ttgo-t-display",
+    "reterminal-e1001",
+    "reterminal-e1002",
+    "crowpanel-epaper-42",
+    "waveshare-epaper-driver",
+    "nodemcu-esp8266",
+    "d1-mini-esp8266"
+   ],
+   "nem_jo_panelek": {
+    "lilygo-t5-47": "nincs szabad digitális 1 láb",
+    "esp-01s": "a modulnak 5 V kell, az ESP-01S-en nincs ilyen láb"
+   }
+  },
+  {
+   "id": "am312",
+   "nev": "AM312 mini PIR",
+   "alcim": "Apró, 3,3 V-os mozgásérzékelő elemes eszközhöz.",
+   "meret": "kb. 10 × 21 mm",
+   "meret_forras": "tipikus klón",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "digitális kimenet"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "2,7–12 V, nyugalomban kb. 15 µA"
+    },
+    {
+     "nev": "Hatótáv",
+     "ertek": "3–5 m"
+    },
+    {
+     "nev": "Látószög",
+     "ertek": "kb. 100°"
+    },
+    {
+     "nev": "Tartási idő",
+     "ertek": "kb. 2–3 s, fix"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "gpio (binary_sensor)"
+    }
+   ],
+   "mire_jo": [
+    "Elemes mozgásérzékelő",
+    "Kis dobozba épített jelenlét"
+   ],
+   "hogyan": [
+    "Mélyalvásból ébresztésre is jó: RTC-képes lábra kösd."
+   ],
+   "tippek": [
+    "Kevésbé zavarja a Wi-Fi, mint a HC-SR501-et."
+   ],
+   "figyelj": [
+    "A lábsorrend típusonként más, a panelen nézd meg."
+   ],
+   "labak": [
+    {
+     "nev": "VCC",
+     "hova": "3,3 V",
+     "szerep": "3V3",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "OUT",
+     "hova": "szabad digitális 1",
+     "szerep": "d1",
+     "gpio_devkit": 26
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    }
+   ],
+   "abra": "abrak/erzekelok/am312.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/erzekelok/am312/foto.webp",
+     "felirat": "AM312 mini PIR",
+     "forras_url": "https://www.adafruit.com/product/4871",
+     "jogtulajdonos": "Adafruit",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 970,
+     "magassag": 728
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/erzekelok/am312.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/erzekelok/am312.md",
+   "forrasok": [
+    "https://esphome.io/components/binary_sensor/gpio/",
+    "https://www.adafruit.com/product/4871"
+   ],
+   "kategoria": "jelenlet",
+   "kiemelt": false,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "esp32-cam",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "esp32-s3-box-3",
+    "cyd-2432s028",
+    "cyd-3248s035",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "sunton-8048s043",
+    "waveshare-s3-touch-lcd-7",
+    "waveshare-p4-touch-lcd-34c",
+    "esp32-p4-function-ev",
+    "m5stack-dial",
+    "lilygo-t-display-s3",
+    "ttgo-t-display",
+    "reterminal-e1001",
+    "reterminal-e1002",
+    "crowpanel-epaper-42",
+    "waveshare-epaper-driver",
+    "nodemcu-esp8266",
+    "d1-mini-esp8266",
+    "esp-01s"
+   ],
+   "nem_jo_panelek": {
+    "lilygo-t5-47": "nincs szabad digitális 1 láb"
+   }
+  },
+  {
+   "id": "ld2410",
+   "nev": "LD2410 / LD2410C",
+   "alcim": "Az ülő, mozdulatlan embert is látja.",
+   "meret": "LD2410C: 22 × 16 mm; LD2410: 35 × 7 mm",
+   "meret_forras": "adatlap",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "UART (256000) és digitális kimenet"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "5 V, kb. 80 mA"
+    },
+    {
+     "nev": "Frekvencia",
+     "ertek": "24 GHz"
+    },
+    {
+     "nev": "Hatótáv",
+     "ertek": "mozgó: kb. 5–6 m, álló: kb. 4–5 m"
+    },
+    {
+     "nev": "Felbontás",
+     "ertek": "0,75 m-es kapuk, külön érzékenységgel"
+    },
+    {
+     "nev": "Látószög",
+     "ertek": "±60°"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "ld2410"
+    }
+   ],
+   "mire_jo": [
+    "Nappali, iroda, fürdő világítása, ami nem kapcsol le a fejed fölött",
+    "Íróasztali jelenlét"
+   ],
+   "hogyan": [
+    "A kapuk érzékenységét a HA-ból állíthatod, ha a number és switch elemeket is felveszed.",
+    "Kezdd alacsony érzékenységgel, és kapunként emeld."
+   ],
+   "tippek": [
+    "PIR-rel párosítva a legjobb: a PIR gyorsan kapcsol fel, a radar tartja égve."
+   ],
+   "figyelj": [
+    "Átlát a gipszkartonon és a vékony ajtón.",
+    "Ventilátort, függönyt embernek nézhet.",
+    "Az LD2410 csatlakozója 1,27 mm osztású, a C változaté 2,54 mm."
+   ],
+   "labak": [
+    {
+     "nev": "TX",
+     "hova": "soros RX",
+     "szerep": "rx",
+     "gpio_devkit": 16
+    },
+    {
+     "nev": "RX",
+     "hova": "soros TX",
+     "szerep": "tx",
+     "gpio_devkit": 17
+    },
+    {
+     "nev": "OUT",
+     "hova": "szabadon marad",
+     "szerep": null,
+     "gpio_devkit": null
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "VCC",
+     "hova": "5 V",
+     "szerep": "5V",
+     "gpio_devkit": null
+    }
+   ],
+   "abra": "abrak/erzekelok/ld2410.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/erzekelok/ld2410/foto.webp",
+     "felirat": "LD2410 / LD2410C",
+     "forras_url": "https://www.espboards.dev/sensors/ld2410c/",
+     "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 590,
+     "magassag": 589
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/erzekelok/ld2410.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/erzekelok/ld2410.md",
+   "forrasok": [
+    "https://esphome.io/components/sensor/ld2410/"
+   ],
+   "kategoria": "jelenlet",
+   "kiemelt": true,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "esp32-cam",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "esp32-s3-box-3",
+    "cyd-2432s028",
+    "cyd-3248s035",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "sunton-8048s043",
+    "waveshare-s3-touch-lcd-7",
+    "waveshare-p4-touch-lcd-34c",
+    "esp32-p4-function-ev",
+    "m5stack-dial",
+    "lilygo-t-display-s3",
+    "ttgo-t-display",
+    "reterminal-e1001",
+    "reterminal-e1002",
+    "crowpanel-epaper-42",
+    "lilygo-t5-47",
+    "waveshare-epaper-driver"
+   ],
+   "nem_jo_panelek": {
+    "nodemcu-esp8266": "a 256000 baudos soros vonal ESP8266-on megbízhatatlan",
+    "d1-mini-esp8266": "a 256000 baudos soros vonal ESP8266-on megbízhatatlan",
+    "esp-01s": "a modulnak 5 V kell, az ESP-01S-en nincs ilyen láb"
+   }
+  },
+  {
+   "id": "ld2450",
+   "nev": "LD2450",
+   "alcim": "Három embert is követ, zónákkal.",
+   "meret": "44 × 15 mm",
+   "meret_forras": "adatlap",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "UART (256000)"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "5 V, kb. 120 mA"
+    },
+    {
+     "nev": "Frekvencia",
+     "ertek": "24 GHz"
+    },
+    {
+     "nev": "Hatótáv",
+     "ertek": "kb. 6 m"
+    },
+    {
+     "nev": "Célpontok",
+     "ertek": "legfeljebb 3, X–Y koordinátával"
+    },
+    {
+     "nev": "Látószög",
+     "ertek": "±60° vízszintes"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "ld2450"
+    }
+   ],
+   "mire_jo": [
+    "Egy szoba több zónája: kanapé, asztal, ajtó",
+    "Irányérzékelés"
+   ],
+   "hogyan": [
+    "1,5–2 m magasan, oldalfalra szereld.",
+    "A zónákat a HA-ban koordinátákkal add meg."
+   ],
+   "tippek": [
+    "Az álló embert rosszabbul tartja, mint az LD2410: sokan a kettőt együtt használják."
+   ],
+   "figyelj": [
+    "Mozgó ventilátor külön célpontnak látszik."
+   ],
+   "labak": [
+    {
+     "nev": "5V",
+     "hova": "5 V",
+     "szerep": "5V",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "TX",
+     "hova": "soros RX",
+     "szerep": "rx",
+     "gpio_devkit": 16
+    },
+    {
+     "nev": "RX",
+     "hova": "soros TX",
+     "szerep": "tx",
+     "gpio_devkit": 17
+    }
+   ],
+   "abra": "abrak/erzekelok/ld2450.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/erzekelok/ld2450/foto.webp",
+     "felirat": "LD2450",
+     "forras_url": "https://www.espboards.dev/sensors/ld2450/",
+     "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 800,
+     "magassag": 800
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/erzekelok/ld2450.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/erzekelok/ld2450.md",
+   "forrasok": [
+    "https://esphome.io/components/sensor/ld2450/"
+   ],
+   "kategoria": "jelenlet",
+   "kiemelt": false,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "esp32-cam",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "esp32-s3-box-3",
+    "cyd-2432s028",
+    "cyd-3248s035",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "sunton-8048s043",
+    "waveshare-s3-touch-lcd-7",
+    "waveshare-p4-touch-lcd-34c",
+    "esp32-p4-function-ev",
+    "m5stack-dial",
+    "lilygo-t-display-s3",
+    "ttgo-t-display",
+    "reterminal-e1001",
+    "reterminal-e1002",
+    "crowpanel-epaper-42",
+    "lilygo-t5-47",
+    "waveshare-epaper-driver"
+   ],
+   "nem_jo_panelek": {
+    "nodemcu-esp8266": "a 256000 baudos soros vonal ESP8266-on megbízhatatlan",
+    "d1-mini-esp8266": "a 256000 baudos soros vonal ESP8266-on megbízhatatlan",
+    "esp-01s": "a modulnak 5 V kell, az ESP-01S-en nincs ilyen láb"
+   }
+  },
+  {
+   "id": "ld2420",
+   "nev": "LD2420",
+   "alcim": "Olcsó, 3,3 V-os jelenlétradar.",
+   "meret": "20 × 20 mm",
+   "meret_forras": "adatlap",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "UART (115200 vagy 256000) és digitális kimenet"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "3,3 V, kb. 50 mA"
+    },
+    {
+     "nev": "Frekvencia",
+     "ertek": "24 GHz"
+    },
+    {
+     "nev": "Hatótáv",
+     "ertek": "kb. 8 m-ig"
+    },
+    {
+     "nev": "Felbontás",
+     "ertek": "0,7 m-es kapuk"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "ld2420"
+    }
+   ],
+   "mire_jo": [
+    "Jelenlét ott, ahol csak 3,3 V van"
+   ],
+   "hogyan": [
+    "Az OT1 a soros kimenet, az OT2 az egyszerű jelenlétjel.",
+    "Firmware 1.5.3-tól 115200 a sebesség, régebbinél 256000."
+   ],
+   "tippek": [
+    "Az OT2 önmagában, egyszerű bemenetként is használható."
+   ],
+   "figyelj": [
+    "A lábsorrend verziónként eltérhet, a feliratot kövesd."
+   ],
+   "labak": [
+    {
+     "nev": "3V3",
+     "hova": "3,3 V",
+     "szerep": "3V3",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "OT1",
+     "hova": "soros RX",
+     "szerep": "rx",
+     "gpio_devkit": 16
+    },
+    {
+     "nev": "RX",
+     "hova": "soros TX",
+     "szerep": "tx",
+     "gpio_devkit": 17
+    },
+    {
+     "nev": "OT2",
+     "hova": "szabadon marad",
+     "szerep": null,
+     "gpio_devkit": null
+    }
+   ],
+   "abra": "abrak/erzekelok/ld2420.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/erzekelok/ld2420/foto.webp",
+     "felirat": "LD2420",
+     "forras_url": "https://www.espboards.dev/sensors/ld2420/",
+     "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 717,
+     "magassag": 717
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/erzekelok/ld2420.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/erzekelok/ld2420.md",
+   "forrasok": [
+    "https://esphome.io/components/sensor/ld2420/"
+   ],
+   "kategoria": "jelenlet",
+   "kiemelt": false,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "esp32-cam",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "esp32-s3-box-3",
+    "cyd-2432s028",
+    "cyd-3248s035",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "sunton-8048s043",
+    "waveshare-s3-touch-lcd-7",
+    "waveshare-p4-touch-lcd-34c",
+    "esp32-p4-function-ev",
+    "m5stack-dial",
+    "lilygo-t-display-s3",
+    "ttgo-t-display",
+    "reterminal-e1001",
+    "reterminal-e1002",
+    "crowpanel-epaper-42",
+    "lilygo-t5-47",
+    "waveshare-epaper-driver",
+    "nodemcu-esp8266",
+    "d1-mini-esp8266"
+   ],
+   "nem_jo_panelek": {
+    "esp-01s": "nincs szabad soros RX láb"
+   }
+  },
+  {
+   "id": "rcwl-0516",
+   "nev": "RCWL-0516",
+   "alcim": "Mikrohullámú mozgásérzékelő, burkolat mögé.",
+   "meret": "36 × 17 mm",
+   "meret_forras": "tipikus klón",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "digitális kimenet"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "4–28 V"
+    },
+    {
+     "nev": "Frekvencia",
+     "ertek": "kb. 3,2 GHz"
+    },
+    {
+     "nev": "Hatótáv",
+     "ertek": "5–7 m, minden irányban"
+    },
+    {
+     "nev": "Tartási idő",
+     "ertek": "kb. 2 s"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "gpio (binary_sensor)"
+    }
+   ],
+   "mire_jo": [
+    "Rejtett mozgásérzékelés műanyag burkolat mögött"
+   ],
+   "hogyan": [
+    "A 3V3 láb kimenet, táplálni a VIN lábon kell."
+   ],
+   "tippek": [
+    "Új projekthez az LD2410C többet tud alig drágábban."
+   ],
+   "figyelj": [
+    "Az ESP32 Wi-Fi-je megzavarja: legyen köztük legalább 20–30 cm.",
+    "Átlát a falon, a szomszéd szobára is jelez."
+   ],
+   "labak": [
+    {
+     "nev": "3V3",
+     "hova": "szabadon marad",
+     "szerep": null,
+     "gpio_devkit": null
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "OUT",
+     "hova": "szabad digitális 1",
+     "szerep": "d1",
+     "gpio_devkit": 26
+    },
+    {
+     "nev": "VIN",
+     "hova": "5 V",
+     "szerep": "5V",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "CDS",
+     "hova": "szabadon marad",
+     "szerep": null,
+     "gpio_devkit": null
+    }
+   ],
+   "abra": "abrak/erzekelok/rcwl-0516.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/erzekelok/rcwl-0516/foto.webp",
+     "felirat": "RCWL-0516",
+     "forras_url": "https://github.com/jdesbonnet/RCWL-0516",
+     "jogtulajdonos": "jdesbonnet/RCWL-0516",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 320,
+     "magassag": 320
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/erzekelok/rcwl-0516.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/erzekelok/rcwl-0516.md",
+   "forrasok": [
+    "https://esphome.io/components/binary_sensor/gpio/",
+    "https://github.com/jdesbonnet/RCWL-0516"
+   ],
+   "kategoria": "jelenlet",
+   "kiemelt": false,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "esp32-cam",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "esp32-s3-box-3",
+    "cyd-2432s028",
+    "cyd-3248s035",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "sunton-8048s043",
+    "waveshare-s3-touch-lcd-7",
+    "waveshare-p4-touch-lcd-34c",
+    "esp32-p4-function-ev",
+    "m5stack-dial",
+    "lilygo-t-display-s3",
+    "ttgo-t-display",
+    "reterminal-e1001",
+    "reterminal-e1002",
+    "crowpanel-epaper-42",
+    "waveshare-epaper-driver",
+    "nodemcu-esp8266",
+    "d1-mini-esp8266"
+   ],
+   "nem_jo_panelek": {
+    "lilygo-t5-47": "nincs szabad digitális 1 láb",
+    "esp-01s": "a modulnak 5 V kell, az ESP-01S-en nincs ilyen láb"
+   }
+  },
+  {
+   "id": "hc-sr04",
+   "nev": "HC-SR04",
+   "alcim": "Olcsó ultrahangos távmérő.",
+   "meret": "45 × 20 × 15 mm",
+   "meret_forras": "adatlap",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "két digitális láb"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "5 V"
+    },
+    {
+     "nev": "Mérés",
+     "ertek": "2–400 cm, kb. ±3 mm"
+    },
+    {
+     "nev": "Látószög",
+     "ertek": "kb. 15°"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "ultrasonic"
+    }
+   ],
+   "mire_jo": [
+    "Autó áll-e a garázsban",
+    "Száraz beltéri szintmérés"
+   ],
+   "hogyan": [
+    "Az Echo 5 V-os: 1 kΩ + 2 kΩ osztón át kösd az ESP32-re."
+   ],
+   "tippek": [
+    "A HC-SR04P változat 3,3 V-ról is megy, ott nem kell osztó."
+   ],
+   "figyelj": [
+    "Nem vízálló, párás aknában tönkremegy.",
+    "Puha felület (függöny, ruha) elnyeli a hangot."
+   ],
+   "labak": [
+    {
+     "nev": "VCC",
+     "hova": "5 V",
+     "szerep": "5V",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "Trig",
+     "hova": "szabad digitális 1",
+     "szerep": "d1",
+     "gpio_devkit": 26
+    },
+    {
+     "nev": "Echo",
+     "hova": "szabad digitális 2",
+     "szerep": "d2",
+     "gpio_devkit": 27,
+     "kozbe": "feszültségosztón át"
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    }
+   ],
+   "abra": "abrak/erzekelok/hc-sr04.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/erzekelok/hc-sr04/foto.webp",
+     "felirat": "HC-SR04",
+     "forras_url": "https://esphome.io/components/sensor/ultrasonic/",
+     "jogtulajdonos": "ESPHome dokumentáció",
+     "licenc": "CC BY-NC-SA 4.0",
+     "szelesseg": 1600,
+     "magassag": 924
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/erzekelok/hc-sr04.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/erzekelok/hc-sr04.md",
+   "forrasok": [
+    "https://esphome.io/components/sensor/ultrasonic/"
+   ],
+   "kell_hozza": "Echo: 1 kΩ sorba, 2 kΩ a GND felé",
+   "kategoria": "tavolsag",
+   "kiemelt": false,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "esp32-cam",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "esp32-s3-box-3",
+    "cyd-2432s028",
+    "cyd-3248s035",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "sunton-8048s043",
+    "waveshare-p4-touch-lcd-34c",
+    "esp32-p4-function-ev",
+    "m5stack-dial",
+    "lilygo-t-display-s3",
+    "ttgo-t-display",
+    "reterminal-e1001",
+    "reterminal-e1002",
+    "crowpanel-epaper-42",
+    "waveshare-epaper-driver",
+    "nodemcu-esp8266",
+    "d1-mini-esp8266"
+   ],
+   "nem_jo_panelek": {
+    "waveshare-s3-touch-lcd-7": "nincs szabad digitális 2 láb; a kivezetéseken nincs 5 V, külön 5 V-os táp kell, közös földdel; kell hozzá: Echo: 1 kΩ sorba, 2 kΩ a GND felé",
+    "lilygo-t5-47": "nincs szabad digitális 1 láb; kell hozzá: Echo: 1 kΩ sorba, 2 kΩ a GND felé",
+    "esp-01s": "a modulnak 5 V kell, az ESP-01S-en nincs ilyen láb"
+   }
+  },
+  {
+   "id": "jsn-sr04t",
+   "nev": "JSN-SR04T",
+   "alcim": "Vízálló ultrahangos szonda tartályhoz.",
+   "meret": "panel 42 × 29 mm, szonda Ø 22 mm",
+   "meret_forras": "tipikus klón",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "két digitális láb vagy UART"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "5 V (V3.0: 3–5,5 V)"
+    },
+    {
+     "nev": "Mérés",
+     "ertek": "kb. 25–450 cm"
+    },
+    {
+     "nev": "Holttér",
+     "ertek": "20–25 cm"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "ultrasonic"
+    }
+   ],
+   "mire_jo": [
+    "Esővíztartály, ciszterna, akna szintje"
+   ],
+   "hogyan": [
+    "Alapmódban úgy működik, mint a HC-SR04: az ultrasonic platform kezeli.",
+    "5 V-os tápnál az Echo ágba feszültségosztó kell."
+   ],
+   "tippek": [
+    "A szondát a legmagasabb vízszint fölé legalább 25 cm-rel szereld."
+   ],
+   "figyelj": [
+    "A tartály falától és a befolyótól tartsd távol, mert visszaver."
+   ],
+   "labak": [
+    {
+     "nev": "5V",
+     "hova": "5 V",
+     "szerep": "5V",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "RX (Trig)",
+     "hova": "szabad digitális 1",
+     "szerep": "d1",
+     "gpio_devkit": 26
+    },
+    {
+     "nev": "TX (Echo)",
+     "hova": "szabad digitális 2",
+     "szerep": "d2",
+     "gpio_devkit": 27,
+     "kozbe": "feszültségosztón át"
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    }
+   ],
+   "abra": "abrak/erzekelok/jsn-sr04t.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/erzekelok/jsn-sr04t/foto.webp",
+     "felirat": "JSN-SR04T",
+     "forras_url": "https://www.espboards.dev/sensors/jsn-sr04t/",
+     "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 664,
+     "magassag": 664
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/erzekelok/jsn-sr04t.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/erzekelok/jsn-sr04t.md",
+   "forrasok": [
+    "https://esphome.io/components/sensor/ultrasonic/",
+    "https://esphome.io/components/sensor/jsn_sr04t/"
+   ],
+   "kell_hozza": "Echo: 1 kΩ sorba, 2 kΩ a GND felé (5 V-os tápnál)",
+   "kategoria": "tavolsag",
+   "kiemelt": false,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "esp32-cam",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "esp32-s3-box-3",
+    "cyd-2432s028",
+    "cyd-3248s035",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "sunton-8048s043",
+    "waveshare-p4-touch-lcd-34c",
+    "esp32-p4-function-ev",
+    "m5stack-dial",
+    "lilygo-t-display-s3",
+    "ttgo-t-display",
+    "reterminal-e1001",
+    "reterminal-e1002",
+    "crowpanel-epaper-42",
+    "waveshare-epaper-driver",
+    "nodemcu-esp8266",
+    "d1-mini-esp8266"
+   ],
+   "nem_jo_panelek": {
+    "waveshare-s3-touch-lcd-7": "nincs szabad digitális 2 láb; a kivezetéseken nincs 5 V, külön 5 V-os táp kell, közös földdel; kell hozzá: Echo: 1 kΩ sorba, 2 kΩ a GND felé (5 V-os tápnál)",
+    "lilygo-t5-47": "nincs szabad digitális 1 láb; kell hozzá: Echo: 1 kΩ sorba, 2 kΩ a GND felé (5 V-os tápnál)",
+    "esp-01s": "a modulnak 5 V kell, az ESP-01S-en nincs ilyen láb"
+   }
+  },
+  {
+   "id": "a02yyuw",
+   "nev": "A02YYUW",
+   "alcim": "Megbízható, IP67-es szintmérő.",
+   "meret": "kb. 59 × 25 × 19 mm",
+   "meret_forras": "tájékoztató",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "UART (9600)"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "3,3–5 V, kb. 8 mA"
+    },
+    {
+     "nev": "Mérés",
+     "ertek": "3–450 cm"
+    },
+    {
+     "nev": "Holttér",
+     "ertek": "3 cm"
+    },
+    {
+     "nev": "Védettség",
+     "ertek": "IP67"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "a02yyuw"
+    }
+   ],
+   "mire_jo": [
+    "Ciszterna, szennyvízakna, sótartály"
+   ],
+   "hogyan": [
+    "A csatlakozóhoz M8-as adapter vagy vágott kábel kell."
+   ],
+   "tippek": [
+    "Kis holttere miatt alacsony tartályba is jó, ott a JSN-SR04T már nem mér."
+   ],
+   "figyelj": [
+    "A drótok színe gyártónként eltérhet."
+   ],
+   "labak": [
+    {
+     "nev": "piros (VCC)",
+     "hova": "3,3 V",
+     "szerep": "3V3",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "fekete (GND)",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "sárga (RX)",
+     "hova": "szabadon marad",
+     "szerep": null,
+     "gpio_devkit": null
+    },
+    {
+     "nev": "fehér (TX)",
+     "hova": "soros RX",
+     "szerep": "rx",
+     "gpio_devkit": 16
+    }
+   ],
+   "abra": "abrak/erzekelok/a02yyuw.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/erzekelok/a02yyuw/foto.webp",
+     "felirat": "A02YYUW",
+     "forras_url": "https://esphome.io/components/sensor/a02yyuw/",
+     "jogtulajdonos": "ESPHome dokumentáció",
+     "licenc": "CC BY-NC-SA 4.0",
+     "szelesseg": 600,
+     "magassag": 600
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/erzekelok/a02yyuw.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/erzekelok/a02yyuw.md",
+   "forrasok": [
+    "https://esphome.io/components/sensor/a02yyuw/"
+   ],
+   "kategoria": "tavolsag",
+   "kiemelt": true,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "esp32-cam",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "esp32-s3-box-3",
+    "cyd-2432s028",
+    "cyd-3248s035",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "sunton-8048s043",
+    "waveshare-s3-touch-lcd-7",
+    "waveshare-p4-touch-lcd-34c",
+    "esp32-p4-function-ev",
+    "m5stack-dial",
+    "lilygo-t-display-s3",
+    "ttgo-t-display",
+    "reterminal-e1001",
+    "reterminal-e1002",
+    "crowpanel-epaper-42",
+    "lilygo-t5-47",
+    "waveshare-epaper-driver",
+    "nodemcu-esp8266",
+    "d1-mini-esp8266"
+   ],
+   "nem_jo_panelek": {
+    "esp-01s": "nincs szabad soros RX láb"
+   }
+  },
+  {
+   "id": "vl53l0x",
+   "nev": "VL53L0X",
+   "alcim": "Lézeres távmérő rövid távra.",
+   "meret": "kb. 25 × 11 mm",
+   "meret_forras": "tipikus klón",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "I²C (0x29)"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "3,3–5 V"
+    },
+    {
+     "nev": "Mérés",
+     "ertek": "5–120 cm (hosszú módban 2 m)"
+    },
+    {
+     "nev": "Látószög",
+     "ertek": "25°"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "vl53l0x"
+    }
+   ],
+   "mire_jo": [
+    "Fiók vagy postaláda figyelése",
+    "Sótartály, száraztáp szintje"
+   ],
+   "hogyan": [
+    "Több érzékelőhöz az XSHUT lábbal egyenként címet lehet adni."
+   ],
+   "tippek": [
+    "A lencséről húzd le a védőfóliát."
+   ],
+   "figyelj": [
+    "Napfényben jelentősen csökken a hatótáv.",
+    "Üvegre és vízfelszínre nem megbízható."
+   ],
+   "labak": [
+    {
+     "nev": "VCC",
+     "hova": "3,3 V",
+     "szerep": "3V3",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "SCL",
+     "hova": "I²C SCL",
+     "szerep": "scl",
+     "gpio_devkit": 22
+    },
+    {
+     "nev": "SDA",
+     "hova": "I²C SDA",
+     "szerep": "sda",
+     "gpio_devkit": 21
+    },
+    {
+     "nev": "GPIO1",
+     "hova": "szabadon marad",
+     "szerep": null,
+     "gpio_devkit": null
+    },
+    {
+     "nev": "XSHUT",
+     "hova": "szabadon marad",
+     "szerep": null,
+     "gpio_devkit": null
+    }
+   ],
+   "abra": "abrak/erzekelok/vl53l0x.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/erzekelok/vl53l0x/foto.webp",
+     "felirat": "VL53L0X",
+     "forras_url": "https://esphome.io/components/sensor/vl53l0x/",
+     "jogtulajdonos": "ESPHome dokumentáció",
+     "licenc": "CC BY-NC-SA 4.0",
+     "szelesseg": 1600,
+     "magassag": 1217
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/erzekelok/vl53l0x.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/erzekelok/vl53l0x.md",
+   "forrasok": [
+    "https://esphome.io/components/sensor/vl53l0x/"
+   ],
+   "kategoria": "tavolsag",
+   "kiemelt": false,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "esp32-cam",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "esp32-s3-box-3",
+    "cyd-2432s028",
+    "cyd-3248s035",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "sunton-8048s043",
+    "waveshare-s3-touch-lcd-7",
+    "waveshare-p4-touch-lcd-34c",
+    "esp32-p4-function-ev",
+    "m5stack-dial",
+    "lilygo-t-display-s3",
+    "ttgo-t-display",
+    "reterminal-e1001",
+    "reterminal-e1002",
+    "crowpanel-epaper-42",
+    "lilygo-t5-47",
+    "waveshare-epaper-driver",
+    "nodemcu-esp8266",
+    "d1-mini-esp8266",
+    "esp-01s"
+   ],
+   "nem_jo_panelek": {}
+  },
+  {
+   "id": "vl53l1x",
+   "nev": "VL53L1X",
+   "alcim": "Lézeres távmérő 4 méterig.",
+   "meret": "kb. 25 × 11 mm",
+   "meret_forras": "tipikus klón",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "I²C (0x29)"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "3,3–5 V"
+    },
+    {
+     "nev": "Mérés",
+     "ertek": "4–400 cm (sötétben)"
+    },
+    {
+     "nev": "Látószög",
+     "ertek": "27°, szűkíthető"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "vl53l1x"
+    }
+   ],
+   "mire_jo": [
+    "Garázs-beállás segítése",
+    "Áthaladás figyelése ajtónál"
+   ],
+   "hogyan": [
+    "Friss ESPHome-ban már beépített komponens, nem kell külső."
+   ],
+   "tippek": [
+    "Régi leírások külső komponenst adnak meg: azt már hagyd ki."
+   ],
+   "figyelj": [
+    "Erős fényben 1–2 m-re esik a hatótáv."
+   ],
+   "labak": [
+    {
+     "nev": "VIN",
+     "hova": "3,3 V",
+     "szerep": "3V3",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "SCL",
+     "hova": "I²C SCL",
+     "szerep": "scl",
+     "gpio_devkit": 22
+    },
+    {
+     "nev": "SDA",
+     "hova": "I²C SDA",
+     "szerep": "sda",
+     "gpio_devkit": 21
+    },
+    {
+     "nev": "GPIO1",
+     "hova": "szabadon marad",
+     "szerep": null,
+     "gpio_devkit": null
+    },
+    {
+     "nev": "XSHUT",
+     "hova": "szabadon marad",
+     "szerep": null,
+     "gpio_devkit": null
+    }
+   ],
+   "abra": "abrak/erzekelok/vl53l1x.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/erzekelok/vl53l1x/foto.webp",
+     "felirat": "VL53L1X",
+     "forras_url": "https://www.espboards.dev/sensors/vl53l1x/",
+     "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 740,
+     "magassag": 740
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/erzekelok/vl53l1x.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/erzekelok/vl53l1x.md",
+   "forrasok": [
+    "https://esphome.io/components/sensor/vl53l1x/"
+   ],
+   "kategoria": "tavolsag",
+   "kiemelt": false,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "esp32-cam",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "esp32-s3-box-3",
+    "cyd-2432s028",
+    "cyd-3248s035",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "sunton-8048s043",
+    "waveshare-s3-touch-lcd-7",
+    "waveshare-p4-touch-lcd-34c",
+    "esp32-p4-function-ev",
+    "m5stack-dial",
+    "lilygo-t-display-s3",
+    "ttgo-t-display",
+    "reterminal-e1001",
+    "reterminal-e1002",
+    "crowpanel-epaper-42",
+    "lilygo-t5-47",
+    "waveshare-epaper-driver",
+    "nodemcu-esp8266",
+    "d1-mini-esp8266",
+    "esp-01s"
+   ],
+   "nem_jo_panelek": {}
+  },
+  {
+   "id": "bh1750",
+   "nev": "BH1750 (GY-302)",
+   "alcim": "Pontos luxmérő, a legegyszerűbb fényérzékelő.",
+   "meret": "kb. 19 × 14 mm",
+   "meret_forras": "tipikus klón",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "I²C (0x23 vagy 0x5C)"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "3,3–5 V"
+    },
+    {
+     "nev": "Mérés",
+     "ertek": "1–65535 lux"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "bh1750"
+    }
+   ],
+   "mire_jo": [
+    "Redőny és világítás vezérlése valódi fény alapján"
+   ],
+   "hogyan": [
+    "Az ADDR lábat 3,3 V-ra kötve a cím 0x5C lesz."
+   ],
+   "tippek": [
+    "Úgy tedd, hogy a vezérelt lámpa fénye ne érje közvetlenül."
+   ],
+   "figyelj": [
+    "Közvetlen napfényben telítődik."
+   ],
+   "labak": [
+    {
+     "nev": "VCC",
+     "hova": "3,3 V",
+     "szerep": "3V3",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "SCL",
+     "hova": "I²C SCL",
+     "szerep": "scl",
+     "gpio_devkit": 22
+    },
+    {
+     "nev": "SDA",
+     "hova": "I²C SDA",
+     "szerep": "sda",
+     "gpio_devkit": 21
+    },
+    {
+     "nev": "ADDR",
+     "hova": "szabadon marad",
+     "szerep": null,
+     "gpio_devkit": null
+    }
+   ],
+   "abra": "abrak/erzekelok/bh1750.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/erzekelok/bh1750/foto.webp",
+     "felirat": "BH1750 (GY-302)",
+     "forras_url": "https://esphome.io/components/sensor/bh1750/",
+     "jogtulajdonos": "ESPHome dokumentáció",
+     "licenc": "CC BY-NC-SA 4.0",
+     "szelesseg": 1600,
+     "magassag": 900
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/erzekelok/bh1750.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/erzekelok/bh1750.md",
+   "forrasok": [
+    "https://esphome.io/components/sensor/bh1750/"
+   ],
+   "kategoria": "feny",
+   "kiemelt": true,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "esp32-cam",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "esp32-s3-box-3",
+    "cyd-2432s028",
+    "cyd-3248s035",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "sunton-8048s043",
+    "waveshare-s3-touch-lcd-7",
+    "waveshare-p4-touch-lcd-34c",
+    "esp32-p4-function-ev",
+    "m5stack-dial",
+    "lilygo-t-display-s3",
+    "ttgo-t-display",
+    "reterminal-e1001",
+    "reterminal-e1002",
+    "crowpanel-epaper-42",
+    "lilygo-t5-47",
+    "waveshare-epaper-driver",
+    "nodemcu-esp8266",
+    "d1-mini-esp8266",
+    "esp-01s"
+   ],
+   "nem_jo_panelek": {}
+  },
+  {
+   "id": "veml7700",
+   "nev": "VEML7700",
+   "alcim": "Luxmérő erős napfényhez is.",
+   "meret": "kb. 17 × 17 mm",
+   "meret_forras": "tájékoztató",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "I²C (0x10)"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "3,3–5 V"
+    },
+    {
+     "nev": "Mérés",
+     "ertek": "kb. 0,004–120 000 lux"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "veml7700"
+    }
+   ],
+   "mire_jo": [
+    "Kültéri fényerő, napellenző vezérlése"
+   ],
+   "hogyan": [
+    "Az automatikus méréshatárt hagyd bekapcsolva."
+   ],
+   "tippek": [
+    "Kültérre átlátszó, UV-álló burkolat alá tedd, és a burkolat csillapítását szorzóval korrigáld."
+   ],
+   "figyelj": [
+    "Címe rögzített."
+   ],
+   "labak": [
+    {
+     "nev": "VIN",
+     "hova": "3,3 V",
+     "szerep": "3V3",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "3Vo",
+     "hova": "szabadon marad",
+     "szerep": null,
+     "gpio_devkit": null
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "SCL",
+     "hova": "I²C SCL",
+     "szerep": "scl",
+     "gpio_devkit": 22
+    },
+    {
+     "nev": "SDA",
+     "hova": "I²C SDA",
+     "szerep": "sda",
+     "gpio_devkit": 21
+    }
+   ],
+   "abra": "abrak/erzekelok/veml7700.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/erzekelok/veml7700/foto.webp",
+     "felirat": "VEML7700",
+     "forras_url": "https://esphome.io/components/sensor/veml7700/",
+     "jogtulajdonos": "ESPHome dokumentáció",
+     "licenc": "CC BY-NC-SA 4.0",
+     "szelesseg": 200,
+     "magassag": 200
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/erzekelok/veml7700.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/erzekelok/veml7700.md",
+   "forrasok": [
+    "https://esphome.io/components/sensor/veml7700/"
+   ],
+   "kategoria": "feny",
+   "kiemelt": false,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "esp32-cam",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "esp32-s3-box-3",
+    "cyd-2432s028",
+    "cyd-3248s035",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "sunton-8048s043",
+    "waveshare-s3-touch-lcd-7",
+    "waveshare-p4-touch-lcd-34c",
+    "esp32-p4-function-ev",
+    "m5stack-dial",
+    "lilygo-t-display-s3",
+    "ttgo-t-display",
+    "reterminal-e1001",
+    "reterminal-e1002",
+    "crowpanel-epaper-42",
+    "lilygo-t5-47",
+    "waveshare-epaper-driver",
+    "nodemcu-esp8266",
+    "d1-mini-esp8266",
+    "esp-01s"
+   ],
+   "nem_jo_panelek": {}
+  },
+  {
+   "id": "talajnedvesseg",
+   "nev": "Kapacitív talajnedvesség-mérő",
+   "alcim": "Nem korrodál, mint a fémvillás.",
+   "meret": "98 × 23 mm",
+   "meret_forras": "DFRobot",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "analóg"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "3,3–5,5 V"
+    },
+    {
+     "nev": "Kimenet",
+     "ertek": "kb. 1,2–2,8 V (szárazon magasabb)"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "adc"
+    }
+   ],
+   "mire_jo": [
+    "Szobanövény, magaságyás, öntözés indítása"
+   ],
+   "hogyan": [
+    "Mérd meg levegőn és vízben, és a két értékből csinálj 0–100%-ot (calibrate_linear).",
+    "Csak a jelölt vonalig dugd a földbe."
+   ],
+   "tippek": [
+    "Az elektronikát a tetején kend be körömlakkal vagy epoxival."
+   ],
+   "figyelj": [
+    "ADC1 lábra kösd: az ADC2 a klasszikus ESP32-n Wi-Fi mellett nem mér.",
+    "Kültéren 1–2 szezont bír."
+   ],
+   "labak": [
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "VCC",
+     "hova": "3,3 V",
+     "szerep": "3V3",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "AUOT",
+     "hova": "analóg",
+     "szerep": "adc",
+     "gpio_devkit": 34
+    }
+   ],
+   "abra": "abrak/erzekelok/talajnedvesseg.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/erzekelok/talajnedvesseg/foto.webp",
+     "felirat": "Kapacitív talajnedvesség-mérő",
+     "forras_url": "https://www.dfrobot.com/product-1385.html",
+     "jogtulajdonos": "DFRobot",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 1560,
+     "magassag": 1040
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/erzekelok/talajnedvesseg.yaml",
+    "ellenorizve": "esphome config, 2026.12.2",
+    "esp8266": "yaml/erzekelok/talajnedvesseg-esp8266.yaml"
+   },
+   "leiras": "leirasok/erzekelok/talajnedvesseg.md",
+   "forrasok": [
+    "https://esphome.io/components/sensor/adc/",
+    "https://www.dfrobot.com/product-1385.html"
+   ],
+   "kategoria": "viz",
+   "kiemelt": true,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "esp32-s3-box-3",
+    "cyd-2432s028",
+    "cyd-3248s035",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "waveshare-s3-touch-lcd-7",
+    "waveshare-p4-touch-lcd-34c",
+    "esp32-p4-function-ev",
+    "m5stack-dial",
+    "lilygo-t-display-s3",
+    "ttgo-t-display",
+    "reterminal-e1001",
+    "reterminal-e1002",
+    "crowpanel-epaper-42",
+    "waveshare-epaper-driver",
+    "nodemcu-esp8266",
+    "d1-mini-esp8266"
+   ],
+   "nem_jo_panelek": {
+    "esp32-cam": "nincs szabad analóg láb",
+    "sunton-8048s043": "nincs szabad analóg láb",
+    "lilygo-t5-47": "nincs szabad analóg láb",
+    "esp-01s": "nincs szabad analóg láb"
+   }
+  },
+  {
+   "id": "vizszivargas",
+   "nev": "Vízszivárgás-érzékelő",
+   "alcim": "Jelez, mielőtt a szomszéd szólna.",
+   "meret": "kb. 60 × 20 mm",
+   "meret_forras": "tipikus klón",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "digitális vagy analóg"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "3,3 V"
+    },
+    {
+     "nev": "Elv",
+     "ertek": "a víz vezetőhidat képez a sávok közt"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "gpio (binary_sensor)"
+    }
+   ],
+   "mire_jo": [
+    "Mosógép, mosogatógép, bojler alá"
+   ],
+   "hogyan": [
+    "Digitális kimenetű modul egyszerű bemenetre köthető.",
+    "Csupasz szondánál elég két drót: egyik a GND-re, másik egy belső felhúzós bemenetre."
+   ],
+   "tippek": [
+    "Az automatizálás küldjön értesítést akkor is, ha az eszköz eltűnik a hálózatról."
+   ],
+   "figyelj": [
+    "Állandó feszültség alatt a sávok elkorrodálnak: évente ellenőrizd.",
+    "A kimenet logikája modulonként fordított lehet."
+   ],
+   "labak": [
+    {
+     "nev": "S",
+     "hova": "szabad digitális 1",
+     "szerep": "d1",
+     "gpio_devkit": 26
+    },
+    {
+     "nev": "+",
+     "hova": "3,3 V",
+     "szerep": "3V3",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "−",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    }
+   ],
+   "abra": "abrak/erzekelok/vizszivargas.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/erzekelok/vizszivargas/foto.webp",
+     "felirat": "Vízszivárgás-érzékelő",
+     "forras_url": "https://www.adafruit.com/product/4965",
+     "jogtulajdonos": "Adafruit",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 970,
+     "magassag": 728
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/erzekelok/vizszivargas.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/erzekelok/vizszivargas.md",
+   "forrasok": [
+    "https://esphome.io/components/binary_sensor/gpio/",
+    "https://www.adafruit.com/product/4965"
+   ],
+   "kategoria": "viz",
+   "kiemelt": false,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "esp32-cam",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "esp32-s3-box-3",
+    "cyd-2432s028",
+    "cyd-3248s035",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "sunton-8048s043",
+    "waveshare-s3-touch-lcd-7",
+    "waveshare-p4-touch-lcd-34c",
+    "esp32-p4-function-ev",
+    "m5stack-dial",
+    "lilygo-t-display-s3",
+    "ttgo-t-display",
+    "reterminal-e1001",
+    "reterminal-e1002",
+    "crowpanel-epaper-42",
+    "waveshare-epaper-driver",
+    "nodemcu-esp8266",
+    "d1-mini-esp8266",
+    "esp-01s"
+   ],
+   "nem_jo_panelek": {
+    "lilygo-t5-47": "nincs szabad digitális 1 láb"
+   }
+  },
+  {
+   "id": "yf-s201",
+   "nev": "YF-S201 átfolyásmérő",
+   "alcim": "Mennyi víz ment át a csövön.",
+   "meret": "kb. 63 × 36 × 36 mm, G1/2\" menet",
+   "meret_forras": "tipikus klón",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "impulzus"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "5 V"
+    },
+    {
+     "nev": "Mérés",
+     "ertek": "1–30 liter/perc"
+    },
+    {
+     "nev": "Impulzus",
+     "ertek": "kb. 450 / liter"
+    },
+    {
+     "nev": "Pontosság",
+     "ertek": "kb. ±10% kalibrálás nélkül"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "pulse_counter"
+    }
+   ],
+   "mire_jo": [
+    "Öntözés mérése",
+    "Csőtörés gyanújának jelzése"
+   ],
+   "hogyan": [
+    "A jele 5 V-os lehet: osztóval kösd be.",
+    "Egy vödörrel kalibráld: szorozd be a tényleges literrel."
+   ],
+   "tippek": [
+    "A Hall-elem előtt legyen egyenes csőszakasz."
+   ],
+   "figyelj": [
+    "Ivóvízre csak minősített változatot szerelj, vezetékes nyomásra tartósan ne hagyd felügyelet nélkül."
+   ],
+   "labak": [
+    {
+     "nev": "piros (VCC)",
+     "hova": "5 V",
+     "szerep": "5V",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "fekete (GND)",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "sárga (jel)",
+     "hova": "szabad digitális 1",
+     "szerep": "d1",
+     "gpio_devkit": 26,
+     "kozbe": "feszültségosztón át"
+    }
+   ],
+   "abra": "abrak/erzekelok/yf-s201.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/erzekelok/yf-s201/foto.webp",
+     "felirat": "YF-S201 átfolyásmérő",
+     "forras_url": "https://www.adafruit.com/product/828",
+     "jogtulajdonos": "Adafruit",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 970,
+     "magassag": 728
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/erzekelok/yf-s201.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/erzekelok/yf-s201.md",
+   "forrasok": [
+    "https://esphome.io/components/sensor/pulse_counter/",
+    "https://www.adafruit.com/product/828"
+   ],
+   "kell_hozza": "jel: 1 kΩ sorba, 2 kΩ a GND felé",
+   "kategoria": "viz",
+   "kiemelt": false,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "esp32-cam",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "esp32-s3-box-3",
+    "cyd-2432s028",
+    "cyd-3248s035",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "sunton-8048s043",
+    "waveshare-s3-touch-lcd-7",
+    "waveshare-p4-touch-lcd-34c",
+    "esp32-p4-function-ev",
+    "m5stack-dial",
+    "lilygo-t-display-s3",
+    "ttgo-t-display",
+    "reterminal-e1001",
+    "reterminal-e1002",
+    "crowpanel-epaper-42",
+    "waveshare-epaper-driver",
+    "nodemcu-esp8266",
+    "d1-mini-esp8266"
+   ],
+   "nem_jo_panelek": {
+    "lilygo-t5-47": "nincs szabad digitális 1 láb; kell hozzá: jel: 1 kΩ sorba, 2 kΩ a GND felé",
+    "esp-01s": "a modulnak 5 V kell, az ESP-01S-en nincs ilyen láb"
+   }
+  },
+  {
+   "id": "hx711",
+   "nev": "HX711 + mérőcella",
+   "alcim": "Súlymérés: ágy, gázpalack, méhkas.",
+   "meret": "panel kb. 34 × 21 mm; 5 kg-os cella 75 × 12,7 × 12,7 mm",
+   "meret_forras": "tipikus klón",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "két digitális láb"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "2,7–5 V"
+    },
+    {
+     "nev": "Felbontás",
+     "ertek": "24 bit"
+    },
+    {
+     "nev": "Mérőcellák",
+     "ertek": "1 kg-tól 200 kg-ig"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "hx711"
+    }
+   ],
+   "mire_jo": [
+    "Ágyban fekvés érzékelése",
+    "Gázpalack vagy filamenttekercs maradék súlya"
+   ],
+   "hogyan": [
+    "Két ismert súllyal kalibráld (calibrate_linear).",
+    "Négy fél-hidas fürdőszobamérleg-cella teljes hídba köthető."
+   ],
+   "tippek": [
+    "3,3 V-ról tápláld, így a jele is 3,3 V-os."
+   ],
+   "figyelj": [
+    "Hőmérsékletre elmászik, kültéren kompenzálni kell.",
+    "A cella kábelét rögzítsd, a rántás is mérésnek látszik."
+   ],
+   "labak": [
+    {
+     "nev": "VCC",
+     "hova": "3,3 V",
+     "szerep": "3V3",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "DT",
+     "hova": "szabad digitális 1",
+     "szerep": "d1",
+     "gpio_devkit": 26
+    },
+    {
+     "nev": "SCK",
+     "hova": "szabad digitális 2",
+     "szerep": "d2",
+     "gpio_devkit": 27
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    }
+   ],
+   "abra": "abrak/erzekelok/hx711.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/erzekelok/hx711/foto.webp",
+     "felirat": "HX711 + mérőcella",
+     "forras_url": "https://esphome.io/components/sensor/hx711/",
+     "jogtulajdonos": "ESPHome dokumentáció",
+     "licenc": "CC BY-NC-SA 4.0",
+     "szelesseg": 600,
+     "magassag": 425
+    },
+    {
+     "fajl": "kepek/erzekelok/hx711/foto-merocella.webp",
+     "felirat": "Mérőcella (5 kg)",
+     "forras_url": "https://www.adafruit.com/product/4541",
+     "jogtulajdonos": "Adafruit",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 970,
+     "magassag": 728
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/erzekelok/hx711.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/erzekelok/hx711.md",
+   "forrasok": [
+    "https://esphome.io/components/sensor/hx711/"
+   ],
+   "kategoria": "viz",
+   "kiemelt": false,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "esp32-cam",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "esp32-s3-box-3",
+    "cyd-2432s028",
+    "cyd-3248s035",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "sunton-8048s043",
+    "waveshare-p4-touch-lcd-34c",
+    "esp32-p4-function-ev",
+    "m5stack-dial",
+    "lilygo-t-display-s3",
+    "ttgo-t-display",
+    "reterminal-e1001",
+    "reterminal-e1002",
+    "crowpanel-epaper-42",
+    "waveshare-epaper-driver",
+    "nodemcu-esp8266",
+    "d1-mini-esp8266"
+   ],
+   "nem_jo_panelek": {
+    "waveshare-s3-touch-lcd-7": "nincs szabad digitális 2 láb",
+    "lilygo-t5-47": "nincs szabad digitális 1 láb",
+    "esp-01s": "GPIO2: induláskor magas legyen; nincs szabad digitális 2 láb"
+   }
+  },
+  {
+   "id": "ina219",
+   "nev": "INA219 / INA226",
+   "alcim": "Egyenáramú fogyasztás és akku mérése.",
+   "meret": "25,5 × 22,3 mm",
+   "meret_forras": "tipikus klón",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "I²C (0x40–0x4F)"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "3–5,5 V"
+    },
+    {
+     "nev": "Feszültség",
+     "ertek": "0–26 V (INA226: 0–36 V)"
+    },
+    {
+     "nev": "Áram",
+     "ertek": "±3,2 A a modul 0,1 Ω-os söntjével"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "ina219"
+    }
+   ],
+   "mire_jo": [
+    "Akkumulátor, napelemes kisrendszer",
+    "Mennyit fogyaszt a saját ESP32-d"
+   ],
+   "hogyan": [
+    "A mért ág pozitív vezetékét a VIN+ és VIN− kapcson vezesd át.",
+    "A közös GND kötelező."
+   ],
+   "tippek": [
+    "Nagyobb áramhoz külső sönt és INA226 kell."
+   ],
+   "figyelj": [
+    "Hálózati feszültségre tilos."
+   ],
+   "labak": [
+    {
+     "nev": "VCC",
+     "hova": "3,3 V",
+     "szerep": "3V3",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "SCL",
+     "hova": "I²C SCL",
+     "szerep": "scl",
+     "gpio_devkit": 22
+    },
+    {
+     "nev": "SDA",
+     "hova": "I²C SDA",
+     "szerep": "sda",
+     "gpio_devkit": 21
+    }
+   ],
+   "abra": "abrak/erzekelok/ina219.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/erzekelok/ina219/foto.webp",
+     "felirat": "INA219 / INA226",
+     "forras_url": "https://esphome.io/components/sensor/ina219/",
+     "jogtulajdonos": "ESPHome dokumentáció",
+     "licenc": "CC BY-NC-SA 4.0",
+     "szelesseg": 1600,
+     "magassag": 900
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/erzekelok/ina219.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/erzekelok/ina219.md",
+   "forrasok": [
+    "https://esphome.io/components/sensor/ina219/"
+   ],
+   "kategoria": "energia",
+   "kiemelt": false,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "esp32-cam",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "esp32-s3-box-3",
+    "cyd-2432s028",
+    "cyd-3248s035",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "sunton-8048s043",
+    "waveshare-s3-touch-lcd-7",
+    "waveshare-p4-touch-lcd-34c",
+    "esp32-p4-function-ev",
+    "m5stack-dial",
+    "lilygo-t-display-s3",
+    "ttgo-t-display",
+    "reterminal-e1001",
+    "reterminal-e1002",
+    "crowpanel-epaper-42",
+    "lilygo-t5-47",
+    "waveshare-epaper-driver",
+    "nodemcu-esp8266",
+    "d1-mini-esp8266",
+    "esp-01s"
+   ],
+   "nem_jo_panelek": {}
+  },
+  {
+   "id": "pzem-004t",
+   "nev": "PZEM-004T V3",
+   "alcim": "230 V-os fogyasztásmérő, leválasztott adatoldallal.",
+   "meret": "kb. 74 × 31 mm, külön áramváltó",
+   "meret_forras": "tipikus klón",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "UART (Modbus, 9600)"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "mérőoldal: 230 V, adatoldal: 5 V"
+    },
+    {
+     "nev": "Feszültség",
+     "ertek": "80–260 V AC"
+    },
+    {
+     "nev": "Áram",
+     "ertek": "10 A sönttel vagy 100 A áramváltóval"
+    },
+    {
+     "nev": "Mér",
+     "ertek": "V, A, W, kWh, Hz, cos φ"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "pzemac"
+    }
+   ],
+   "mire_jo": [
+    "Bojler, hőszivattyú vagy egy teljes kör mérése"
+   ],
+   "hogyan": [
+    "Több mérő is köthető egy soros vonalra, külön Modbus-címmel.",
+    "A 100 A-es változat áramváltóját a fázisvezetékre pattintsd."
+   ],
+   "tippek": [
+    "Az adatoldal 5 V-ot kér; 3,3 V-ról az optocsatoló bizonytalan."
+   ],
+   "figyelj": [
+    "A panel egyik fele hálózati feszültség alatt van: szerelését villanyszerelő végezze, zárt dobozban."
+   ],
+   "labak": [
+    {
+     "nev": "5V",
+     "hova": "5 V",
+     "szerep": "5V",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "RX",
+     "hova": "soros TX",
+     "szerep": "tx",
+     "gpio_devkit": 17
+    },
+    {
+     "nev": "TX",
+     "hova": "soros RX",
+     "szerep": "rx",
+     "gpio_devkit": 16
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    }
+   ],
+   "abra": "abrak/erzekelok/pzem-004t.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/erzekelok/pzem-004t/foto.webp",
+     "felirat": "PZEM-004T V3",
+     "forras_url": "https://esphome.io/components/sensor/pzemac/",
+     "jogtulajdonos": "ESPHome dokumentáció",
+     "licenc": "CC BY-NC-SA 4.0",
+     "szelesseg": 1600,
+     "magassag": 687
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/erzekelok/pzem-004t.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/erzekelok/pzem-004t.md",
+   "forrasok": [
+    "https://esphome.io/components/sensor/pzemac/"
+   ],
+   "halozati_feszultseg": true,
+   "kategoria": "energia",
+   "kiemelt": false,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "esp32-cam",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "esp32-s3-box-3",
+    "cyd-2432s028",
+    "cyd-3248s035",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "sunton-8048s043",
+    "waveshare-s3-touch-lcd-7",
+    "waveshare-p4-touch-lcd-34c",
+    "esp32-p4-function-ev",
+    "m5stack-dial",
+    "lilygo-t-display-s3",
+    "ttgo-t-display",
+    "reterminal-e1001",
+    "reterminal-e1002",
+    "crowpanel-epaper-42",
+    "lilygo-t5-47",
+    "waveshare-epaper-driver",
+    "nodemcu-esp8266",
+    "d1-mini-esp8266"
+   ],
+   "nem_jo_panelek": {
+    "esp-01s": "a modulnak 5 V kell, az ESP-01S-en nincs ilyen láb"
+   }
+  },
+  {
+   "id": "sct-013",
+   "nev": "SCT-013 áramváltó",
+   "alcim": "Vezetékre pattintható árammérő, bontás nélkül.",
+   "meret": "57 × 32 × 22 mm",
+   "meret_forras": "adatlap",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "analóg (illesztő áramkörrel)"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "nincs, passzív"
+    },
+    {
+     "nev": "Áram",
+     "ertek": "típusonként 5–100 A"
+    },
+    {
+     "nev": "Kimenet",
+     "ertek": "000: 50 mA; a többi típus: 0–1 V"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "ct_clamp"
+    }
+   ],
+   "mire_jo": [
+    "Betápkábel vagy egy kör áramának figyelése"
+   ],
+   "hogyan": [
+    "Két 10 kΩ-os ellenállás és egy 10 µF-os kondenzátor kell az 1,65 V-os középponthoz.",
+    "Mindig egyetlen eret fogj át, ne a teljes kábelt."
+   ],
+   "tippek": [
+    "Az 1 V-os kimenetű típust (pl. SCT-013-030) vedd: nem kell hozzá terhelő ellenállás.",
+    "Pontosabb, ha ADS1115-ön át méred."
+   ],
+   "figyelj": [
+    "Az SCT-013-000 terhelő ellenállás nélkül veszélyes feszültséget ad: előbb a terhelést kösd be, utána pattintsd fel.",
+    "Csak áramot mér, a watt becslés."
+   ],
+   "labak": [
+    {
+     "nev": "hegy (jel)",
+     "hova": "analóg",
+     "szerep": "adc",
+     "gpio_devkit": 34,
+     "kozbe": "illesztőn át"
+    },
+    {
+     "nev": "test (középpont)",
+     "hova": "az 1,65 V-os középpontra (két 10 kΩ közé)",
+     "szerep": null,
+     "gpio_devkit": null
+    }
+   ],
+   "abra": "abrak/erzekelok/sct-013.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/erzekelok/sct-013/foto.webp",
+     "felirat": "SCT-013 áramváltó",
+     "forras_url": "https://www.sparkfun.com/products/11005",
+     "jogtulajdonos": "SparkFun Electronics",
+     "licenc": "CC BY 2.0",
+     "szelesseg": 600,
+     "magassag": 600
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/erzekelok/sct-013.yaml",
+    "ellenorizve": "esphome config, 2026.12.2",
+    "esp8266": "yaml/erzekelok/sct-013-esp8266.yaml"
+   },
+   "leiras": "leirasok/erzekelok/sct-013.md",
+   "forrasok": [
+    "https://esphome.io/components/sensor/ct_clamp/",
+    "https://www.sparkfun.com/products/11005"
+   ],
+   "kell_hozza": "2 × 10 kΩ + 10 µF az 1,65 V-os középponthoz",
+   "halozati_feszultseg": true,
+   "kategoria": "energia",
+   "kiemelt": false,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "esp32-s3-box-3",
+    "cyd-2432s028",
+    "cyd-3248s035",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "waveshare-s3-touch-lcd-7",
+    "waveshare-p4-touch-lcd-34c",
+    "esp32-p4-function-ev",
+    "m5stack-dial",
+    "lilygo-t-display-s3",
+    "ttgo-t-display",
+    "reterminal-e1001",
+    "reterminal-e1002",
+    "crowpanel-epaper-42",
+    "waveshare-epaper-driver",
+    "nodemcu-esp8266",
+    "d1-mini-esp8266"
+   ],
+   "nem_jo_panelek": {
+    "esp32-cam": "nincs szabad analóg láb; kell hozzá: 2 × 10 kΩ + 10 µF az 1,65 V-os középponthoz",
+    "sunton-8048s043": "nincs szabad analóg láb; kell hozzá: 2 × 10 kΩ + 10 µF az 1,65 V-os középponthoz",
+    "lilygo-t5-47": "nincs szabad analóg láb; kell hozzá: 2 × 10 kΩ + 10 µF az 1,65 V-os középponthoz",
+    "esp-01s": "nincs szabad analóg láb; kell hozzá: 2 × 10 kΩ + 10 µF az 1,65 V-os középponthoz"
+   }
+  },
+  {
+   "id": "reed",
+   "nev": "Reed nyitásérzékelő (MC-38)",
+   "alcim": "Ajtó, ablak, kapu állapota két dróttal.",
+   "meret": "29 × 15,2 × 9 mm",
+   "meret_forras": "Adafruit",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "digitális"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "nem kell"
+    },
+    {
+     "nev": "Működés",
+     "ertek": "mágnes közelében zár"
+    },
+    {
+     "nev": "Rés",
+     "ertek": "kb. 15–20 mm-ig"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "gpio (binary_sensor)"
+    }
+   ],
+   "mire_jo": [
+    "Ajtó, ablak, postaláda, garázskapu"
+   ],
+   "hogyan": [
+    "A belső felhúzót kapcsold be, így nem kell ellenállás."
+   ],
+   "tippek": [
+    "Garázskapura a nagyobb, fém házas típust vedd."
+   ],
+   "figyelj": [
+    "A 34–39 lábakon a klasszikus ESP32-n nincs belső felhúzó, oda külső 10 kΩ kell."
+   ],
+   "labak": [
+    {
+     "nev": "1. drót",
+     "hova": "szabad digitális 1",
+     "szerep": "d1",
+     "gpio_devkit": 26
+    },
+    {
+     "nev": "2. drót",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    }
+   ],
+   "abra": "abrak/erzekelok/reed.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/erzekelok/reed/foto.webp",
+     "felirat": "Reed nyitásérzékelő (MC-38)",
+     "forras_url": "https://www.adafruit.com/product/375",
+     "jogtulajdonos": "Adafruit",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 970,
+     "magassag": 728
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/erzekelok/reed.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/erzekelok/reed.md",
+   "forrasok": [
+    "https://esphome.io/components/binary_sensor/gpio/",
+    "https://www.adafruit.com/product/375"
+   ],
+   "kategoria": "nyitas",
+   "kiemelt": true,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "esp32-cam",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "esp32-s3-box-3",
+    "cyd-2432s028",
+    "cyd-3248s035",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "sunton-8048s043",
+    "waveshare-s3-touch-lcd-7",
+    "waveshare-p4-touch-lcd-34c",
+    "esp32-p4-function-ev",
+    "m5stack-dial",
+    "lilygo-t-display-s3",
+    "ttgo-t-display",
+    "reterminal-e1001",
+    "reterminal-e1002",
+    "crowpanel-epaper-42",
+    "waveshare-epaper-driver",
+    "nodemcu-esp8266",
+    "d1-mini-esp8266",
+    "esp-01s"
+   ],
+   "nem_jo_panelek": {
+    "lilygo-t5-47": "nincs szabad digitális 1 láb"
+   }
+  },
+  {
+   "id": "mpu6050",
+   "nev": "MPU6050",
+   "alcim": "Gyorsulás és dőlés: rezeg-e a mosógép.",
+   "meret": "21 × 16 mm",
+   "meret_forras": "tipikus klón",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "I²C (0x68 vagy 0x69)"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "3,3–5 V"
+    },
+    {
+     "nev": "Gyorsulás",
+     "ertek": "±2 g"
+    },
+    {
+     "nev": "Forgás",
+     "ertek": "±2000 °/s"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "mpu6050"
+    }
+   ],
+   "mire_jo": [
+    "Mosógép, szárító végének jelzése",
+    "Billenő garázskapu helyzete"
+   ],
+   "hogyan": [
+    "Rezgéshez gyakori mérés és mozgóátlagos szórás kell, ne a nyers értéket küldd a HA-ba."
+   ],
+   "tippek": [
+    "Erős kétoldalas ragasztóval rögzítsd, a laza modul hamis adatot ad."
+   ],
+   "figyelj": [
+    "Az AD0-t 3,3 V-ra kötve a cím 0x69, erre a DS3231 órával közös buszon szükség lehet."
+   ],
+   "labak": [
+    {
+     "nev": "VCC",
+     "hova": "3,3 V",
+     "szerep": "3V3",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "SCL",
+     "hova": "I²C SCL",
+     "szerep": "scl",
+     "gpio_devkit": 22
+    },
+    {
+     "nev": "SDA",
+     "hova": "I²C SDA",
+     "szerep": "sda",
+     "gpio_devkit": 21
+    },
+    {
+     "nev": "XDA",
+     "hova": "szabadon marad",
+     "szerep": null,
+     "gpio_devkit": null
+    },
+    {
+     "nev": "XCL",
+     "hova": "szabadon marad",
+     "szerep": null,
+     "gpio_devkit": null
+    },
+    {
+     "nev": "AD0",
+     "hova": "szabadon marad",
+     "szerep": null,
+     "gpio_devkit": null
+    },
+    {
+     "nev": "INT",
+     "hova": "szabadon marad",
+     "szerep": null,
+     "gpio_devkit": null
+    }
+   ],
+   "abra": "abrak/erzekelok/mpu6050.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/erzekelok/mpu6050/foto.webp",
+     "felirat": "MPU6050",
+     "forras_url": "https://esphome.io/components/sensor/mpu6050/",
+     "jogtulajdonos": "ESPHome dokumentáció",
+     "licenc": "CC BY-NC-SA 4.0",
+     "szelesseg": 1600,
+     "magassag": 981
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/erzekelok/mpu6050.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/erzekelok/mpu6050.md",
+   "forrasok": [
+    "https://esphome.io/components/sensor/mpu6050/"
+   ],
+   "kategoria": "nyitas",
+   "kiemelt": false,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "esp32-cam",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "esp32-s3-box-3",
+    "cyd-2432s028",
+    "cyd-3248s035",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "sunton-8048s043",
+    "waveshare-s3-touch-lcd-7",
+    "waveshare-p4-touch-lcd-34c",
+    "esp32-p4-function-ev",
+    "m5stack-dial",
+    "lilygo-t-display-s3",
+    "ttgo-t-display",
+    "reterminal-e1001",
+    "reterminal-e1002",
+    "crowpanel-epaper-42",
+    "lilygo-t5-47",
+    "waveshare-epaper-driver",
+    "nodemcu-esp8266",
+    "d1-mini-esp8266",
+    "esp-01s"
+   ],
+   "nem_jo_panelek": {}
+  },
+  {
+   "id": "pn532",
+   "nev": "PN532 NFC-olvasó",
+   "alcim": "Kártya, címke, telefonos NFC-matrica olvasása.",
+   "meret": "kb. 43 × 40 mm (piros V3)",
+   "meret_forras": "tipikus klón",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "I²C (0x24), SPI vagy UART"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "3,3–5 V"
+    },
+    {
+     "nev": "Frekvencia",
+     "ertek": "13,56 MHz"
+    },
+    {
+     "nev": "Hatótáv",
+     "ertek": "kb. 3–5 cm"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "pn532_i2c"
+    }
+   ],
+   "mire_jo": [
+    "Belépés kártyával",
+    "Matrica: zenelejátszás, jelenet indítása"
+   ],
+   "hogyan": [
+    "A panel kapcsolóit állítsd I²C-re (1: be, 2: ki).",
+    "A címkéket a HA Címkék menüjében kösd automatizáláshoz."
+   ],
+   "tippek": [
+    "Hosszabb kábelhez az SPI stabilabb, mint az I²C."
+   ],
+   "figyelj": [
+    "Fémfelület mögül nem olvas.",
+    "Egyszerű UID-re bejárati ajtót ne nyiss: másolható."
+   ],
+   "labak": [
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "VCC",
+     "hova": "3,3 V",
+     "szerep": "3V3",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "SDA",
+     "hova": "I²C SDA",
+     "szerep": "sda",
+     "gpio_devkit": 21
+    },
+    {
+     "nev": "SCL",
+     "hova": "I²C SCL",
+     "szerep": "scl",
+     "gpio_devkit": 22
+    }
+   ],
+   "abra": "abrak/erzekelok/pn532.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/erzekelok/pn532/foto.webp",
+     "felirat": "PN532 NFC-olvasó",
+     "forras_url": "https://www.espboards.dev/sensors/pn532/",
+     "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 381,
+     "magassag": 381
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/erzekelok/pn532.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/erzekelok/pn532.md",
+   "forrasok": [
+    "https://esphome.io/components/binary_sensor/pn532/"
+   ],
+   "kategoria": "azonositas",
+   "kiemelt": false,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "esp32-cam",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "esp32-s3-box-3",
+    "cyd-2432s028",
+    "cyd-3248s035",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "sunton-8048s043",
+    "waveshare-s3-touch-lcd-7",
+    "waveshare-p4-touch-lcd-34c",
+    "esp32-p4-function-ev",
+    "m5stack-dial",
+    "lilygo-t-display-s3",
+    "ttgo-t-display",
+    "reterminal-e1001",
+    "reterminal-e1002",
+    "crowpanel-epaper-42",
+    "lilygo-t5-47",
+    "waveshare-epaper-driver",
+    "nodemcu-esp8266",
+    "d1-mini-esp8266",
+    "esp-01s"
+   ],
+   "nem_jo_panelek": {}
+  },
+  {
+   "id": "rc522",
+   "nev": "RC522 RFID-olvasó",
+   "alcim": "Olcsó kártyaolvasó.",
+   "meret": "60 × 40 mm",
+   "meret_forras": "adatlap",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "SPI"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "csak 3,3 V"
+    },
+    {
+     "nev": "Frekvencia",
+     "ertek": "13,56 MHz"
+    },
+    {
+     "nev": "Hatótáv",
+     "ertek": "kb. 2–4 cm"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "rc522_spi"
+    }
+   ],
+   "mire_jo": [
+    "Kártyás vezérlés kevés pénzből"
+   ],
+   "hogyan": [
+    "Az SDA felirat itt az SPI CS lába, nem I²C."
+   ],
+   "tippek": [
+    "Ha telefonnal is olvasnál, PN532 kell."
+   ],
+   "figyelj": [
+    "5 V tönkreteszi."
+   ],
+   "labak": [
+    {
+     "nev": "SDA (CS)",
+     "hova": "SPI CS",
+     "szerep": "cs",
+     "gpio_devkit": 5
+    },
+    {
+     "nev": "SCK",
+     "hova": "SPI CLK",
+     "szerep": "clk",
+     "gpio_devkit": 18
+    },
+    {
+     "nev": "MOSI",
+     "hova": "SPI MOSI",
+     "szerep": "mosi",
+     "gpio_devkit": 23
+    },
+    {
+     "nev": "MISO",
+     "hova": "SPI MISO",
+     "szerep": "miso",
+     "gpio_devkit": 19
+    },
+    {
+     "nev": "IRQ",
+     "hova": "szabadon marad",
+     "szerep": null,
+     "gpio_devkit": null
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "RST",
+     "hova": "szabad digitális 1",
+     "szerep": "d1",
+     "gpio_devkit": 26
+    },
+    {
+     "nev": "3.3V",
+     "hova": "3,3 V",
+     "szerep": "3V3",
+     "gpio_devkit": null
+    }
+   ],
+   "abra": "abrak/erzekelok/rc522.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/erzekelok/rc522/foto.webp",
+     "felirat": "RC522 RFID-olvasó",
+     "forras_url": "https://www.espboards.dev/sensors/rc522/",
+     "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 579,
+     "magassag": 579
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/erzekelok/rc522.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/erzekelok/rc522.md",
+   "forrasok": [
+    "https://esphome.io/components/binary_sensor/rc522/"
+   ],
+   "kategoria": "azonositas",
+   "kiemelt": false,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "lilygo-t-display-s3",
+    "nodemcu-esp8266",
+    "d1-mini-esp8266"
+   ],
+   "nem_jo_panelek": {
+    "esp32-cam": "nincs szabad SPI CS láb",
+    "esp32-s3-box-3": "nincs szabad SPI CS láb",
+    "cyd-2432s028": "nincs szabad SPI CS láb",
+    "cyd-3248s035": "nincs szabad SPI CS láb",
+    "sunton-8048s043": "nincs szabad SPI CS láb",
+    "waveshare-s3-touch-lcd-7": "nincs szabad SPI CS láb",
+    "waveshare-p4-touch-lcd-34c": "nincs szabad SPI CS láb",
+    "esp32-p4-function-ev": "nincs szabad SPI CS láb",
+    "m5stack-dial": "nincs szabad SPI CS láb",
+    "ttgo-t-display": "nincs szabad SPI CS láb",
+    "reterminal-e1001": "nincs szabad SPI CS láb",
+    "reterminal-e1002": "nincs szabad SPI CS láb",
+    "crowpanel-epaper-42": "nincs szabad SPI CS láb",
+    "lilygo-t5-47": "nincs szabad SPI CS láb",
+    "waveshare-epaper-driver": "nincs szabad SPI CS láb",
+    "esp-01s": "nincs szabad SPI CS láb"
+   }
+  },
+  {
+   "id": "ir-vevo",
+   "nev": "Infra vevő (TSOP38238, VS1838B)",
+   "alcim": "Megtanulja a távirányító kódjait.",
+   "meret": "kb. 5 × 6 × 7 mm",
+   "meret_forras": "adatlap",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "digitális"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "2,5–5,5 V"
+    },
+    {
+     "nev": "Vivő",
+     "ertek": "38 kHz"
+    },
+    {
+     "nev": "Hatótáv",
+     "ertek": "kb. 10–40 m"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "remote_receiver"
+    }
+   ],
+   "mire_jo": [
+    "TV- vagy klímakódok kiolvasása",
+    "Régi távirányító, mint HA-gomb"
+   ],
+   "hogyan": [
+    "A napló dump: all beállítással kiírja a kódot.",
+    "Küldéshez infra LED és tranzisztor kell, remote_transmitter komponenssel."
+   ],
+   "tippek": [
+    "Klímához előbb nézd meg, van-e kész climate platform a márkádhoz."
+   ],
+   "figyelj": [
+    "A VS1838B lábsorrendje is OUT, GND, VCC, de más típusoké eltérhet."
+   ],
+   "labak": [
+    {
+     "nev": "OUT",
+     "hova": "szabad digitális 1",
+     "szerep": "d1",
+     "gpio_devkit": 26
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "VS",
+     "hova": "3,3 V",
+     "szerep": "3V3",
+     "gpio_devkit": null
+    }
+   ],
+   "abra": "abrak/erzekelok/ir-vevo.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/erzekelok/ir-vevo/foto.webp",
+     "felirat": "Infra vevő (TSOP38238, VS1838B)",
+     "forras_url": "https://www.sparkfun.com/products/10266",
+     "jogtulajdonos": "SparkFun Electronics",
+     "licenc": "CC BY 2.0",
+     "szelesseg": 600,
+     "magassag": 600
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/erzekelok/ir-vevo.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/erzekelok/ir-vevo.md",
+   "forrasok": [
+    "https://esphome.io/components/remote_receiver/",
+    "https://www.sparkfun.com/products/10266"
+   ],
+   "kategoria": "azonositas",
+   "kiemelt": false,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "esp32-cam",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "esp32-s3-box-3",
+    "cyd-2432s028",
+    "cyd-3248s035",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "sunton-8048s043",
+    "waveshare-s3-touch-lcd-7",
+    "waveshare-p4-touch-lcd-34c",
+    "esp32-p4-function-ev",
+    "m5stack-dial",
+    "lilygo-t-display-s3",
+    "ttgo-t-display",
+    "reterminal-e1001",
+    "reterminal-e1002",
+    "crowpanel-epaper-42",
+    "waveshare-epaper-driver",
+    "nodemcu-esp8266",
+    "d1-mini-esp8266",
+    "esp-01s"
+   ],
+   "nem_jo_panelek": {
+    "lilygo-t5-47": "nincs szabad digitális 1 láb"
+   }
+  },
+  {
+   "id": "ky-040",
+   "nev": "KY-040 tekerő (rotary encoder)",
+   "alcim": "Tekerhető, nyomható gomb.",
+   "meret": "kb. 30 × 18 × 30 mm",
+   "meret_forras": "tipikus klón",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "három digitális láb"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "3,3 V"
+    },
+    {
+     "nev": "Lépések",
+     "ertek": "20 / fordulat"
+    },
+    {
+     "nev": "Gomb",
+     "ertek": "nyomásra zár"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "rotary_encoder"
+    }
+   ],
+   "mire_jo": [
+    "Hangerő, fényerő, termosztát állítása"
+   ],
+   "hogyan": [
+    "A + lábat 3,3 V-ra kösd, ne 5 V-ra."
+   ],
+   "tippek": [
+    "Ha kettesével lép, állítsd át a resolution értékét."
+   ],
+   "figyelj": [
+    "Az olcsó tekerő pereg: 100 nF-os kondenzátor segít a CLK és DT lábon."
+   ],
+   "labak": [
+    {
+     "nev": "CLK",
+     "hova": "szabad digitális 1",
+     "szerep": "d1",
+     "gpio_devkit": 26
+    },
+    {
+     "nev": "DT",
+     "hova": "szabad digitális 2",
+     "szerep": "d2",
+     "gpio_devkit": 27
+    },
+    {
+     "nev": "SW",
+     "hova": "szabad digitális 3",
+     "szerep": "d3",
+     "gpio_devkit": 25
+    },
+    {
+     "nev": "+",
+     "hova": "3,3 V",
+     "szerep": "3V3",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    }
+   ],
+   "abra": "abrak/erzekelok/ky-040.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/erzekelok/ky-040/foto.webp",
+     "felirat": "KY-040 tekerő (rotary encoder)",
+     "forras_url": "https://esphome.io/components/sensor/rotary_encoder/",
+     "jogtulajdonos": "ESPHome dokumentáció",
+     "licenc": "CC BY-NC-SA 4.0",
+     "szelesseg": 300,
+     "magassag": 240
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/erzekelok/ky-040.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/erzekelok/ky-040.md",
+   "forrasok": [
+    "https://esphome.io/components/sensor/rotary_encoder/"
+   ],
+   "kategoria": "azonositas",
+   "kiemelt": false,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "esp32-cam",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "esp32-s3-box-3",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "waveshare-p4-touch-lcd-34c",
+    "esp32-p4-function-ev",
+    "lilygo-t-display-s3",
+    "ttgo-t-display",
+    "reterminal-e1001",
+    "reterminal-e1002",
+    "crowpanel-epaper-42",
+    "waveshare-epaper-driver",
+    "nodemcu-esp8266",
+    "d1-mini-esp8266"
+   ],
+   "nem_jo_panelek": {
+    "cyd-2432s028": "nincs szabad digitális 3 láb",
+    "cyd-3248s035": "nincs szabad digitális 3 láb",
+    "sunton-8048s043": "nincs szabad digitális 3 láb",
+    "waveshare-s3-touch-lcd-7": "nincs szabad digitális 2 láb",
+    "m5stack-dial": "nincs szabad digitális 3 láb",
+    "lilygo-t5-47": "nincs szabad digitális 1 láb",
+    "esp-01s": "GPIO2: induláskor magas legyen; nincs szabad digitális 2 láb"
+   }
+  },
+  {
+   "id": "rele-modul",
+   "nev": "Relémodul (1 csatornás)",
+   "alcim": "Áramkör kapcsolása az ESP32-ről.",
+   "meret": "kb. 50 × 26 × 19 mm",
+   "meret_forras": "tipikus klón",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "digitális"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "5 V (vagy 3,3 V-os típus)"
+    },
+    {
+     "nev": "Terhelhetőség",
+     "ertek": "a relén jelzett 10 A névleges, tartósan jóval kevesebb"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "gpio (switch)"
+    }
+   ],
+   "mire_jo": [
+    "Garázskapu-nyomógomb, szivattyú, 12/24 V-os szelep"
+   ],
+   "hogyan": [
+    "Garázskapuhoz a nyomógombbal párhuzamosan kösd, fél másodperces impulzussal."
+   ],
+   "tippek": [
+    "230 V-ra inkább kész, minősített eszközt vegyél (Shelly, Sonoff)."
+   ],
+   "figyelj": [
+    "Az IN sok modulon alacsony szintre húz be: inverted: true kell.",
+    "A boot lábakra ne kösd: bekapcsoláskor megránthatja.",
+    "230 V-ot csak villanyszerelő kössön rá."
+   ],
+   "labak": [
+    {
+     "nev": "VCC",
+     "hova": "5 V",
+     "szerep": "5V",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "IN",
+     "hova": "szabad digitális 1",
+     "szerep": "d1",
+     "gpio_devkit": 26
+    }
+   ],
+   "abra": "abrak/erzekelok/rele-modul.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/erzekelok/rele-modul/foto.webp",
+     "felirat": "Relémodul (1 csatornás)",
+     "forras_url": "https://www.espboards.dev/sensors/ky-019/",
+     "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 645,
+     "magassag": 645
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/erzekelok/rele-modul.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/erzekelok/rele-modul.md",
+   "forrasok": [
+    "https://esphome.io/components/switch/gpio/"
+   ],
+   "halozati_feszultseg": true,
+   "kategoria": "kiegeszito",
+   "kiemelt": false,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "esp32-cam",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "esp32-s3-box-3",
+    "cyd-2432s028",
+    "cyd-3248s035",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "sunton-8048s043",
+    "waveshare-s3-touch-lcd-7",
+    "waveshare-p4-touch-lcd-34c",
+    "esp32-p4-function-ev",
+    "m5stack-dial",
+    "lilygo-t-display-s3",
+    "ttgo-t-display",
+    "reterminal-e1001",
+    "reterminal-e1002",
+    "crowpanel-epaper-42",
+    "waveshare-epaper-driver",
+    "nodemcu-esp8266",
+    "d1-mini-esp8266"
+   ],
+   "nem_jo_panelek": {
+    "lilygo-t5-47": "nincs szabad digitális 1 láb",
+    "esp-01s": "a modulnak 5 V kell, az ESP-01S-en nincs ilyen láb"
+   }
+  },
+  {
+   "id": "ws2812b",
+   "nev": "WS2812B LED-szalag",
+   "alcim": "Címezhető színes fény vagy állapotjelző.",
+   "meret": "10–12 mm széles szalag",
+   "meret_forras": "tipikus klón",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "egy adatláb"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "5 V, LED-enként legfeljebb 60 mA"
+    },
+    {
+     "nev": "Sűrűség",
+     "ertek": "30, 60 vagy 144 LED/m"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "esp32_rmt_led_strip"
+    }
+   ],
+   "mire_jo": [
+    "Hangulatfény, lépcsővilágítás, értesítőfény"
+   ],
+   "hogyan": [
+    "Az adatvezetékbe 330 Ω, a táp elejére 1000 µF kondenzátor kell.",
+    "Hosszú szalagot mindkét végén táplálj."
+   ],
+   "tippek": [
+    "Csak fényhez a WLED egyszerűbb, mint az ESPHome."
+   ],
+   "figyelj": [
+    "100 LED teljes fehéren 6 A: külön tápegység kell, ne az ESP32-ről menjen.",
+    "Ha villog, tegyél a jel elé 74AHCT125 szintillesztőt."
+   ],
+   "labak": [
+    {
+     "nev": "5V",
+     "hova": "5 V",
+     "szerep": "5V",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "DIN",
+     "hova": "szabad digitális 1",
+     "szerep": "d1",
+     "gpio_devkit": 26,
+     "kozbe": "330 Ω-on át"
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    }
+   ],
+   "abra": "abrak/erzekelok/ws2812b.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/erzekelok/ws2812b/foto.webp",
+     "felirat": "WS2812B LED-szalag",
+     "forras_url": "https://www.adafruit.com/product/1376",
+     "jogtulajdonos": "Adafruit",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 970,
+     "magassag": 728
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/erzekelok/ws2812b.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/erzekelok/ws2812b.md",
+   "forrasok": [
+    "https://esphome.io/components/light/esp32_rmt_led_strip/",
+    "https://www.adafruit.com/product/1376"
+   ],
+   "kell_hozza": "330 Ω a DIN ágba, 1000 µF a tápra",
+   "kategoria": "kiegeszito",
+   "kiemelt": false,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "esp32-cam",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "esp32-s3-box-3",
+    "cyd-2432s028",
+    "cyd-3248s035",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "sunton-8048s043",
+    "waveshare-s3-touch-lcd-7",
+    "waveshare-p4-touch-lcd-34c",
+    "esp32-p4-function-ev",
+    "m5stack-dial",
+    "lilygo-t-display-s3",
+    "ttgo-t-display",
+    "reterminal-e1001",
+    "reterminal-e1002",
+    "crowpanel-epaper-42",
+    "waveshare-epaper-driver"
+   ],
+   "nem_jo_panelek": {
+    "lilygo-t5-47": "nincs szabad digitális 1 láb; kell hozzá: 330 Ω a DIN ágba, 1000 µF a tápra",
+    "nodemcu-esp8266": "ESP8266-on ezzel a komponenssel nem megy",
+    "d1-mini-esp8266": "ESP8266-on ezzel a komponenssel nem megy",
+    "esp-01s": "a modulnak 5 V kell, az ESP-01S-en nincs ilyen láb"
+   }
+  },
+  {
+   "id": "ads1115",
+   "nev": "ADS1115 analóg bővítő",
+   "alcim": "Négy pontos analóg bemenet I²C-n.",
+   "meret": "28 × 17 mm",
+   "meret_forras": "tipikus klón",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "I²C (0x48–0x4B)"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "2–5,5 V"
+    },
+    {
+     "nev": "Felbontás",
+     "ertek": "16 bit"
+    },
+    {
+     "nev": "Bemenetek",
+     "ertek": "4 egyszerű vagy 2 differenciális"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "ads1115"
+    }
+   ],
+   "mire_jo": [
+    "Talajnedvesség, nyomásadó, akkufeszültség pontosan"
+   ],
+   "hogyan": [
+    "A mért jel ne menjen a tápfeszültség fölé: 3,3 V-os tápnál 3,3 V a plafon."
+   ],
+   "tippek": [
+    "Az ESP32 saját ADC-je zajos és görbe; ahol számít a pontosság, ezt használd."
+   ],
+   "figyelj": [
+    "A gain a méréshatár, nem a megengedett bemenő feszültség."
+   ],
+   "labak": [
+    {
+     "nev": "VDD",
+     "hova": "3,3 V",
+     "szerep": "3V3",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "SCL",
+     "hova": "I²C SCL",
+     "szerep": "scl",
+     "gpio_devkit": 22
+    },
+    {
+     "nev": "SDA",
+     "hova": "I²C SDA",
+     "szerep": "sda",
+     "gpio_devkit": 21
+    },
+    {
+     "nev": "ADDR",
+     "hova": "szabadon marad",
+     "szerep": null,
+     "gpio_devkit": null
+    },
+    {
+     "nev": "ALRT",
+     "hova": "szabadon marad",
+     "szerep": null,
+     "gpio_devkit": null
+    },
+    {
+     "nev": "A0–A3",
+     "hova": "szabadon marad",
+     "szerep": null,
+     "gpio_devkit": null
+    }
+   ],
+   "abra": "abrak/erzekelok/ads1115.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/erzekelok/ads1115/foto.webp",
+     "felirat": "ADS1115 analóg bővítő",
+     "forras_url": "https://esphome.io/components/sensor/ads1115/",
+     "jogtulajdonos": "ESPHome dokumentáció",
+     "licenc": "CC BY-NC-SA 4.0",
+     "szelesseg": 1600,
+     "magassag": 900
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/erzekelok/ads1115.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/erzekelok/ads1115.md",
+   "forrasok": [
+    "https://esphome.io/components/sensor/ads1115/"
+   ],
+   "kategoria": "kiegeszito",
+   "kiemelt": false,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "esp32-cam",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "esp32-s3-box-3",
+    "cyd-2432s028",
+    "cyd-3248s035",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "sunton-8048s043",
+    "waveshare-s3-touch-lcd-7",
+    "waveshare-p4-touch-lcd-34c",
+    "esp32-p4-function-ev",
+    "m5stack-dial",
+    "lilygo-t-display-s3",
+    "ttgo-t-display",
+    "reterminal-e1001",
+    "reterminal-e1002",
+    "crowpanel-epaper-42",
+    "lilygo-t5-47",
+    "waveshare-epaper-driver",
+    "nodemcu-esp8266",
+    "d1-mini-esp8266",
+    "esp-01s"
+   ],
+   "nem_jo_panelek": {}
+  },
+  {
+   "id": "inmp441",
+   "nev": "INMP441 mikrofon",
+   "alcim": "Digitális mikrofon hangasszisztenshez.",
+   "meret": "Ø kb. 14 mm",
+   "meret_forras": "tipikus klón",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "I²S"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "3,3 V"
+    },
+    {
+     "nev": "Jel/zaj",
+     "ertek": "61 dB"
+    },
+    {
+     "nev": "Kimenet",
+     "ertek": "24 bit, I²S"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "i2s_audio (microphone)"
+    }
+   ],
+   "mire_jo": [
+    "Saját hangasszisztens építése ESP32-S3-ra"
+   ],
+   "hogyan": [
+    "Az L/R lábat GND-re kötve bal csatornán ad jelet."
+   ],
+   "tippek": [
+    "Két mikrofonos, zajszűrős kész panel (pl. Voice Preview Edition) sokkal jobban hall."
+   ],
+   "figyelj": [
+    "Rövid drót kell, 10 cm fölött zajos lehet."
+   ],
+   "labak": [
+    {
+     "nev": "L/R",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "WS",
+     "hova": "szabad digitális 2",
+     "szerep": "d2",
+     "gpio_devkit": 27
+    },
+    {
+     "nev": "SCK",
+     "hova": "szabad digitális 1",
+     "szerep": "d1",
+     "gpio_devkit": 26
+    },
+    {
+     "nev": "SD",
+     "hova": "szabad digitális 3",
+     "szerep": "d3",
+     "gpio_devkit": 25
+    },
+    {
+     "nev": "VDD",
+     "hova": "3,3 V",
+     "szerep": "3V3",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    }
+   ],
+   "abra": "abrak/erzekelok/inmp441.svg",
+   "kepek": [],
+   "yaml": {
+    "fajl": "yaml/erzekelok/inmp441.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/erzekelok/inmp441.md",
+   "forrasok": [
+    "https://esphome.io/components/microphone/i2s_audio/"
+   ],
+   "kategoria": "kiegeszito",
+   "kiemelt": false,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "esp32-cam",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "esp32-s3-box-3",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "waveshare-p4-touch-lcd-34c",
+    "esp32-p4-function-ev",
+    "lilygo-t-display-s3",
+    "ttgo-t-display",
+    "reterminal-e1001",
+    "reterminal-e1002",
+    "crowpanel-epaper-42",
+    "waveshare-epaper-driver"
+   ],
+   "nem_jo_panelek": {
+    "cyd-2432s028": "nincs szabad digitális 3 láb",
+    "cyd-3248s035": "nincs szabad digitális 3 láb",
+    "sunton-8048s043": "nincs szabad digitális 3 láb",
+    "waveshare-s3-touch-lcd-7": "nincs szabad digitális 2 láb",
+    "m5stack-dial": "nincs szabad digitális 3 láb",
+    "lilygo-t5-47": "nincs szabad digitális 2 láb",
+    "nodemcu-esp8266": "ESP8266-on ezzel a komponenssel nem megy",
+    "d1-mini-esp8266": "ESP8266-on ezzel a komponenssel nem megy",
+    "esp-01s": "ESP8266-on ezzel a komponenssel nem megy"
+   }
+  },
+  {
+   "id": "max98357a",
+   "nev": "MAX98357A erősítő",
+   "alcim": "Hangszóró közvetlenül az ESP32-ről.",
+   "meret": "19,4 × 17,8 × 3 mm",
+   "meret_forras": "Adafruit",
+   "parameterek": [
+    {
+     "nev": "Busz",
+     "ertek": "I²S"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "2,7–5,5 V"
+    },
+    {
+     "nev": "Teljesítmény",
+     "ertek": "3,2 W 4 Ω-on, 5 V-ról"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "i2s_audio (speaker)"
+    }
+   ],
+   "mire_jo": [
+    "Hangasszisztens válasza, csengő, figyelmeztetés"
+   ],
+   "hogyan": [
+    "A mikrofonnal közös lehet a BCLK és az LRC láb."
+   ],
+   "tippek": [
+    "Zenéhez kevés, beszédhez és jelzéshez jó."
+   ],
+   "figyelj": [
+    "A hangszóró egyik kimenete sem föld: ne kösd össze a GND-vel."
+   ],
+   "labak": [
+    {
+     "nev": "LRC",
+     "hova": "szabad digitális 2",
+     "szerep": "d2",
+     "gpio_devkit": 27
+    },
+    {
+     "nev": "BCLK",
+     "hova": "szabad digitális 1",
+     "szerep": "d1",
+     "gpio_devkit": 26
+    },
+    {
+     "nev": "DIN",
+     "hova": "szabad digitális 3",
+     "szerep": "d3",
+     "gpio_devkit": 25
+    },
+    {
+     "nev": "GAIN",
+     "hova": "szabadon marad",
+     "szerep": null,
+     "gpio_devkit": null
+    },
+    {
+     "nev": "SD",
+     "hova": "szabadon marad",
+     "szerep": null,
+     "gpio_devkit": null
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "Vin",
+     "hova": "5 V",
+     "szerep": "5V",
+     "gpio_devkit": null
+    }
+   ],
+   "abra": "abrak/erzekelok/max98357a.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/erzekelok/max98357a/foto.webp",
+     "felirat": "MAX98357A erősítő",
+     "forras_url": "https://www.adafruit.com/product/3006",
+     "jogtulajdonos": "Adafruit",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 970,
+     "magassag": 728
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/erzekelok/max98357a.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/erzekelok/max98357a.md",
+   "forrasok": [
+    "https://esphome.io/components/speaker/i2s_audio/",
+    "https://www.adafruit.com/product/3006"
+   ],
+   "kategoria": "kiegeszito",
+   "kiemelt": false,
+   "jo_panelek": [
+    "esp32-devkit",
+    "esp32-s3-devkitc-1",
+    "esp32-c3-supermini",
+    "esp32-c6",
+    "d1-mini32",
+    "xiao-esp32c3",
+    "m5stack-atom",
+    "lolin-s2-mini",
+    "xiao-esp32s3",
+    "esp32-cam",
+    "xiao-esp32c6",
+    "esp32-s3-supermini",
+    "olimex-esp32-poe-iso",
+    "m5stack-atoms3",
+    "wt32-eth01",
+    "esp32-s3-box-3",
+    "guition-jc3248w535",
+    "wt32-sc01-plus",
+    "waveshare-p4-touch-lcd-34c",
+    "esp32-p4-function-ev",
+    "lilygo-t-display-s3",
+    "ttgo-t-display",
+    "reterminal-e1001",
+    "reterminal-e1002",
+    "crowpanel-epaper-42",
+    "waveshare-epaper-driver"
+   ],
+   "nem_jo_panelek": {
+    "cyd-2432s028": "nincs szabad digitális 3 láb",
+    "cyd-3248s035": "nincs szabad digitális 3 láb",
+    "sunton-8048s043": "nincs szabad digitális 3 láb",
+    "waveshare-s3-touch-lcd-7": "nincs szabad digitális 2 láb; a kivezetéseken nincs 5 V, külön 5 V-os táp kell, közös földdel",
+    "m5stack-dial": "nincs szabad digitális 3 láb",
+    "lilygo-t5-47": "nincs szabad digitális 2 láb",
+    "nodemcu-esp8266": "ESP8266-on ezzel a komponenssel nem megy",
+    "d1-mini-esp8266": "ESP8266-on ezzel a komponenssel nem megy",
+    "esp-01s": "a modulnak 5 V kell, az ESP-01S-en nincs ilyen láb"
+   }
+  }
+ ]
+}

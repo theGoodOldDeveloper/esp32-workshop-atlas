@@ -1,0 +1,11 @@
+uart:
+  rx_pin: GPIO16
+  tx_pin: GPIO17
+  baud_rate: 9600
+sensor:
+  - platform: mhz19
+    co2:
+      name: "CO₂"
+    temperature:
+      name: "MH-Z19 hőmérséklet"
+    automatic_baseline_calibration: false

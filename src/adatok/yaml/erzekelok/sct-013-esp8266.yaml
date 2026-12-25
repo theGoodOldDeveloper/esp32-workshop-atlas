@@ -1,0 +1,12 @@
+sensor:
+  - platform: adc
+    pin: GPIO34
+    id: aram_adc
+  - platform: ct_clamp
+    sensor: aram_adc
+    name: "Áram"
+    update_interval: 30s
+    filters:
+      - calibrate_linear:
+          - 0 -> 0
+          - 0.303 -> 30.0

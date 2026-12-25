@@ -1,0 +1,11 @@
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+sensor:
+  - platform: scd4x
+    co2:
+      name: "CO₂"
+    temperature:
+      name: "Hőmérséklet"
+    humidity:
+      name: "Páratartalom"

@@ -1,0 +1,16 @@
+uart:
+  rx_pin: GPIO16
+  tx_pin: GPIO17
+  baud_rate: 9600
+modbus:
+sensor:
+  - platform: pzemac
+    voltage:
+      name: "Feszültség"
+    current:
+      name: "Áram"
+    power:
+      name: "Teljesítmény"
+    energy:
+      name: "Energia"
+    update_interval: 30s

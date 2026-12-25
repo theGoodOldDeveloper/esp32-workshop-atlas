@@ -1,0 +1,6196 @@
+{
+ "csoportok": {
+  "erintos": "Érintőképernyős",
+  "sima": "Sima kijelző",
+  "epapir": "E-papír"
+ },
+ "eszkozok": [
+  {
+   "id": "esp32-s3-box-3",
+   "nev": "ESP32-S3-BOX-3",
+   "alcim": "Kész hangasszisztens kijelzővel: kicsomagolod és működik.",
+   "chip": "ESP32-S3",
+   "meret": "kb. 61 × 66 × 17 mm (dokkoló nélkül)",
+   "meret_forras": "tájékoztató",
+   "parameterek": [
+    {
+     "nev": "Átló",
+     "ertek": "2,4\""
+    },
+    {
+     "nev": "Felbontás",
+     "ertek": "320 × 240"
+    },
+    {
+     "nev": "Technika",
+     "ertek": "IPS LCD"
+    },
+    {
+     "nev": "Vezérlő",
+     "ertek": "ILI9342C"
+    },
+    {
+     "nev": "Érintés",
+     "ertek": "kapacitív (GT911 vagy TT21100)"
+    },
+    {
+     "nev": "Busz",
+     "ertek": "SPI"
+    },
+    {
+     "nev": "Chip",
+     "ertek": "ESP32-S3"
+    },
+    {
+     "nev": "Processzor",
+     "ertek": "2 mag, Xtensa LX7, 240 MHz"
+    },
+    {
+     "nev": "Wi-Fi",
+     "ertek": "Wi-Fi 4 (2,4 GHz)"
+    },
+    {
+     "nev": "Bluetooth",
+     "ertek": "BLE 5"
+    },
+    {
+     "nev": "Egyéb rádió, extra",
+     "ertek": "natív USB, vektorutasítások (helyi ébresztőszó)"
+    },
+    {
+     "nev": "Flash",
+     "ertek": "16 MB"
+    },
+    {
+     "nev": "PSRAM",
+     "ertek": "16 MB"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "USB-C 5 V"
+    },
+    {
+     "nev": "Jelszint",
+     "ertek": "3,3 V"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "mipi_spi"
+    }
+   ],
+   "mire_jo": [
+    "Hangasszisztens a konyhába vagy a nappaliba",
+    "Asztali állapotkijelző"
+   ],
+   "hogyan": [
+    "Az ESPHome kész hangasszisztens firmware-e böngészőből feltölthető (esphome.io/projects).",
+    "Az Assist nyelvét a HA-ban állítsd magyarra."
+   ],
+   "tippek": [
+    "Ha hangasszisztens kell és nem barkácsolás, ez a legrövidebb út.",
+    "A dokkoló Pmod csatlakozóira rendes érzékelő köthető."
+   ],
+   "figyelj": [
+    "A régi BOX, a BOX-Lite és a BOX-3 kiosztása eltér, a megfelelő firmware-t töltsd rá."
+   ],
+   "labak": {
+    "usb_helye": null,
+    "bal": [],
+    "jobb": [],
+    "csatlakozok": [
+     {
+      "nev": "Dokkoló, Pmod 1–2 (3,3 V)",
+      "labak": [
+       {
+        "gpio": 40,
+        "felirat": "SCL",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 41,
+        "felirat": "SDA",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 9,
+        "felirat": "GPIO9",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC1_CH8",
+         "érintés"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 10,
+        "felirat": "GPIO10",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC1_CH9",
+         "érintés"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 11,
+        "felirat": "GPIO11",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC2_CH0",
+         "érintés"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 12,
+        "felirat": "GPIO12",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC2_CH1",
+         "érintés"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 13,
+        "felirat": "GPIO13",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC2_CH2",
+         "érintés"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 14,
+        "felirat": "GPIO14",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC2_CH3",
+         "érintés"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 21,
+        "felirat": "GPIO21",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 38,
+        "felirat": "GPIO38",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 39,
+        "felirat": "GPIO39",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 42,
+        "felirat": "GPIO42",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 43,
+        "felirat": "TX",
+        "tipus": "gpio",
+        "allapot": "feltetellel",
+        "funkciok": [
+         "UART0 TX"
+        ],
+        "megjegyzes": "soros napló és feltöltés"
+       },
+       {
+        "gpio": 44,
+        "felirat": "RX",
+        "tipus": "gpio",
+        "allapot": "feltetellel",
+        "funkciok": [
+         "UART0 RX"
+        ],
+        "megjegyzes": "soros napló és feltöltés"
+       },
+       {
+        "gpio": null,
+        "felirat": "3V3",
+        "tipus": "tap",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "3,3 V"
+       },
+       {
+        "gpio": null,
+        "felirat": "GND",
+        "tipus": "fold",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "föld"
+       }
+      ]
+     }
+    ],
+    "abra": "abrak/kijelzok/esp32-s3-box-3.svg",
+    "belso_bekotes": [
+     {
+      "mi": "Kijelző SPI",
+      "labak": "CLK 7, MOSI 6, CS 5, DC 4, RST 48, háttérfény 47"
+     },
+     {
+      "mi": "Belső I²C",
+      "labak": "SDA 8, SCL 18"
+     },
+     {
+      "mi": "Hang (I²S)",
+      "labak": "MCLK 2, BCLK 17, WS 45, DOUT 15, DIN 16, erősítő 46"
+     },
+     {
+      "mi": "Gombok",
+      "labak": "BOOT 0, némítás 1"
+     }
+    ],
+    "valtozatok": []
+   },
+   "ajanlott_labak": {
+    "I²C SDA": 41,
+    "I²C SCL": 40,
+    "soros RX": 44,
+    "soros TX": 43,
+    "szabad digitális 1": 9,
+    "szabad digitális 2": 10,
+    "szabad digitális 3": 11,
+    "analóg": 9
+   },
+   "kepek": [
+    {
+     "fajl": "kepek/kijelzok/esp32-s3-box-3/foto.webp",
+     "felirat": "ESP32-S3-BOX-3",
+     "forras_url": "https://www.adafruit.com/product/5835",
+     "jogtulajdonos": "Adafruit",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 970,
+     "magassag": 728
+    }
+   ],
+   "yaml": null,
+   "leiras": "leirasok/kijelzok/esp32-s3-box-3.md",
+   "forrasok": [
+    "https://github.com/espressif/esp-box",
+    "https://esphome.io/projects/"
+   ],
+   "csoport": "erintos",
+   "tipus": "panel"
+  },
+  {
+   "id": "guition-4848s040",
+   "nev": "Guition ESP32-S3-4848S040",
+   "alcim": "4 colos négyzetes fali panel, akár beépített relékkel.",
+   "chip": "ESP32-S3",
+   "meret": null,
+   "meret_forras": null,
+   "parameterek": [
+    {
+     "nev": "Átló",
+     "ertek": "4\""
+    },
+    {
+     "nev": "Felbontás",
+     "ertek": "480 × 480"
+    },
+    {
+     "nev": "Technika",
+     "ertek": "IPS LCD"
+    },
+    {
+     "nev": "Vezérlő",
+     "ertek": "ST7701S"
+    },
+    {
+     "nev": "Érintés",
+     "ertek": "kapacitív (GT911)"
+    },
+    {
+     "nev": "Busz",
+     "ertek": "RGB párhuzamos"
+    },
+    {
+     "nev": "Chip",
+     "ertek": "ESP32-S3"
+    },
+    {
+     "nev": "Processzor",
+     "ertek": "2 mag, Xtensa LX7, 240 MHz"
+    },
+    {
+     "nev": "Wi-Fi",
+     "ertek": "Wi-Fi 4 (2,4 GHz)"
+    },
+    {
+     "nev": "Bluetooth",
+     "ertek": "BLE 5"
+    },
+    {
+     "nev": "Egyéb rádió, extra",
+     "ertek": "natív USB, vektorutasítások (helyi ébresztőszó)"
+    },
+    {
+     "nev": "Flash",
+     "ertek": "16 MB"
+    },
+    {
+     "nev": "PSRAM",
+     "ertek": "8 MB"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "USB-C 5 V; relés változatnál hálózati tápegység is van"
+    },
+    {
+     "nev": "Jelszint",
+     "ertek": "3,3 V"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "mipi_rgb"
+    },
+    {
+     "nev": "ESPHome-modell",
+     "ertek": "GUITION-4848S040"
+    }
+   ],
+   "mire_jo": [
+    "Fali kapcsoló és termosztát egyben",
+    "Szobánkénti vezérlőpanel"
+   ],
+   "hogyan": [
+    "LVGL-lel építs felületet, a panel HA nélkül is tovább rajzol.",
+    "Modell az ESPHome-ban: GUITION-4848S040."
+   ],
+   "tippek": [
+    "Relé nélkül rendeld, ha csak kijelzőnek kell: biztonságosabb és laposabb."
+   ],
+   "figyelj": [
+    "A relés változat 230 V-ot kap: szerelését villanyszerelő végezze.",
+    "A relémodullal nem fér el a szabványos kerek 60 mm-es dobozban.",
+    "Szabad láb gyakorlatilag nincs, érzékelőt másik ESP-re tegyél."
+   ],
+   "labak": {
+    "usb_helye": null,
+    "bal": [],
+    "jobb": [],
+    "csatlakozok": [
+     {
+      "nev": "Relé lábak (relés változat)",
+      "labak": [
+       {
+        "gpio": 40,
+        "felirat": "1. relé",
+        "tipus": "gpio",
+        "allapot": "feltetellel",
+        "funkciok": [],
+        "megjegyzes": "a relés változaton relét kapcsol"
+       },
+       {
+        "gpio": 2,
+        "felirat": "2. relé",
+        "tipus": "gpio",
+        "allapot": "feltetellel",
+        "funkciok": [
+         "ADC1_CH1",
+         "érintés"
+        ],
+        "megjegyzes": "a relés változaton relét kapcsol"
+       },
+       {
+        "gpio": 1,
+        "felirat": "3. relé",
+        "tipus": "gpio",
+        "allapot": "feltetellel",
+        "funkciok": [
+         "ADC1_CH0",
+         "érintés"
+        ],
+        "megjegyzes": "a relés változaton relét kapcsol"
+       }
+      ]
+     }
+    ],
+    "abra": "abrak/kijelzok/guition-4848s040.svg",
+    "belso_bekotes": [
+     {
+      "mi": "Kijelző RGB",
+      "labak": "DE 18, HSYNC 16, VSYNC 17, PCLK 21, CS 39, SPI CLK 48, MOSI 47"
+     },
+     {
+      "mi": "Érintő I²C",
+      "labak": "SDA 19, SCL 45"
+     },
+     {
+      "mi": "Háttérfény",
+      "labak": "38"
+     }
+    ],
+    "valtozatok": []
+   },
+   "ajanlott_labak": {},
+   "kepek": [
+    {
+     "fajl": "kepek/kijelzok/guition-4848s040/foto.webp",
+     "felirat": "Guition ESP32-S3-4848S040",
+     "forras_url": "https://devices.esphome.io/devices/Guition-ESP32-S3-4848S040/",
+     "jogtulajdonos": "ESPHome Devices közösség",
+     "licenc": "GPL-3.0 (a tároló licence)",
+     "szelesseg": 800,
+     "magassag": 600
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/kijelzok/guition-4848s040.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/kijelzok/guition-4848s040.md",
+   "forrasok": [
+    "https://devices.esphome.io/devices/Guition-ESP32-S3-4848S040/",
+    "https://esphome.io/components/display/mipi_rgb/"
+   ],
+   "csoport": "erintos",
+   "tipus": "panel"
+  },
+  {
+   "id": "cyd-2432s028",
+   "nev": "CYD, a „sárga kijelző” (ESP32-2432S028R)",
+   "alcim": "A legolcsóbb érintős ESP32.",
+   "chip": "ESP32",
+   "meret": "86 × 50 mm",
+   "meret_forras": "gyártói adat",
+   "parameterek": [
+    {
+     "nev": "Átló",
+     "ertek": "2,8\""
+    },
+    {
+     "nev": "Felbontás",
+     "ertek": "320 × 240"
+    },
+    {
+     "nev": "Technika",
+     "ertek": "TN LCD"
+    },
+    {
+     "nev": "Vezérlő",
+     "ertek": "ILI9341 (USB-C-s változatnál ST7789 vagy ILI9342 is lehet)"
+    },
+    {
+     "nev": "Érintés",
+     "ertek": "rezisztív (XPT2046)"
+    },
+    {
+     "nev": "Busz",
+     "ertek": "SPI"
+    },
+    {
+     "nev": "Chip",
+     "ertek": "ESP32"
+    },
+    {
+     "nev": "Processzor",
+     "ertek": "2 mag, Xtensa LX6, 240 MHz"
+    },
+    {
+     "nev": "Wi-Fi",
+     "ertek": "Wi-Fi 4 (2,4 GHz)"
+    },
+    {
+     "nev": "Bluetooth",
+     "ertek": "Bluetooth Classic + BLE 4.2"
+    },
+    {
+     "nev": "Flash",
+     "ertek": "4 MB"
+    },
+    {
+     "nev": "PSRAM",
+     "ertek": "nincs"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "micro-USB vagy USB-C 5 V"
+    },
+    {
+     "nev": "Jelszint",
+     "ertek": "3,3 V"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "mipi_spi"
+    },
+    {
+     "nev": "ESPHome-modell",
+     "ertek": "ESP32-2432S028"
+    }
+   ],
+   "mire_jo": [
+    "Kis asztali vezérlőpanel",
+    "Hőmérséklet- és energiakijelző",
+    "Első LVGL projekt"
+   ],
+   "hogyan": [
+    "Érzékelőt a CN1 csatlakozóra köss: 27 (SDA), 22 (SCL).",
+    "A mipi_spi platformot használd; a régi ili9xxx és st7789v platform kivezetés alatt áll."
+   ],
+   "tippek": [
+    "Próbáld ki először a sima ESP32-2432S028 modellt; ha rosszak a színek, a -7789 vagy a -9342 változat kell.",
+    "Tollal vagy körömmel pontosabb, mint ujjbeggyel."
+   ],
+   "figyelj": [
+    "Nincs PSRAM: nagy képek és sok LVGL-elem nem fér bele.",
+    "Összesen három szabad lába van, abból a 35 csak bemenet."
+   ],
+   "labak": {
+    "usb_helye": null,
+    "bal": [],
+    "jobb": [],
+    "csatlakozok": [
+     {
+      "nev": "CN1",
+      "labak": [
+       {
+        "gpio": null,
+        "felirat": "3V3",
+        "tipus": "tap",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "3,3 V"
+       },
+       {
+        "gpio": 27,
+        "felirat": "GPIO27",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC2_CH7",
+         "érintés"
+        ],
+        "megjegyzes": "analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+       },
+       {
+        "gpio": 22,
+        "felirat": "GPIO22",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": null,
+        "felirat": "GND",
+        "tipus": "fold",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "föld"
+       }
+      ]
+     },
+     {
+      "nev": "P3",
+      "labak": [
+       {
+        "gpio": 21,
+        "felirat": "háttérfény",
+        "tipus": "gpio",
+        "allapot": "feltetellel",
+        "funkciok": [],
+        "megjegyzes": "háttérfény"
+       },
+       {
+        "gpio": 22,
+        "felirat": "GPIO22",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 35,
+        "felirat": "GPIO35",
+        "tipus": "gpio",
+        "allapot": "feltetellel",
+        "funkciok": [
+         "ADC1_CH7"
+        ],
+        "megjegyzes": "csak bemenet, belső felhúzó nincs"
+       },
+       {
+        "gpio": null,
+        "felirat": "GND",
+        "tipus": "fold",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "föld"
+       }
+      ]
+     },
+     {
+      "nev": "P1 (táp és soros)",
+      "labak": [
+       {
+        "gpio": null,
+        "felirat": "VIN",
+        "tipus": "tap",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "5 V bemenet"
+       },
+       {
+        "gpio": 1,
+        "felirat": "TX",
+        "tipus": "gpio",
+        "allapot": "feltetellel",
+        "funkciok": [
+         "UART0 TX"
+        ],
+        "megjegyzes": "soros napló és feltöltés"
+       },
+       {
+        "gpio": 3,
+        "felirat": "RX",
+        "tipus": "gpio",
+        "allapot": "feltetellel",
+        "funkciok": [
+         "UART0 RX"
+        ],
+        "megjegyzes": "soros napló és feltöltés"
+       },
+       {
+        "gpio": null,
+        "felirat": "GND",
+        "tipus": "fold",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "föld"
+       }
+      ]
+     }
+    ],
+    "abra": "abrak/kijelzok/cyd-2432s028.svg",
+    "belso_bekotes": [
+     {
+      "mi": "Kijelző SPI",
+      "labak": "CLK 14, MOSI 13, MISO 12, CS 15, DC 2, háttérfény 21"
+     },
+     {
+      "mi": "Érintő SPI",
+      "labak": "CLK 25, MOSI 32, MISO 39, CS 33, IRQ 36"
+     },
+     {
+      "mi": "microSD",
+      "labak": "CLK 18, MOSI 23, MISO 19, CS 5"
+     },
+     {
+      "mi": "RGB LED",
+      "labak": "R 4, G 16, B 17 (fordított)"
+     },
+     {
+      "mi": "Fényérzékelő",
+      "labak": "34"
+     },
+     {
+      "mi": "Hangszóró",
+      "labak": "26"
+     }
+    ],
+    "valtozatok": []
+   },
+   "ajanlott_labak": {
+    "I²C SDA": 27,
+    "I²C SCL": 22,
+    "soros RX": 35,
+    "soros TX": 22,
+    "szabad digitális 1": 27,
+    "szabad digitális 2": 22,
+    "analóg": 35
+   },
+   "kepek": [
+    {
+     "fajl": "kepek/kijelzok/cyd-2432s028/foto.webp",
+     "felirat": "CYD, a „sárga kijelző” (ESP32-2432S028R)",
+     "forras_url": "https://www.espboards.dev/esp32/cyd-esp32-2432s028/",
+     "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 804,
+     "magassag": 804
+    },
+    {
+     "fajl": "kepek/kijelzok/cyd-2432s028/espboards-labkiosztas.svg",
+     "felirat": "CYD, a „sárga kijelző” (ESP32-2432S028R) részletes lábkiosztás (angol)",
+     "forras_url": "https://www.espboards.dev/esp32/cyd-esp32-2432s028/",
+     "jogtulajdonos": "ESPBoards",
+     "licenc": "CC BY-NC 4.0"
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/kijelzok/cyd-2432s028.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/kijelzok/cyd-2432s028.md",
+   "forrasok": [
+    "https://github.com/witnessmenow/ESP32-Cheap-Yellow-Display",
+    "https://www.espboards.dev/esp32/cyd-esp32-2432s028/"
+   ],
+   "csoport": "erintos",
+   "tipus": "panel"
+  },
+  {
+   "id": "cyd-3248s035",
+   "nev": "CYD 3,5\" (ESP32-3248S035)",
+   "alcim": "A sárga kijelző nagyobb testvére.",
+   "chip": "ESP32",
+   "meret": "101,5 × 54,9 mm",
+   "meret_forras": "gyártói adat",
+   "parameterek": [
+    {
+     "nev": "Átló",
+     "ertek": "3,5\""
+    },
+    {
+     "nev": "Felbontás",
+     "ertek": "480 × 320"
+    },
+    {
+     "nev": "Technika",
+     "ertek": "LCD"
+    },
+    {
+     "nev": "Vezérlő",
+     "ertek": "ST7796"
+    },
+    {
+     "nev": "Érintés",
+     "ertek": "R: rezisztív (XPT2046), C: kapacitív (GT911)"
+    },
+    {
+     "nev": "Busz",
+     "ertek": "SPI"
+    },
+    {
+     "nev": "Chip",
+     "ertek": "ESP32"
+    },
+    {
+     "nev": "Processzor",
+     "ertek": "2 mag, Xtensa LX6, 240 MHz"
+    },
+    {
+     "nev": "Wi-Fi",
+     "ertek": "Wi-Fi 4 (2,4 GHz)"
+    },
+    {
+     "nev": "Bluetooth",
+     "ertek": "Bluetooth Classic + BLE 4.2"
+    },
+    {
+     "nev": "Flash",
+     "ertek": "4 MB"
+    },
+    {
+     "nev": "PSRAM",
+     "ertek": "nincs"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "micro-USB 5 V"
+    },
+    {
+     "nev": "Jelszint",
+     "ertek": "3,3 V"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "mipi_spi"
+    },
+    {
+     "nev": "ESPHome-modell",
+     "ertek": "ST7796"
+    }
+   ],
+   "mire_jo": [
+    "Fali vagy asztali panel, ahol kicsi a 2,8\""
+   ],
+   "hogyan": [
+    "Érzékelőt a P3 csatlakozóra köss: 21 (SDA), 22 (SCL).",
+    "A mipi_spi platformot használd; a régi ili9xxx és st7789v platform kivezetés alatt áll."
+   ],
+   "tippek": [
+    "Vásárláskor a C végű (kapacitív) változatot keresd."
+   ],
+   "figyelj": [
+    "Nincs PSRAM.",
+    "A kapacitív változatnál a 21-es láb az érintő megszakítása is lehet, bekötés előtt nézd meg a saját paneled rajzát."
+   ],
+   "labak": {
+    "usb_helye": null,
+    "bal": [],
+    "jobb": [],
+    "csatlakozok": [
+     {
+      "nev": "CN1",
+      "labak": [
+       {
+        "gpio": null,
+        "felirat": "3V3",
+        "tipus": "tap",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "3,3 V"
+       },
+       {
+        "gpio": 21,
+        "felirat": "GPIO21",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": null,
+        "felirat": "NC",
+        "tipus": "nc",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "nincs bekötve"
+       },
+       {
+        "gpio": null,
+        "felirat": "GND",
+        "tipus": "fold",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "föld"
+       }
+      ]
+     },
+     {
+      "nev": "P3",
+      "labak": [
+       {
+        "gpio": 21,
+        "felirat": "GPIO21",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 22,
+        "felirat": "GPIO22",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 35,
+        "felirat": "GPIO35",
+        "tipus": "gpio",
+        "allapot": "feltetellel",
+        "funkciok": [
+         "ADC1_CH7"
+        ],
+        "megjegyzes": "csak bemenet, belső felhúzó nincs"
+       },
+       {
+        "gpio": null,
+        "felirat": "GND",
+        "tipus": "fold",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "föld"
+       }
+      ]
+     },
+     {
+      "nev": "P1 (táp és soros)",
+      "labak": [
+       {
+        "gpio": null,
+        "felirat": "VIN",
+        "tipus": "tap",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "5 V bemenet"
+       },
+       {
+        "gpio": 1,
+        "felirat": "TX",
+        "tipus": "gpio",
+        "allapot": "feltetellel",
+        "funkciok": [
+         "UART0 TX"
+        ],
+        "megjegyzes": "soros napló és feltöltés"
+       },
+       {
+        "gpio": 3,
+        "felirat": "RX",
+        "tipus": "gpio",
+        "allapot": "feltetellel",
+        "funkciok": [
+         "UART0 RX"
+        ],
+        "megjegyzes": "soros napló és feltöltés"
+       },
+       {
+        "gpio": null,
+        "felirat": "GND",
+        "tipus": "fold",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "föld"
+       }
+      ]
+     }
+    ],
+    "abra": "abrak/kijelzok/cyd-3248s035.svg",
+    "belso_bekotes": [
+     {
+      "mi": "Kijelző SPI",
+      "labak": "CLK 14, MOSI 13, MISO 12, CS 15, DC 2, háttérfény 27"
+     },
+     {
+      "mi": "Rezisztív érintő",
+      "labak": "a kijelző SPI-buszán, CS 33, IRQ 36"
+     },
+     {
+      "mi": "microSD",
+      "labak": "CLK 18, MOSI 23, MISO 19, CS 5"
+     },
+     {
+      "mi": "RGB LED",
+      "labak": "R 4, G 16, B 17 (fordított)"
+     },
+     {
+      "mi": "Fényérzékelő",
+      "labak": "34"
+     },
+     {
+      "mi": "Hangszóró",
+      "labak": "26"
+     }
+    ],
+    "valtozatok": []
+   },
+   "ajanlott_labak": {
+    "I²C SDA": 21,
+    "I²C SCL": 22,
+    "soros RX": 35,
+    "soros TX": 22,
+    "szabad digitális 1": 21,
+    "szabad digitális 2": 22,
+    "analóg": 35
+   },
+   "kepek": [
+    {
+     "fajl": "kepek/kijelzok/cyd-3248s035/foto.webp",
+     "felirat": "CYD 3,5\" (ESP32-3248S035)",
+     "forras_url": "https://www.espboards.dev/esp32/cyd-esp32-3248s035/",
+     "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 600,
+     "magassag": 600
+    },
+    {
+     "fajl": "kepek/kijelzok/cyd-3248s035/espboards-labkiosztas.svg",
+     "felirat": "CYD 3,5\" (ESP32-3248S035) részletes lábkiosztás (angol)",
+     "forras_url": "https://www.espboards.dev/esp32/cyd-esp32-3248s035/",
+     "jogtulajdonos": "ESPBoards",
+     "licenc": "CC BY-NC 4.0"
+    }
+   ],
+   "yaml": null,
+   "leiras": "leirasok/kijelzok/cyd-3248s035.md",
+   "forrasok": [
+    "https://www.espboards.dev/esp32/cyd-esp32-3248s035/",
+    "https://esphome.io/components/display/mipi_spi/"
+   ],
+   "csoport": "erintos",
+   "tipus": "panel"
+  },
+  {
+   "id": "guition-jc3248w535",
+   "nev": "Guition JC3248W535",
+   "alcim": "A „jobb CYD”: S3, PSRAM, kapacitív érintő, akkutöltő.",
+   "chip": "ESP32-S3",
+   "meret": "94,5 × 62 mm",
+   "meret_forras": "gyártói adatlap",
+   "parameterek": [
+    {
+     "nev": "Átló",
+     "ertek": "3,5\""
+    },
+    {
+     "nev": "Felbontás",
+     "ertek": "320 × 480"
+    },
+    {
+     "nev": "Technika",
+     "ertek": "IPS LCD"
+    },
+    {
+     "nev": "Vezérlő",
+     "ertek": "AXS15231B"
+    },
+    {
+     "nev": "Érintés",
+     "ertek": "kapacitív (a kijelzővezérlőben)"
+    },
+    {
+     "nev": "Busz",
+     "ertek": "QSPI"
+    },
+    {
+     "nev": "Chip",
+     "ertek": "ESP32-S3"
+    },
+    {
+     "nev": "Processzor",
+     "ertek": "2 mag, Xtensa LX7, 240 MHz"
+    },
+    {
+     "nev": "Wi-Fi",
+     "ertek": "Wi-Fi 4 (2,4 GHz)"
+    },
+    {
+     "nev": "Bluetooth",
+     "ertek": "BLE 5"
+    },
+    {
+     "nev": "Egyéb rádió, extra",
+     "ertek": "natív USB, vektorutasítások (helyi ébresztőszó)"
+    },
+    {
+     "nev": "Flash",
+     "ertek": "16 MB"
+    },
+    {
+     "nev": "PSRAM",
+     "ertek": "8 MB"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "USB-C vagy 3,7 V LiPo"
+    },
+    {
+     "nev": "Jelszint",
+     "ertek": "3,3 V"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "mipi_spi"
+    },
+    {
+     "nev": "ESPHome-modell",
+     "ertek": "JC3248W535"
+    }
+   ],
+   "mire_jo": [
+    "Asztali vagy fali vezérlőpanel, amire érzékelő is kerül",
+    "Akkus hordozható kezelő"
+   ],
+   "hogyan": [
+    "Érzékelőnek a QWIIC rendszerű P4 a legkényelmesebb: 17 (SDA), 18 (SCL).",
+    "Modell az ESPHome-ban: JC3248W535."
+   ],
+   "tippek": [
+    "Ár-érték arányban a legjobb kis érintős panel, ha elférnek hozzá a kábelek."
+   ],
+   "figyelj": [
+    "Csak teljes képet lehet frissíteni, hardveres elforgatás nincs: LVGL-ben buffer_size: 100% kell.",
+    "A csatlakozók aprók (1,25 mm JST), rendelj hozzá kábelt."
+   ],
+   "labak": {
+    "usb_helye": null,
+    "bal": [],
+    "jobb": [],
+    "csatlakozok": [
+     {
+      "nev": "P2 (lábak)",
+      "labak": [
+       {
+        "gpio": 5,
+        "felirat": "GPIO5",
+        "tipus": "gpio",
+        "allapot": "feltetellel",
+        "funkciok": [
+         "ADC1_CH4",
+         "érintés"
+        ],
+        "megjegyzes": "akkufeszültség mérése"
+       },
+       {
+        "gpio": 6,
+        "felirat": "GPIO6",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC1_CH5",
+         "érintés"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 7,
+        "felirat": "GPIO7",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC1_CH6",
+         "érintés"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 15,
+        "felirat": "GPIO15",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC2_CH4"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 16,
+        "felirat": "GPIO16",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC2_CH5"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 46,
+        "felirat": "GPIO46",
+        "tipus": "gpio",
+        "allapot": "feltetellel",
+        "funkciok": [],
+        "megjegyzes": "boot mód, induláskor alacsonyan legyen"
+       },
+       {
+        "gpio": 9,
+        "felirat": "GPIO9",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC1_CH8",
+         "érintés"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 14,
+        "felirat": "GPIO14",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC2_CH3",
+         "érintés"
+        ],
+        "megjegyzes": ""
+       }
+      ]
+     },
+     {
+      "nev": "P3 / P4 (I²C)",
+      "labak": [
+       {
+        "gpio": null,
+        "felirat": "GND",
+        "tipus": "fold",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "föld"
+       },
+       {
+        "gpio": null,
+        "felirat": "3V3",
+        "tipus": "tap",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "3,3 V"
+       },
+       {
+        "gpio": 17,
+        "felirat": "GPIO17",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC2_CH6"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 18,
+        "felirat": "GPIO18",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC2_CH7"
+        ],
+        "megjegyzes": ""
+       }
+      ]
+     },
+     {
+      "nev": "P1 (táp és soros)",
+      "labak": [
+       {
+        "gpio": null,
+        "felirat": "5V",
+        "tipus": "tap",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "5 V"
+       },
+       {
+        "gpio": 43,
+        "felirat": "TX",
+        "tipus": "gpio",
+        "allapot": "feltetellel",
+        "funkciok": [
+         "UART0 TX"
+        ],
+        "megjegyzes": "soros napló és feltöltés"
+       },
+       {
+        "gpio": 44,
+        "felirat": "RX",
+        "tipus": "gpio",
+        "allapot": "feltetellel",
+        "funkciok": [
+         "UART0 RX"
+        ],
+        "megjegyzes": "soros napló és feltöltés"
+       },
+       {
+        "gpio": null,
+        "felirat": "GND",
+        "tipus": "fold",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "föld"
+       }
+      ]
+     }
+    ],
+    "abra": "abrak/kijelzok/guition-jc3248w535.svg",
+    "belso_bekotes": [
+     {
+      "mi": "Kijelző QSPI",
+      "labak": "CLK 47, D0 21, D1 48, D2 40, D3 39, CS 45, háttérfény 1"
+     },
+     {
+      "mi": "Érintő I²C",
+      "labak": "SDA 4, SCL 8, cím 0x3B"
+     },
+     {
+      "mi": "microSD",
+      "labak": "CS 10, MOSI 11, CLK 12, MISO 13"
+     },
+     {
+      "mi": "Hang (I²S)",
+      "labak": "DOUT 41, BCLK 42, WS 2"
+     }
+    ],
+    "valtozatok": []
+   },
+   "ajanlott_labak": {
+    "I²C SDA": 17,
+    "I²C SCL": 18,
+    "soros RX": 44,
+    "soros TX": 43,
+    "szabad digitális 1": 6,
+    "szabad digitális 2": 7,
+    "szabad digitális 3": 15,
+    "analóg": 9,
+    "SPI CLK": 16,
+    "SPI MISO": 14,
+    "SPI MOSI": 15,
+    "SPI CS": 7
+   },
+   "kepek": [
+    {
+     "fajl": "kepek/kijelzok/guition-jc3248w535/foto.webp",
+     "felirat": "Guition JC3248W535",
+     "forras_url": "https://www.atomic14.com/esp32/boards/guition-jc3248w535/",
+     "jogtulajdonos": "atomic14 / Guition",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 640,
+     "magassag": 640
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/kijelzok/guition-jc3248w535.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/kijelzok/guition-jc3248w535.md",
+   "forrasok": [
+    "https://done.land/components/microcontroller/families/esp/esp32/developmentboards/esp32-s3/guitionjc3248w535/",
+    "https://www.atomic14.com/esp32/boards/guition-jc3248w535/"
+   ],
+   "csoport": "erintos",
+   "tipus": "panel"
+  },
+  {
+   "id": "wt32-sc01-plus",
+   "nev": "WT32-SC01 Plus",
+   "alcim": "Kész burkolatú 3,5 colos panel, külön bővítőcsatlakozóval.",
+   "chip": "ESP32-S3",
+   "meret": "92 × 60 × 10,8 mm",
+   "meret_forras": "Wireless-Tag",
+   "parameterek": [
+    {
+     "nev": "Átló",
+     "ertek": "3,5\""
+    },
+    {
+     "nev": "Felbontás",
+     "ertek": "480 × 320"
+    },
+    {
+     "nev": "Technika",
+     "ertek": "IPS LCD"
+    },
+    {
+     "nev": "Vezérlő",
+     "ertek": "ST7796UI"
+    },
+    {
+     "nev": "Érintés",
+     "ertek": "kapacitív (FT6336U)"
+    },
+    {
+     "nev": "Busz",
+     "ertek": "8 bites párhuzamos"
+    },
+    {
+     "nev": "Chip",
+     "ertek": "ESP32-S3"
+    },
+    {
+     "nev": "Processzor",
+     "ertek": "2 mag, Xtensa LX7, 240 MHz"
+    },
+    {
+     "nev": "Wi-Fi",
+     "ertek": "Wi-Fi 4 (2,4 GHz)"
+    },
+    {
+     "nev": "Bluetooth",
+     "ertek": "BLE 5"
+    },
+    {
+     "nev": "Egyéb rádió, extra",
+     "ertek": "natív USB, vektorutasítások (helyi ébresztőszó)"
+    },
+    {
+     "nev": "Flash",
+     "ertek": "16 MB"
+    },
+    {
+     "nev": "PSRAM",
+     "ertek": "2 MB"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "USB-C vagy 5 V a csatlakozón"
+    },
+    {
+     "nev": "Jelszint",
+     "ertek": "3,3 V"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "mipi_spi"
+    },
+    {
+     "nev": "ESPHome-modell",
+     "ertek": "WT32-SC01-PLUS"
+    }
+   ],
+   "mire_jo": [
+    "Fali panel burkolattal, ragasztva vagy keretbe",
+    "RS485-ös (Modbus) mérő és kijelző egyben"
+   ],
+   "hogyan": [
+    "Érzékelőt a bővítőcsatlakozó 10 (SDA) és 11 (SCL) lábára köss.",
+    "Modell az ESPHome-ban: WT32-SC01-PLUS."
+   ],
+   "tippek": [
+    "Rajta van az RS485 illesztő: fogyasztásmérőhöz kézenfekvő."
+   ],
+   "figyelj": [
+    "A Plus és a sima WT32-SC01 két külön panel, a konfigjuk nem cserélhető.",
+    "2 MB PSRAM van benne, takarékos felületet tervezz."
+   ],
+   "labak": {
+    "usb_helye": null,
+    "bal": [],
+    "jobb": [],
+    "csatlakozok": [
+     {
+      "nev": "Bővítő",
+      "labak": [
+       {
+        "gpio": null,
+        "felirat": "5V",
+        "tipus": "tap",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "5 V"
+       },
+       {
+        "gpio": null,
+        "felirat": "GND",
+        "tipus": "fold",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "föld"
+       },
+       {
+        "gpio": 10,
+        "felirat": "EXT_IO1",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC1_CH9",
+         "érintés"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 11,
+        "felirat": "EXT_IO2",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC2_CH0",
+         "érintés"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 12,
+        "felirat": "EXT_IO3",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC2_CH1",
+         "érintés"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 13,
+        "felirat": "EXT_IO4",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC2_CH2",
+         "érintés"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 14,
+        "felirat": "EXT_IO5",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC2_CH3",
+         "érintés"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 21,
+        "felirat": "EXT_IO6",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [],
+        "megjegyzes": ""
+       }
+      ]
+     }
+    ],
+    "abra": "abrak/kijelzok/wt32-sc01-plus.svg",
+    "belso_bekotes": [
+     {
+      "mi": "Kijelző",
+      "labak": "WR 47, DC 0, RST 4, háttérfény 45, D0–D7: 9, 46, 3, 8, 18, 17, 16, 15"
+     },
+     {
+      "mi": "Érintő I²C",
+      "labak": "SDA 6, SCL 5, INT 7"
+     },
+     {
+      "mi": "microSD",
+      "labak": "CS 41, MOSI 40, CLK 39, MISO 38"
+     },
+     {
+      "mi": "RS485",
+      "labak": "RX 1, TX 42, irány 2"
+     }
+    ],
+    "valtozatok": []
+   },
+   "ajanlott_labak": {
+    "I²C SDA": 10,
+    "I²C SCL": 11,
+    "soros RX": 12,
+    "soros TX": 13,
+    "szabad digitális 1": 14,
+    "szabad digitális 2": 21,
+    "szabad digitális 3": 10,
+    "analóg": 10,
+    "SPI CLK": 12,
+    "SPI MISO": 13,
+    "SPI MOSI": 11,
+    "SPI CS": 10
+   },
+   "kepek": [
+    {
+     "fajl": "kepek/kijelzok/wt32-sc01-plus/foto.webp",
+     "felirat": "WT32-SC01 Plus",
+     "forras_url": "https://www.espboards.dev/esp32/wt32-sc01-plus/",
+     "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 1400,
+     "magassag": 1050
+    }
+   ],
+   "yaml": null,
+   "leiras": "leirasok/kijelzok/wt32-sc01-plus.md",
+   "forrasok": [
+    "https://www.espboards.dev/esp32/wt32-sc01-plus/",
+    "https://esphome.io/components/display/mipi_spi/"
+   ],
+   "csoport": "erintos",
+   "tipus": "panel"
+  },
+  {
+   "id": "sunton-8048s043",
+   "nev": "Sunton ESP32-8048S043C",
+   "alcim": "Olcsó 4,3 colos, nagy felbontású panel.",
+   "chip": "ESP32-S3",
+   "meret": "123 × 74 mm",
+   "meret_forras": "ESPBoards",
+   "parameterek": [
+    {
+     "nev": "Átló",
+     "ertek": "4,3\""
+    },
+    {
+     "nev": "Felbontás",
+     "ertek": "800 × 480"
+    },
+    {
+     "nev": "Technika",
+     "ertek": "IPS LCD"
+    },
+    {
+     "nev": "Vezérlő",
+     "ertek": "ST7262 (RGB)"
+    },
+    {
+     "nev": "Érintés",
+     "ertek": "kapacitív (GT911); R változatban rezisztív"
+    },
+    {
+     "nev": "Busz",
+     "ertek": "RGB párhuzamos"
+    },
+    {
+     "nev": "Chip",
+     "ertek": "ESP32-S3"
+    },
+    {
+     "nev": "Processzor",
+     "ertek": "2 mag, Xtensa LX7, 240 MHz"
+    },
+    {
+     "nev": "Wi-Fi",
+     "ertek": "Wi-Fi 4 (2,4 GHz)"
+    },
+    {
+     "nev": "Bluetooth",
+     "ertek": "BLE 5"
+    },
+    {
+     "nev": "Egyéb rádió, extra",
+     "ertek": "natív USB, vektorutasítások (helyi ébresztőszó)"
+    },
+    {
+     "nev": "Flash",
+     "ertek": "16 MB"
+    },
+    {
+     "nev": "PSRAM",
+     "ertek": "8 MB"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "USB-C 5 V"
+    },
+    {
+     "nev": "Jelszint",
+     "ertek": "3,3 V"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "mipi_rgb"
+    },
+    {
+     "nev": "ESPHome-modell",
+     "ertek": "ESP32-8048S050 (az időzítés egyezik; a saját lábakat ellenőrizd)"
+    }
+   ],
+   "mire_jo": [
+    "Nagyobb fali vezérlőpanel, tabletnél olcsóbban"
+   ],
+   "hogyan": [
+    "I²C érzékelő az érintővel közös buszra köthető: 19 (SDA), 20 (SCL).",
+    "LVGL-lel építs felületet."
+   ],
+   "tippek": [
+    "PSRAM-nál a 80 MHz-es octal mód kell, különben ugrál a kép."
+   ],
+   "figyelj": [
+    "Az OTA-frissítés alatt villoghat a kép, kapcsold le előtte a háttérfényt.",
+    "A csatlakozók feliratai panelenként eltérhetnek, táp előtt mérd ki őket."
+   ],
+   "labak": {
+    "usb_helye": null,
+    "bal": [],
+    "jobb": [],
+    "csatlakozok": [
+     {
+      "nev": "P3",
+      "labak": [
+       {
+        "gpio": 19,
+        "felirat": "SDA",
+        "tipus": "gpio",
+        "allapot": "feltetellel",
+        "funkciok": [
+         "ADC2_CH8",
+         "USB D−"
+        ],
+        "megjegyzes": "érintő I²C, közösen használható; a natív USB használja"
+       },
+       {
+        "gpio": 11,
+        "felirat": "GPIO11",
+        "tipus": "gpio",
+        "allapot": "feltetellel",
+        "funkciok": [
+         "ADC2_CH0",
+         "érintés"
+        ],
+        "megjegyzes": "microSD"
+       },
+       {
+        "gpio": 12,
+        "felirat": "GPIO12",
+        "tipus": "gpio",
+        "allapot": "feltetellel",
+        "funkciok": [
+         "ADC2_CH1",
+         "érintés"
+        ],
+        "megjegyzes": "microSD"
+       },
+       {
+        "gpio": 13,
+        "felirat": "GPIO13",
+        "tipus": "gpio",
+        "allapot": "feltetellel",
+        "funkciok": [
+         "ADC2_CH2",
+         "érintés"
+        ],
+        "megjegyzes": "microSD"
+       }
+      ]
+     },
+     {
+      "nev": "P4",
+      "labak": [
+       {
+        "gpio": 17,
+        "felirat": "GPIO17",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC2_CH6"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 18,
+        "felirat": "GPIO18",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC2_CH7"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 19,
+        "felirat": "SDA",
+        "tipus": "gpio",
+        "allapot": "feltetellel",
+        "funkciok": [
+         "ADC2_CH8",
+         "USB D−"
+        ],
+        "megjegyzes": "érintő I²C, közösen használható; a natív USB használja"
+       },
+       {
+        "gpio": 20,
+        "felirat": "SCL",
+        "tipus": "gpio",
+        "allapot": "feltetellel",
+        "funkciok": [
+         "ADC2_CH9",
+         "USB D+"
+        ],
+        "megjegyzes": "érintő I²C, közösen használható; a natív USB használja"
+       }
+      ]
+     },
+     {
+      "nev": "P1 (soros)",
+      "labak": [
+       {
+        "gpio": null,
+        "felirat": "5V",
+        "tipus": "tap",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "5 V"
+       },
+       {
+        "gpio": 43,
+        "felirat": "TX",
+        "tipus": "gpio",
+        "allapot": "feltetellel",
+        "funkciok": [
+         "UART0 TX"
+        ],
+        "megjegyzes": "soros napló és feltöltés"
+       },
+       {
+        "gpio": 44,
+        "felirat": "RX",
+        "tipus": "gpio",
+        "allapot": "feltetellel",
+        "funkciok": [
+         "UART0 RX"
+        ],
+        "megjegyzes": "soros napló és feltöltés"
+       },
+       {
+        "gpio": null,
+        "felirat": "GND",
+        "tipus": "fold",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "föld"
+       }
+      ]
+     }
+    ],
+    "abra": "abrak/kijelzok/sunton-8048s043.svg",
+    "belso_bekotes": [
+     {
+      "mi": "Kijelző RGB",
+      "labak": "DE 40, HSYNC 39, VSYNC 41, PCLK 42, háttérfény 2"
+     },
+     {
+      "mi": "Érintő I²C",
+      "labak": "SDA 19, SCL 20"
+     },
+     {
+      "mi": "microSD",
+      "labak": "CS 10, MOSI 11, CLK 12, MISO 13"
+     }
+    ],
+    "valtozatok": []
+   },
+   "ajanlott_labak": {
+    "I²C SDA": 19,
+    "I²C SCL": 20,
+    "soros RX": 44,
+    "soros TX": 43,
+    "szabad digitális 1": 17,
+    "szabad digitális 2": 18,
+    "szabad digitális 3": 17
+   },
+   "kepek": [
+    {
+     "fajl": "kepek/kijelzok/sunton-8048s043/foto.webp",
+     "felirat": "Sunton ESP32-8048S043C",
+     "forras_url": "https://devices.esphome.io/devices/Sunton-ESP32-8048S043C/",
+     "jogtulajdonos": "ESPHome Devices közösség",
+     "licenc": "GPL-3.0 (a tároló licence)",
+     "szelesseg": 398,
+     "magassag": 248
+    }
+   ],
+   "yaml": null,
+   "leiras": "leirasok/kijelzok/sunton-8048s043.md",
+   "forrasok": [
+    "https://devices.esphome.io/devices/Sunton-ESP32-8048S043C/",
+    "https://www.espboards.dev/esp32/cyd-esp32-8048s043/"
+   ],
+   "csoport": "erintos",
+   "tipus": "panel"
+  },
+  {
+   "id": "waveshare-s3-touch-lcd-7",
+   "nev": "Waveshare ESP32-S3-Touch-LCD-7",
+   "alcim": "7 colos fali panel ipari csatlakozókkal.",
+   "chip": "ESP32-S3",
+   "meret": "192,96 × 110,76 mm",
+   "meret_forras": "Waveshare",
+   "parameterek": [
+    {
+     "nev": "Átló",
+     "ertek": "7\""
+    },
+    {
+     "nev": "Felbontás",
+     "ertek": "800 × 480"
+    },
+    {
+     "nev": "Technika",
+     "ertek": "LCD"
+    },
+    {
+     "nev": "Vezérlő",
+     "ertek": "RGB, CH422G bővítővel"
+    },
+    {
+     "nev": "Érintés",
+     "ertek": "kapacitív (GT911)"
+    },
+    {
+     "nev": "Busz",
+     "ertek": "RGB párhuzamos"
+    },
+    {
+     "nev": "Chip",
+     "ertek": "ESP32-S3"
+    },
+    {
+     "nev": "Processzor",
+     "ertek": "2 mag, Xtensa LX7, 240 MHz"
+    },
+    {
+     "nev": "Wi-Fi",
+     "ertek": "Wi-Fi 4 (2,4 GHz)"
+    },
+    {
+     "nev": "Bluetooth",
+     "ertek": "BLE 5"
+    },
+    {
+     "nev": "Egyéb rádió, extra",
+     "ertek": "natív USB, vektorutasítások (helyi ébresztőszó)"
+    },
+    {
+     "nev": "Flash",
+     "ertek": "8 vagy 16 MB"
+    },
+    {
+     "nev": "PSRAM",
+     "ertek": "8 MB"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "USB-C 5 V vagy LiPo"
+    },
+    {
+     "nev": "Jelszint",
+     "ertek": "3,3 V"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "mipi_rgb"
+    },
+    {
+     "nev": "ESPHome-modell",
+     "ertek": "ESP32-S3-TOUCH-LCD-7-800X480"
+    }
+   ],
+   "mire_jo": [
+    "Központi fali vezérlő",
+    "RS485 vagy CAN eszközök helyi kezelője"
+   ],
+   "hogyan": [
+    "I²C érzékelő a panel I²C csatlakozójára köthető; az érintő ugyanazon a buszon van.",
+    "Modell az ESPHome-ban: ESP32-S3-TOUCH-LCD-7-800X480."
+   ],
+   "tippek": [
+    "A 7B változat 1024 × 600-as, jobb kép, de más konfig kell hozzá."
+   ],
+   "figyelj": [
+    "A háttérfényt a CH422G csak ki-be kapcsolja, fényerőt alapból nem tud.",
+    "A 7 és a 7B külön eszköz, a konfig nem cserélhető."
+   ],
+   "labak": {
+    "usb_helye": null,
+    "bal": [],
+    "jobb": [],
+    "csatlakozok": [
+     {
+      "nev": "Érzékelő (analóg)",
+      "labak": [
+       {
+        "gpio": 6,
+        "felirat": "AD",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC1_CH5",
+         "érintés"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": null,
+        "felirat": "3V3",
+        "tipus": "tap",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "3,3 V"
+       },
+       {
+        "gpio": null,
+        "felirat": "GND",
+        "tipus": "fold",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "föld"
+       }
+      ]
+     },
+     {
+      "nev": "I²C",
+      "labak": [
+       {
+        "gpio": 8,
+        "felirat": "SDA",
+        "tipus": "gpio",
+        "allapot": "feltetellel",
+        "funkciok": [
+         "ADC1_CH7",
+         "érintés"
+        ],
+        "megjegyzes": "érintő I²C, közösen használható"
+       },
+       {
+        "gpio": 9,
+        "felirat": "SCL",
+        "tipus": "gpio",
+        "allapot": "feltetellel",
+        "funkciok": [
+         "ADC1_CH8",
+         "érintés"
+        ],
+        "megjegyzes": "érintő I²C, közösen használható"
+       },
+       {
+        "gpio": null,
+        "felirat": "3V3",
+        "tipus": "tap",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "3,3 V"
+       },
+       {
+        "gpio": null,
+        "felirat": "GND",
+        "tipus": "fold",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "föld"
+       }
+      ]
+     },
+     {
+      "nev": "UART",
+      "labak": [
+       {
+        "gpio": 43,
+        "felirat": "TX",
+        "tipus": "gpio",
+        "allapot": "feltetellel",
+        "funkciok": [
+         "UART0 TX"
+        ],
+        "megjegyzes": "soros napló és feltöltés"
+       },
+       {
+        "gpio": 44,
+        "felirat": "RX",
+        "tipus": "gpio",
+        "allapot": "feltetellel",
+        "funkciok": [
+         "UART0 RX"
+        ],
+        "megjegyzes": "soros napló és feltöltés"
+       }
+      ]
+     }
+    ],
+    "abra": "abrak/kijelzok/waveshare-s3-touch-lcd-7.svg",
+    "belso_bekotes": [
+     {
+      "mi": "Érintő",
+      "labak": "SDA 8, SCL 9, INT 4"
+     },
+     {
+      "mi": "microSD",
+      "labak": "MOSI 11, CLK 12, MISO 13, CS a CH422G EXIO4-en"
+     },
+     {
+      "mi": "RS485",
+      "labak": "TX 15, RX 16, saját sorkapcson"
+     },
+     {
+      "mi": "CAN / USB",
+      "labak": "19 és 20, a CH422G EXIO5 választ köztük"
+     },
+     {
+      "mi": "Háttérfény",
+      "labak": "CH422G EXIO2"
+     }
+    ],
+    "valtozatok": []
+   },
+   "ajanlott_labak": {
+    "I²C SDA": 8,
+    "I²C SCL": 9,
+    "soros RX": 44,
+    "soros TX": 43,
+    "szabad digitális 1": 6,
+    "analóg": 6
+   },
+   "kepek": [
+    {
+     "fajl": "kepek/kijelzok/waveshare-s3-touch-lcd-7/foto.webp",
+     "felirat": "Waveshare ESP32-S3-Touch-LCD-7",
+     "forras_url": "https://www.waveshare.com/esp32-s3-touch-lcd-7.htm",
+     "jogtulajdonos": "Waveshare",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 1600,
+     "magassag": 1200
+    }
+   ],
+   "yaml": null,
+   "leiras": "leirasok/kijelzok/waveshare-s3-touch-lcd-7.md",
+   "forrasok": [
+    "https://docs.waveshare.com/ESP32-S3-Touch-LCD-7",
+    "https://esphome.io/components/display/mipi_rgb/"
+   ],
+   "csoport": "erintos",
+   "tipus": "panel"
+  },
+  {
+   "id": "waveshare-p4-touch-lcd-34c",
+   "nev": "Waveshare ESP32-P4-WIFI6-Touch-LCD-3.4C",
+   "alcim": "Kerek, nagy felbontású panel a legerősebb ESP32-vel.",
+   "chip": "ESP32-P4",
+   "meret": "panel 85,5 × 65 mm; a kerek előlap nagyobb",
+   "meret_forras": "ESPBoards",
+   "parameterek": [
+    {
+     "nev": "Átló",
+     "ertek": "3,4\" kerek"
+    },
+    {
+     "nev": "Felbontás",
+     "ertek": "800 × 800"
+    },
+    {
+     "nev": "Technika",
+     "ertek": "IPS LCD"
+    },
+    {
+     "nev": "Vezérlő",
+     "ertek": "JD9365"
+    },
+    {
+     "nev": "Érintés",
+     "ertek": "kapacitív (GT911)"
+    },
+    {
+     "nev": "Busz",
+     "ertek": "MIPI-DSI"
+    },
+    {
+     "nev": "Chip",
+     "ertek": "ESP32-P4"
+    },
+    {
+     "nev": "Processzor",
+     "ertek": "2 mag, RISC-V, 360–400 MHz"
+    },
+    {
+     "nev": "Wi-Fi",
+     "ertek": "nincs saját rádió (külön ESP32-C6 adja)"
+    },
+    {
+     "nev": "Bluetooth",
+     "ertek": "a társ-C6-on át"
+    },
+    {
+     "nev": "Egyéb rádió, extra",
+     "ertek": "MIPI-DSI kijelző, MIPI-CSI kamera, H.264, Ethernet MAC"
+    },
+    {
+     "nev": "Flash",
+     "ertek": "32 MB"
+    },
+    {
+     "nev": "PSRAM",
+     "ertek": "32 MB"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "USB-C 5 V"
+    },
+    {
+     "nev": "Jelszint",
+     "ertek": "3,3 V"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "mipi_dsi"
+    },
+    {
+     "nev": "ESPHome-modell",
+     "ertek": "WAVESHARE-ESP32-P4-WIFI6-TOUCH-LCD-3.4C"
+    }
+   ],
+   "mire_jo": [
+    "Látványos termosztát vagy kezelőtárcsa",
+    "Kamera képe, animált felület"
+   ],
+   "hogyan": [
+    "Modell az ESPHome-ban: WAVESHARE-ESP32-P4-WIFI6-TOUCH-LCD-3.4C.",
+    "Wi-Fi-hez az esp32_hosted komponens kell."
+   ],
+   "tippek": [
+    "Új, gyorsan változó terület: mindig friss ESPHome-mal dolgozz."
+   ],
+   "figyelj": [
+    "A P4-nek nincs saját Wi-Fi-je, a társchip firmware-ét is frissíteni kell.",
+    "Kezdőknek az S3-as panelek egyszerűbbek."
+   ],
+   "labak": {
+    "usb_helye": null,
+    "bal": [],
+    "jobb": [],
+    "csatlakozok": [
+     {
+      "nev": "40 lábú sor (részlet)",
+      "labak": [
+       {
+        "gpio": 7,
+        "felirat": "SDA",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "érintés"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 8,
+        "felirat": "SCL",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "érintés"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 20,
+        "felirat": "GPIO20",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC1_CH4"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 21,
+        "felirat": "GPIO21",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC1_CH5"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 28,
+        "felirat": "GPIO28",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 29,
+        "felirat": "GPIO29",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 50,
+        "felirat": "GPIO50",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC2_CH1"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 51,
+        "felirat": "GPIO51",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC2_CH2"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 52,
+        "felirat": "GPIO52",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC2_CH3"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 47,
+        "felirat": "GPIO47",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 48,
+        "felirat": "GPIO48",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": null,
+        "felirat": "3V3",
+        "tipus": "tap",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "3,3 V"
+       },
+       {
+        "gpio": null,
+        "felirat": "5V",
+        "tipus": "tap",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "5 V"
+       },
+       {
+        "gpio": null,
+        "felirat": "GND",
+        "tipus": "fold",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "föld"
+       }
+      ]
+     }
+    ],
+    "abra": "abrak/kijelzok/waveshare-p4-touch-lcd-34c.svg",
+    "belso_bekotes": [
+     {
+      "mi": "Rádió",
+      "labak": "külön ESP32-C6 adja a Wi-Fi 6-ot és a BLE-t"
+     },
+     {
+      "mi": "Közös I²C",
+      "labak": "SDA 7, SCL 8 (érintő és hang is)"
+     }
+    ],
+    "valtozatok": []
+   },
+   "ajanlott_labak": {
+    "I²C SDA": 7,
+    "I²C SCL": 8,
+    "soros RX": 51,
+    "soros TX": 52,
+    "szabad digitális 1": 28,
+    "szabad digitális 2": 29,
+    "szabad digitális 3": 47,
+    "analóg": 20
+   },
+   "kepek": [
+    {
+     "fajl": "kepek/kijelzok/waveshare-p4-touch-lcd-34c/foto.webp",
+     "felirat": "Waveshare ESP32-P4-WIFI6-Touch-LCD-3.4C",
+     "forras_url": "https://www.espboards.dev/esp32/waveshare-esp32-p4-wifi6-touch-lcd-3-4c/",
+     "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 1200,
+     "magassag": 1200
+    },
+    {
+     "fajl": "kepek/kijelzok/waveshare-p4-touch-lcd-34c/espboards-labkiosztas.svg",
+     "felirat": "Waveshare ESP32-P4-WIFI6-Touch-LCD-3.4C részletes lábkiosztás (angol)",
+     "forras_url": "https://www.espboards.dev/esp32/waveshare-esp32-p4-wifi6-touch-lcd-3-4c/",
+     "jogtulajdonos": "ESPBoards",
+     "licenc": "CC BY-NC 4.0"
+    }
+   ],
+   "yaml": null,
+   "leiras": "leirasok/kijelzok/waveshare-p4-touch-lcd-34c.md",
+   "forrasok": [
+    "https://www.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-3.4C",
+    "https://esphome.io/components/display/mipi_dsi/"
+   ],
+   "csoport": "erintos",
+   "tipus": "panel"
+  },
+  {
+   "id": "esp32-p4-function-ev",
+   "nev": "Espressif ESP32-P4-Function-EV-Board",
+   "alcim": "A P4 hivatalos fejlesztőpanelje 7 colos kijelzővel.",
+   "chip": "ESP32-P4",
+   "meret": "panel 88 × 74 mm",
+   "meret_forras": "ESPBoards",
+   "parameterek": [
+    {
+     "nev": "Átló",
+     "ertek": "7\""
+    },
+    {
+     "nev": "Felbontás",
+     "ertek": "1024 × 600"
+    },
+    {
+     "nev": "Technika",
+     "ertek": "IPS LCD"
+    },
+    {
+     "nev": "Vezérlő",
+     "ertek": "EK79007"
+    },
+    {
+     "nev": "Érintés",
+     "ertek": "kapacitív (GT911)"
+    },
+    {
+     "nev": "Busz",
+     "ertek": "MIPI-DSI"
+    },
+    {
+     "nev": "Chip",
+     "ertek": "ESP32-P4"
+    },
+    {
+     "nev": "Processzor",
+     "ertek": "2 mag, RISC-V, 360–400 MHz"
+    },
+    {
+     "nev": "Wi-Fi",
+     "ertek": "nincs saját rádió (külön ESP32-C6 adja)"
+    },
+    {
+     "nev": "Bluetooth",
+     "ertek": "a társ-C6-on át"
+    },
+    {
+     "nev": "Egyéb rádió, extra",
+     "ertek": "MIPI-DSI kijelző, MIPI-CSI kamera, H.264, Ethernet MAC"
+    },
+    {
+     "nev": "Flash",
+     "ertek": "16 MB"
+    },
+    {
+     "nev": "PSRAM",
+     "ertek": "32 MB"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "USB-C 5 V"
+    },
+    {
+     "nev": "Jelszint",
+     "ertek": "3,3 V"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "mipi_dsi"
+    }
+   ],
+   "mire_jo": [
+    "Fejlesztés és kísérletezés P4-gyel",
+    "Nagy kijelzős, kamerás prototípus"
+   ],
+   "hogyan": [
+    "ESPHome board: esp32-p4-function-ev-board.",
+    "A lábsor a Raspberry Pi 40 tűs elrendezését követi, de a jelek mások."
+   ],
+   "tippek": [
+    "Csak akkor vedd meg, ha tényleg P4-re fejlesztesz; otthoni panelnek a kész kijelzős Waveshare vagy Guition jobb."
+   ],
+   "figyelj": [
+    "A korai chiprevíziók eltérő beállítást kérnek, a panel feliratát nézd meg."
+   ],
+   "labak": {
+    "usb_helye": null,
+    "bal": [],
+    "jobb": [],
+    "csatlakozok": [
+     {
+      "nev": "40 lábú sor (részlet)",
+      "labak": [
+       {
+        "gpio": 7,
+        "felirat": "SDA",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "érintés"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 8,
+        "felirat": "SCL",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "érintés"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 20,
+        "felirat": "GPIO20",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC1_CH4"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 21,
+        "felirat": "GPIO21",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC1_CH5"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 22,
+        "felirat": "GPIO22",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC1_CH6"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 23,
+        "felirat": "GPIO23",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC1_CH7"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 2,
+        "felirat": "GPIO2",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "érintés"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 3,
+        "felirat": "GPIO3",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "érintés"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 4,
+        "felirat": "GPIO4",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "érintés"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 5,
+        "felirat": "GPIO5",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "érintés"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 6,
+        "felirat": "GPIO6",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "érintés"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": null,
+        "felirat": "3V3",
+        "tipus": "tap",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "3,3 V"
+       },
+       {
+        "gpio": null,
+        "felirat": "5V",
+        "tipus": "tap",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "5 V"
+       },
+       {
+        "gpio": null,
+        "felirat": "GND",
+        "tipus": "fold",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "föld"
+       }
+      ]
+     }
+    ],
+    "abra": "abrak/kijelzok/esp32-p4-function-ev.svg",
+    "belso_bekotes": [
+     {
+      "mi": "Rádió",
+      "labak": "ESP32-C6 modul a panelen"
+     },
+     {
+      "mi": "Hálózat",
+      "labak": "beépített Ethernet"
+     }
+    ],
+    "valtozatok": []
+   },
+   "ajanlott_labak": {
+    "I²C SDA": 7,
+    "I²C SCL": 8,
+    "soros RX": 5,
+    "soros TX": 4,
+    "szabad digitális 1": 2,
+    "szabad digitális 2": 3,
+    "szabad digitális 3": 6,
+    "analóg": 20
+   },
+   "kepek": [
+    {
+     "fajl": "kepek/kijelzok/esp32-p4-function-ev/foto.webp",
+     "felirat": "Espressif ESP32-P4-Function-EV-Board",
+     "forras_url": "https://www.espboards.dev/esp32/espressif-esp32-p4-function-ev-board/",
+     "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 1600,
+     "magassag": 1297
+    },
+    {
+     "fajl": "kepek/kijelzok/esp32-p4-function-ev/espboards-labkiosztas.svg",
+     "felirat": "Espressif ESP32-P4-Function-EV-Board részletes lábkiosztás (angol)",
+     "forras_url": "https://www.espboards.dev/esp32/espressif-esp32-p4-function-ev-board/",
+     "jogtulajdonos": "ESPBoards",
+     "licenc": "CC BY-NC 4.0"
+    }
+   ],
+   "yaml": null,
+   "leiras": "leirasok/kijelzok/esp32-p4-function-ev.md",
+   "forrasok": [
+    "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4-function-ev-board/index.html"
+   ],
+   "csoport": "erintos",
+   "tipus": "panel"
+  },
+  {
+   "id": "m5stack-dial",
+   "nev": "M5Stack Dial",
+   "alcim": "Tekerhető, kerek érintőkijelző termosztátnak.",
+   "chip": "ESP32-S3",
+   "meret": "51 × 51 × 32,3 mm",
+   "meret_forras": "M5Stack",
+   "parameterek": [
+    {
+     "nev": "Átló",
+     "ertek": "1,28\" kerek"
+    },
+    {
+     "nev": "Felbontás",
+     "ertek": "240 × 240"
+    },
+    {
+     "nev": "Technika",
+     "ertek": "IPS LCD"
+    },
+    {
+     "nev": "Vezérlő",
+     "ertek": "GC9A01"
+    },
+    {
+     "nev": "Érintés",
+     "ertek": "kapacitív (FT3267)"
+    },
+    {
+     "nev": "Busz",
+     "ertek": "SPI"
+    },
+    {
+     "nev": "Chip",
+     "ertek": "ESP32-S3"
+    },
+    {
+     "nev": "Processzor",
+     "ertek": "2 mag, Xtensa LX7, 240 MHz"
+    },
+    {
+     "nev": "Wi-Fi",
+     "ertek": "Wi-Fi 4 (2,4 GHz)"
+    },
+    {
+     "nev": "Bluetooth",
+     "ertek": "BLE 5"
+    },
+    {
+     "nev": "Egyéb rádió, extra",
+     "ertek": "natív USB, vektorutasítások (helyi ébresztőszó)"
+    },
+    {
+     "nev": "Flash",
+     "ertek": "8 MB"
+    },
+    {
+     "nev": "PSRAM",
+     "ertek": "nincs"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "USB-C, 6–36 V sorkapcson vagy LiPo"
+    },
+    {
+     "nev": "Jelszint",
+     "ertek": "3,3 V"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "mipi_spi"
+    },
+    {
+     "nev": "ESPHome-modell",
+     "ertek": "GC9A01A"
+    }
+   ],
+   "mire_jo": [
+    "Termosztát vagy fényerő-szabályzó",
+    "RFID-kártyás beléptető gomb"
+   ],
+   "hogyan": [
+    "A tekerőt a rotary_encoder komponens kezeli.",
+    "Akkus üzemben a GPIO46-ot magasan kell tartani, különben kikapcsol."
+   ],
+   "tippek": [
+    "Kerek süllyesztett furatba szerelhető, a hátsó táp 6–36 V-ot is elvisel."
+   ],
+   "figyelj": [
+    "Nincs PSRAM: egyszerű felületet tervezz."
+   ],
+   "labak": {
+    "usb_helye": null,
+    "bal": [],
+    "jobb": [],
+    "csatlakozok": [
+     {
+      "nev": "Grove A (I²C)",
+      "labak": [
+       {
+        "gpio": 13,
+        "felirat": "SDA",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC2_CH2",
+         "érintés"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 15,
+        "felirat": "SCL",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC2_CH4"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": null,
+        "felirat": "5V",
+        "tipus": "tap",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "5 V"
+       },
+       {
+        "gpio": null,
+        "felirat": "GND",
+        "tipus": "fold",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "föld"
+       }
+      ]
+     },
+     {
+      "nev": "Grove B",
+      "labak": [
+       {
+        "gpio": 1,
+        "felirat": "GPIO1",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC1_CH0",
+         "érintés"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 2,
+        "felirat": "GPIO2",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC1_CH1",
+         "érintés"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": null,
+        "felirat": "5V",
+        "tipus": "tap",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "5 V"
+       },
+       {
+        "gpio": null,
+        "felirat": "GND",
+        "tipus": "fold",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "föld"
+       }
+      ]
+     }
+    ],
+    "abra": "abrak/kijelzok/m5stack-dial.svg",
+    "belso_bekotes": [
+     {
+      "mi": "Kijelző SPI",
+      "labak": "CLK 6, MOSI 5, CS 7, DC 4, RST 8, háttérfény 9"
+     },
+     {
+      "mi": "Tekerő",
+      "labak": "40 és 41, nyomás 42"
+     },
+     {
+      "mi": "Belső I²C",
+      "labak": "SDA 11, SCL 12 (érintő, RFID, óra)"
+     },
+     {
+      "mi": "Hangjelző",
+      "labak": "3"
+     },
+     {
+      "mi": "Tápfenntartás",
+      "labak": "46"
+     }
+    ],
+    "valtozatok": []
+   },
+   "ajanlott_labak": {
+    "I²C SDA": 13,
+    "I²C SCL": 15,
+    "soros RX": 1,
+    "soros TX": 2,
+    "szabad digitális 1": 1,
+    "szabad digitális 2": 2,
+    "analóg": 1
+   },
+   "kepek": [
+    {
+     "fajl": "kepek/kijelzok/m5stack-dial/foto.webp",
+     "felirat": "M5Stack Dial",
+     "forras_url": "https://www.espboards.dev/esp32/m5stack-dial/",
+     "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 1200,
+     "magassag": 1200
+    }
+   ],
+   "yaml": null,
+   "leiras": "leirasok/kijelzok/m5stack-dial.md",
+   "forrasok": [
+    "https://docs.m5stack.com/en/core/M5Dial",
+    "https://devices.esphome.io/devices/M5Stack-Dial/"
+   ],
+   "csoport": "erintos",
+   "tipus": "panel"
+  },
+  {
+   "id": "nextion",
+   "nev": "Nextion kijelző (pl. NX3224T028)",
+   "alcim": "Saját processzoros érintőkijelző, két dróttal.",
+   "meret": "2,8\": kb. 85 × 50 mm",
+   "meret_forras": "tájékoztató",
+   "parameterek": [
+    {
+     "nev": "Átló",
+     "ertek": "2,4–10,1\""
+    },
+    {
+     "nev": "Felbontás",
+     "ertek": "320 × 240-től"
+    },
+    {
+     "nev": "Technika",
+     "ertek": "LCD"
+    },
+    {
+     "nev": "Vezérlő",
+     "ertek": "saját"
+    },
+    {
+     "nev": "Érintés",
+     "ertek": "rezisztív vagy kapacitív"
+    },
+    {
+     "nev": "Busz",
+     "ertek": "UART"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "5 V, legalább 500 mA"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "nextion"
+    }
+   ],
+   "mire_jo": [
+    "Fali kezelő, ha az ESP32-nek más dolga is van"
+   ],
+   "hogyan": [
+    "A felületet a Nextion Editorban rajzolod meg, az ESPHome csak értékeket küld rá.",
+    "TX és RX keresztbe: kijelző TX → ESP RX."
+   ],
+   "tippek": [
+    "Meglévő Nextionhöz érdemes; új projekthez az LVGL-es S3 panelek olcsóbbak és szabadabbak."
+   ],
+   "figyelj": [
+    "A szerkesztőprogram csak Windowson fut.",
+    "A TJC nevű kínai változathoz más szerkesztő kell."
+   ],
+   "labak": [
+    {
+     "nev": "+5V",
+     "hova": "5 V",
+     "szerep": "5V",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "TX",
+     "hova": "soros RX",
+     "szerep": "rx",
+     "gpio_devkit": 16
+    },
+    {
+     "nev": "RX",
+     "hova": "soros TX",
+     "szerep": "tx",
+     "gpio_devkit": 17
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    }
+   ],
+   "abra": "abrak/kijelzok/nextion.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/kijelzok/nextion/foto.webp",
+     "felirat": "Nextion kijelző (pl. NX3224T028)",
+     "forras_url": "https://esphome.io/components/display/nextion/",
+     "jogtulajdonos": "ESPHome dokumentáció",
+     "licenc": "CC BY-NC-SA 4.0",
+     "szelesseg": 1600,
+     "magassag": 900
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/kijelzok/nextion.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/kijelzok/nextion.md",
+   "forrasok": [
+    "https://esphome.io/components/display/nextion/"
+   ],
+   "csoport": "erintos",
+   "tipus": "modul"
+  },
+  {
+   "id": "lilygo-t-display-s3",
+   "nev": "LilyGO T-Display-S3",
+   "alcim": "S3 panel beépített, éles színes kijelzővel.",
+   "chip": "ESP32-S3",
+   "meret": "60,8 × 25,5 mm",
+   "meret_forras": "ESPBoards",
+   "parameterek": [
+    {
+     "nev": "Átló",
+     "ertek": "1,9\""
+    },
+    {
+     "nev": "Felbontás",
+     "ertek": "320 × 170"
+    },
+    {
+     "nev": "Technika",
+     "ertek": "IPS LCD"
+    },
+    {
+     "nev": "Vezérlő",
+     "ertek": "ST7789V"
+    },
+    {
+     "nev": "Érintés",
+     "ertek": "nincs; Touch változatban kapacitív (CST816)"
+    },
+    {
+     "nev": "Busz",
+     "ertek": "8 bites párhuzamos"
+    },
+    {
+     "nev": "Chip",
+     "ertek": "ESP32-S3"
+    },
+    {
+     "nev": "Processzor",
+     "ertek": "2 mag, Xtensa LX7, 240 MHz"
+    },
+    {
+     "nev": "Wi-Fi",
+     "ertek": "Wi-Fi 4 (2,4 GHz)"
+    },
+    {
+     "nev": "Bluetooth",
+     "ertek": "BLE 5"
+    },
+    {
+     "nev": "Egyéb rádió, extra",
+     "ertek": "natív USB, vektorutasítások (helyi ébresztőszó)"
+    },
+    {
+     "nev": "Flash",
+     "ertek": "16 MB"
+    },
+    {
+     "nev": "PSRAM",
+     "ertek": "8 MB"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "USB-C vagy LiPo"
+    },
+    {
+     "nev": "Jelszint",
+     "ertek": "3,3 V"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "mipi_spi"
+    },
+    {
+     "nev": "ESPHome-modell",
+     "ertek": "T-DISPLAY-S3"
+    }
+   ],
+   "mire_jo": [
+    "Asztali állapotkijelző",
+    "Érzékelő és kijelző egy dobozban"
+   ],
+   "hogyan": [
+    "Modell az ESPHome-ban: T-DISPLAY-S3.",
+    "I²C: 18 (SDA) és 17 (SCL)."
+   ],
+   "tippek": [
+    "A Touch változaton a 16, 17, 18 és 21 lábat az érintő is használja."
+   ],
+   "figyelj": [
+    "Akkuról a GPIO15 nélkül sötét marad a kijelző."
+   ],
+   "labak": {
+    "usb_helye": "lent",
+    "bal": [
+     {
+      "gpio": null,
+      "felirat": "3V3",
+      "tipus": "tap",
+      "allapot": null,
+      "funkciok": [],
+      "megjegyzes": "3,3 V"
+     },
+     {
+      "gpio": 1,
+      "felirat": "GPIO1",
+      "tipus": "gpio",
+      "allapot": "szabad",
+      "funkciok": [
+       "ADC1_CH0",
+       "érintés"
+      ],
+      "megjegyzes": ""
+     },
+     {
+      "gpio": 2,
+      "felirat": "GPIO2",
+      "tipus": "gpio",
+      "allapot": "szabad",
+      "funkciok": [
+       "ADC1_CH1",
+       "érintés"
+      ],
+      "megjegyzes": ""
+     },
+     {
+      "gpio": 3,
+      "felirat": "GPIO3",
+      "tipus": "gpio",
+      "allapot": "feltetellel",
+      "funkciok": [
+       "ADC1_CH2",
+       "érintés"
+      ],
+      "megjegyzes": "JTAG forrás választó, általában gond nélkül használható"
+     },
+     {
+      "gpio": 10,
+      "felirat": "GPIO10",
+      "tipus": "gpio",
+      "allapot": "szabad",
+      "funkciok": [
+       "ADC1_CH9",
+       "érintés"
+      ],
+      "megjegyzes": ""
+     },
+     {
+      "gpio": 11,
+      "felirat": "GPIO11",
+      "tipus": "gpio",
+      "allapot": "szabad",
+      "funkciok": [
+       "ADC2_CH0",
+       "érintés"
+      ],
+      "megjegyzes": ""
+     },
+     {
+      "gpio": 12,
+      "felirat": "GPIO12",
+      "tipus": "gpio",
+      "allapot": "szabad",
+      "funkciok": [
+       "ADC2_CH1",
+       "érintés"
+      ],
+      "megjegyzes": ""
+     },
+     {
+      "gpio": 13,
+      "felirat": "GPIO13",
+      "tipus": "gpio",
+      "allapot": "szabad",
+      "funkciok": [
+       "ADC2_CH2",
+       "érintés"
+      ],
+      "megjegyzes": ""
+     },
+     {
+      "gpio": null,
+      "felirat": "NC",
+      "tipus": "nc",
+      "allapot": null,
+      "funkciok": [],
+      "megjegyzes": "nincs bekötve"
+     },
+     {
+      "gpio": null,
+      "felirat": "NC",
+      "tipus": "nc",
+      "allapot": null,
+      "funkciok": [],
+      "megjegyzes": "nincs bekötve"
+     },
+     {
+      "gpio": null,
+      "felirat": "GND",
+      "tipus": "fold",
+      "allapot": null,
+      "funkciok": [],
+      "megjegyzes": "föld"
+     },
+     {
+      "gpio": null,
+      "felirat": "5V",
+      "tipus": "tap",
+      "allapot": null,
+      "funkciok": [],
+      "megjegyzes": "5 V"
+     }
+    ],
+    "jobb": [
+     {
+      "gpio": null,
+      "felirat": "GND",
+      "tipus": "fold",
+      "allapot": null,
+      "funkciok": [],
+      "megjegyzes": "föld"
+     },
+     {
+      "gpio": null,
+      "felirat": "GND",
+      "tipus": "fold",
+      "allapot": null,
+      "funkciok": [],
+      "megjegyzes": "föld"
+     },
+     {
+      "gpio": 43,
+      "felirat": "GPIO43",
+      "tipus": "gpio",
+      "allapot": "feltetellel",
+      "funkciok": [
+       "UART0 TX"
+      ],
+      "megjegyzes": "soros napló és feltöltés"
+     },
+     {
+      "gpio": 44,
+      "felirat": "GPIO44",
+      "tipus": "gpio",
+      "allapot": "feltetellel",
+      "funkciok": [
+       "UART0 RX"
+      ],
+      "megjegyzes": "soros napló és feltöltés"
+     },
+     {
+      "gpio": 18,
+      "felirat": "GPIO18",
+      "tipus": "gpio",
+      "allapot": "szabad",
+      "funkciok": [
+       "ADC2_CH7"
+      ],
+      "megjegyzes": ""
+     },
+     {
+      "gpio": 17,
+      "felirat": "GPIO17",
+      "tipus": "gpio",
+      "allapot": "szabad",
+      "funkciok": [
+       "ADC2_CH6"
+      ],
+      "megjegyzes": ""
+     },
+     {
+      "gpio": 21,
+      "felirat": "GPIO21",
+      "tipus": "gpio",
+      "allapot": "szabad",
+      "funkciok": [],
+      "megjegyzes": ""
+     },
+     {
+      "gpio": 16,
+      "felirat": "GPIO16",
+      "tipus": "gpio",
+      "allapot": "szabad",
+      "funkciok": [
+       "ADC2_CH5"
+      ],
+      "megjegyzes": ""
+     },
+     {
+      "gpio": null,
+      "felirat": "NC",
+      "tipus": "nc",
+      "allapot": null,
+      "funkciok": [],
+      "megjegyzes": "nincs bekötve"
+     },
+     {
+      "gpio": null,
+      "felirat": "GND",
+      "tipus": "fold",
+      "allapot": null,
+      "funkciok": [],
+      "megjegyzes": "föld"
+     },
+     {
+      "gpio": null,
+      "felirat": "GND",
+      "tipus": "fold",
+      "allapot": null,
+      "funkciok": [],
+      "megjegyzes": "föld"
+     },
+     {
+      "gpio": null,
+      "felirat": "3V3",
+      "tipus": "tap",
+      "allapot": null,
+      "funkciok": [],
+      "megjegyzes": "3,3 V"
+     }
+    ],
+    "csatlakozok": [],
+    "abra": "abrak/kijelzok/lilygo-t-display-s3.svg",
+    "belso_bekotes": [
+     {
+      "mi": "Kijelző",
+      "labak": "WR 8, RD 9, DC 7, CS 6, RST 5, D0–D7: 39, 40, 41, 42, 45, 46, 47, 48"
+     },
+     {
+      "mi": "Kijelző tápja",
+      "labak": "15 (magasan kell tartani)"
+     },
+     {
+      "mi": "Háttérfény",
+      "labak": "38"
+     },
+     {
+      "mi": "Gombok",
+      "labak": "0 és 14"
+     },
+     {
+      "mi": "Akkumérés",
+      "labak": "4"
+     }
+    ],
+    "valtozatok": []
+   },
+   "ajanlott_labak": {
+    "I²C SDA": 18,
+    "I²C SCL": 17,
+    "soros RX": 44,
+    "soros TX": 43,
+    "szabad digitális 1": 1,
+    "szabad digitális 2": 2,
+    "szabad digitális 3": 10,
+    "analóg": 1,
+    "SPI CLK": 12,
+    "SPI MISO": 13,
+    "SPI MOSI": 11,
+    "SPI CS": 10
+   },
+   "kepek": [
+    {
+     "fajl": "kepek/kijelzok/lilygo-t-display-s3/foto.webp",
+     "felirat": "LilyGO T-Display-S3",
+     "forras_url": "https://www.espboards.dev/esp32/lilygo-t-display-s3/",
+     "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 868,
+     "magassag": 1038
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/kijelzok/lilygo-t-display-s3.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/kijelzok/lilygo-t-display-s3.md",
+   "forrasok": [
+    "https://github.com/Xinyuan-LilyGO/T-Display-S3",
+    "https://www.espboards.dev/esp32/lilygo-t-display-s3/"
+   ],
+   "csoport": "sima",
+   "tipus": "panel"
+  },
+  {
+   "id": "ttgo-t-display",
+   "nev": "LilyGO TTGO T-Display",
+   "alcim": "A klasszikus kijelzős ESP32.",
+   "chip": "ESP32",
+   "meret": "51,5 × 25 mm",
+   "meret_forras": "ESPBoards",
+   "parameterek": [
+    {
+     "nev": "Átló",
+     "ertek": "1,14\""
+    },
+    {
+     "nev": "Felbontás",
+     "ertek": "240 × 135"
+    },
+    {
+     "nev": "Technika",
+     "ertek": "IPS LCD"
+    },
+    {
+     "nev": "Vezérlő",
+     "ertek": "ST7789V"
+    },
+    {
+     "nev": "Érintés",
+     "ertek": "nincs"
+    },
+    {
+     "nev": "Busz",
+     "ertek": "SPI"
+    },
+    {
+     "nev": "Chip",
+     "ertek": "ESP32"
+    },
+    {
+     "nev": "Processzor",
+     "ertek": "2 mag, Xtensa LX6, 240 MHz"
+    },
+    {
+     "nev": "Wi-Fi",
+     "ertek": "Wi-Fi 4 (2,4 GHz)"
+    },
+    {
+     "nev": "Bluetooth",
+     "ertek": "Bluetooth Classic + BLE 4.2"
+    },
+    {
+     "nev": "Flash",
+     "ertek": "4 vagy 16 MB"
+    },
+    {
+     "nev": "PSRAM",
+     "ertek": "nincs"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "USB-C vagy LiPo"
+    },
+    {
+     "nev": "Jelszint",
+     "ertek": "3,3 V"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "mipi_spi"
+    },
+    {
+     "nev": "ESPHome-modell",
+     "ertek": "T-DISPLAY"
+    }
+   ],
+   "mire_jo": [
+    "Hőmérő kijelzővel",
+    "Akkus zsebkijelző"
+   ],
+   "hogyan": [
+    "I²C: 21 (SDA) és 22 (SCL).",
+    "A mipi_spi platformot használd; a régi ili9xxx és st7789v platform kivezetés alatt áll."
+   ],
+   "tippek": [
+    "Kis helyre még mindig jó, de új vételnél az S3-as változat éri meg."
+   ],
+   "figyelj": [
+    "Nincs PSRAM, betűkészletből keveset tölts be."
+   ],
+   "labak": {
+    "usb_helye": "lent",
+    "bal": [
+     {
+      "gpio": null,
+      "felirat": "GND",
+      "tipus": "fold",
+      "allapot": null,
+      "funkciok": [],
+      "megjegyzes": "föld"
+     },
+     {
+      "gpio": null,
+      "felirat": "GND",
+      "tipus": "fold",
+      "allapot": null,
+      "funkciok": [],
+      "megjegyzes": "föld"
+     },
+     {
+      "gpio": 21,
+      "felirat": "GPIO21",
+      "tipus": "gpio",
+      "allapot": "szabad",
+      "funkciok": [],
+      "megjegyzes": ""
+     },
+     {
+      "gpio": 22,
+      "felirat": "GPIO22",
+      "tipus": "gpio",
+      "allapot": "szabad",
+      "funkciok": [],
+      "megjegyzes": ""
+     },
+     {
+      "gpio": 17,
+      "felirat": "GPIO17",
+      "tipus": "gpio",
+      "allapot": "szabad",
+      "funkciok": [],
+      "megjegyzes": ""
+     },
+     {
+      "gpio": 2,
+      "felirat": "GPIO2",
+      "tipus": "gpio",
+      "allapot": "feltetellel",
+      "funkciok": [
+       "ADC2_CH2",
+       "érintés"
+      ],
+      "megjegyzes": "induláskor alacsonyan vagy szabadon kell lennie a feltöltéshez; analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+     },
+     {
+      "gpio": 15,
+      "felirat": "GPIO15",
+      "tipus": "gpio",
+      "allapot": "feltetellel",
+      "funkciok": [
+       "ADC2_CH3",
+       "érintés"
+      ],
+      "megjegyzes": "induláskor magas; alacsonyan elnémul a boot napló; analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+     },
+     {
+      "gpio": 13,
+      "felirat": "GPIO13",
+      "tipus": "gpio",
+      "allapot": "szabad",
+      "funkciok": [
+       "ADC2_CH4",
+       "érintés"
+      ],
+      "megjegyzes": "analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+     },
+     {
+      "gpio": 12,
+      "felirat": "GPIO12",
+      "tipus": "gpio",
+      "allapot": "feltetellel",
+      "funkciok": [
+       "ADC2_CH5",
+       "érintés"
+      ],
+      "megjegyzes": "induláskor alacsonyan kell lennie, különben rossz flash-feszültséget választ és nem indul; analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+     },
+     {
+      "gpio": null,
+      "felirat": "GND",
+      "tipus": "fold",
+      "allapot": null,
+      "funkciok": [],
+      "megjegyzes": "föld"
+     },
+     {
+      "gpio": null,
+      "felirat": "GND",
+      "tipus": "fold",
+      "allapot": null,
+      "funkciok": [],
+      "megjegyzes": "föld"
+     },
+     {
+      "gpio": null,
+      "felirat": "3V3",
+      "tipus": "tap",
+      "allapot": null,
+      "funkciok": [],
+      "megjegyzes": "3,3 V"
+     }
+    ],
+    "jobb": [
+     {
+      "gpio": null,
+      "felirat": "3V3",
+      "tipus": "tap",
+      "allapot": null,
+      "funkciok": [],
+      "megjegyzes": "3,3 V"
+     },
+     {
+      "gpio": 36,
+      "felirat": "GPIO36",
+      "tipus": "gpio",
+      "allapot": "feltetellel",
+      "funkciok": [
+       "ADC1_CH0"
+      ],
+      "megjegyzes": "csak bemenet, belső felhúzó nincs"
+     },
+     {
+      "gpio": 37,
+      "felirat": "GPIO37",
+      "tipus": "gpio",
+      "allapot": "feltetellel",
+      "funkciok": [
+       "ADC1_CH1"
+      ],
+      "megjegyzes": "csak bemenet, belső felhúzó nincs"
+     },
+     {
+      "gpio": 38,
+      "felirat": "GPIO38",
+      "tipus": "gpio",
+      "allapot": "feltetellel",
+      "funkciok": [
+       "ADC1_CH2"
+      ],
+      "megjegyzes": "csak bemenet, belső felhúzó nincs"
+     },
+     {
+      "gpio": 39,
+      "felirat": "GPIO39",
+      "tipus": "gpio",
+      "allapot": "feltetellel",
+      "funkciok": [
+       "ADC1_CH3"
+      ],
+      "megjegyzes": "csak bemenet, belső felhúzó nincs"
+     },
+     {
+      "gpio": 32,
+      "felirat": "GPIO32",
+      "tipus": "gpio",
+      "allapot": "szabad",
+      "funkciok": [
+       "ADC1_CH4",
+       "érintés"
+      ],
+      "megjegyzes": ""
+     },
+     {
+      "gpio": 33,
+      "felirat": "GPIO33",
+      "tipus": "gpio",
+      "allapot": "szabad",
+      "funkciok": [
+       "ADC1_CH5",
+       "érintés"
+      ],
+      "megjegyzes": ""
+     },
+     {
+      "gpio": 25,
+      "felirat": "GPIO25",
+      "tipus": "gpio",
+      "allapot": "szabad",
+      "funkciok": [
+       "ADC2_CH8",
+       "DAC"
+      ],
+      "megjegyzes": "analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+     },
+     {
+      "gpio": 26,
+      "felirat": "GPIO26",
+      "tipus": "gpio",
+      "allapot": "szabad",
+      "funkciok": [
+       "ADC2_CH9",
+       "DAC"
+      ],
+      "megjegyzes": "analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+     },
+     {
+      "gpio": 27,
+      "felirat": "GPIO27",
+      "tipus": "gpio",
+      "allapot": "szabad",
+      "funkciok": [
+       "ADC2_CH7",
+       "érintés"
+      ],
+      "megjegyzes": "analóg mérésre Wi-Fi mellett nem jó (ADC2)"
+     },
+     {
+      "gpio": null,
+      "felirat": "GND",
+      "tipus": "fold",
+      "allapot": null,
+      "funkciok": [],
+      "megjegyzes": "föld"
+     },
+     {
+      "gpio": null,
+      "felirat": "5V",
+      "tipus": "tap",
+      "allapot": null,
+      "funkciok": [],
+      "megjegyzes": "5 V"
+     }
+    ],
+    "csatlakozok": [],
+    "abra": "abrak/kijelzok/ttgo-t-display.svg",
+    "belso_bekotes": [
+     {
+      "mi": "Kijelző SPI",
+      "labak": "CLK 18, MOSI 19, CS 5, DC 16, RST 23, háttérfény 4"
+     },
+     {
+      "mi": "Gombok",
+      "labak": "0 és 35"
+     },
+     {
+      "mi": "Akkumérés",
+      "labak": "34, engedélyezés 14"
+     }
+    ],
+    "valtozatok": []
+   },
+   "ajanlott_labak": {
+    "I²C SDA": 21,
+    "I²C SCL": 22,
+    "soros RX": 27,
+    "soros TX": 26,
+    "szabad digitális 1": 25,
+    "szabad digitális 2": 26,
+    "szabad digitális 3": 27,
+    "analóg": 33
+   },
+   "kepek": [
+    {
+     "fajl": "kepek/kijelzok/ttgo-t-display/foto.webp",
+     "felirat": "LilyGO TTGO T-Display",
+     "forras_url": "https://www.espboards.dev/esp32/lilygo-ttgo-t-display-1-14/",
+     "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 600,
+     "magassag": 600
+    }
+   ],
+   "yaml": null,
+   "leiras": "leirasok/kijelzok/ttgo-t-display.md",
+   "forrasok": [
+    "https://github.com/Xinyuan-LilyGO/TTGO-T-Display",
+    "https://www.espboards.dev/esp32/lilygo-ttgo-t-display-1-14/"
+   ],
+   "csoport": "sima",
+   "tipus": "panel"
+  },
+  {
+   "id": "ssd1306-oled",
+   "nev": "SSD1306 OLED, 0,96\"",
+   "alcim": "Az alap kis kijelző, négy dróttal.",
+   "meret": "kb. 27 × 27 mm",
+   "meret_forras": "tipikus klón",
+   "parameterek": [
+    {
+     "nev": "Átló",
+     "ertek": "0,96\""
+    },
+    {
+     "nev": "Felbontás",
+     "ertek": "128 × 64"
+    },
+    {
+     "nev": "Technika",
+     "ertek": "OLED, egyszínű"
+    },
+    {
+     "nev": "Vezérlő",
+     "ertek": "SSD1306"
+    },
+    {
+     "nev": "Érintés",
+     "ertek": "nincs"
+    },
+    {
+     "nev": "Busz",
+     "ertek": "I²C (0x3C, ritkán 0x3D)"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "3,3–5 V, kb. 20 mA"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "ssd1306_i2c"
+    }
+   ],
+   "mire_jo": [
+    "Hőmérséklet, IP-cím vagy állapot kijelzése a dobozon"
+   ],
+   "hogyan": [
+    "Bármelyik I²C érzékelővel közös buszra köthető.",
+    "Ékezetes betűhöz a font glyphs listájába írd be az ő és ű betűt is."
+   ],
+   "tippek": [
+    "Sötétben kapcsold le vagy halványítsd: a kép beég."
+   ],
+   "figyelj": [
+    "A GND és a VCC sorrendje gyártónként felcserélődhet, táp előtt nézd meg a feliratot.",
+    "Az 1,3 colos változat gyakran SH1106: más modellt kell megadni."
+   ],
+   "labak": [
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "VCC",
+     "hova": "3,3 V",
+     "szerep": "3V3",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "SCL",
+     "hova": "I²C SCL",
+     "szerep": "scl",
+     "gpio_devkit": 22
+    },
+    {
+     "nev": "SDA",
+     "hova": "I²C SDA",
+     "szerep": "sda",
+     "gpio_devkit": 21
+    }
+   ],
+   "abra": "abrak/kijelzok/ssd1306-oled.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/kijelzok/ssd1306-oled/foto.webp",
+     "felirat": "SSD1306 OLED, 0,96\"",
+     "forras_url": "https://esphome.io/components/display/ssd1306/",
+     "jogtulajdonos": "ESPHome dokumentáció",
+     "licenc": "CC BY-NC-SA 4.0",
+     "szelesseg": 1600,
+     "magassag": 900
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/kijelzok/ssd1306-oled.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/kijelzok/ssd1306-oled.md",
+   "forrasok": [
+    "https://esphome.io/components/display/ssd1306/"
+   ],
+   "csoport": "sima",
+   "tipus": "modul"
+  },
+  {
+   "id": "sh1106-oled",
+   "nev": "SH1106 OLED, 1,3\"",
+   "alcim": "Ugyanaz, nagyobb betűkkel.",
+   "meret": "kb. 35 × 33 mm",
+   "meret_forras": "tipikus klón",
+   "parameterek": [
+    {
+     "nev": "Átló",
+     "ertek": "1,3\""
+    },
+    {
+     "nev": "Felbontás",
+     "ertek": "128 × 64"
+    },
+    {
+     "nev": "Technika",
+     "ertek": "OLED, egyszínű"
+    },
+    {
+     "nev": "Vezérlő",
+     "ertek": "SH1106"
+    },
+    {
+     "nev": "Érintés",
+     "ertek": "nincs"
+    },
+    {
+     "nev": "Busz",
+     "ertek": "I²C (0x3C) vagy SPI"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "3,3–5 V"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "ssd1306_i2c"
+    }
+   ],
+   "mire_jo": [
+    "Falra tett hőmérő, messzebbről is olvasható"
+   ],
+   "hogyan": [
+    "ESPHome-ban az ssd1306_i2c platform „SH1106 128x64” modellel."
+   ],
+   "tippek": [
+    "Ha a kép két képponttal elcsúszik vagy zajos a széle, rossz modell van beállítva: cseréld SSD1306 és SH1106 között."
+   ],
+   "figyelj": [
+    "A fotón csupasz panel látszik; a boltokban négy lábú modulként kapod."
+   ],
+   "labak": [
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "VCC",
+     "hova": "3,3 V",
+     "szerep": "3V3",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "SCL",
+     "hova": "I²C SCL",
+     "szerep": "scl",
+     "gpio_devkit": 22
+    },
+    {
+     "nev": "SDA",
+     "hova": "I²C SDA",
+     "szerep": "sda",
+     "gpio_devkit": 21
+    }
+   ],
+   "abra": "abrak/kijelzok/sh1106-oled.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/kijelzok/sh1106-oled/foto.webp",
+     "felirat": "SH1106 OLED, 1,3\"",
+     "forras_url": "https://www.adafruit.com/product/5228",
+     "jogtulajdonos": "Adafruit",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 970,
+     "magassag": 728
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/kijelzok/sh1106-oled.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/kijelzok/sh1106-oled.md",
+   "forrasok": [
+    "https://esphome.io/components/display/ssd1306/"
+   ],
+   "csoport": "sima",
+   "tipus": "modul"
+  },
+  {
+   "id": "st7789-tft",
+   "nev": "ST7789 TFT modul, 1,3–2,0\"",
+   "alcim": "Kis színes IPS kijelző bármelyik panelhez.",
+   "meret": "2,0\": 58 × 35 mm",
+   "meret_forras": "Waveshare",
+   "parameterek": [
+    {
+     "nev": "Átló",
+     "ertek": "1,3\" / 1,54\" / 2,0\""
+    },
+    {
+     "nev": "Felbontás",
+     "ertek": "240 × 240 vagy 240 × 320"
+    },
+    {
+     "nev": "Technika",
+     "ertek": "IPS LCD"
+    },
+    {
+     "nev": "Vezérlő",
+     "ertek": "ST7789V"
+    },
+    {
+     "nev": "Érintés",
+     "ertek": "nincs"
+    },
+    {
+     "nev": "Busz",
+     "ertek": "SPI"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "3,3 V"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "mipi_spi"
+    },
+    {
+     "nev": "ESPHome-modell",
+     "ertek": "ST7789V"
+    }
+   ],
+   "mire_jo": [
+    "Színes állapotkijelző",
+    "Kis időjárás-kijelző ikonokkal"
+   ],
+   "hogyan": [
+    "A mipi_spi platformot használd; a régi ili9xxx és st7789v platform kivezetés alatt áll.",
+    "A BL lábat PWM-re kötve a fényerő is állítható."
+   ],
+   "tippek": [
+    "PSRAM nélkül kisebb puffert (buffer_size: 25%) állíts be."
+   ],
+   "figyelj": [
+    "Az olcsó 1,3\"-os modulon nincs CS láb: annak egyedül kell lennie az SPI-buszon, és spi_mode: MODE3 kell hozzá."
+   ],
+   "labak": [
+    {
+     "nev": "VCC",
+     "hova": "3,3 V",
+     "szerep": "3V3",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "DIN",
+     "hova": "SPI MOSI",
+     "szerep": "mosi",
+     "gpio_devkit": 23
+    },
+    {
+     "nev": "CLK",
+     "hova": "SPI CLK",
+     "szerep": "clk",
+     "gpio_devkit": 18
+    },
+    {
+     "nev": "CS",
+     "hova": "SPI CS",
+     "szerep": "cs",
+     "gpio_devkit": 5
+    },
+    {
+     "nev": "DC",
+     "hova": "szabad digitális 2",
+     "szerep": "d2",
+     "gpio_devkit": 27
+    },
+    {
+     "nev": "RST",
+     "hova": "szabad digitális 1",
+     "szerep": "d1",
+     "gpio_devkit": 26
+    },
+    {
+     "nev": "BL",
+     "hova": "szabad digitális 3",
+     "szerep": "d3",
+     "gpio_devkit": 25
+    }
+   ],
+   "abra": "abrak/kijelzok/st7789-tft.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/kijelzok/st7789-tft/foto.webp",
+     "felirat": "ST7789 TFT modul, 1,3–2,0\"",
+     "forras_url": "https://www.waveshare.com/2inch-lcd-module.htm",
+     "jogtulajdonos": "Waveshare",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 1440,
+     "magassag": 1080
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/kijelzok/st7789-tft.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/kijelzok/st7789-tft.md",
+   "forrasok": [
+    "https://www.waveshare.com/2inch-lcd-module.htm",
+    "https://esphome.io/components/display/mipi_spi/"
+   ],
+   "csoport": "sima",
+   "tipus": "modul"
+  },
+  {
+   "id": "ili9341-tft",
+   "nev": "ILI9341 TFT modul, 2,4–3,2\"",
+   "alcim": "Nagyobb színes kijelző, gyakran érintővel.",
+   "meret": "2,8\": 86 × 50 mm",
+   "meret_forras": "tipikus klón",
+   "parameterek": [
+    {
+     "nev": "Átló",
+     "ertek": "2,4\" / 2,8\" / 3,2\""
+    },
+    {
+     "nev": "Felbontás",
+     "ertek": "320 × 240"
+    },
+    {
+     "nev": "Technika",
+     "ertek": "TN LCD"
+    },
+    {
+     "nev": "Vezérlő",
+     "ertek": "ILI9341"
+    },
+    {
+     "nev": "Érintés",
+     "ertek": "nincs vagy rezisztív (XPT2046)"
+    },
+    {
+     "nev": "Busz",
+     "ertek": "SPI"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "5 V a VCC-re, jelszint 3,3 V"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "mipi_spi"
+    },
+    {
+     "nev": "ESPHome-modell",
+     "ertek": "ILI9341"
+    }
+   ],
+   "mire_jo": [
+    "Saját dobozos kijelző",
+    "Meglévő modul felhasználása"
+   ],
+   "hogyan": [
+    "A mipi_spi platformot használd; a régi ili9xxx és st7789v platform kivezetés alatt áll.",
+    "Az érintő lábai (T_CLK, T_CS, T_DIN, T_DO, T_IRQ) ugyanarra az SPI-buszra köthetők, külön CS-sel."
+   ],
+   "tippek": [
+    "Ha úgyis érintős kell, a CYD olcsóbb és nem kell drótozni."
+   ],
+   "figyelj": [
+    "Hosszú próbapanel-drótokkal csökkentsd a data_rate értékét."
+   ],
+   "labak": [
+    {
+     "nev": "VCC",
+     "hova": "5 V",
+     "szerep": "5V",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "CS",
+     "hova": "SPI CS",
+     "szerep": "cs",
+     "gpio_devkit": 5
+    },
+    {
+     "nev": "RESET",
+     "hova": "szabad digitális 1",
+     "szerep": "d1",
+     "gpio_devkit": 26
+    },
+    {
+     "nev": "DC",
+     "hova": "szabad digitális 2",
+     "szerep": "d2",
+     "gpio_devkit": 27
+    },
+    {
+     "nev": "SDI (MOSI)",
+     "hova": "SPI MOSI",
+     "szerep": "mosi",
+     "gpio_devkit": 23
+    },
+    {
+     "nev": "SCK",
+     "hova": "SPI CLK",
+     "szerep": "clk",
+     "gpio_devkit": 18
+    },
+    {
+     "nev": "LED",
+     "hova": "szabad digitális 3",
+     "szerep": "d3",
+     "gpio_devkit": 25
+    },
+    {
+     "nev": "SDO (MISO)",
+     "hova": "SPI MISO",
+     "szerep": "miso",
+     "gpio_devkit": 19
+    }
+   ],
+   "abra": "abrak/kijelzok/ili9341-tft.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/kijelzok/ili9341-tft/foto.webp",
+     "felirat": "ILI9341 TFT modul, 2,4–3,2\"",
+     "forras_url": "https://esphome.io/components/display/mipi_spi/",
+     "jogtulajdonos": "ESPHome dokumentáció",
+     "licenc": "CC BY-NC-SA 4.0",
+     "szelesseg": 1010,
+     "magassag": 1010
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/kijelzok/ili9341-tft.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/kijelzok/ili9341-tft.md",
+   "forrasok": [
+    "https://esphome.io/components/display/mipi_spi/"
+   ],
+   "csoport": "sima",
+   "tipus": "modul"
+  },
+  {
+   "id": "gc9a01-kerek",
+   "nev": "GC9A01 kerek kijelző, 1,28\"",
+   "alcim": "Kerek műszer óralaphoz és termosztáthoz.",
+   "meret": "kb. 40 × 37,5 mm",
+   "meret_forras": "Waveshare",
+   "parameterek": [
+    {
+     "nev": "Átló",
+     "ertek": "1,28\" kerek"
+    },
+    {
+     "nev": "Felbontás",
+     "ertek": "240 × 240"
+    },
+    {
+     "nev": "Technika",
+     "ertek": "IPS LCD"
+    },
+    {
+     "nev": "Vezérlő",
+     "ertek": "GC9A01A"
+    },
+    {
+     "nev": "Érintés",
+     "ertek": "nincs (érintős változat is van)"
+    },
+    {
+     "nev": "Busz",
+     "ertek": "SPI"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "3,3–5 V"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "mipi_spi"
+    },
+    {
+     "nev": "ESPHome-modell",
+     "ertek": "GC9A01A"
+    }
+   ],
+   "mire_jo": [
+    "Kerek mérőóra: hőmérséklet, fogyasztás, CO₂"
+   ],
+   "hogyan": [
+    "A mipi_spi platformot használd; a régi ili9xxx és st7789v platform kivezetés alatt áll.",
+    "LVGL-ben a meter (skála) elem erre való."
+   ],
+   "tippek": [
+    "Rakd mögé egy forgatható jeladót, és kész a termosztát."
+   ],
+   "figyelj": [
+    "A sarkok nem látszanak, a feliratot hagyd középen."
+   ],
+   "labak": [
+    {
+     "nev": "VCC",
+     "hova": "3,3 V",
+     "szerep": "3V3",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "DIN",
+     "hova": "SPI MOSI",
+     "szerep": "mosi",
+     "gpio_devkit": 23
+    },
+    {
+     "nev": "CLK",
+     "hova": "SPI CLK",
+     "szerep": "clk",
+     "gpio_devkit": 18
+    },
+    {
+     "nev": "CS",
+     "hova": "SPI CS",
+     "szerep": "cs",
+     "gpio_devkit": 5
+    },
+    {
+     "nev": "DC",
+     "hova": "szabad digitális 2",
+     "szerep": "d2",
+     "gpio_devkit": 27
+    },
+    {
+     "nev": "RST",
+     "hova": "szabad digitális 1",
+     "szerep": "d1",
+     "gpio_devkit": 26
+    },
+    {
+     "nev": "BL",
+     "hova": "szabad digitális 3",
+     "szerep": "d3",
+     "gpio_devkit": 25
+    }
+   ],
+   "abra": "abrak/kijelzok/gc9a01-kerek.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/kijelzok/gc9a01-kerek/foto.webp",
+     "felirat": "GC9A01 kerek kijelző, 1,28\"",
+     "forras_url": "https://www.waveshare.com/1.28inch-lcd-module.htm",
+     "jogtulajdonos": "Waveshare",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 1600,
+     "magassag": 1200
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/kijelzok/gc9a01-kerek.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/kijelzok/gc9a01-kerek.md",
+   "forrasok": [
+    "https://www.waveshare.com/1.28inch-lcd-module.htm",
+    "https://esphome.io/components/display/mipi_spi/"
+   ],
+   "csoport": "sima",
+   "tipus": "modul"
+  },
+  {
+   "id": "lcd-1602-2004",
+   "nev": "Karakteres LCD 16×2 / 20×4, I²C háttal",
+   "alcim": "Régi motoros, messziről olvasható.",
+   "meret": "16×2: 80 × 36 mm; 20×4: 98 × 60 mm",
+   "meret_forras": "tipikus klón",
+   "parameterek": [
+    {
+     "nev": "Átló",
+     "ertek": "16×2 vagy 20×4 karakter"
+    },
+    {
+     "nev": "Felbontás",
+     "ertek": "karakteres"
+    },
+    {
+     "nev": "Technika",
+     "ertek": "LCD, háttérvilágítással"
+    },
+    {
+     "nev": "Vezérlő",
+     "ertek": "HD44780 + PCF8574"
+    },
+    {
+     "nev": "Érintés",
+     "ertek": "nincs"
+    },
+    {
+     "nev": "Busz",
+     "ertek": "I²C (0x27 vagy 0x3F)"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "5 V"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "lcd_pcf8574"
+    }
+   ],
+   "mire_jo": [
+    "Kazán, tartály vagy műhely egyszerű kijelzője"
+   ],
+   "hogyan": [
+    "Ha csak kockákat látsz, a hátoldali potméterrel állítsd a kontrasztot."
+   ],
+   "tippek": [
+    "Az ő és ű betű nem alapkarakter: user_characters alatt rajzolhatod meg."
+   ],
+   "figyelj": [
+    "5 V-ról az I²C felhúzók is 5 V-osak: szintillesztőt tegyél közé, vagy vedd ki a modul felhúzóit."
+   ],
+   "labak": [
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "VCC",
+     "hova": "5 V",
+     "szerep": "5V",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "SDA",
+     "hova": "I²C SDA",
+     "szerep": "sda",
+     "gpio_devkit": 21
+    },
+    {
+     "nev": "SCL",
+     "hova": "I²C SCL",
+     "szerep": "scl",
+     "gpio_devkit": 22
+    }
+   ],
+   "abra": "abrak/kijelzok/lcd-1602-2004.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/kijelzok/lcd-1602-2004/foto.webp",
+     "felirat": "Karakteres LCD 16×2 / 20×4, I²C háttal",
+     "forras_url": "https://esphome.io/components/display/lcd_display/",
+     "jogtulajdonos": "ESPHome dokumentáció",
+     "licenc": "CC BY-NC-SA 4.0",
+     "szelesseg": 1600,
+     "magassag": 900
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/kijelzok/lcd-1602-2004.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/kijelzok/lcd-1602-2004.md",
+   "forrasok": [
+    "https://esphome.io/components/display/lcd_display/"
+   ],
+   "csoport": "sima",
+   "tipus": "modul"
+  },
+  {
+   "id": "tm1637",
+   "nev": "TM1637 négyjegyű kijelző",
+   "alcim": "Óra vagy egyetlen szám, két lábon.",
+   "meret": "kb. 42 × 24 mm",
+   "meret_forras": "tipikus klón",
+   "parameterek": [
+    {
+     "nev": "Átló",
+     "ertek": "0,36\""
+    },
+    {
+     "nev": "Felbontás",
+     "ertek": "4 számjegy"
+    },
+    {
+     "nev": "Technika",
+     "ertek": "LED, 7 szegmens"
+    },
+    {
+     "nev": "Vezérlő",
+     "ertek": "TM1637"
+    },
+    {
+     "nev": "Érintés",
+     "ertek": "nincs"
+    },
+    {
+     "nev": "Busz",
+     "ertek": "2 vezetékes, saját (nem I²C)"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "3,3–5 V"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "tm1637"
+    }
+   ],
+   "mire_jo": [
+    "Óra, hőmérséklet, visszaszámláló"
+   ],
+   "hogyan": [
+    "Bármelyik két szabad láb jó hozzá."
+   ],
+   "tippek": [
+    "3,3 V-ról is elég fényes, így nem kell szintillesztő."
+   ],
+   "figyelj": [
+    "Nem I²C, ne kösd közös buszra más modullal."
+   ],
+   "labak": [
+    {
+     "nev": "CLK",
+     "hova": "szabad digitális 1",
+     "szerep": "d1",
+     "gpio_devkit": 26
+    },
+    {
+     "nev": "DIO",
+     "hova": "szabad digitális 2",
+     "szerep": "d2",
+     "gpio_devkit": 27
+    },
+    {
+     "nev": "VCC",
+     "hova": "3,3 V",
+     "szerep": "3V3",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    }
+   ],
+   "abra": "abrak/kijelzok/tm1637.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/kijelzok/tm1637/foto.webp",
+     "felirat": "TM1637 négyjegyű kijelző",
+     "forras_url": "https://esphome.io/components/display/tm1637/",
+     "jogtulajdonos": "ESPHome dokumentáció",
+     "licenc": "CC BY-NC-SA 4.0",
+     "szelesseg": 467,
+     "magassag": 375
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/kijelzok/tm1637.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/kijelzok/tm1637.md",
+   "forrasok": [
+    "https://esphome.io/components/display/tm1637/"
+   ],
+   "csoport": "sima",
+   "tipus": "modul"
+  },
+  {
+   "id": "max7219-matrix",
+   "nev": "MAX7219 LED-mátrix (4 modulos)",
+   "alcim": "Futófény-felirat a szoba túloldaláról.",
+   "meret": "kb. 130 × 32 mm (4 modul)",
+   "meret_forras": "tipikus klón",
+   "parameterek": [
+    {
+     "nev": "Átló",
+     "ertek": "32 × 8 LED"
+    },
+    {
+     "nev": "Felbontás",
+     "ertek": "32 × 8"
+    },
+    {
+     "nev": "Technika",
+     "ertek": "LED-mátrix"
+    },
+    {
+     "nev": "Vezérlő",
+     "ertek": "MAX7219"
+    },
+    {
+     "nev": "Érintés",
+     "ertek": "nincs"
+    },
+    {
+     "nev": "Busz",
+     "ertek": "SPI"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "5 V, teljes fényen akár 1 A"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "max7219digit"
+    }
+   ],
+   "mire_jo": [
+    "Óra, értesítés, buszindulás"
+   ],
+   "hogyan": [
+    "ESPHome-ban a max7219digit platform való hozzá."
+   ],
+   "tippek": [
+    "Kis intensity értékkel is jól látszik, és nem melegszik."
+   ],
+   "figyelj": [
+    "5 V-os tápon a 3,3 V-os jel határeset: ha villog, tegyél elé szintillesztőt (74AHCT125).",
+    "A fotón 7 szegmenses MAX7219 modul látszik, a lábai ugyanazok."
+   ],
+   "labak": [
+    {
+     "nev": "VCC",
+     "hova": "5 V",
+     "szerep": "5V",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "DIN",
+     "hova": "SPI MOSI",
+     "szerep": "mosi",
+     "gpio_devkit": 23
+    },
+    {
+     "nev": "CS",
+     "hova": "SPI CS",
+     "szerep": "cs",
+     "gpio_devkit": 5
+    },
+    {
+     "nev": "CLK",
+     "hova": "SPI CLK",
+     "szerep": "clk",
+     "gpio_devkit": 18
+    }
+   ],
+   "abra": "abrak/kijelzok/max7219-matrix.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/kijelzok/max7219-matrix/foto.webp",
+     "felirat": "MAX7219 LED-mátrix (4 modulos)",
+     "forras_url": "https://esphome.io/components/display/max7219digit/",
+     "jogtulajdonos": "ESPHome dokumentáció",
+     "licenc": "CC BY-NC-SA 4.0",
+     "szelesseg": 1600,
+     "magassag": 900
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/kijelzok/max7219-matrix.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/kijelzok/max7219-matrix.md",
+   "forrasok": [
+    "https://esphome.io/components/display/max7219digit/"
+   ],
+   "csoport": "sima",
+   "tipus": "modul"
+  },
+  {
+   "id": "reterminal-e1001",
+   "nev": "Seeed reTerminal E1001",
+   "alcim": "Kész, akkus 7,5 colos e-papír keretben.",
+   "chip": "ESP32-S3",
+   "meret": "176 × 120 × 17 mm (állvánnyal 53 mm mély)",
+   "meret_forras": "Seeed",
+   "parameterek": [
+    {
+     "nev": "Átló",
+     "ertek": "7,5\""
+    },
+    {
+     "nev": "Felbontás",
+     "ertek": "800 × 480"
+    },
+    {
+     "nev": "Technika",
+     "ertek": "e-papír, fekete-fehér"
+    },
+    {
+     "nev": "Vezérlő",
+     "ertek": "UC8179"
+    },
+    {
+     "nev": "Érintés",
+     "ertek": "nincs, három gomb"
+    },
+    {
+     "nev": "Busz",
+     "ertek": "SPI"
+    },
+    {
+     "nev": "Chip",
+     "ertek": "ESP32-S3"
+    },
+    {
+     "nev": "Processzor",
+     "ertek": "2 mag, Xtensa LX7, 240 MHz"
+    },
+    {
+     "nev": "Wi-Fi",
+     "ertek": "Wi-Fi 4 (2,4 GHz)"
+    },
+    {
+     "nev": "Bluetooth",
+     "ertek": "BLE 5"
+    },
+    {
+     "nev": "Egyéb rádió, extra",
+     "ertek": "natív USB, vektorutasítások (helyi ébresztőszó)"
+    },
+    {
+     "nev": "Flash",
+     "ertek": "32 MB"
+    },
+    {
+     "nev": "PSRAM",
+     "ertek": "8 MB"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "beépített akku, USB-C"
+    },
+    {
+     "nev": "Jelszint",
+     "ertek": "3,3 V"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "epaper_spi"
+    },
+    {
+     "nev": "ESPHome-modell",
+     "ertek": "Seeed-reTerminal-E1001"
+    }
+   ],
+   "mire_jo": [
+    "Naptár, időjárás és teendők a falon",
+    "Napi egyszer-kétszer frissülő HA-összefoglaló"
+   ],
+   "hogyan": [
+    "Modell az ESPHome-ban: Seeed-reTerminal-E1001.",
+    "Alvó üzemmel hetekig-hónapokig bírja, ha ritkán frissül."
+   ],
+   "tippek": [
+    "Beépített hőmérője is van, külön érzékelő nélkül ad szobahőmérsékletet."
+   ],
+   "figyelj": [
+    "Az óránkéntinél sűrűbb frissítés gyorsan meríti az akkut."
+   ],
+   "labak": {
+    "usb_helye": null,
+    "bal": [],
+    "jobb": [],
+    "csatlakozok": [
+     {
+      "nev": "Bővítő",
+      "labak": [
+       {
+        "gpio": null,
+        "felirat": "3V3",
+        "tipus": "tap",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "3,3 V"
+       },
+       {
+        "gpio": null,
+        "felirat": "GND",
+        "tipus": "fold",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "föld"
+       },
+       {
+        "gpio": 46,
+        "felirat": "GPIO46",
+        "tipus": "gpio",
+        "allapot": "feltetellel",
+        "funkciok": [],
+        "megjegyzes": "boot mód, induláskor alacsonyan legyen"
+       },
+       {
+        "gpio": 2,
+        "felirat": "GPIO2",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC1_CH1",
+         "érintés"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 17,
+        "felirat": "GPIO17",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC2_CH6"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 18,
+        "felirat": "GPIO18",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC2_CH7"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 20,
+        "felirat": "SCL",
+        "tipus": "gpio",
+        "allapot": "feltetellel",
+        "funkciok": [
+         "ADC2_CH9",
+         "USB D+"
+        ],
+        "megjegyzes": "a natív USB használja"
+       },
+       {
+        "gpio": 19,
+        "felirat": "SDA",
+        "tipus": "gpio",
+        "allapot": "feltetellel",
+        "funkciok": [
+         "ADC2_CH8",
+         "USB D−"
+        ],
+        "megjegyzes": "a natív USB használja"
+       }
+      ]
+     }
+    ],
+    "abra": "abrak/kijelzok/reterminal-e1001.svg",
+    "belso_bekotes": [
+     {
+      "mi": "E-papír SPI",
+      "labak": "CLK 7, MOSI 9, CS 10, DC 11, RST 12, BUSY 13"
+     },
+     {
+      "mi": "Gombok",
+      "labak": "3 (frissítés), 4 és 5"
+     },
+     {
+      "mi": "LED, hangjelző",
+      "labak": "6 és 45"
+     },
+     {
+      "mi": "Akkumérés",
+      "labak": "1, engedélyezés 21"
+     },
+     {
+      "mi": "Mikrofon",
+      "labak": "42 és 41"
+     },
+     {
+      "mi": "Beépített SHT4x",
+      "labak": "I²C: 19 (SDA), 20 (SCL)"
+     }
+    ],
+    "valtozatok": []
+   },
+   "ajanlott_labak": {
+    "I²C SDA": 19,
+    "I²C SCL": 20,
+    "soros RX": 18,
+    "soros TX": 17,
+    "szabad digitális 1": 2,
+    "szabad digitális 2": 17,
+    "szabad digitális 3": 18,
+    "analóg": 2
+   },
+   "kepek": [
+    {
+     "fajl": "kepek/kijelzok/reterminal-e1001/foto.webp",
+     "felirat": "Seeed reTerminal E1001",
+     "forras_url": "https://www.espboards.dev/esp32/reterminal-e1001/",
+     "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 1400,
+     "magassag": 1050
+    },
+    {
+     "fajl": "kepek/kijelzok/reterminal-e1001/espboards-labkiosztas.svg",
+     "felirat": "Seeed reTerminal E1001 részletes lábkiosztás (angol)",
+     "forras_url": "https://www.espboards.dev/esp32/reterminal-e1001/",
+     "jogtulajdonos": "ESPBoards",
+     "licenc": "CC BY-NC 4.0"
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/kijelzok/reterminal-e1001.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/kijelzok/reterminal-e1001.md",
+   "forrasok": [
+    "https://wiki.seeedstudio.com/getting_started_with_reterminal_e1001/",
+    "https://esphome.io/components/display/epaper_spi/"
+   ],
+   "csoport": "epapir",
+   "tipus": "panel"
+  },
+  {
+   "id": "reterminal-e1002",
+   "nev": "Seeed reTerminal E1002",
+   "alcim": "Ugyanaz színes, hatszínű e-papírral.",
+   "chip": "ESP32-S3",
+   "meret": "176 × 120 × 17 mm (állvánnyal 53 mm mély)",
+   "meret_forras": "Seeed",
+   "parameterek": [
+    {
+     "nev": "Átló",
+     "ertek": "7,3\""
+    },
+    {
+     "nev": "Felbontás",
+     "ertek": "800 × 480"
+    },
+    {
+     "nev": "Technika",
+     "ertek": "e-papír, Spectra 6 (hat szín)"
+    },
+    {
+     "nev": "Vezérlő",
+     "ertek": "Spectra E6"
+    },
+    {
+     "nev": "Érintés",
+     "ertek": "nincs, három gomb"
+    },
+    {
+     "nev": "Busz",
+     "ertek": "SPI"
+    },
+    {
+     "nev": "Chip",
+     "ertek": "ESP32-S3"
+    },
+    {
+     "nev": "Processzor",
+     "ertek": "2 mag, Xtensa LX7, 240 MHz"
+    },
+    {
+     "nev": "Wi-Fi",
+     "ertek": "Wi-Fi 4 (2,4 GHz)"
+    },
+    {
+     "nev": "Bluetooth",
+     "ertek": "BLE 5"
+    },
+    {
+     "nev": "Egyéb rádió, extra",
+     "ertek": "natív USB, vektorutasítások (helyi ébresztőszó)"
+    },
+    {
+     "nev": "Flash",
+     "ertek": "32 MB"
+    },
+    {
+     "nev": "PSRAM",
+     "ertek": "8 MB"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "beépített akku, USB-C"
+    },
+    {
+     "nev": "Jelszint",
+     "ertek": "3,3 V"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "epaper_spi"
+    },
+    {
+     "nev": "ESPHome-modell",
+     "ertek": "Seeed-reTerminal-E1002"
+    }
+   ],
+   "mire_jo": [
+    "Fotókeret és színes naptár"
+   ],
+   "hogyan": [
+    "Modell az ESPHome-ban: Seeed-reTerminal-E1002."
+   ],
+   "tippek": [
+    "Naptárhoz, képhez a színes, számokhoz a fekete-fehér a jobb."
+   ],
+   "figyelj": [
+    "A teljes frissítés 15–30 másodperc, közben villog. Gyors adatokhoz nem való."
+   ],
+   "labak": {
+    "usb_helye": null,
+    "bal": [],
+    "jobb": [],
+    "csatlakozok": [
+     {
+      "nev": "Bővítő",
+      "labak": [
+       {
+        "gpio": null,
+        "felirat": "3V3",
+        "tipus": "tap",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "3,3 V"
+       },
+       {
+        "gpio": null,
+        "felirat": "GND",
+        "tipus": "fold",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "föld"
+       },
+       {
+        "gpio": 46,
+        "felirat": "GPIO46",
+        "tipus": "gpio",
+        "allapot": "feltetellel",
+        "funkciok": [],
+        "megjegyzes": "boot mód, induláskor alacsonyan legyen"
+       },
+       {
+        "gpio": 2,
+        "felirat": "GPIO2",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC1_CH1",
+         "érintés"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 17,
+        "felirat": "GPIO17",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC2_CH6"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 18,
+        "felirat": "GPIO18",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC2_CH7"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 20,
+        "felirat": "SCL",
+        "tipus": "gpio",
+        "allapot": "feltetellel",
+        "funkciok": [
+         "ADC2_CH9",
+         "USB D+"
+        ],
+        "megjegyzes": "a natív USB használja"
+       },
+       {
+        "gpio": 19,
+        "felirat": "SDA",
+        "tipus": "gpio",
+        "allapot": "feltetellel",
+        "funkciok": [
+         "ADC2_CH8",
+         "USB D−"
+        ],
+        "megjegyzes": "a natív USB használja"
+       }
+      ]
+     }
+    ],
+    "abra": "abrak/kijelzok/reterminal-e1002.svg",
+    "belso_bekotes": [
+     {
+      "mi": "E-papír SPI",
+      "labak": "CLK 7, MOSI 9, CS 10, DC 11, RST 12, BUSY 13"
+     },
+     {
+      "mi": "Gombok",
+      "labak": "3 (frissítés), 4 és 5"
+     }
+    ],
+    "valtozatok": []
+   },
+   "ajanlott_labak": {
+    "I²C SDA": 19,
+    "I²C SCL": 20,
+    "soros RX": 18,
+    "soros TX": 17,
+    "szabad digitális 1": 2,
+    "szabad digitális 2": 17,
+    "szabad digitális 3": 18,
+    "analóg": 2
+   },
+   "kepek": [
+    {
+     "fajl": "kepek/kijelzok/reterminal-e1002/foto.webp",
+     "felirat": "Seeed reTerminal E1002",
+     "forras_url": "https://www.espboards.dev/esp32/reterminal-e1002/",
+     "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 1400,
+     "magassag": 1050
+    },
+    {
+     "fajl": "kepek/kijelzok/reterminal-e1002/espboards-labkiosztas.svg",
+     "felirat": "Seeed reTerminal E1002 részletes lábkiosztás (angol)",
+     "forras_url": "https://www.espboards.dev/esp32/reterminal-e1002/",
+     "jogtulajdonos": "ESPBoards",
+     "licenc": "CC BY-NC 4.0"
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/kijelzok/reterminal-e1002.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/kijelzok/reterminal-e1002.md",
+   "forrasok": [
+    "https://wiki.seeedstudio.com/getting_started_with_reterminal_e1002/",
+    "https://esphome.io/components/display/epaper_spi/"
+   ],
+   "csoport": "epapir",
+   "tipus": "panel"
+  },
+  {
+   "id": "crowpanel-epaper-42",
+   "nev": "Elecrow CrowPanel E-Paper 4,2\"",
+   "alcim": "Dobozolt e-papír tekerővel és sok szabad lábbal.",
+   "chip": "ESP32-S3",
+   "meret": "107 × 87 mm",
+   "meret_forras": "ESPBoards",
+   "parameterek": [
+    {
+     "nev": "Átló",
+     "ertek": "4,2\""
+    },
+    {
+     "nev": "Felbontás",
+     "ertek": "400 × 300"
+    },
+    {
+     "nev": "Technika",
+     "ertek": "e-papír, fekete-fehér"
+    },
+    {
+     "nev": "Vezérlő",
+     "ertek": "SSD1683 (V1.1) vagy UC8276 (V1.2)"
+    },
+    {
+     "nev": "Érintés",
+     "ertek": "nincs, tekerő és gombok"
+    },
+    {
+     "nev": "Busz",
+     "ertek": "SPI"
+    },
+    {
+     "nev": "Chip",
+     "ertek": "ESP32-S3"
+    },
+    {
+     "nev": "Processzor",
+     "ertek": "2 mag, Xtensa LX7, 240 MHz"
+    },
+    {
+     "nev": "Wi-Fi",
+     "ertek": "Wi-Fi 4 (2,4 GHz)"
+    },
+    {
+     "nev": "Bluetooth",
+     "ertek": "BLE 5"
+    },
+    {
+     "nev": "Egyéb rádió, extra",
+     "ertek": "natív USB, vektorutasítások (helyi ébresztőszó)"
+    },
+    {
+     "nev": "Flash",
+     "ertek": "8 MB"
+    },
+    {
+     "nev": "PSRAM",
+     "ertek": "8 MB"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "USB-C vagy LiPo"
+    },
+    {
+     "nev": "Jelszint",
+     "ertek": "3,3 V"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "epaper_spi"
+    }
+   ],
+   "mire_jo": [
+    "Polcra tehető állapotkijelző",
+    "Kezelő tekerővel, ritkán frissülő adatokhoz"
+   ],
+   "hogyan": [
+    "Rajzolás előtt kapcsold magasra a GPIO7-et.",
+    "A hátoldali verziószám dönti el, melyik vezérlő van benne."
+   ],
+   "tippek": [
+    "Az érzékelőket a hátsó tüskesorra kötheted."
+   ],
+   "figyelj": [
+    "A V1.1 és a V1.2 más ESPHome-modellt kér."
+   ],
+   "labak": {
+    "usb_helye": null,
+    "bal": [],
+    "jobb": [],
+    "csatlakozok": [
+     {
+      "nev": "20 lábú sor (részlet)",
+      "labak": [
+       {
+        "gpio": 3,
+        "felirat": "GPIO3",
+        "tipus": "gpio",
+        "allapot": "feltetellel",
+        "funkciok": [
+         "ADC1_CH2",
+         "érintés"
+        ],
+        "megjegyzes": "JTAG forrás választó, általában gond nélkül használható"
+       },
+       {
+        "gpio": 8,
+        "felirat": "GPIO8",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC1_CH7",
+         "érintés"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 9,
+        "felirat": "GPIO9",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC1_CH8",
+         "érintés"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 14,
+        "felirat": "GPIO14",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC2_CH3",
+         "érintés"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 15,
+        "felirat": "GPIO15",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC2_CH4"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 16,
+        "felirat": "GPIO16",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC2_CH5"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 17,
+        "felirat": "GPIO17",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC2_CH6"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 18,
+        "felirat": "GPIO18",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC2_CH7"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 19,
+        "felirat": "GPIO19",
+        "tipus": "gpio",
+        "allapot": "feltetellel",
+        "funkciok": [
+         "ADC2_CH8",
+         "USB D−"
+        ],
+        "megjegyzes": "a natív USB használja"
+       },
+       {
+        "gpio": 20,
+        "felirat": "GPIO20",
+        "tipus": "gpio",
+        "allapot": "feltetellel",
+        "funkciok": [
+         "ADC2_CH9",
+         "USB D+"
+        ],
+        "megjegyzes": "a natív USB használja"
+       },
+       {
+        "gpio": 21,
+        "felirat": "GPIO21",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 38,
+        "felirat": "GPIO38",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": null,
+        "felirat": "3V3",
+        "tipus": "tap",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "3,3 V"
+       },
+       {
+        "gpio": null,
+        "felirat": "GND",
+        "tipus": "fold",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "föld"
+       }
+      ]
+     }
+    ],
+    "abra": "abrak/kijelzok/crowpanel-epaper-42.svg",
+    "belso_bekotes": [
+     {
+      "mi": "E-papír SPI",
+      "labak": "CLK 12, MOSI 11, CS 45, DC 46, RST 47, BUSY 48"
+     },
+     {
+      "mi": "E-papír tápja",
+      "labak": "7 (magasan kell tartani)"
+     },
+     {
+      "mi": "Gombok, tekerő",
+      "labak": "1, 2, 4, 5, 6"
+     }
+    ],
+    "valtozatok": []
+   },
+   "ajanlott_labak": {
+    "I²C SDA": 15,
+    "I²C SCL": 16,
+    "soros RX": 17,
+    "soros TX": 18,
+    "szabad digitális 1": 8,
+    "szabad digitális 2": 9,
+    "szabad digitális 3": 14,
+    "analóg": 3
+   },
+   "kepek": [
+    {
+     "fajl": "kepek/kijelzok/crowpanel-epaper-42/foto.webp",
+     "felirat": "Elecrow CrowPanel E-Paper 4,2\"",
+     "forras_url": "https://www.espboards.dev/esp32/elecrow-crowpanel-epaper-4-2/",
+     "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 900,
+     "magassag": 829
+    },
+    {
+     "fajl": "kepek/kijelzok/crowpanel-epaper-42/espboards-labkiosztas.svg",
+     "felirat": "Elecrow CrowPanel E-Paper 4,2\" részletes lábkiosztás (angol)",
+     "forras_url": "https://www.espboards.dev/esp32/elecrow-crowpanel-epaper-4-2/",
+     "jogtulajdonos": "ESPBoards",
+     "licenc": "CC BY-NC 4.0"
+    }
+   ],
+   "yaml": null,
+   "leiras": "leirasok/kijelzok/crowpanel-epaper-42.md",
+   "forrasok": [
+    "https://www.espboards.dev/esp32/elecrow-crowpanel-epaper-4-2/",
+    "https://www.espboards.dev/blog/crowpanel-4-2-epaper-v1-2-esphome-driver/"
+   ],
+   "csoport": "epapir",
+   "tipus": "panel"
+  },
+  {
+   "id": "lilygo-t5-47",
+   "nev": "LilyGO T5 4,7\" (S3, V2.3)",
+   "alcim": "16 árnyalatú, gyors e-papír nagy felbontással.",
+   "chip": "ESP32-S3",
+   "meret": "119 × 64 mm",
+   "meret_forras": "ESPBoards",
+   "parameterek": [
+    {
+     "nev": "Átló",
+     "ertek": "4,7\""
+    },
+    {
+     "nev": "Felbontás",
+     "ertek": "960 × 540"
+    },
+    {
+     "nev": "Technika",
+     "ertek": "e-papír, 16 szürke"
+    },
+    {
+     "nev": "Vezérlő",
+     "ertek": "nincs (párhuzamos ED047TC1)"
+    },
+    {
+     "nev": "Érintés",
+     "ertek": "külön kiegészítővel"
+    },
+    {
+     "nev": "Busz",
+     "ertek": "párhuzamos"
+    },
+    {
+     "nev": "Chip",
+     "ertek": "ESP32-S3"
+    },
+    {
+     "nev": "Processzor",
+     "ertek": "2 mag, Xtensa LX7, 240 MHz"
+    },
+    {
+     "nev": "Wi-Fi",
+     "ertek": "Wi-Fi 4 (2,4 GHz)"
+    },
+    {
+     "nev": "Bluetooth",
+     "ertek": "BLE 5"
+    },
+    {
+     "nev": "Egyéb rádió, extra",
+     "ertek": "natív USB, vektorutasítások (helyi ébresztőszó)"
+    },
+    {
+     "nev": "Flash",
+     "ertek": "16 MB"
+    },
+    {
+     "nev": "PSRAM",
+     "ertek": "8 MB"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "USB-C vagy LiPo / 18650"
+    },
+    {
+     "nev": "Jelszint",
+     "ertek": "3,3 V"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "külső komponens (az S3 Pro változathoz: epaper_parallel)"
+    }
+   ],
+   "mire_jo": [
+    "Részletes grafikon, időjárás, könyvolvasó jellegű kijelzés"
+   ],
+   "hogyan": [
+    "ESPHome alatt ehhez a változathoz közösségi külső komponens kell."
+   ],
+   "tippek": [
+    "Ha ESPHome-ban akarod, a T5 E-Paper S3 Pro változatot vedd: azt a beépített epaper_parallel platform közvetlenül ismeri."
+   ],
+   "figyelj": [
+    "A T5 4,7\" több, egymástól eltérő kiadásban kapható: a V2.3 és az S3 Pro nem ugyanaz."
+   ],
+   "labak": {
+    "usb_helye": null,
+    "bal": [],
+    "jobb": [],
+    "csatlakozok": [
+     {
+      "nev": "Bővítő (részlet)",
+      "labak": [
+       {
+        "gpio": null,
+        "felirat": "3V3",
+        "tipus": "tap",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "3,3 V"
+       },
+       {
+        "gpio": null,
+        "felirat": "5V",
+        "tipus": "tap",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "5 V"
+       },
+       {
+        "gpio": null,
+        "felirat": "GND",
+        "tipus": "fold",
+        "allapot": null,
+        "funkciok": [],
+        "megjegyzes": "föld"
+       },
+       {
+        "gpio": 43,
+        "felirat": "TX",
+        "tipus": "gpio",
+        "allapot": "feltetellel",
+        "funkciok": [
+         "UART0 TX"
+        ],
+        "megjegyzes": "soros napló és feltöltés"
+       },
+       {
+        "gpio": 44,
+        "felirat": "RX",
+        "tipus": "gpio",
+        "allapot": "feltetellel",
+        "funkciok": [
+         "UART0 RX"
+        ],
+        "megjegyzes": "soros napló és feltöltés"
+       },
+       {
+        "gpio": 17,
+        "felirat": "SCL",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC2_CH6"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 18,
+        "felirat": "SDA",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [
+         "ADC2_CH7"
+        ],
+        "megjegyzes": ""
+       },
+       {
+        "gpio": 47,
+        "felirat": "TOUCH_INT",
+        "tipus": "gpio",
+        "allapot": "szabad",
+        "funkciok": [],
+        "megjegyzes": ""
+       }
+      ]
+     }
+    ],
+    "abra": "abrak/kijelzok/lilygo-t5-47.svg",
+    "belso_bekotes": [
+     {
+      "mi": "E-papír",
+      "labak": "párhuzamos busz a panel saját lábain"
+     }
+    ],
+    "valtozatok": []
+   },
+   "ajanlott_labak": {
+    "I²C SDA": 18,
+    "I²C SCL": 17,
+    "soros RX": 44,
+    "soros TX": 43
+   },
+   "kepek": [
+    {
+     "fajl": "kepek/kijelzok/lilygo-t5-47/foto.webp",
+     "felirat": "LilyGO T5 4,7\" (S3, V2.3)",
+     "forras_url": "https://www.espboards.dev/esp32/lilygo-t5-4-7-epaper-v2-3/",
+     "jogtulajdonos": "a gyártó (közzétette: ESPBoards)",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 1059,
+     "magassag": 1059
+    }
+   ],
+   "yaml": null,
+   "leiras": "leirasok/kijelzok/lilygo-t5-47.md",
+   "forrasok": [
+    "https://github.com/Xinyuan-LilyGO/LilyGo-EPD47",
+    "https://esphome.io/components/display/epaper_parallel/"
+   ],
+   "csoport": "epapir",
+   "tipus": "panel"
+  },
+  {
+   "id": "waveshare-epaper-29",
+   "nev": "Waveshare e-papír modul, 2,9\"",
+   "alcim": "Címke méretű e-papír bármelyik ESP32-höz.",
+   "meret": "89,5 × 38 mm (kép: 66,9 × 29,1 mm)",
+   "meret_forras": "Waveshare",
+   "parameterek": [
+    {
+     "nev": "Átló",
+     "ertek": "2,9\""
+    },
+    {
+     "nev": "Felbontás",
+     "ertek": "296 × 128"
+    },
+    {
+     "nev": "Technika",
+     "ertek": "e-papír, fekete-fehér"
+    },
+    {
+     "nev": "Vezérlő",
+     "ertek": "SSD1680 (V2)"
+    },
+    {
+     "nev": "Érintés",
+     "ertek": "nincs"
+    },
+    {
+     "nev": "Busz",
+     "ertek": "SPI"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "3,3–5 V"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "epaper_spi"
+    },
+    {
+     "nev": "ESPHome-modell",
+     "ertek": "Waveshare-2.9in-v2"
+    }
+   ],
+   "mire_jo": [
+    "Névtábla, polccímke, szobahőmérő"
+   ],
+   "hogyan": [
+    "Modell az ESPHome-ban: Waveshare-2.9in-v2.",
+    "Részleges frissítéssel villogás nélkül változik a szám."
+   ],
+   "tippek": [
+    "Néhány részleges frissítés után csinálj egy teljeset, különben szellemkép marad."
+   ],
+   "figyelj": [
+    "A háromszínű (B) változat lassabb és más modellt kér.",
+    "A verziószám (V1, V2) a modul hátoldalán van."
+   ],
+   "labak": [
+    {
+     "nev": "VCC",
+     "hova": "3,3 V",
+     "szerep": "3V3",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "DIN",
+     "hova": "SPI MOSI",
+     "szerep": "mosi",
+     "gpio_devkit": 23
+    },
+    {
+     "nev": "CLK",
+     "hova": "SPI CLK",
+     "szerep": "clk",
+     "gpio_devkit": 18
+    },
+    {
+     "nev": "CS",
+     "hova": "SPI CS",
+     "szerep": "cs",
+     "gpio_devkit": 5
+    },
+    {
+     "nev": "DC",
+     "hova": "szabad digitális 2",
+     "szerep": "d2",
+     "gpio_devkit": 27
+    },
+    {
+     "nev": "RST",
+     "hova": "szabad digitális 1",
+     "szerep": "d1",
+     "gpio_devkit": 26
+    },
+    {
+     "nev": "BUSY",
+     "hova": "szabad digitális 3",
+     "szerep": "d3",
+     "gpio_devkit": 25
+    }
+   ],
+   "abra": "abrak/kijelzok/waveshare-epaper-29.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/kijelzok/waveshare-epaper-29/foto.webp",
+     "felirat": "Waveshare e-papír modul, 2,9\"",
+     "forras_url": "https://www.waveshare.com/2.9inch-e-paper-module.htm",
+     "jogtulajdonos": "Waveshare",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 1440,
+     "magassag": 1080
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/kijelzok/waveshare-epaper-29.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/kijelzok/waveshare-epaper-29.md",
+   "forrasok": [
+    "https://www.waveshare.com/2.9inch-e-paper-module.htm",
+    "https://esphome.io/components/display/epaper_spi/"
+   ],
+   "csoport": "epapir",
+   "tipus": "modul"
+  },
+  {
+   "id": "waveshare-epaper-42",
+   "nev": "Waveshare e-papír modul, 4,2\"",
+   "alcim": "Kényelmes méret időjárás-kijelzőnek.",
+   "meret": "103 × 78,5 mm (kép: 84,8 × 63,6 mm)",
+   "meret_forras": "Waveshare",
+   "parameterek": [
+    {
+     "nev": "Átló",
+     "ertek": "4,2\""
+    },
+    {
+     "nev": "Felbontás",
+     "ertek": "400 × 300"
+    },
+    {
+     "nev": "Technika",
+     "ertek": "e-papír, fekete-fehér"
+    },
+    {
+     "nev": "Vezérlő",
+     "ertek": "SSD1683 (V2), régebbi: UC8176"
+    },
+    {
+     "nev": "Érintés",
+     "ertek": "nincs"
+    },
+    {
+     "nev": "Busz",
+     "ertek": "SPI"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "3,3–5 V"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "epaper_spi"
+    },
+    {
+     "nev": "ESPHome-modell",
+     "ertek": "GooDisplay-GDEY042T81-4.2"
+    }
+   ],
+   "mire_jo": [
+    "Időjárás, naptár, napelem-összefoglaló"
+   ],
+   "hogyan": [
+    "V2 modulhoz a GooDisplay-GDEY042T81-4.2 modellt próbáld, mert ugyanazt a vezérlőt használja.",
+    "Régi, V1 modulhoz a waveshare_epaper platform 4.20in modellje való."
+   ],
+   "tippek": [
+    "Olcsó képkeretbe illeszthető."
+   ],
+   "figyelj": [
+    "Naponta legalább egyszer frissítsd, tároláskor pedig töröld fehérre."
+   ],
+   "labak": [
+    {
+     "nev": "VCC",
+     "hova": "3,3 V",
+     "szerep": "3V3",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "DIN",
+     "hova": "SPI MOSI",
+     "szerep": "mosi",
+     "gpio_devkit": 23
+    },
+    {
+     "nev": "CLK",
+     "hova": "SPI CLK",
+     "szerep": "clk",
+     "gpio_devkit": 18
+    },
+    {
+     "nev": "CS",
+     "hova": "SPI CS",
+     "szerep": "cs",
+     "gpio_devkit": 5
+    },
+    {
+     "nev": "DC",
+     "hova": "szabad digitális 2",
+     "szerep": "d2",
+     "gpio_devkit": 27
+    },
+    {
+     "nev": "RST",
+     "hova": "szabad digitális 1",
+     "szerep": "d1",
+     "gpio_devkit": 26
+    },
+    {
+     "nev": "BUSY",
+     "hova": "szabad digitális 3",
+     "szerep": "d3",
+     "gpio_devkit": 25
+    }
+   ],
+   "abra": "abrak/kijelzok/waveshare-epaper-42.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/kijelzok/waveshare-epaper-42/foto.webp",
+     "felirat": "Waveshare e-papír modul, 4,2\"",
+     "forras_url": "https://www.waveshare.com/4.2inch-e-paper-module.htm",
+     "jogtulajdonos": "Waveshare",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 1600,
+     "magassag": 1200
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/kijelzok/waveshare-epaper-42.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/kijelzok/waveshare-epaper-42.md",
+   "forrasok": [
+    "https://www.waveshare.com/4.2inch-e-paper-module.htm",
+    "https://esphome.io/components/display/epaper_spi/"
+   ],
+   "csoport": "epapir",
+   "tipus": "modul"
+  },
+  {
+   "id": "waveshare-epaper-75",
+   "nev": "Waveshare e-papír 7,5\" V2",
+   "alcim": "Nagy e-papír fali naptárhoz.",
+   "meret": "170,2 × 111,2 mm (kép: 163,2 × 97,9 mm)",
+   "meret_forras": "Waveshare",
+   "parameterek": [
+    {
+     "nev": "Átló",
+     "ertek": "7,5\""
+    },
+    {
+     "nev": "Felbontás",
+     "ertek": "800 × 480"
+    },
+    {
+     "nev": "Technika",
+     "ertek": "e-papír, fekete-fehér"
+    },
+    {
+     "nev": "Vezérlő",
+     "ertek": "UC8179"
+    },
+    {
+     "nev": "Érintés",
+     "ertek": "nincs"
+    },
+    {
+     "nev": "Busz",
+     "ertek": "SPI, külön meghajtó panellel"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "3,3–5 V"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "epaper_spi"
+    },
+    {
+     "nev": "ESPHome-modell",
+     "ertek": "Waveshare-7.5in-V2"
+    }
+   ],
+   "mire_jo": [
+    "Fali naptár, családi tábla, energiaösszesítő"
+   ],
+   "hogyan": [
+    "Modell az ESPHome-ban: Waveshare-7.5in-V2.",
+    "PSRAM nélküli ESP32-n is megy, de a nagy betűkészletek szűkösek lehetnek."
+   ],
+   "tippek": [
+    "Az üvegpanel kb. 1 mm vastag, mély képkeretbe szépen beépíthető."
+   ],
+   "figyelj": [
+    "A szalagkábel sérülékeny, éles törés nélkül hajtsd.",
+    "A meghajtó panel DIP-kapcsolóját (A/B) a kijelző típusához állítsd."
+   ],
+   "labak": [
+    {
+     "nev": "VCC",
+     "hova": "3,3 V",
+     "szerep": "3V3",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "GND",
+     "hova": "föld",
+     "szerep": "GND",
+     "gpio_devkit": null
+    },
+    {
+     "nev": "DIN",
+     "hova": "SPI MOSI",
+     "szerep": "mosi",
+     "gpio_devkit": 23
+    },
+    {
+     "nev": "CLK",
+     "hova": "SPI CLK",
+     "szerep": "clk",
+     "gpio_devkit": 18
+    },
+    {
+     "nev": "CS",
+     "hova": "SPI CS",
+     "szerep": "cs",
+     "gpio_devkit": 5
+    },
+    {
+     "nev": "DC",
+     "hova": "szabad digitális 2",
+     "szerep": "d2",
+     "gpio_devkit": 27
+    },
+    {
+     "nev": "RST",
+     "hova": "szabad digitális 1",
+     "szerep": "d1",
+     "gpio_devkit": 26
+    },
+    {
+     "nev": "BUSY",
+     "hova": "szabad digitális 3",
+     "szerep": "d3",
+     "gpio_devkit": 25
+    }
+   ],
+   "abra": "abrak/kijelzok/waveshare-epaper-75.svg",
+   "kepek": [
+    {
+     "fajl": "kepek/kijelzok/waveshare-epaper-75/foto.webp",
+     "felirat": "Waveshare e-papír 7,5\" V2",
+     "forras_url": "https://www.waveshare.com/7.5inch-e-paper-hat.htm",
+     "jogtulajdonos": "Waveshare",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 1600,
+     "magassag": 1200
+    }
+   ],
+   "yaml": {
+    "fajl": "yaml/kijelzok/waveshare-epaper-75.yaml",
+    "ellenorizve": "esphome config, 2026.12.2"
+   },
+   "leiras": "leirasok/kijelzok/waveshare-epaper-75.md",
+   "forrasok": [
+    "https://www.waveshare.com/7.5inch-e-paper-hat.htm",
+    "https://esphome.io/components/display/epaper_spi/"
+   ],
+   "csoport": "epapir",
+   "tipus": "modul"
+  },
+  {
+   "id": "waveshare-epaper-driver",
+   "nev": "Waveshare e-Paper ESP32 Driver Board",
+   "alcim": "ESP32 és e-papír meghajtó egyben, drótozás nélkül.",
+   "chip": "ESP32",
+   "meret": "48,25 × 29,46 mm",
+   "meret_forras": "Waveshare",
+   "parameterek": [
+    {
+     "nev": "Átló",
+     "ertek": "külön panelhez"
+    },
+    {
+     "nev": "Felbontás",
+     "ertek": "a paneltől függ"
+    },
+    {
+     "nev": "Technika",
+     "ertek": "meghajtó panel"
+    },
+    {
+     "nev": "Vezérlő",
+     "ertek": "a paneltől függ"
+    },
+    {
+     "nev": "Érintés",
+     "ertek": "nincs"
+    },
+    {
+     "nev": "Busz",
+     "ertek": "SPI (24 pólusú FPC)"
+    },
+    {
+     "nev": "Chip",
+     "ertek": "ESP32"
+    },
+    {
+     "nev": "Processzor",
+     "ertek": "2 mag, Xtensa LX6, 240 MHz"
+    },
+    {
+     "nev": "Wi-Fi",
+     "ertek": "Wi-Fi 4 (2,4 GHz)"
+    },
+    {
+     "nev": "Bluetooth",
+     "ertek": "Bluetooth Classic + BLE 4.2"
+    },
+    {
+     "nev": "Flash",
+     "ertek": "4 MB"
+    },
+    {
+     "nev": "PSRAM",
+     "ertek": "nincs"
+    },
+    {
+     "nev": "Táp",
+     "ertek": "USB 5 V"
+    },
+    {
+     "nev": "Jelszint",
+     "ertek": "3,3 V"
+    },
+    {
+     "nev": "ESPHome-platform",
+     "ertek": "epaper_spi"
+    },
+    {
+     "nev": "ESPHome-modell",
+     "ertek": "a csatlakoztatott panel modellje"
+    }
+   ],
+   "mire_jo": [
+    "Csupasz e-papír panel egyszerű bekötése képkeretben"
+   ],
+   "hogyan": [
+    "A panel szalagkábelét közvetlenül az FPC csatlakozóba csúsztatod.",
+    "Az SPI lábai nem a szokásosak: CLK 13, MOSI 14."
+   ],
+   "tippek": [
+    "Ezzel és egy 7,5\"-os csupasz panellel a legolcsóbb a fali naptár."
+   ],
+   "figyelj": [
+    "Az A/B kapcsoló rossz állásában halvány vagy üres a kép."
+   ],
+   "labak": {
+    "usb_helye": null,
+    "bal": [],
+    "jobb": [],
+    "csatlakozok": [],
+    "belso_bekotes": [
+     {
+      "mi": "E-papír SPI",
+      "labak": "CLK 13, MOSI 14, CS 15, DC 27, RST 26, BUSY 25"
+     }
+    ],
+    "valtozatok": []
+   },
+   "ajanlott_labak": {
+    "I²C SDA": 21,
+    "I²C SCL": 22,
+    "soros RX": 16,
+    "soros TX": 17,
+    "szabad digitális 1": 32,
+    "szabad digitális 2": 33,
+    "szabad digitális 3": 4,
+    "analóg": 34
+   },
+   "kepek": [
+    {
+     "fajl": "kepek/kijelzok/waveshare-epaper-driver/foto.webp",
+     "felirat": "Waveshare e-Paper ESP32 Driver Board",
+     "forras_url": "https://www.waveshare.com/e-paper-esp32-driver-board.htm",
+     "jogtulajdonos": "Waveshare",
+     "licenc": "gyártói vagy forgalmazói termékfotó, külön licenc nélkül",
+     "szelesseg": 1600,
+     "magassag": 1200
+    }
+   ],
+   "yaml": null,
+   "leiras": "leirasok/kijelzok/waveshare-epaper-driver.md",
+   "forrasok": [
+    "https://www.waveshare.com/wiki/E-Paper_ESP32_Driver_Board",
+    "https://esphome.io/components/display/epaper_spi/"
+   ],
+   "csoport": "epapir",
+   "tipus": "panel"
+  }
+ ]
+}

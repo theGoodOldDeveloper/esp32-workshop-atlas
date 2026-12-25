@@ -5,7 +5,7 @@ import { join, relative, resolve } from "node:path";
 const OUT = resolve("out");
 const fajlok = (d: string): string[] => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? fajlok(join(d, e.name)) : [join(d, e.name)]));
 const html = fajlok(OUT).filter((f) => f.endsWith(".html"));
-const fajl = (u: string) => (u === "/" ? "index.html" : u.slice(1));
+const fajl = (u: string) => u.slice(1);
 const letezik = new Map<string, string | null>();
 const celja = (u: string) => {
   if (!letezik.has(u)) letezik.set(u, [fajl(u), `${fajl(u)}.html`].map((x) => join(OUT, x)).find((x) => existsSync(x) && statSync(x).isFile()) ?? null);
@@ -31,7 +31,7 @@ for (const f of html) {
   for (const m of t.matchAll(/<img [^>]*>/g)) if (!/ alt="[^"]+"/.test(m[0])) hibak.add(`${hol}: kép leírás nélkül`);
 }
 for (const u of JSON.parse(readFileSync(join(OUT, "kereso.json"), "utf8")) as { u: string }[]) {
-  const [ut, h] = u.u.split("#") as [string, string?], cel = celja(ut);
+  const [ut, h] = u.u.split("#") as [string, string?], cel = celja(`/hu${ut}`);
   if (!cel || (h && !horgonyok(cel).has(h))) hibak.add(`kereső: ${u.u}`);
 }
 console.log(`${html.length} oldal, ${db} belső hivatkozás és kép, ${kivul.size} külső webhely, ${hibak.size} hiba.`);

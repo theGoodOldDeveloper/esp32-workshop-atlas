@@ -13,14 +13,14 @@ export default function Oldal() {
   return (
     <>
       <p className="pt-4 text-[0.95rem]"><Hiv href="/panelek" className="link">Panelek</Hiv></p>
-      <h1 className="mt-3 text-4xl font-semibold sm:text-5xl">Régi ESP8266 panelek</h1>
+      <h1 className="mt-3 text-3xl font-bold sm:text-4xl">Régi ESP8266 panelek</h1>
       <p className="mt-2 max-w-prose text-xl leading-snug text-halk">Ha már van ilyened, itt a lábkiosztása, és hogy mit köthetsz rá.</p>
       {regiPanelek.map((p, i) => (
         <section key={p.id} id={p.id} className="mt-10 border-t border-vonal pt-8" aria-labelledby={`${p.id}-cim`}>
           <div className="grid items-start gap-x-8 gap-y-4 sm:grid-cols-[16rem_1fr]">
             <Foto foto={fotoAdat(fotok(p)[0])!} rovid elso={i === 0} sizes="(min-width: 36rem) 256px, 92vw" />
             <div>
-              <h2 id={`${p.id}-cim`} className="text-3xl font-semibold sm:text-4xl">{p.nev}</h2>
+              <h2 id={`${p.id}-cim`} className="text-2xl font-semibold">{p.nev}</h2>
               <p className="mt-2 text-xl leading-snug">{p.alcim}</p>
               {p.meret && <p className="mt-2 text-halk">Méret: {p.meret} ({p.meret_forras})</p>}
               <div className="mt-4"><Lista elemek={p.mire_jo} /></div>

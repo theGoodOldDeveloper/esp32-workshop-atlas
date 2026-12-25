@@ -1,6 +1,7 @@
 import { fotoAdat, fotok, nevReszek } from "@/lib/adat";
 import type { Erzekelo, Kijelzo, Panel } from "@/lib/sema";
 import { Foto } from "./Foto";
+import { ut } from "@/lib/ut";
 import { ModulKep } from "./ModulKep";
 
 /** Szűrhető lista. A szűrés tiszta CSS (rádiógomb + :has), így JavaScript nélkül is működik. */
@@ -9,8 +10,8 @@ export function Szurheto({ cim, bevezeto, szurok, children }: { cim: string; bev
   return (
     <div className="szurheto">
       <style dangerouslySetInnerHTML={{ __html: css }} />
-      <h1 className="pt-8 text-5xl font-semibold">{cim}</h1>
-      <p className="mt-2 max-w-prose text-xl leading-snug text-halk">{bevezeto}</p>
+      <h1 className="pt-8 text-3xl font-bold sm:text-4xl">{cim}</h1>
+      <p className="mt-2 max-w-prose text-lg leading-snug text-halk">{bevezeto}</p>
       <fieldset className="szurosor csak-kepernyo">
         <legend className="sr-only">Mit mutasson a lista?</legend>
         {[{ id: "mind", nev: "Mind" }, ...szurok].map((s) => (
@@ -32,7 +33,7 @@ export function Kartya({ e, u, sz, kezdd, szint: H = "h3", elso }: { e: Panel | 
       {foto ? <Foto foto={foto} rovid elso={elso} sizes="(min-width: 64rem) 264px, (min-width: 36rem) 45vw, 120px" /> : <ModulKep e={e} />}
       <div className="min-w-0">
         {kezdd && <p className="kezdd">ezzel kezdd</p>}
-        <H className="text-2xl font-semibold leading-tight"><a href={u} className="kartya-link">{nev}{mellek && <span className="block text-lg font-medium leading-snug text-halk"> {mellek}</span>}</a></H>
+        <H className="text-lg font-semibold leading-tight"><a href={ut(u)} className="kartya-link">{nev}{mellek && <span className="block text-base font-medium leading-snug text-halk"> {mellek}</span>}</a></H>
         <p className="mt-1 leading-snug">{e.alcim}</p>
         {e.meret && <p className="mt-1 text-[0.95rem] leading-snug text-halk">{e.meret}</p>}
       </div>

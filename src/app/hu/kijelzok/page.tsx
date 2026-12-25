@@ -11,7 +11,7 @@ export default function Oldal() {
     <Szurheto cim="Kijelzők" bevezeto={`${kijelzok.length} kijelző: van, amiben benne van az ESP32, és van, amit te kötsz a panelre.`} szurok={csoportok.map((c) => ({ id: c.id, nev: NEV[c.id] ?? c.cim }))}>
       {csoportok.map((c, i) => (
         <section key={c.id} data-sz={c.id} className="lista-szakasz" aria-labelledby={`cs-${c.id}`}>
-          <h2 id={`cs-${c.id}`} className="mb-4 text-3xl font-semibold">{c.cim}</h2>
+          <h2 id={`cs-${c.id}`} className="mb-4 text-xl font-semibold sm:text-2xl">{c.cim}</h2>
           <Kartyak>{c.lista.map((k, j) => <Kartya key={k.id} e={k} u={`/kijelzok/${k.id}`} elso={i === 0 && j < 4} />)}</Kartyak>
         </section>
       ))}

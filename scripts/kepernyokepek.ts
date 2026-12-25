@@ -9,11 +9,12 @@ mkdirSync("kepernyokepek", { recursive: true });
 const b = await chromium.launch({ channel: "chrome" });
 for (const [nev, width, height] of MERETEK) {
   const c = await b.newContext({ viewport: { width, height }, deviceScaleFactor: nev === "telefon" ? 2 : 1, isMobile: nev === "telefon", hasTouch: nev === "telefon", colorScheme: process.env.SOTET ? "dark" : "light", locale: "hu-HU" });
+  await c.addInitScript((t) => localStorage.setItem("atlas.theme", t), process.env.SOTET ? "dark" : "light");
   const p = await c.newPage();
   p.on("console", (m) => m.type() === "error" && console.log("KONZOL", nev, p.url(), m.text()));
   p.on("pageerror", (e) => console.log("HIBA", nev, p.url(), e.message));
   for (const u of utak) {
-    await p.goto(ALAP + u, { waitUntil: "networkidle" });
+    await p.goto(`${ALAP}/hu${u === "/" ? "" : u}`, { waitUntil: "networkidle" });
     await p.evaluate(async () => { for (const i of document.images) i.loading = "eager"; await Promise.all([...document.images].filter((i) => i.offsetParent).map((i) => i.decode().catch(() => {}))); });
     const tul = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     if (tul > 0) console.log("OLDALIRÁNYÚ GÖRGETÉS", nev, u, tul);

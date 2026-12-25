@@ -13,7 +13,7 @@ import { ModulKep } from "./ModulKep";
 type Eszkoz = Panel | Kijelzo | Erzekelo;
 
 export const Szakasz = ({ cim, id, children, bevezeto }: { cim: string; id?: string; children: React.ReactNode; bevezeto?: string }) => (
-  <section id={id} className="mt-12"><h2 className="mb-4 text-3xl font-semibold">{cim}</h2>{bevezeto && <p className="-mt-2 mb-4 max-w-prose text-halk">{bevezeto}</p>}{children}</section>
+  <section id={id} className="mt-12"><h2 className="mb-4 text-xl font-semibold sm:text-2xl">{cim}</h2>{bevezeto && <p className="-mt-2 mb-4 max-w-prose text-halk">{bevezeto}</p>}{children}</section>
 );
 
 export const Lista = ({ elemek, ket }: { elemek: string[]; ket?: boolean }) => <ul className={`lista ${ket ? "gap-x-10 sm:grid-cols-2" : "max-w-prose"}`}>{elemek.map((x) => <li key={x}>{x}</li>)}</ul>;
@@ -27,7 +27,7 @@ export function Fej({ e, vissza }: { e: Eszkoz; vissza: { u: string; n: string }
       <div className="mt-3 grid items-start gap-x-10 gap-y-5 md:grid-cols-[7fr_6fr] md:grid-rows-[auto_1fr]">
         {foto ? <Foto foto={foto} elso sizes="(min-width: 48rem) 600px, 92vw" className="md:row-span-2" /> : <ModulKep e={e} className="md:row-span-2" />}
         <div className="max-md:order-first">
-          <h1 className="text-4xl font-semibold sm:text-5xl">{nev}{mellek && <span className="mt-1 block text-2xl font-medium text-halk"> {mellek}</span>}</h1>
+          <h1 className="text-3xl font-bold sm:text-4xl">{nev}{mellek && <span className="mt-1 block text-2xl font-medium text-halk"> {mellek}</span>}</h1>
           <p className="mt-3 text-xl leading-snug">{e.alcim}</p>
         </div>
         <div className="grid gap-5">

@@ -20,7 +20,7 @@ export function RakothetoLista({ panel }: { panel: Alaplap }) {
             <ul>{c.lista.map((e) => (
               <li key={e.id} className="border-t border-vonal">
                 <Hiv href={bekotesUtja(panel.id, e.id)} className="flex items-center justify-between gap-3 py-2 hover:text-petrol hover:underline">
-                  <span>{e.nev}</span>{par(panel.id, e.id)!.allapot === "feltetellel" && <span className="lab lab-feltetellel shrink-0 font-cim text-sm">feltétellel</span>}
+                  <span>{e.nev}</span>{par(panel.id, e.id)!.allapot === "feltetellel" && <span className="lab lab-feltetellel shrink-0 font-rajz text-sm">feltétellel</span>}
                 </Hiv>
               </li>
             ))}</ul>

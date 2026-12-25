@@ -9,6 +9,7 @@ const TIPUS: Record<string, string> = { ".html": "text/html; charset=utf-8", ".j
 
 createServer((k, v) => {
   const ut = normalize(decodeURIComponent(new URL(k.url!, "http://x").pathname)).replace(/^[\\/]+/, "");
+  if (ut === "" || ut === ".") { v.writeHead(302, { location: "/hu" }).end(); return; }
   const jelolt = [ut, `${ut}.html`, join(ut, "index.html")].map((x) => join(OUT, x)).find((x) => x.startsWith(OUT) && existsSync(x) && statSync(x).isFile());
   const f = jelolt ?? join(OUT, "404.html"), e = extname(f);
   const fej: Record<string, string> = { "content-type": TIPUS[e] ?? "application/octet-stream", "cache-control": f.includes("_next") ? "public, max-age=31536000, immutable" : "public, max-age=3600" };

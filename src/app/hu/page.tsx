@@ -20,41 +20,40 @@ const AJANLAS = [
 export default function Kezdolap() {
   return (
     <>
-      <section className="grid items-end gap-x-12 gap-y-5 pb-8 pt-8 md:grid-cols-[7fr_5fr] md:pt-12">
-        <div>
-          <h1 className="text-5xl font-semibold sm:text-6xl">Megmutatjuk, melyik drót hova megy.</h1>
-          <p className="mt-3 max-w-prose text-xl leading-snug text-halk">Képes útmutató ESP32 panelekhez, kijelzőkhöz és érzékelőkhöz, Home Assistant mellé.</p>
-        </div>
-        <Kereso hely="kezdolap" />
+      <section className="-mx-4 bg-gradient-to-b from-mely to-mely-vilagos px-4 pb-10 pt-8 text-white sm:rounded-b-3xl sm:px-8">
+        <p className="text-xs font-semibold uppercase tracking-widest text-arany-vilagos">ESP32 HowTo</p>
+        <h1 className="mt-2 text-3xl font-bold sm:text-4xl">Megmutatjuk, melyik drót hova megy.</h1>
+        <p className="mt-2 max-w-2xl text-[#dceff2]">Képes útmutató ESP32 panelekhez, kijelzőkhöz és érzékelőkhöz, Home Assistant mellé.</p>
+        <div className="mt-6 max-w-3xl"><Kereso hely="kezdolap" /></div>
       </section>
 
-      <section aria-labelledby="mit-mihez">
-        <h2 id="mit-mihez" className="mb-3 text-3xl font-semibold">Mit kötsz mihez?</h2>
-        <Parvalaszto adat={parvalasztoAdat(true)} panel="esp32-c3-supermini" erzekelo="hc-sr04" />
-      </section>
-
-      <section aria-label="Eszközök" className="mt-14 grid gap-x-6 gap-y-8 sm:grid-cols-3">
+      <section aria-label="Eszközök" className="mt-8 grid gap-3 sm:grid-cols-3">
         {AJTOK.map((a) => (
-          <div key={a.u}>
-            <Hiv href={a.u} className="group block">
-              <Foto foto={fotoAdat(fotok(a.e)[0])!} forras={false} sizes="(min-width: 36rem) 360px, 92vw" />
-              <span className="mt-3 block font-cim text-3xl font-semibold leading-none text-petrol underline-offset-4 group-hover:underline">{a.n}</span>
-              <span className="mt-1 block">{a.s}</span>
+          <div key={a.u} className="doboz p-3 hover:border-petrol">
+            <Hiv href={a.u} className="block">
+              <Foto foto={fotoAdat(fotok(a.e)[0])!} forras={false} elso sizes="(min-width: 36rem) 400px, 92vw" />
+              <span className="mt-3 block text-xl font-semibold text-petrol">{a.n}</span>
+              <span className="block">{a.s}</span>
             </Hiv>
             <FotoSor e={a.e} />
           </div>
         ))}
       </section>
 
-      <section className="mt-14">
-        <h2 className="mb-2 text-3xl font-semibold">Ha most vennél</h2>
-        <ul className="grid gap-x-12 md:grid-cols-2">
+      <section aria-labelledby="mit-mihez" className="mt-12">
+        <h2 id="mit-mihez" className="mb-3 text-xl font-semibold sm:text-2xl">Mit kötsz mihez?</h2>
+        <Parvalaszto adat={parvalasztoAdat(true)} panel="esp32-c3-supermini" erzekelo="hc-sr04" />
+      </section>
+
+      <section className="mt-12">
+        <h2 className="mb-3 text-xl font-semibold sm:text-2xl">Ha most vennél</h2>
+        <ul className="grid gap-3 md:grid-cols-2">
           {AJANLAS.map((a) => (
-            <li key={a.e.id} className="grid grid-cols-[7.5rem_1fr] items-start gap-4 border-t border-vonal py-4 sm:grid-cols-[9.5rem_1fr]">
+            <li key={a.e.id} className="doboz grid grid-cols-[7.5rem_1fr] items-start gap-4 p-3 sm:grid-cols-[9.5rem_1fr]">
               <Foto foto={fotoAdat(fotok(a.e)[0])!} rovid sizes="152px" />
               <div>
                 <p className="text-halk">{a.mire}</p>
-                <Hiv href={a.u + a.e.id} className="font-cim text-2xl font-semibold leading-tight text-petrol underline-offset-4 hover:underline">{a.nev}</Hiv>
+                <Hiv href={a.u + a.e.id} className="text-lg font-semibold leading-tight text-petrol underline-offset-4 hover:underline">{a.nev}</Hiv>
                 <p className="mt-1">{a.e.alcim}</p>
               </div>
             </li>

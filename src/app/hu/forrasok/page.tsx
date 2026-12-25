@@ -16,9 +16,9 @@ export default function Oldal() {
   const eszkozok = [["Panelek", panelek], ["Kijelzők", kijelzok], ["Érzékelők", erzekelok], ["Régi ESP8266", regiPanelek]] as const;
   return (
     <>
-      <h1 className="pt-8 text-4xl font-semibold sm:text-5xl">Képek és adatok forrása</h1>
+      <h1 className="pt-8 text-3xl font-bold sm:text-4xl">Képek és adatok forrása</h1>
       <section className="mt-8">
-        <h2 className="text-3xl font-semibold">Képek</h2>
+        <h2 className="text-xl font-semibold sm:text-2xl">Képek</h2>
         <p className="mt-2 max-w-prose">A fotókat átméreteztük, a fehér hátterűekről levágtuk az üres szegélyt. Az ESPBoards rajzai változatlanok. A kattintható lábkiosztás és a drótrajzok sajátok.</p>
         {csoportok.map((lista) => {
           const { jogtulajdonos, licenc } = lista[0]![1], url = LICENC.find(([m]) => m.test(licenc))?.[1];
@@ -32,7 +32,7 @@ export default function Oldal() {
         })}
       </section>
       <section className="mt-14">
-        <h2 className="mb-4 text-3xl font-semibold">Adatok</h2>
+        <h2 className="mb-4 text-xl font-semibold sm:text-2xl">Adatok</h2>
         {eszkozok.map(([cim, lista]) => (
           <details key={cim} className="nyit"><summary>{cim}</summary>
             <ul className="pb-4">{lista.map((e) => (

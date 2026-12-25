@@ -40,7 +40,7 @@ export function Parvalaszto({ adat, panel, erzekelo, kepes = true }: { adat: Par
         <Hiv href={`/bekotes/${p}/${e}`} className="gomb">Mutasd a bekötést</Hiv>
       </div>
       <p aria-live="polite" className={nem ? "mt-3 font-semibold" : "sr-only"}>{nem ? "Ez a páros nem megy együtt. A bekötési oldalon látod, miért." : ""}</p>
-      <noscript><p className="mt-3">A választáshoz JavaScript kell. Nélküle nyisd meg az érzékelőt a <a className="link" href="/erzekelok">listából</a>, ott minden panelhez megvan a bekötés.</p></noscript>
+      <noscript><p className="mt-3">A választáshoz JavaScript kell. Nélküle nyisd meg az érzékelőt a <a className="link" href="/hu/erzekelok">listából</a>, ott minden panelhez megvan a bekötés.</p></noscript>
     </div>
   );
 }
